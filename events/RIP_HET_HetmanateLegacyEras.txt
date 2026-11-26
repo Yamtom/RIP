@@ -82,10 +82,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = het_legacy_eras.3.a
-		add_country_modifier = {
-			name = mazepa_golden_age
-			duration = 5475
-		}
+		add_adm_power = 40
 		add_prestige = 10
 		ai_chance = {
 			factor = 55
@@ -189,84 +186,50 @@ country_event = {
 		}
 	}
 	after = {
-		if = {
-			limit = {
-				NOT = {
-					has_country_flag = het_legacy_pereiaslav_reviewed
-				}
-				OR = {
-					has_country_flag = pereiaslav_treaty_signed
-					has_country_modifier = khmelnitsky_uprising
-					has_country_flag = het_legacy_path_khmelnytsky
-				}
-			}
-			country_event = {
-				id = het_legacy_eras.6
-				days = 20
-			}
-		}
-		else_if = {
-			limit = {
-				NOT = {
-					has_country_flag = het_legacy_mazepa_reviewed
-				}
-				OR = {
-					has_country_flag = mazepa_independence_attempted
-					has_country_modifier = mazepa_golden_age
-				}
-			}
-			country_event = {
-				id = het_legacy_eras.7
-				days = 20
-			}
-		}
-		else_if = {
-			limit = {
-				NOT = {
-					has_country_flag = het_legacy_collegium_reviewed
-				}
-				OR = {
-					has_country_flag = collegium_established
-					has_country_modifier = het_little_russian_collegium
-				}
-			}
-			country_event = {
-				id = het_legacy_eras.8
-				days = 20
-			}
-		}
-		else = {
-			set_country_flag = het_legacy_eras_completed
-		}
+		set_country_flag = het_legacy_eras_completed
 	}
 }
+
+# Later entries depend on milestones in the campaign or the chosen bookmark.
+# Each can be added after the first volume has been compiled.
 
 country_event = {
 	id = het_legacy_eras.6
 	title = het_legacy_eras.6.t
 	desc = het_legacy_eras.6.d
 	picture = COURT_eventPicture
-	is_triggered_only = yes
 	trigger = {
-		has_country_flag = het_legacy_eras_started
-		NOT = {
-			has_country_flag = het_legacy_eras_completed
-		}
+		rip_het_chronicles_compiled = yes
 		NOT = {
 			has_country_flag = het_legacy_pereiaslav_reviewed
 		}
 		OR = {
 			has_country_flag = pereiaslav_treaty_signed
-			has_country_modifier = khmelnitsky_uprising
-			has_country_flag = het_legacy_path_khmelnytsky
+			has_country_flag = het_legacy_pereiaslav_in_history
 		}
+	}
+	mean_time_to_happen = {
+		months = 2
+	}
+	immediate = {
+		set_country_flag = het_legacy_pereiaslav_reviewed
 	}
 	option = {
 		name = het_legacy_eras.6.a
-		set_country_flag = het_legacy_pereiaslav_reviewed
-		add_country_modifier = {
-			name = het_legacy_chronicle_reconciliation
-			duration = 3650
+		if = {
+			limit = {
+				# A late Pereiaslav chapter must not shorten the Collegium's permanent reward.
+				NOT = {
+					AND = {
+						has_country_flag = het_legacy_collegium_reviewed
+						has_country_modifier = het_legacy_chronicle_reconciliation
+					}
+				}
+			}
+			add_country_modifier = {
+				name = het_legacy_chronicle_reconciliation
+				duration = 3650
+			}
 		}
 		add_dip_power = 40
 		add_prestige = 5
@@ -276,7 +239,6 @@ country_event = {
 	}
 	option = {
 		name = het_legacy_eras.6.b
-		set_country_flag = het_legacy_pereiaslav_reviewed
 		add_country_modifier = {
 			name = het_independence_struggle
 			duration = 3650
@@ -287,41 +249,6 @@ country_event = {
 			factor = 40
 		}
 	}
-	after = {
-		if = {
-			limit = {
-				NOT = {
-					has_country_flag = het_legacy_mazepa_reviewed
-				}
-				OR = {
-					has_country_flag = mazepa_independence_attempted
-					has_country_modifier = mazepa_golden_age
-				}
-			}
-			country_event = {
-				id = het_legacy_eras.7
-				days = 20
-			}
-		}
-		else_if = {
-			limit = {
-				NOT = {
-					has_country_flag = het_legacy_collegium_reviewed
-				}
-				OR = {
-					has_country_flag = collegium_established
-					has_country_modifier = het_little_russian_collegium
-				}
-			}
-			country_event = {
-				id = het_legacy_eras.8
-				days = 20
-			}
-		}
-		else = {
-			set_country_flag = het_legacy_eras_completed
-		}
-	}
 }
 
 country_event = {
@@ -329,23 +256,26 @@ country_event = {
 	title = het_legacy_eras.7.t
 	desc = het_legacy_eras.7.d
 	picture = NAVAL_MILITARY_eventPicture
-	is_triggered_only = yes
 	trigger = {
-		has_country_flag = het_legacy_eras_started
-		NOT = {
-			has_country_flag = het_legacy_eras_completed
-		}
+		rip_het_chronicles_compiled = yes
+		is_year = 1687
 		NOT = {
 			has_country_flag = het_legacy_mazepa_reviewed
 		}
 		OR = {
 			has_country_flag = mazepa_independence_attempted
-			has_country_modifier = mazepa_golden_age
+			has_country_flag = mazepa_crisis_resolved
+			has_country_flag = het_legacy_mazepa_in_history
 		}
+	}
+	mean_time_to_happen = {
+		months = 2
+	}
+	immediate = {
+		set_country_flag = het_legacy_mazepa_reviewed
 	}
 	option = {
 		name = het_legacy_eras.7.a
-		set_country_flag = het_legacy_mazepa_reviewed
 		add_country_modifier = {
 			name = mazepa_golden_age
 			duration = 3650
@@ -358,7 +288,6 @@ country_event = {
 	}
 	option = {
 		name = het_legacy_eras.7.b
-		set_country_flag = het_legacy_mazepa_reviewed
 		add_country_modifier = {
 			name = het_independence_struggle
 			duration = 3650
@@ -369,26 +298,6 @@ country_event = {
 			factor = 40
 		}
 	}
-	after = {
-		if = {
-			limit = {
-				NOT = {
-					has_country_flag = het_legacy_collegium_reviewed
-				}
-				OR = {
-					has_country_flag = collegium_established
-					has_country_modifier = het_little_russian_collegium
-				}
-			}
-			country_event = {
-				id = het_legacy_eras.8
-				days = 20
-			}
-		}
-		else = {
-			set_country_flag = het_legacy_eras_completed
-		}
-	}
 }
 
 country_event = {
@@ -396,24 +305,24 @@ country_event = {
 	title = het_legacy_eras.8.t
 	desc = het_legacy_eras.8.d
 	picture = PROTESTANT_CATHOLIC_DEBATE_eventPicture
-	is_triggered_only = yes
 	trigger = {
-		has_country_flag = het_legacy_eras_started
-		NOT = {
-			has_country_flag = het_legacy_eras_completed
-		}
+		rip_het_chronicles_compiled = yes
 		NOT = {
 			has_country_flag = het_legacy_collegium_reviewed
 		}
 		OR = {
 			has_country_flag = collegium_established
-			has_country_modifier = het_little_russian_collegium
+			has_country_flag = het_legacy_collegium_in_history
 		}
+	}
+	mean_time_to_happen = {
+		months = 2
+	}
+	immediate = {
+		set_country_flag = het_legacy_collegium_reviewed
 	}
 	option = {
 		name = het_legacy_eras.8.a
-		set_country_flag = het_legacy_collegium_reviewed
-		set_country_flag = het_legacy_eras_completed
 		add_country_modifier = {
 			name = het_legacy_chronicle_administration
 			duration = -1
@@ -425,8 +334,6 @@ country_event = {
 	}
 	option = {
 		name = het_legacy_eras.8.b
-		set_country_flag = het_legacy_collegium_reviewed
-		set_country_flag = het_legacy_eras_completed
 		add_country_modifier = {
 			name = het_legacy_chronicle_reconciliation
 			duration = -1

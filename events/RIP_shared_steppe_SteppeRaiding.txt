@@ -337,27 +337,27 @@ country_event = {
 				modifier = steppe_yasyr_taken
 			}
 		}
-		FROM = {
-			country_event = {
-				id = steppe_raid.5
-				days = 180
-			}
-		}
 	}
 	option = {
 		name = steppe_raid.4.b
-		# Release captives for tribute
+		trigger = {
+			FROM = {
+				exists = yes
+			}
+			NOT = {
+				war_with = FROM
+			}
+		}
 		ai_chance = {
 			factor = 20
 		}
-		add_years_of_income = 0.25
 		add_prestige = 5
 		add_horde_unity = 5
 		remove_country_modifier = steppe_raid_party
 		FROM = {
-			add_opinion = {
-				who = ROOT
-				modifier = steppe_raid_tribute
+			country_event = {
+				id = steppe_raid.5
+				days = 1
 			}
 		}
 	}
@@ -370,6 +370,9 @@ country_event = {
 	picture = DIPLOMACY_eventPicture
 	is_triggered_only = yes
 	trigger = {
+		FROM = {
+			exists = yes
+		}
 		NOT = {
 			war_with = FROM
 		}
@@ -388,6 +391,10 @@ country_event = {
 		}
 		add_years_of_income = -0.5
 		add_prestige = 5
+		add_opinion = {
+			who = FROM
+			modifier = steppe_raid_tribute
+		}
 		random_owned_province = {
 			limit = {
 				has_province_modifier = steppe_raid_devastation
