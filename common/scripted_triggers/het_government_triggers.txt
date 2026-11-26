@@ -42,3 +42,15 @@ het_succession_crisis_imminent = {
 		}
 	}
 }
+
+rip_het_chronicles_compiled = {
+	has_country_flag = het_legacy_eras_started
+	# The first volume's choice flags also cover saves made before the appendices
+	# stopped setting the completion flag themselves.
+	OR = {
+		has_country_flag = het_legacy_eras_completed
+		has_country_flag = het_legacy_commonwealth
+		has_country_flag = het_legacy_regimental
+		has_country_flag = het_legacy_cultural
+	}
+}

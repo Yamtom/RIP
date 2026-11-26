@@ -53,9 +53,25 @@ def check_core_cycle(failures: list[str]) -> None:
         require(failures, protection in target,
                 f"steppe_raid.2: {protection} is not integrated into raid protection")
 
-    success = event_block(text, "steppe_raid.4")
-    require(failures, "rip_feed_kaffa_market_effect = yes" in success,
-            "steppe_raid.4: successful yasyr sale does not feed the Kaffa market")
+    sale = raid_option(text, "steppe_raid.4", "steppe_raid.4.a")
+    offer = raid_option(text, "steppe_raid.4", "steppe_raid.4.b")
+    require(failures, "rip_feed_kaffa_market_effect = yes" in sale and "id = steppe_raid.5" not in sale,
+            "steppe_raid.4.a: market sale must feed Kaffa without a ransom offer")
+    require(failures, any("id = steppe_raid.5" in scope for _, scope in keyed_blocks(offer, "FROM")),
+            "steppe_raid.4.b: ransom offer must go to the raided country")
+    require(failures, "add_years_of_income" not in offer and "add_opinion" not in offer,
+            "steppe_raid.4.b: the offer must wait for acceptance before paying or improving relations")
+    response = event_block(text, "steppe_raid.5")
+    peace = "NOT = { war_with = FROM }"
+    require(failures, all(peace in normalized(named_block(branch, "trigger")) for branch in (offer, response)),
+            "steppe_raid.5: the offer and response must both require peace between the courts")
+    pay = raid_option(text, "steppe_raid.5", "steppe_raid.5.a")
+    refuse = raid_option(text, "steppe_raid.5", "steppe_raid.5.b")
+    require(failures, "add_years_of_income = -0.5" in pay and
+            "add_years_of_income = 0.3" in named_block(pay, "FROM"),
+            "steppe_raid.5.a: acceptance must charge the raided court and pay the raider")
+    require(failures, "add_years_of_income" not in refuse and "modifier = steppe_raid_tribute" not in refuse,
+            "steppe_raid.5.b: refusal must not pay the raider or grant the acceptance opinion")
 
     revenge = event_block(text, "steppe_raid.6")
     require(failures, "reverse_has_opinion_modifier" in revenge,

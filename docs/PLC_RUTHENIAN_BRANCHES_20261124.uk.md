@@ -13,7 +13,7 @@
 | `lit_guarantee_the_orthodox_lords`, `lit_confirm_the_statute` | `decisions/UnionDispute.txt` | рішення Великого князівства (тег `LIT`): гарантії православним і верховенство Статуту |
 | `free_election.1–4` | `RIP_shared_commonwealth_FreeElection.txt` | безкоролів'я, pacta conventa, кандидат ззовні, рокош |
 | `deluge.1–6`, `pl_reformation.1–5` | `RIP_shared_commonwealth_TheDeluge.txt`, `…CommonwealthReformation.txt` | Потоп; магнати й реформація, Варшавська конфедерація |
-| `hadiach.1–6`, дипдія `rip_offer_hadiach_terms` | `events/RIP_HET_Hadiach.txt`, `common/new_diplomatic_actions/RIP_PLC_diplomatic_actions.txt` | Гадяцька унія 1658 |
+| `hadiach.1–7`, дипдія `rip_offer_hadiach_terms` | `events/RIP_HET_Hadiach.txt`, `common/new_diplomatic_actions/RIP_PLC_diplomatic_actions.txt` | Гадяцька унія 1658 |
 | `khmelnytsky_events.1–11`, катастрофа `khmelnytsky_uprising` (`PLC` у ній теж) | `RIP_shared_cossack_KhmelnytskyUprisings.txt`, `common/disasters/shared_ruthenian_disasters.txt` | повстання 1648 року |
 | `haidamaky.1–3`, `west_ukraine_history.1–13`, `uniate_church.*`, `uniate_crown.1–8`, `zaz.*` | відповідні `RIP_shared_*` | гайдамаки, звичаї руських земель, унія, козацькі ради |
 | `ask_to_expand_the_register` та друга сторона реєстру | `RIP_ZAZ_diplomatic_actions.txt` | реєстр: Курукове, Переяслав, Бориспіль |

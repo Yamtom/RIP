@@ -1,7 +1,7 @@
 """Source contracts for the Ruina, Hetmanate and Cossack incident repairs."""
 from pathlib import Path
 import re
-from clausewitz_testlib import keyed_blocks, named_block, normalized
+from clausewitz_testlib import keyed_blocks, named_block, normalized, read
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -77,4 +77,50 @@ for required in ['tag = TUR', 'exists = PLC', 'is_subject = no',
                  'NOT = { has_casus_belli = { target = PLC type = cb_insult } }']:
     assert required in guard, required
 assert 'add_casus_belli = { target = PLC type = cb_insult months = 12 }' in normalized(incident)
-print('PASS: Ruina bridge, six owned-area effects, one-shot Russian threat, guarded optional war CB')
+
+hadiach = 'RIP_HET_Hadiach.txt'
+hadiach_options = {
+    re.search(r'name = (hadiach\.1\.\w)', option).group(1): option
+    for _, option in keyed_blocks(event(hadiach, 'hadiach.1'), 'option')
+}
+withdraw = named_block(hadiach_options['hadiach.1.c'], 'event_target:hadiach_ruthenia')
+assert 'grant_independence = yes' in withdraw
+assert 'id = hadiach.7' in named_block(withdraw, 'country_event')
+assert 'id = hadiach.2' not in withdraw
+assert 'id = hadiach.2' in hadiach_options['hadiach.1.b']
+assert 'id = hadiach.2' in event(hadiach, 'hadiach.6')
+assert 'is_subject_of = FROM' in named_block(event(hadiach, 'hadiach.2'), 'trigger')
+withdrawal_notice = event(hadiach, 'hadiach.7')
+assert 'is_triggered_only = yes' in withdrawal_notice
+assert 'rip_hadiach_thinned' not in withdrawal_notice
+
+chronicles = 'RIP_HET_HetmanateLegacyEras.txt'
+for chapter in range(1, 5):
+    after = named_block(event(chronicles, f'het_legacy_eras.{chapter}'), 'after')
+    sequel = named_block(after, 'country_event')
+    assert f'id = het_legacy_eras.{chapter + 1}' in sequel and 'days = 20' in sequel
+assert 'mazepa_golden_age' not in event(chronicles, 'het_legacy_eras.3')
+first_volume = named_block(event(chronicles, 'het_legacy_eras.5'), 'after')
+assert normalized(first_volume) == 'after = { set_country_flag = het_legacy_eras_completed }'
+
+history = read('history/countries/HET - Hetmanate.txt')
+for chapter, name, start_date, milestone in (
+    (6, 'pereiaslav', '1654.1.8', 'pereiaslav_treaty_signed'),
+    (7, 'mazepa', '1709.7.8', 'mazepa_independence_attempted'),
+    (8, 'collegium', '1722.1.1', 'collegium_established'),
+):
+    appendix = event(chronicles, f'het_legacy_eras.{chapter}')
+    trigger = named_block(appendix, 'trigger')
+    reviewed = f'het_legacy_{name}_reviewed'
+    historical = f'het_legacy_{name}_in_history'
+    assert 'is_triggered_only = yes' not in appendix
+    assert 'months = 2' in named_block(appendix, 'mean_time_to_happen')
+    assert 'rip_het_chronicles_compiled = yes' in trigger
+    assert f'NOT = {{ has_country_flag = {reviewed} }}' in normalized(trigger)
+    assert f'set_country_flag = {reviewed}' in named_block(appendix, 'immediate')
+    assert f'has_country_flag = {milestone}' in named_block(trigger, 'OR')
+    assert f'has_country_flag = {historical}' in named_block(trigger, 'OR')
+    assert f'set_country_flag = {historical}' in named_block(history, start_date)
+    assert 'has_country_modifier' not in trigger
+
+print('PASS: Hadiach outcomes, chronicle milestones, Ruina bridge, owned-area effects, Russian threat and optional war CB')

@@ -103,7 +103,7 @@ country_event = {
 					months = 300
 				}
 				country_event = {
-					id = hadiach.2
+					id = hadiach.7
 					days = 10
 				}
 			}
@@ -118,6 +118,9 @@ country_event = {
 	desc = hadiach.2.d
 	picture = ANGRY_MOB_eventPicture
 	is_triggered_only = yes
+	trigger = {
+		is_subject_of = FROM
+	}
 	option = {
 		name = hadiach.2.a
 		ai_chance = {
@@ -150,7 +153,7 @@ country_event = {
 		# resumed; so does this.
 		if = {
 			limit = {
-				is_subject = yes
+				is_subject_of = FROM
 			}
 			overlord = {
 				add_opinion = {
@@ -335,5 +338,18 @@ country_event = {
 				}
 			}
 		}
+	}
+}
+
+# --- 7. Word of the Crown's withdrawal reaches the Ruthenian chancery.
+
+country_event = {
+	id = hadiach.7
+	title = hadiach.7.t
+	desc = hadiach.7.d
+	picture = ANGRY_MOB_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = hadiach.7.a
 	}
 }
