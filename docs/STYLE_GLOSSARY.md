@@ -120,6 +120,11 @@
 ванілі, доки їх не замінили. Уникайте знаків оклику в описах: ваніль уживає їх
 у 7,8% рядків, мод тепер менше. Жодних згадок про те, що поза добою.
 
+Заборонені також `progressive`, `human rights` та `intellectual potential`
+(звороти на зразок «progressive advisors», «progressive nations» чи «universal
+human rights») — це мова пізніших століть. Назвіть прохача й саме прохання:
+«the kahals ask to buy land and to take up any craft».
+
 ## 3a. Назви реформ
 
 Взірцем є ваніль, а не власна вигадка. Три її звички варто перейняти:
