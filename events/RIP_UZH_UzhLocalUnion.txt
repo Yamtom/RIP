@@ -118,7 +118,26 @@ province_event = {
 province_event = {
 	id = rip_uzh_union.2
 	title = rip_uzh_union.2.t
-	desc = rip_uzh_union.2.d
+	# The patron test lets an Orthodox owner through with a Catholic overlord or
+	# ally, so the petition is told from the owner's own side.
+	desc = {
+		trigger = {
+			owner = {
+				religion = orthodox
+			}
+		}
+		desc = rip_uzh_union.2.d_orthodox
+	}
+	desc = {
+		trigger = {
+			NOT = {
+				owner = {
+					religion = orthodox
+				}
+			}
+		}
+		desc = rip_uzh_union.2.d
+	}
 	picture = RELIGION_eventPicture
 	trigger = {
 		province_id = 1952
