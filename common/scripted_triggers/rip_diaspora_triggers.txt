@@ -92,10 +92,13 @@ rip_grey_wedge_province = {
 
 # Province scope: a local community under our rule or under a friendly host.
 rip_diaspora_established_community = {
-	rip_diaspora_eligible_culture_province = yes
-	OR = {
-		owned_by = ROOT
-		owner = { has_opinion = { who = ROOT value = 100 } }
+	custom_trigger_tooltip = {
+		tooltip = rip_diaspora_established_community_tt
+		rip_diaspora_eligible_culture_province = yes
+		OR = {
+			owned_by = ROOT
+			owner = { has_opinion = { who = ROOT value = 100 } }
+		}
 	}
 }
 

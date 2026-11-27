@@ -336,120 +336,122 @@ wr_sync_owned_charter_provinces_effect = {
 
 # Computes global province shares (0..100) for all 3 peoples on current country scope.
 wr_recalculate_maneuver_indices_effect = {
-	save_event_target_as = wr_index_target
-	set_variable = { which = wr_byelorussian_total value = 0 }
-	set_variable = { which = wr_byelorussian_s1_cnt value = 0 }
-	set_variable = { which = wr_byelorussian_s3_cnt value = 0 }
-	set_variable = { which = wr_byelorussian_s1_pct value = 0 }
-	set_variable = { which = wr_byelorussian_s3_pct value = 0 }
-	set_variable = { which = wr_ruthenian_total value = 0 }
-	set_variable = { which = wr_ruthenian_s1_cnt value = 0 }
-	set_variable = { which = wr_ruthenian_s3_cnt value = 0 }
-	set_variable = { which = wr_ruthenian_s1_pct value = 0 }
-	set_variable = { which = wr_ruthenian_s3_pct value = 0 }
-	set_variable = { which = wr_rusyn_total value = 0 }
-	set_variable = { which = wr_rusyn_s1_cnt value = 0 }
-	set_variable = { which = wr_rusyn_s3_cnt value = 0 }
-	set_variable = { which = wr_rusyn_s1_pct value = 0 }
-	set_variable = { which = wr_rusyn_s3_pct value = 0 }
-	every_province = {
-		limit = {
-			is_city = yes
-			wr_is_target_province = yes
+	hidden_effect = {
+		save_event_target_as = wr_index_target
+		set_variable = { which = wr_byelorussian_total value = 0 }
+		set_variable = { which = wr_byelorussian_s1_cnt value = 0 }
+		set_variable = { which = wr_byelorussian_s3_cnt value = 0 }
+		set_variable = { which = wr_byelorussian_s1_pct value = 0 }
+		set_variable = { which = wr_byelorussian_s3_pct value = 0 }
+		set_variable = { which = wr_ruthenian_total value = 0 }
+		set_variable = { which = wr_ruthenian_s1_cnt value = 0 }
+		set_variable = { which = wr_ruthenian_s3_cnt value = 0 }
+		set_variable = { which = wr_ruthenian_s1_pct value = 0 }
+		set_variable = { which = wr_ruthenian_s3_pct value = 0 }
+		set_variable = { which = wr_rusyn_total value = 0 }
+		set_variable = { which = wr_rusyn_s1_cnt value = 0 }
+		set_variable = { which = wr_rusyn_s3_cnt value = 0 }
+		set_variable = { which = wr_rusyn_s1_pct value = 0 }
+		set_variable = { which = wr_rusyn_s3_pct value = 0 }
+		every_province = {
+			limit = {
+				is_city = yes
+				wr_is_target_province = yes
+			}
+			if = {
+				limit = { wr_is_byelorussian_province = yes }
+				event_target:wr_index_target = { change_variable = { which = wr_byelorussian_total value = 1 } }
+				if = {
+					limit = {
+						OR = {
+							has_province_modifier = wr_chancery_prosta_mova_tradition
+							culture = byelorussian_west_ruthenian
+						}
+					}
+					event_target:wr_index_target = { change_variable = { which = wr_byelorussian_s1_cnt value = 1 } }
+				}
+				else_if = {
+					limit = {
+						OR = {
+							has_province_modifier = wr_west_slavic_shared_script_space
+							culture = byelorussian_west_slavic
+						}
+					}
+					event_target:wr_index_target = { change_variable = { which = wr_byelorussian_s3_cnt value = 1 } }
+				}
+			}
+			else_if = {
+				limit = { wr_is_ruthenian_province = yes }
+				event_target:wr_index_target = { change_variable = { which = wr_ruthenian_total value = 1 } }
+				if = {
+					limit = {
+						OR = {
+							has_province_modifier = wr_chancery_prosta_mova_tradition
+							culture = ruthenian_west_ruthenian
+						}
+					}
+					event_target:wr_index_target = { change_variable = { which = wr_ruthenian_s1_cnt value = 1 } }
+				}
+				else_if = {
+					limit = {
+						OR = {
+							has_province_modifier = wr_west_slavic_shared_script_space
+							culture = ruthenian_west_slavic
+						}
+					}
+					event_target:wr_index_target = { change_variable = { which = wr_ruthenian_s3_cnt value = 1 } }
+				}
+			}
+			else_if = {
+				limit = { wr_is_rusyn_province = yes }
+				event_target:wr_index_target = { change_variable = { which = wr_rusyn_total value = 1 } }
+				if = {
+					limit = {
+						OR = {
+							has_province_modifier = wr_chancery_prosta_mova_tradition
+							culture = rusyn_west_ruthenian
+						}
+					}
+					event_target:wr_index_target = { change_variable = { which = wr_rusyn_s1_cnt value = 1 } }
+				}
+				else_if = {
+					limit = {
+						OR = {
+							has_province_modifier = wr_west_slavic_shared_script_space
+							culture = rusyn_west_slavic
+						}
+					}
+					event_target:wr_index_target = { change_variable = { which = wr_rusyn_s3_cnt value = 1 } }
+				}
+			}
 		}
 		if = {
-			limit = { wr_is_byelorussian_province = yes }
-			event_target:wr_index_target = { change_variable = { which = wr_byelorussian_total value = 1 } }
-			if = {
-				limit = {
-					OR = {
-						has_province_modifier = wr_chancery_prosta_mova_tradition
-						culture = byelorussian_west_ruthenian
-					}
-				}
-				event_target:wr_index_target = { change_variable = { which = wr_byelorussian_s1_cnt value = 1 } }
-			}
-			else_if = {
-				limit = {
-					OR = {
-						has_province_modifier = wr_west_slavic_shared_script_space
-						culture = byelorussian_west_slavic
-					}
-				}
-				event_target:wr_index_target = { change_variable = { which = wr_byelorussian_s3_cnt value = 1 } }
-			}
+			limit = { check_variable = { which = wr_byelorussian_total value = 1 } }
+			set_variable = { which = wr_byelorussian_s1_pct which = wr_byelorussian_s1_cnt }
+			multiply_variable = { which = wr_byelorussian_s1_pct value = 100 }
+			divide_variable = { which = wr_byelorussian_s1_pct which = wr_byelorussian_total }
+			set_variable = { which = wr_byelorussian_s3_pct which = wr_byelorussian_s3_cnt }
+			multiply_variable = { which = wr_byelorussian_s3_pct value = 100 }
+			divide_variable = { which = wr_byelorussian_s3_pct which = wr_byelorussian_total }
 		}
-		else_if = {
-			limit = { wr_is_ruthenian_province = yes }
-			event_target:wr_index_target = { change_variable = { which = wr_ruthenian_total value = 1 } }
-			if = {
-				limit = {
-					OR = {
-						has_province_modifier = wr_chancery_prosta_mova_tradition
-						culture = ruthenian_west_ruthenian
-					}
-				}
-				event_target:wr_index_target = { change_variable = { which = wr_ruthenian_s1_cnt value = 1 } }
-			}
-			else_if = {
-				limit = {
-					OR = {
-						has_province_modifier = wr_west_slavic_shared_script_space
-						culture = ruthenian_west_slavic
-					}
-				}
-				event_target:wr_index_target = { change_variable = { which = wr_ruthenian_s3_cnt value = 1 } }
-			}
+		if = {
+			limit = { check_variable = { which = wr_ruthenian_total value = 1 } }
+			set_variable = { which = wr_ruthenian_s1_pct which = wr_ruthenian_s1_cnt }
+			multiply_variable = { which = wr_ruthenian_s1_pct value = 100 }
+			divide_variable = { which = wr_ruthenian_s1_pct which = wr_ruthenian_total }
+			set_variable = { which = wr_ruthenian_s3_pct which = wr_ruthenian_s3_cnt }
+			multiply_variable = { which = wr_ruthenian_s3_pct value = 100 }
+			divide_variable = { which = wr_ruthenian_s3_pct which = wr_ruthenian_total }
 		}
-		else_if = {
-			limit = { wr_is_rusyn_province = yes }
-			event_target:wr_index_target = { change_variable = { which = wr_rusyn_total value = 1 } }
-			if = {
-				limit = {
-					OR = {
-						has_province_modifier = wr_chancery_prosta_mova_tradition
-						culture = rusyn_west_ruthenian
-					}
-				}
-				event_target:wr_index_target = { change_variable = { which = wr_rusyn_s1_cnt value = 1 } }
-			}
-			else_if = {
-				limit = {
-					OR = {
-						has_province_modifier = wr_west_slavic_shared_script_space
-						culture = rusyn_west_slavic
-					}
-				}
-				event_target:wr_index_target = { change_variable = { which = wr_rusyn_s3_cnt value = 1 } }
-			}
+		if = {
+			limit = { check_variable = { which = wr_rusyn_total value = 1 } }
+			set_variable = { which = wr_rusyn_s1_pct which = wr_rusyn_s1_cnt }
+			multiply_variable = { which = wr_rusyn_s1_pct value = 100 }
+			divide_variable = { which = wr_rusyn_s1_pct which = wr_rusyn_total }
+			set_variable = { which = wr_rusyn_s3_pct which = wr_rusyn_s3_cnt }
+			multiply_variable = { which = wr_rusyn_s3_pct value = 100 }
+			divide_variable = { which = wr_rusyn_s3_pct which = wr_rusyn_total }
 		}
-	}
-	if = {
-		limit = { check_variable = { which = wr_byelorussian_total value = 1 } }
-		set_variable = { which = wr_byelorussian_s1_pct which = wr_byelorussian_s1_cnt }
-		multiply_variable = { which = wr_byelorussian_s1_pct value = 100 }
-		divide_variable = { which = wr_byelorussian_s1_pct which = wr_byelorussian_total }
-		set_variable = { which = wr_byelorussian_s3_pct which = wr_byelorussian_s3_cnt }
-		multiply_variable = { which = wr_byelorussian_s3_pct value = 100 }
-		divide_variable = { which = wr_byelorussian_s3_pct which = wr_byelorussian_total }
-	}
-	if = {
-		limit = { check_variable = { which = wr_ruthenian_total value = 1 } }
-		set_variable = { which = wr_ruthenian_s1_pct which = wr_ruthenian_s1_cnt }
-		multiply_variable = { which = wr_ruthenian_s1_pct value = 100 }
-		divide_variable = { which = wr_ruthenian_s1_pct which = wr_ruthenian_total }
-		set_variable = { which = wr_ruthenian_s3_pct which = wr_ruthenian_s3_cnt }
-		multiply_variable = { which = wr_ruthenian_s3_pct value = 100 }
-		divide_variable = { which = wr_ruthenian_s3_pct which = wr_ruthenian_total }
-	}
-	if = {
-		limit = { check_variable = { which = wr_rusyn_total value = 1 } }
-		set_variable = { which = wr_rusyn_s1_pct which = wr_rusyn_s1_cnt }
-		multiply_variable = { which = wr_rusyn_s1_pct value = 100 }
-		divide_variable = { which = wr_rusyn_s1_pct which = wr_rusyn_total }
-		set_variable = { which = wr_rusyn_s3_pct which = wr_rusyn_s3_cnt }
-		multiply_variable = { which = wr_rusyn_s3_pct value = 100 }
-		divide_variable = { which = wr_rusyn_s3_pct which = wr_rusyn_total }
 	}
 }
 

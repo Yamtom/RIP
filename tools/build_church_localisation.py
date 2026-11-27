@@ -53,9 +53,9 @@ RITE_HELP=("Provincial charter: not exact canonical parish status or voluntary a
            "(fiscal concessions to local autonomy, not a penalty on another faith). "
            "After ecumenical settlement: unrest -3, tax -10%, manpower -15%. Revoke: +3 unrest for 10 years.")
 # Hover text on that block: the details.
-RITE_HELP_TT=(RITE_MODEL+' '+RITE_KEEPS+' While the guarantee stands, Union backlash events and Muscovite missionary networks skip the province. '
+RITE_HELP_TT=(RITE_MODEL+'\\n\\n'+RITE_KEEPS+'\\n\\nWhile the guarantee stands, Union backlash events and Muscovite missionary networks skip the province. '
               'The ecumenical settlement deepens it to unrest -3, tax -10% and levies -15%. '
-              'It lapses if the owner leaves the Union or the province changes faith. '
+              'It lapses if the owner leaves the Union or the province changes faith.\\n\\n'
               'The Union window counts Orthodox and Muscovite Orthodox provinces as Orthodox, and Catholic provinces as Catholic. '
               'Only a Greek Catholic owner can guarantee rights.')
 DATA={
@@ -467,7 +467,7 @@ DATA.update({
         'Provincial charters of protection, distinct from exact canonical parish status or voluntary assent to the Union.\\n\\n§HOrthodox communities§!\\nProvince · Faith · Rights\\n\\n§HCatholic communities§!\\nProvince · Faith · Rights\\n\\nSelect an owned province with guaranteed rights to inspect or revoke its guarantee.',
     'rip_church_gui_recognize_parish': 'Guarantee community rights',
     'rip_church_gui_recognize_parish_tt':
-        'Select an owned Orthodox, Muscovite Orthodox or Catholic province, then use Guarantee community rights in its province panel. '+RITE_MODEL+' '+RITE_KEEPS+' '+RITE_TERMS,
+        'Select an owned Orthodox, Muscovite Orthodox or Catholic province, then use Guarantee community rights in its province panel.\\n\\n'+RITE_TERMS,
     'rip_church_gui_recognize_help': 'Requires an eligible owned province to be selected.',
     'rip_church_gui_recognize_help_tt': 'Community rights are guaranteed from the selected province panel.',
     'rip_church_gc_curia_heading': 'CURIA RELATIONS',
@@ -1291,16 +1291,21 @@ for key,label in (('liturgy','Liturgy'),('learning','Learning'),('charity','Alms
  DATA['rip_church_gc_icon_'+key+'_state_tt']=DATA['rip_church_gc_icon_'+key+'_button_tt']
 DATA['rip_church_gui_ecumenism_reason_tt']='[Root.GetChurchEcumenismReason]\\n'+DATA['rip_church_gui_ecumenism_tt']
 # PA is reused as a local administrative resource, not universal UGCC authority.
-GC_CAPACITY_HELP=('Hierarchical Capacity (HC) measures the administrative strength of our local Eastern hierarchy (0–100), '
- 'distinct from papal standing or a single unified patriarchate. '
- 'Recurring gain: +2.5 HC per year (about +0.208 per month) from the Greek Catholic state religion. Country-specific decisions, events and mission rewards may also change the reserve. '
- 'One devotional icon at a time costs 7 HC and lasts five years: Liturgy grants +1 yearly prestige, +1 diplomatic reputation '
- 'and +20% improve relations; Learning grants -5% development cost and -5% technology cost; Almsgiving grants -1 global unrest and -10% stability cost. '
- 'A local synod lasts ten years and costs 7 HC plus 75 ducats for Infrastructure (-10% state maintenance, +5% church loyalty and -5% local autonomy in owned Greek Catholic core cities), '
- 'or 7 HC plus 100 ducats for Coexistence (-0.5 global unrest, +10% improve relations and +5% local autonomy in recognized non-Greek-Catholic communities). '
- 'A parish visit costs 2 HC, 100 ducats and 25 ADM, once per ten years: choose +1% local missionary strength or -1 local unrest in one eligible province; either choice also gives -5% local tax for ten years. '
- 'The effects of Hierarchical Capacity change in five-point bands. At 100 HC the net country effects are 0% global missionary strength and 0% church influence; '
- 'owned Greek Catholic provinces have -0.375 local unrest and 0% local manpower. Between those marks the exact bonuses vary slightly. Other decisions show their own HC thresholds and costs.')
+GC_CAPACITY_HELP=('§YHierarchical Capacity (HC)§! measures the administrative strength of our local Eastern hierarchy (0–100), '
+ 'distinct from papal standing or a single unified patriarchate.\\n\\n'
+ '§YGain§!\\n+2.5 HC per year (about +0.208 per month) from the Greek Catholic state religion. '
+ 'Country-specific decisions, events and mission rewards may also change it.\\n\\n'
+ '§YIcon§!: one at a time, 7 HC, five years.\\n'
+ 'Liturgy grants +1 yearly prestige, +1 diplomatic reputation and +20% improve relations.\\n'
+ 'Learning grants -5% development cost and -5% technology cost.\\n'
+ 'Almsgiving grants -1 global unrest and -10% stability cost.\\n\\n'
+ '§YLocal synod§!: ten years.\\n'
+ '7 HC plus 75 ducats for Infrastructure: -10% state maintenance, +5% church loyalty, -5% local autonomy in owned Greek Catholic core cities.\\n'
+ '7 HC plus 100 ducats for Coexistence: -0.5 global unrest, +10% improve relations, +5% local autonomy in recognized non-Greek-Catholic communities.\\n\\n'
+ '§YParish visit§!\\nA parish visit costs 2 HC, 100 ducats and 25 ADM, once per ten years: +1% local missionary strength or -1 local unrest '
+ 'in one eligible province, and -5% local tax for ten years.\\n\\n'
+ '§YEffect§!\\nIt changes in five-point bands. At 100 HC the net country effects are 0% global missionary strength and 0% church influence; '
+ 'owned Greek Catholic provinces have -0.375 local unrest and 0% local manpower.')
 # Native EU4 1.37.5 modifiers multiply the exact authority fraction. The RIP
 # country/province modifiers compensate the fraction rounded DOWN to five
 # points. Display their sum, not the hidden compensation as if it were a cost.

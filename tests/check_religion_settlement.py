@@ -130,6 +130,10 @@ class World:
         if key == 'region': return scope['region'] == value
         if key in scope:
             return scope[key] == (value == 'yes') if value in ('yes', 'no') else scope[key] >= float(value)
+        # Tooltip wrappers change what the player reads, never what is evaluated.
+        if key == 'hidden_trigger': return self.gate(value, scope, root, prev)
+        if key == 'custom_trigger_tooltip':
+            return self.gate([(k, v) for k, v in value if k != 'tooltip'], scope, root, prev)
         raise AssertionError('Unsupported trigger: ' + key)
 
     def gate(self, items, scope, root=None, prev=None):
@@ -190,6 +194,8 @@ class World:
                 if not hasattr(self, 'enabled'): self.enabled = set()
                 self.enabled.add(value)
             elif key == 'add_opinion': pass  # No resource payload; API/scope checked separately.
+            elif key == 'hidden_effect': self.execute(value, scope, root, prev)
+            elif key == 'custom_tooltip': pass
             elif key.startswith('add_') and key[4:] in scope: scope[key[4:]] += float(value)
             else: raise AssertionError('Unsupported effect: ' + key)
 
@@ -567,6 +573,9 @@ def alternative_rite_modifier_problems(union_effects_text):
 
 def _every_country(effect_text):
     body = _body(effect_text, RELATIONS_EFFECT)
+    # the refresh is hidden from tooltips; hidden_effect changes nothing it does
+    body = None if body is None else [node for key, value in body
+                                      for node in (value if key == 'hidden_effect' else [(key, value)])]
     loops = [] if body is None else [value for key, value in body if key == 'every_country']
     return loops[0] if len(loops) == 1 else None
 

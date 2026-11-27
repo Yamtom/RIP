@@ -99,9 +99,13 @@ kru = importlib.util.module_from_spec(kru_spec)
 kru_spec.loader.exec_module(kru)
 tip = loc['rip_gov_kru_second_tt']
 assert 'SECOND by influence stands on the LEFT' in tip and 'dominant bloc' in tip and 'on the RIGHT' in tip
+bar_tip = loc['rip_gov_kru_bar_tt']
 for threshold, move in kru.GRIP:
     assert f'leader_influence_{threshold}' in dynamic or f'kru_leader_influence_{threshold} = yes' in dynamic, threshold
-assert 'a quarter, a half and three quarters at 50, 55 and 60' in tip
+assert 'a quarter, a half and three quarters at 50, 55 and 60' in bar_tip
+# each Rada row explains itself; one shared wall of text returned would fail here
+rada_tips = [loc[f'rip_gov_kru_{row}_tt'] for row in ('title', 'leader', 'second', 'opposition', 'voice', 'bar')]
+assert len(set(rada_tips)) == len(rada_tips) and all(len(t.split()) <= 40 for t in rada_tips), rada_tips
 assert [n for n, _ in kru.GRIP] == [60, 55, 50] and [m for _, m in kru.GRIP] == [0.75, 0.5, 0.25]
 for key in ('rip_gov_kru_leader', 'rip_gov_kru_second', 'rip_gov_kru_opposition', 'rip_gov_kru_bar'):
     assert key in custom and key + '_tt' in loc, key

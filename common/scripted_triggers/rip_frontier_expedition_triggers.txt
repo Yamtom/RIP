@@ -29,7 +29,10 @@ rip_frontier_crimea_target = {
 }
 
 rip_frontier_crimea_has_target = {
-	any_province = { rip_frontier_crimea_target = yes }
+	custom_trigger_tooltip = {
+	 tooltip = rip_frontier_has_target_tt
+	 any_province = { rip_frontier_crimea_target = yes }
+	}
 }
 
 rip_frontier_crimea_ai_budget = {
@@ -51,7 +54,10 @@ rip_frontier_ural_target = {
 }
 
 rip_frontier_ural_has_target = {
-	any_province = { rip_frontier_ural_target = yes }
+	custom_trigger_tooltip = {
+	 tooltip = rip_frontier_has_target_tt
+	 any_province = { rip_frontier_ural_target = yes }
+	}
 }
 
 rip_frontier_ural_ai_budget = {
@@ -73,7 +79,10 @@ rip_frontier_manchuria_target = {
 }
 
 rip_frontier_manchuria_has_target = {
-	any_province = { rip_frontier_manchuria_target = yes }
+	custom_trigger_tooltip = {
+	 tooltip = rip_frontier_has_target_tt
+	 any_province = { rip_frontier_manchuria_target = yes }
+	}
 }
 
 rip_frontier_manchuria_ai_budget = {
@@ -98,7 +107,7 @@ rip_frontier_crimea_can_buy = {
 	num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = { region = crimea_region value = 3 }
 	rip_frontier_term_open = yes
 	rip_frontier_crimea_has_target = yes
-	OR = { ai = no rip_frontier_crimea_ai_budget = yes }
+	hidden_trigger = { OR = { ai = no rip_frontier_crimea_ai_budget = yes } }
 }
 
 rip_frontier_ural_can_buy = {
@@ -112,7 +121,7 @@ rip_frontier_ural_can_buy = {
 	num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = { region = crimea_region value = 6 }
 	rip_frontier_term_open = yes
 	rip_frontier_ural_has_target = yes
-	OR = { ai = no rip_frontier_ural_ai_budget = yes }
+	hidden_trigger = { OR = { ai = no rip_frontier_ural_ai_budget = yes } }
 }
 
 rip_frontier_manchuria_can_buy = {
@@ -126,7 +135,7 @@ rip_frontier_manchuria_can_buy = {
 	num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = { region = ural_region value = 6 }
 	rip_frontier_term_open = yes
 	rip_frontier_manchuria_has_target = yes
-	OR = { ai = no rip_frontier_manchuria_ai_budget = yes }
+	hidden_trigger = { OR = { ai = no rip_frontier_manchuria_ai_budget = yes } }
 }
 
 rip_frontier_crimea_base = {

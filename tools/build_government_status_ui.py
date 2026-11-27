@@ -63,12 +63,19 @@ bar = choice('RipGovRadaBar', [('kru_leader_influence_60 = yes', 'Right, three q
                                ('kru_leader_influence_55 = yes', 'Right, a half (leader at 55+)'),
                                ('kru_leader_influence_50 = yes', 'Right, a quarter (leader at 50+)')], 'Centre (leader under 50: contested)')
 voice = choice('RipGovJuniorVoice', [(f'has_country_modifier = KRU_junior_{f}', n) for f, n in factions], 'None')
-coalition_tip = ('The balance bar shows the two blocs that lead the rada: the bloc that is SECOND by influence stands on the LEFT, '
-                 'the dominant bloc - the faction in power - on the RIGHT. The third bloc is the opposition and is not on the bar.\n'
-                 'When the leading pair changes, the Rada shifts to the standing held by that pair under the Rada of Three Estates.\n'
-                 'The bar is centred while the leader has under 50 influence and moves right by a quarter, a half and three quarters at 50, 55 and 60; the bloc on the side in power '
-                 'gives its floor modifiers. The leader also keeps its faction-in-power standing. The runner-up keeps a junior voice from 38 influence.\n'
-                 'The record refreshes every month and after every court ability. Where no Estates balance bar is active, the leading pair, the faction council and the court abilities still govern the realm.')
+# One short tooltip per row: each says only what that row shows.
+kru_tips = {
+ 'title': ('The record refreshes every month and after every court ability.\n'
+           'Without an Estates balance bar, the leading pair, the faction council and the court abilities still govern the realm.'),
+ 'leader': ('The dominant bloc is the faction in power. It keeps that standing, gives its floor modifiers '
+            'and stands on the right of the bar.'),
+ 'second': ('The bloc that is SECOND by influence stands on the LEFT, the dominant bloc on the RIGHT.\n'
+            'When the pair changes, the Rada takes the standing held by the new pair.'),
+ 'opposition': 'The third bloc is the opposition. It is not on the bar.',
+ 'voice': 'The second bloc keeps a junior voice from 38 influence while it is not in power.',
+ 'bar': ('Centred while the leader has under 50 influence.\n'
+         'It moves right by a quarter, a half and three quarters at 50, 55 and 60.'),
+}
 annual = [
  ('StabZero','stability = 0 NOT = { stability = 1 }',2,'stability = 0'),
  ('StabBad','NOT = { stability = 0 }',3,'stability < 0'),

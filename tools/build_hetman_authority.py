@@ -22,7 +22,16 @@ def power(value, op='set'):
     return f'{op}_government_power = {{ mechanic_type = {MECHANIC} power_type = {POWER} value = {value} }}'
 
 def change(amount):
-    return f'change_variable = {{ which = {VAR} value = {amount} }} rip_het_sync_effect = yes'
+    # The gauge counts tenths in a variable: the player reads points and a side, never the variable.
+    side, points = ('Hetman' if amount > 0 else 'Starshyna'), abs(amount) // 10
+    key = f'rip_het_shift_{side.lower()}_{points}_tt'
+    loc(key, f'The balance moves §Y{points}§! points towards the §Y{side}§!.')
+    return (f'custom_tooltip = {key} hidden_effect = {{ change_variable = {{ which = {VAR} value = {amount} }} '
+            'rip_het_sync_effect = yes }')
+
+loc('rip_het_room_starshyna_tt', 'The balance can still move towards the §YStarshyna§!.')
+loc('rip_het_room_hetman_tt', 'The balance can still move towards the §YHetman§!.')
+loc('rip_het_compromise_tt', 'The balance moves up to §Y20§! points towards the centre.')
 
 def put(path, text):
     if path.startswith('events/'):
@@ -39,17 +48,19 @@ rip_het_authority_active = {
 }
 rip_het_can_confirm_rights = {
     rip_het_authority_active = yes dip_power = 50
-    check_variable = { which = rip_het_position value = 1 }
+    custom_trigger_tooltip = { tooltip = rip_het_room_starshyna_tt check_variable = { which = rip_het_position value = 1 } }
     NOT = { has_country_modifier = rip_het_authority_session }
 }
 rip_het_can_review_chancery = {
     rip_het_authority_active = yes adm_power = 50
-    NOT = { check_variable = { which = rip_het_position value = 1000 } }
+    custom_trigger_tooltip = { tooltip = rip_het_room_hetman_tt NOT = { check_variable = { which = rip_het_position value = 1000 } } }
     NOT = { has_country_modifier = rip_het_authority_session }
 }
 ''')
 
+# The gauge is rebuilt bit by bit: bookkeeping that a button tooltip must not print.
 sync = f'''rip_het_sync_effect = {{
+    hidden_effect = {{
     if = {{ limit = {{ NOT = {{ check_variable = {{ which = {VAR} value = 0 }} }} }} set_variable = {{ which = {VAR} value = 0 }} }}
     if = {{ limit = {{ check_variable = {{ which = {VAR} value = 1001 }} }} set_variable = {{ which = {VAR} value = 1000 }} }}
     if = {{ limit = {{ rip_het_authority_active = yes }}
@@ -61,7 +72,7 @@ for bit in (512, 256, 128, 64, 32, 16, 8, 4, 2, 1):
             subtract_variable = {{ which = rip_het_projection value = {bit} }} {power(bit / 10, 'add')}
         }}
 '''
-sync += '    }\n}\n'
+sync += '    }\n    }\n}\n'
 
 effects = sync + '''
 rip_het_migrate_effect = {
@@ -201,6 +212,8 @@ country_event = {{
     picture = COURT_eventPicture is_triggered_only = yes
     trigger = {{ rip_het_authority_active = yes }}
     option = {{ name = rip_het_authority.1.a ai_chance = {{ factor = 10 }}
+        custom_tooltip = rip_het_compromise_tt
+        hidden_effect = {{
         set_variable = {{ which = rip_het_compromise_before which = rip_het_position }}
         if = {{ limit = {{ rip_het_authority_active = yes NOT = {{ check_variable = {{ which = rip_het_compromise_before value = 500 }} }} }}
             change_variable = {{ which = rip_het_position value = 200 }}
@@ -211,6 +224,7 @@ country_event = {{
             if = {{ limit = {{ NOT = {{ check_variable = {{ which = rip_het_position value = 500 }} }} }} set_variable = {{ which = rip_het_position value = 500 }} }}
         }}
         rip_het_sync_effect = yes
+        }}
     }}
     option = {{ name = rip_het_authority.1.b
         trigger = {{ rip_het_authority_active = yes NOT = {{ check_variable = {{ which = rip_het_position value = 500 }} }} dip_power = 50 }}

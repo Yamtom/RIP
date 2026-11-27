@@ -19,6 +19,7 @@ def gate(nodes, s):
         if key=='NOT': ok=not gate(val,s)
         elif key=='OR': ok=any(gate([x],s) for x in val)
         elif key in TR: ok=gate(TR[key],s)
+        elif key=='custom_trigger_tooltip': ok=gate([x for x in val if x[0]!='tooltip'],s)
         elif key=='check_variable':
             a=dict(val); ok=s['vars'].get(a['which'],0)>=float(a['value'])
         elif key=='has_reform': ok=val in s['reforms']
@@ -38,6 +39,8 @@ def run(nodes,s):
         if key=='if':
             if gate(dict(val)['limit'],s): run([(k,v) for k,v in val if k!='limit'],s)
         elif key in FX: run(FX[key],s)
+        elif key=='hidden_effect': run(val,s)   # only the tooltip is hidden
+        elif key=='custom_tooltip': pass
         elif key in ('set_variable','change_variable','subtract_variable'):
             which=[v for k,v in val if k=='which']; args=dict(val)
             amount=s['vars'].get(which[1],0) if len(which)>1 else float(args['value'])

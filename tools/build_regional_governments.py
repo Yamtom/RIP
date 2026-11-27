@@ -305,7 +305,7 @@ def generate():
         body+='\nevery_owned_province = { '+' '.join('remove_province_modifier = '+k for k in sorted(provincemods))+' }'
         cleanup.append('if = { limit = { '+condition+' } '+body+' }')
     effects.append(block('rip_rg_cleanup_effect','if = { limit = { has_country_flag = rip_rg_used }\n'+'\n'.join(cleanup)+'\n}'))
-    effects.append(block('rip_rg_grain_census_effect','set_variable = { which = rip_rg_grain_dev value = 0 }\nevery_owned_province = { limit = { '+ids(GRAIN)+' controlled_by = ROOT trade_goods = grain } owner = { export_to_variable = { which = rip_rg_grain_piece value = development who = PREV } change_variable = { which = rip_rg_grain_dev which = rip_rg_grain_piece } } }'))
+    effects.append(block('rip_rg_grain_census_effect','hidden_effect = {\nset_variable = { which = rip_rg_grain_dev value = 0 }\nevery_owned_province = { limit = { '+ids(GRAIN)+' controlled_by = ROOT trade_goods = grain } owner = { export_to_variable = { which = rip_rg_grain_piece value = development who = PREV } change_variable = { which = rip_rg_grain_dev which = rip_rg_grain_piece } } }\n}'))
     refresh='\n'.join(f'remove_country_modifier = rip_rg_ods_grain_{n}' for n in range(2,11))
     refresh+='\nif = { limit = { rip_rg_ods = yes has_country_modifier = rip_rg_ods_export any_owned_province = { rip_rg_port = yes } } rip_rg_grain_census_effect = yes\n'
     for n in range(10,1,-1): refresh+=('if' if n==10 else 'else_if')+f' = {{ limit = {{ check_variable = {{ which = rip_rg_grain_dev value = {n*5} }} }} '+cm(f'rip_rg_ods_grain_{n}',35)+' }\n'

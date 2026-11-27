@@ -73,7 +73,7 @@ OR = {
     for key,(region,cash,adm,dip,mil,flag,modifier,duration,event) in THEATRES.items():
         terrain='\nrip_is_crimea_frontier_terrain = yes' if key=='crimea' else ''
         triggers.append(block('rip_frontier_'+key+'_target', 'region = '+region+terrain+'\nrip_frontier_new_claim_target = yes'))
-        triggers.append(block('rip_frontier_'+key+'_has_target', 'any_province = { rip_frontier_'+key+'_target = yes }'))
+        triggers.append(block('rip_frontier_'+key+'_has_target', 'custom_trigger_tooltip = {\n tooltip = rip_frontier_has_target_tt\n any_province = { rip_frontier_'+key+'_target = yes }\n}'))
         # Reserve one year of gross income AFTER payment: deliberately conservative,
         # includes at least the current military upkeep without an unsupported expense export.
         triggers.append(block('rip_frontier_'+key+'_ai_budget', f'''NOT = {{ num_of_loans = 1 }}
@@ -95,20 +95,20 @@ variable_arithmetic_trigger = {{
  limit = {{ rip_frontier_{key}_target = yes }}
  add_claim = ROOT
  set_province_flag = rip_frontier_batch_step_@ROOT
- ROOT = {{ set_country_flag = rip_frontier_batch_started change_variable = {{ which = rip_frontier_claims_issued value = 1 }} }}
+ ROOT = {{ hidden_effect = {{ set_country_flag = rip_frontier_batch_started change_variable = {{ which = rip_frontier_claims_issued value = 1 }} }} }}
 }}'''
         effects.append(block('rip_frontier_'+key+'_one_effect',one))
-        pay='\n'.join(f'add_{power}_power = -{amount}\nchange_variable = {{ which = rip_frontier_{power}_spent value = {amount} }}' for power,amount in [('adm',adm),('dip',dip),('mil',mil)] if amount)
+        pay='\n'.join(f'add_{power}_power = -{amount}\nhidden_effect = {{ change_variable = {{ which = rip_frontier_{power}_spent value = {amount} }} }}' for power,amount in [('adm',adm),('dip',dip),('mil',mil)] if amount)
         # One-time benefits and event choices never refresh when buying another batch.
         effects.append(block('rip_frontier_'+key+'_purchase_effect',f'''if = {{
  limit = {{ rip_frontier_{key}_can_buy = yes }}
  rip_frontier_clear_batch_effect = yes
  add_treasury = -{cash}
- change_variable = {{ which = rip_frontier_ducats_spent value = {cash} }}
+ hidden_effect = {{ change_variable = {{ which = rip_frontier_ducats_spent value = {cash} }} }}
  {pay}
  set_country_flag = rip_frontier_expedition_recent
  set_country_flag = rip_frontier_{key}_purchased
- change_variable = {{ which = rip_frontier_batches value = 1 }}
+ hidden_effect = {{ change_variable = {{ which = rip_frontier_batches value = 1 }} }}
  rip_frontier_{key}_one_effect = yes
  rip_frontier_{key}_one_effect = yes
  rip_frontier_{key}_one_effect = yes
@@ -136,7 +136,7 @@ treasury = {cash}
 num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {{ region = {region} value = {count} }}
 rip_frontier_term_open = yes
 rip_frontier_{key}_has_target = yes
-OR = {{ ai = no rip_frontier_{key}_ai_budget = yes }}'''))
+hidden_trigger = {{ OR = {{ ai = no rip_frontier_{key}_ai_budget = yes }} }}'''))
     result['common/scripted_triggers/rip_frontier_expedition_triggers.txt']='\n'.join(triggers)
     # Losing a base ENDS a timed benefit; it never resets its original expiry.
     cleanup=[]
@@ -205,6 +205,7 @@ rip_expedition_clear_province_effect = yes"""
     ))
     text={
         'rip_frontier_ai_reserve_tt':'After paying, retain one year of gross income; no loans or negative monthly balance.',
+        'rip_frontier_has_target_tt':'The region still has a frontier province we can claim.',
         'rip_frontier_batch_tt':'Up to five NEW normal claims in one connected frontier batch. The first target must border directly controlled land connected to the capital. Existing cores, claims and dependent-subject land are excluded. Shared ten-year term across all theatres. No payment without a target. Repeat purchases never renew initial benefits.',
         'rip_host_active_basis_tt':'Regional musters require the founded Host and its controlled territorial base. Two active bases give the United Cossack Hosts name. Lost bases suspend musters; founding dates and payments remain recorded.',
         'rip_frontier_crimea_purchase_title':'Commission an Eastern Frontier Expedition',
