@@ -51,6 +51,12 @@ BANNED_REGISTER = [
     (r'\bdemocracy\b',  "Cossack liberties, the old liberties"),
     (r'\bethnic\b',     "name the peoples"),
     (r'\bideology\b',   "creed, doctrine"),
+    # Nineteenth- and twentieth-century political vocabulary (glossary section 3).
+    (r'\bprogressive\b',         "name the charter or the party that asks for the change"),
+    (r'\bhuman rights\b',        "name the right: to buy land, to practise a trade"),
+    (r'\bcitizenship\b',         "the town's burgess right, the privileges of the estate"),
+    (r'\bconservative voices\b', "name who objects: the clergy, the magnates, the guilds"),
+    (r'\bgeopolitical\b',        "name the powers and the frontier between them"),
 ]
 
 def scan():
