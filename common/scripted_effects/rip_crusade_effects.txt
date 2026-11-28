@@ -52,6 +52,7 @@ rip_crusade_start_effect = {
 				set_country_flag = $TARGET_FLAG$
 				ROOT = { add_casus_belli = { type = $CB$ target = PREV months = 120 } }
 				add_opinion = { who = ROOT modifier = declared_orthodox_crusade }
+				country_event = { id = $WARNING$ }
 			}
 		}
 		every_country = {
@@ -84,22 +85,57 @@ rip_crusade_join_effect = {
 	}
 }
 
+# Run in the leader's scope before rip_crusade_end_effect: the cleanup drops the
+# participant modifiers and the campaign flags these two effects read.
+rip_crusade_notify_participants_effect = {
+	every_country = {
+		limit = { has_country_modifier = orthodox_crusade_participant }
+		country_event = { id = $EVENT$ }
+	}
+}
+
+rip_crusade_report_failure_effect = {
+	if = {
+		limit = { has_country_flag = orthodox_crusade_constantinople_active }
+		country_event = { id = orthodox_crusade.6 }
+		rip_crusade_notify_participants_effect = { EVENT = orthodox_crusade.8 }
+	}
+	if = {
+		limit = { has_country_flag = orthodox_crusade_jerusalem_active }
+		country_event = { id = orthodox_crusade.16 }
+		rip_crusade_notify_participants_effect = { EVENT = orthodox_crusade.18 }
+	}
+}
+
 # Rewards run before cleanup, synchronously. Queued presentation events cannot
 # award a second victory or attach themselves to a later campaign.
+# Every branch is a plain `if`: EU4 1.37.5 drops country_event inside an
+# else_if / else body of a scripted effect. The rewards change none of the
+# tested conditions, so each later limit reads the same outcome.
 rip_crusade_resolve_effect = {
 	if = {
 		limit = { OR = { has_country_flag = orthodox_crusade_constantinople_active has_country_flag = orthodox_crusade_jerusalem_active } }
 		if = {
+			limit = { rip_faith_is_eastern_orthodox = yes is_constantinople_crusade_successful = yes }
+			constantinople_liberation_rewards = yes
+			country_event = { id = orthodox_crusade.5 }
+			rip_crusade_notify_participants_effect = { EVENT = orthodox_crusade.7 }
+		}
+		if = {
+			limit = { rip_faith_is_eastern_orthodox = yes is_jerusalem_crusade_successful = yes }
+			jerusalem_liberation_rewards = yes
+			country_event = { id = orthodox_crusade.15 }
+			rip_crusade_notify_participants_effect = { EVENT = orthodox_crusade.17 }
+		}
+		if = {
 			limit = { rip_faith_is_eastern_orthodox = yes OR = { is_constantinople_crusade_successful = yes is_jerusalem_crusade_successful = yes } }
-			if = {
-				limit = { is_constantinople_crusade_successful = yes }
-				constantinople_liberation_rewards = yes
-				country_event = { id = orthodox_crusade.5 }
-			}
-			else = { jerusalem_liberation_rewards = yes country_event = { id = orthodox_crusade.15 } }
 			reward_crusade_participants = yes
 		}
-		else = { crusade_failure_penalties = yes }
+		if = {
+			limit = { NOT = { AND = { rip_faith_is_eastern_orthodox = yes OR = { is_constantinople_crusade_successful = yes is_jerusalem_crusade_successful = yes } } } }
+			crusade_failure_penalties = yes
+			rip_crusade_report_failure_effect = yes
+		}
 		rip_crusade_end_effect = yes
 	}
 }
@@ -118,9 +154,16 @@ rip_crusade_maintenance_effect = {
 		}
 		rip_crusade_clear_country_effect = yes
 	}
-	# An annexed leader cannot execute a monthly country pulse.
+	# An annexed leader cannot execute a monthly country pulse. The two flag lines
+	# guard the leader's own pulse: any_country did not see the scoped country
+	# there, and every campaign was dropped on the leader's first month.
 	if = {
-		limit = { has_global_flag = rip_crusade_active NOT = { any_country = { OR = { has_country_flag = orthodox_crusade_constantinople_active has_country_flag = orthodox_crusade_jerusalem_active } } } }
+		limit = {
+			has_global_flag = rip_crusade_active
+			NOT = { has_country_flag = orthodox_crusade_constantinople_active }
+			NOT = { has_country_flag = orthodox_crusade_jerusalem_active }
+			NOT = { any_country = { OR = { has_country_flag = orthodox_crusade_constantinople_active has_country_flag = orthodox_crusade_jerusalem_active } } }
+		}
 		every_country = {
 			limit = { OR = { is_crusade_participant = yes has_country_flag = rip_crusade_answered } }
 			every_country = {

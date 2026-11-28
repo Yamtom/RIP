@@ -869,7 +869,26 @@ country_event = {
 				}
 			}
 		}
-		else = {
+		# The camp still holds after the first six months: offer the parley once.
+		# The siege stays polled, so a refused parley still ends in the storm.
+		if = {
+			limit = {
+				has_country_flag = PLC_nalyvaiko_lubnie
+				4542 = {
+					controlled_by = REB
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = PLC_nalyvaiko_parley_offered
+					}
+				}
+				set_country_flag = PLC_nalyvaiko_parley_offered
+				country_event = {
+					id = zaz.17
+				}
+			}
 			country_event = {
 				id = zaz.1005
 				days = 120
@@ -906,5 +925,164 @@ country_event = {
 		}
 		clr_country_flag = PLC_nalyvaiko_lubnie
 		set_country_flag = PLC_dealt_with_nalyvaiko_uprising_default
+	}
+}
+
+country_event = {
+	id = zaz.17
+	title = "zaz_17_title"
+	desc = "zaz_17_desc"
+	picture = GENERALS_DISCUSSING_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = PLC_nalyvaiko_lubnie
+	}
+	option = {
+		name = "zaz_17_a"
+		add_prestige = 5
+		hidden_effect = {
+			random_list = {
+				60 = {
+					country_event = {
+						id = zaz.19
+					}
+				}
+				40 = {
+					country_event = {
+						id = zaz.18
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = zaz.18
+	title = "zaz_18_title"
+	desc = "zaz_18_desc"
+	picture = GENERALS_DISCUSSING_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = PLC_nalyvaiko_lubnie
+	}
+	option = {
+		name = "zaz_18_a"
+	}
+}
+
+country_event = {
+	id = zaz.19
+	title = "zaz_19_title"
+	desc = "zaz_19_desc"
+	picture = GENERALS_DISCUSSING_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = PLC_nalyvaiko_lubnie
+	}
+	option = {
+		name = "zaz_19_a"
+		add_prestige = 5
+		hidden_effect = {
+			country_event = {
+				id = zaz.20
+			}
+		}
+	}
+	option = {
+		name = "zaz_19_b"
+		add_prestige = 5
+		hidden_effect = {
+			country_event = {
+				id = zaz.21
+			}
+		}
+	}
+}
+
+country_event = {
+	id = zaz.20
+	title = "zaz_20_title"
+	desc = "zaz_20_desc"
+	picture = MILITARY_CAMP_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = PLC_nalyvaiko_lubnie
+	}
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					4542 = {
+						has_province_flag = PLC_tabor_lubnie
+					}
+				}
+				4542 = {
+					remove_building = fort_15th
+					clr_province_flag = PLC_tabor_lubnie
+				}
+			}
+			4542 = {
+				change_controller = ROOT
+			}
+			clr_country_flag = PLC_nalyvaiko_lubnie
+			set_country_flag = PLC_dealt_with_nalyvaiko_uprising_peacefully_3
+		}
+	}
+	option = {
+		name = "zaz_20_a"
+		add_estate_loyalty = {
+			estate = estate_nobles
+			loyalty = -10
+		}
+		add_estate_loyalty = {
+			estate = estate_cossacks
+			loyalty = 10
+		}
+		add_stability = -1
+	}
+}
+
+country_event = {
+	id = zaz.21
+	title = "zaz_21_title"
+	desc = "zaz_21_desc"
+	picture = VILLAGE_RAIDED_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = PLC_nalyvaiko_lubnie
+	}
+	immediate = {
+		if = {
+			limit = {
+				4542 = {
+					has_province_flag = PLC_tabor_lubnie
+				}
+			}
+			4542 = {
+				remove_building = fort_15th
+				clr_province_flag = PLC_tabor_lubnie
+			}
+		}
+		4542 = {
+			change_controller = ROOT
+		}
+		clr_country_flag = PLC_nalyvaiko_lubnie
+		set_country_flag = PLC_dealt_with_nalyvaiko_uprising_bloody
+	}
+	option = {
+		name = "zaz_21_a"
+		add_estate_loyalty = {
+			estate = estate_nobles
+			loyalty = 10
+		}
+		add_estate_loyalty = {
+			estate = estate_cossacks
+			loyalty = -10
+		}
+		add_country_modifier = {
+			name = zaz_nalyvaiko_cossack_lands_confiscated
+			duration = 3650
+		}
 	}
 }

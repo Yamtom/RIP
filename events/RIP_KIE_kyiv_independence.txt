@@ -5,7 +5,6 @@ country_event = {
 	title = "kyiv_independence.1t"
 	desc = "kyiv_independence.1d"
 	picture = CONQUEST_eventPicture
-	is_triggered_only = yes
 	fire_only_once = yes
 	trigger = {
 		owns = 280
@@ -23,8 +22,14 @@ country_event = {
 		is_at_war = no
 		tag = KIE
 	}
+	mean_time_to_happen = {
+		months = 3
+	}
 	option = {
 		name = "kyiv_independence.1a"
+		ai_chance = {
+			factor = 80
+		}
 		add_stability = 1
 		add_prestige = 50
 		add_accepted_culture = russian
@@ -50,7 +55,17 @@ country_event = {
 					}
 				}
 			}
+			country_event = {
+				id = kyiv_independence.2
+			}
 		}
+	}
+	option = {
+		name = "kyiv_independence.1b"
+		ai_chance = {
+			factor = 20
+		}
+		add_stability = 1
 	}
 }
 
@@ -61,15 +76,8 @@ country_event = {
 	picture = LAND_MILITARY_eventPicture
 	is_triggered_only = yes
 	trigger = {
-		exists = KRU
-		KRU = {
-			OR = {
-				overlord_of = ROOT
-				AND = {
-					is_trade_league_leader = yes
-					is_in_trade_league_with = ROOT
-				}
-			}
+		FROM = {
+			overlord_of = ROOT
 		}
 		NOT = {
 			is_subject_of_type = princedom
@@ -77,11 +85,21 @@ country_event = {
 	}
 	option = {
 		name = "kyiv_independence.2a"
-		KRU = {
+		ai_chance = {
+			factor = 70
+		}
+		FROM = {
 			country_event = {
 				id = kyiv_independence.3
 			}
 		}
+	}
+	option = {
+		name = "kyiv_independence.2b"
+		ai_chance = {
+			factor = 30
+		}
+		add_liberty_desire = 25
 	}
 }
 
@@ -92,6 +110,9 @@ country_event = {
 	picture = CIVIL_WAR_eventPicture
 	is_triggered_only = yes
 	trigger = {
+		FROM = {
+			is_subject_of = ROOT
+		}
 	}
 	option = {
 		name = "kyiv_independence.3a"

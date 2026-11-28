@@ -88,19 +88,9 @@ country_decisions = {
 					subject = ROOT
 				}
 			}
-			if = {
-				limit = {
-					overlord = {
-						NOT = { has_opinion_modifier = {
-							who = ROOT
-							modifier = ruthenian_independence_accepted
-						}}
-					}
-				}
-				declare_war_with_cb = {
-					who = overlord
-					casus_belli = cb_liberation
-				}
+			# The overlord answers: release, or war (svydrigaylo.001).
+			overlord = {
+				country_event = { id = svydrigaylo.001 }
 			}
 			add_prestige = 10
 		}
