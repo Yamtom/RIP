@@ -352,7 +352,58 @@ def run_cases():
         w.run('rip_crusade_join_effect', ally)
         assert ally == before, 'stale invitation rejoined a completed campaign'
         cases += 1
+
+    # Seen in EU4 1.37.5 on 2026-11-28: on the leader's own monthly pulse any_country
+    # did not find the leader, and the annexed-leader sweep dropped a live campaign.
+    class LeaderBlind(World):
+        def collection(self, key, scope):
+            found = super().collection(key, scope)
+            return [item for item in found if item is not scope] if key == 'any_country' else found
+
+    w, c = fixture()
+    w.__class__ = LeaderBlind
+    w.province(151, w.country('TUR', 'sunni'), 'sunni')
+    w.run('rip_crusade_start_effect', c, PROVINCE='151', YEAR='1525', ACTIVE_FLAG='orthodox_crusade_constantinople_active', TARGET_FLAG='orthodox_crusade_target_constantinople', CAMPAIGN='orthodox_crusade_for_constantinople', CB='cb_crusade_for_constantinople', INVITATION='orthodox_crusade.2', ANNOUNCEMENT='orthodox_crusade.1', WARNING='orthodox_crusade.3')
+    w.run('rip_crusade_maintenance_effect', c)
+    assert 'rip_crusade_active' in w.flags and 'orthodox_crusade_constantinople_active' in c['flags'], \
+        'the leader pulse dropped a running campaign'
+    cases += 1
+    campaign = read('common/scripted_effects/rip_crusade_effects.txt')
+    assert not event_in_else_problems(campaign), event_in_else_problems(campaign)
+    planted = 'e = { if = { limit = { always = yes } } else = { helper = yes } }\nhelper = { country_event = { id = a.1 } }'
+    assert event_in_else_problems(planted), 'an event behind a helper inside else was not caught'
+    cases += 1
     return cases
+
+
+def event_in_else_problems(effect_text):
+    """EU4 1.37.5 drops country_event inside an else_if / else body of a scripted
+    effect, helpers called from there included (runs of 2026-09-29, 2026-10-22
+    and 2026-11-28). The interpreter above runs such a body, so check the shape."""
+    effects = dict(parse(effect_text))
+
+    def fires(nodes, seen):
+        for key, value in nodes:
+            if key in ('country_event', 'province_event'):
+                return True
+            if key in effects and key not in seen and fires(effects[key], seen | {key}):
+                return True
+            if isinstance(value, list) and fires(value, seen):
+                return True
+        return False
+
+    problems = []
+
+    def visit(name, nodes):
+        for key, value in nodes:
+            if key in ('else_if', 'else') and isinstance(value, list) and fires(value, frozenset()):
+                problems.append(f'{name}: an event is fired inside an {key} body')
+            elif isinstance(value, list):
+                visit(name, value)
+
+    for name, body in effects.items():
+        visit(name, body)
+    return problems
 
 
 def contracts():
