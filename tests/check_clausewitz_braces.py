@@ -69,7 +69,8 @@ def main() -> int:
                 continue
             for command in re.findall(r"\[([^\[\]]*)\]", line):
                 last = command.split(".")[-1]
-                if not last.startswith("Get") and last not in custom:
+                # GovernmentName is vanilla's own command; its text comes with the vanilla-spelling overrides.
+                if not last.startswith("Get") and last not in custom and last != "GovernmentName":
                     failures.append(f"{path.relative_to(ROOT)}:{number}: [{command}] is read as a command, not as text")
 
     if failures:

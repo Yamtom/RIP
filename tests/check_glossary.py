@@ -44,6 +44,10 @@ BANNED_SPELLING = [
     (r'\bCracow\b',       "Kraków"),
     (r'\bMoskva\b',       "Moscow"),
     (r'\bSublime Porte\b|\bIstanbul\b', "the Porte"),
+    (r"\bRus\b(?!['’])", "Rus'"),
+    (r'\bHuszt',          "Khust"),
+    (r'\bCaffa\b',        "Kaffa"),
+    (r'\bVolga-Bolgar\b', "Volga Bulgar (Bolgar is the city)"),
 ]
 BANNED_REGISTER = [
     (r'\bidentity\b',   "name a concrete thing instead"),
@@ -75,6 +79,8 @@ def scan():
             for pat, want in BANNED_SPELLING:
                 if re.search(pat, val):
                     fails.append((p, i, key, "spelling", re.search(pat, val).group(0), want))
+            if "vanilla_spelling" in p:        # vanilla prose: only the spellings are the mod's
+                continue
             for pat, want in BANNED_REGISTER:
                 if re.search(pat, val, re.I):
                     fails.append((p, i, key, "register", re.search(pat, val, re.I).group(0), want))

@@ -49,6 +49,10 @@
 | Kraków | Cracow | 17 : 0 |
 | the Porte | Sublime Porte, Istanbul | про османський уряд |
 | Moscow | Moskva | місто поза власною територією мода |
+| Rus' | Rus | з апострофом і в назвах: *Kyivan Rus'*, *Nova Rus'* |
+| Khust | Huszt | прикметник *Khustian*; угорська форма лишається в назвах провінцій для HUN |
+| Kaffa | Caffa | |
+| Volga Bulgar | Volga-Bolgar | народ і держава; місто зветься *Bolgar* |
 
 Культурна колоніальна назва `RIP_COLONIAL_CANADA_RUTHENIAN` має форму
 **Nova Volyn** як власну руську назву. Це окремий виняток для назви держави та
@@ -245,6 +249,8 @@ Principalities», а отже перейменовував ранг кожног
 | `VLN` | Volyn | відрізняє князівство від `VOL` «Halycia-Volhynia» |
 | `POD` | Podolia | усталена назва тега |
 | `DON_ATAMAN_TITLE` | Don Ataman | донський отаман справді *ataman*; правило про *otaman* стосується наших |
+| `steppe_raid.11.d` | atamans | рейд із Нижнього Дону, тож це донські отамани |
+| `RIP_shared_ruthenian_vanilla_spelling` | ванільні тексти | мод міняє в них лише написання з розділу 1; список заборонених слів до ванільної прози не застосовується |
 | `*_mechanic_desc` | порожньо | ваніль не описує базові урядові механіки |
 
 **Більше не виняток (перегляд 2026-09-11):** `KHK`, `ZAZ`, `SMY`, `OKH`, `IZM`
