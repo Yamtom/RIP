@@ -750,6 +750,7 @@ def check_localisation() -> None:
         },
     }
 
+    en_kv: dict[str, str] | None = None
     for lang in ("english", "french", "german", "spanish"):
         path = ROOT / "localisation" / f"RIP_shared_west_ruthenian_charters_l_{lang}.yml"
         raw = path.read_bytes()
@@ -760,6 +761,18 @@ def check_localisation() -> None:
         kv = dict(re.findall(r'^\s+([a-zA-Z0-9_.]+):0\s+"((?:\\.|[^"\\])*)"', text, re.MULTILINE))
         missing = expected_keys - set(kv)
         assert not missing, f"{path.name} missing keys: {sorted(missing)}"
+        if lang == "english":
+            en_kv = kv
+        else:
+            assert en_kv is not None
+            for key, en_val in en_kv.items():
+                assert re.findall(r"\[[^\]]+\]", kv.get(key, "")) == re.findall(r"\[[^\]]+\]", en_val), (
+                    f"{path.name}: {key} bracket substitution mismatch vs English"
+                )
+        for suffix in ("d", "d_belarus", "d_ruthenia", "d_rusyn"):
+            assert "[From.GetName]" in kv[f"wr_cultural_maneuver.63.{suffix}"], (
+                f"{path.name}: wr_cultural_maneuver.63.{suffix} must keep [From.GetName]"
+            )
         for key, expected_val in expected_culture_loc[lang].items():
             assert kv.get(key) == expected_val, (
                 f"{path.name}: {key} expected {expected_val!r}, got {kv.get(key)!r}"

@@ -76,10 +76,24 @@ for icon in ('petro_mohyla', 'mission_ukr_magdeburg_laws'):
 events = source('events', '.txt')
 calls = set(re.findall(r'country_event\s*=\s*\{\s*id\s*=\s*(\S+)', s))
 assert calls == {f'flavor_ukr_legacy_of_rus.{n}' for n in range(1, 5)}
+retained = 'flavor_ukr_legacy_of_rus.3'
+live_source = read(ROOT / 'events/RIP_shared_ruthenian_LegacyOfRus.txt')
+archive_source = read(ROOT / 'tests/dev_tools/archived_events/RIP_shared_ruthenian_LegacyOfRus.txt')
 for event in calls:
-    assert len(re.findall(r'(?m)^\s*id\s*=\s*' + re.escape(event) + r'\s*$', events)) == 1, event
-    body = read(ROOT / 'events/RIP_shared_ruthenian_LegacyOfRus.txt')
+    pattern = r'(?m)^\s*id\s*=\s*' + re.escape(event) + r'\s*$'
+    assert len(re.findall(pattern, events)) == (1 if event == retained else 0), event
+    body = live_source if event == retained else archive_source
+    assert len(re.findall(pattern, body)) == 1, event
     assert f'{event}.t' in body and f'{event}.d' in body
+
+restore = named_block(read(ROOT / 'missions/Kyiv_Shared_Missions.txt'), 'KIE_restore_kyiv')
+interior = named_block(restore, 'effect')
+assert re.search(
+    r'west_dniepr_area\s*=\s*\{\s*type = all\s+owned_by = ROOT\s*\}'
+    r'\s*\}\s*country_event\s*=\s*\{\s*id = flavor_ukr_legacy_of_rus\.3\s*\}',
+    interior,
+)
+assert 'fire_only_once = yes' in live_source
 
 modifiers = source('common/event_modifiers', '.txt')
 for modifier in re.findall(r'add_(?:country|province)_modifier\s*=\s*\{\s*name\s*=\s*"?(\w+)', s):

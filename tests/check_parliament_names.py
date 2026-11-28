@@ -23,6 +23,7 @@ import subprocess
 import sys
 
 from clausewitz_testlib import ROOT, keyed_blocks, matching_brace, named_block, read, vanilla_root
+sys.path.insert(0, str(ROOT / 'tools'))
 
 spec = importlib.util.spec_from_file_location('build_kru_rada', ROOT / 'tools/build_kru_rada.py')
 rada = importlib.util.module_from_spec(spec)
@@ -222,9 +223,26 @@ assert generator_module.doc_block() in guide_text, 'the table in the guide is no
 generator = read('tools/build_parliament_names.py')
 nouns = dict(re.findall(r"'([A-Z]{3})': '([^']+)'", generator.split('NOUNS = {')[1].split('}')[0]))
 assert len(nouns) >= 27 and 'LIT' not in nouns
+spanish_nouns = {
+    'Komitat Assembly': 'Asamblea del komitat',
+    'Merchant Council': 'Consejo de Comerciantes',
+    'Regimental Rada': 'Rada del regimiento',
+}
+french_nouns = {
+    'Komitat Assembly': 'Assemblée du komitat',
+    'Merchant Council': 'Conseil des marchands',
+    'Regimental Rada': 'Rada du régiment',
+}
+german_nouns = {
+    'Komitat Assembly': 'Komitatsversammlung',
+    'Merchant Council': 'Kaufmannsrat',
+    'Regimental Rada': 'Regimentsrada',
+}
 for lang in LANGUAGES:
     for tag, noun in nouns.items():
-        assert loc[lang][f'{tag}_parliament_name'] == noun, (lang, tag)
+        expected = {'french': french_nouns, 'spanish': spanish_nouns,
+                    'german': german_nouns}.get(lang, {}).get(noun, noun)
+        assert loc[lang][f'{tag}_parliament_name'] == expected, (lang, tag)
     for key, value in loc[lang].items():
         if key.endswith('_parliament_name'):
             assert '[' not in value, f'{lang}: {key} would print as a raw command'

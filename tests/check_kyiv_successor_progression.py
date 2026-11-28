@@ -1,5 +1,6 @@
 """Static contracts for Kyiv's shared and successor mission progression."""
 import re
+from localisation_testlib import matches_localised_value
 from clausewitz_testlib import read, named_block
 
 shared = read('missions/Kyiv_Shared_Missions.txt')
@@ -116,7 +117,7 @@ for token in ('Yurii Lysianskyi', 'Nizhyn', '1803-1806'):
     assert token in lysianskyi_desc, token
 for lang in ('french', 'german', 'spanish'):
     shared_rep = loc_entries(f'localisation/replace/RIP_shared_ruthenian_content_l_{lang}.yml')
-    assert shared_rep['rip_lysianskyi_circumnavigation_desc'] == lysianskyi_desc, lang
+    assert matches_localised_value(lang, lysianskyi_desc, shared_rep['rip_lysianskyi_circumnavigation_desc']), lang
 
 secure_kyiv = named_block(shared, 'KIE_secure_kyiv')
 sk_trig = named_block(secure_kyiv, 'trigger')
@@ -140,7 +141,7 @@ assert 'monumental structure' not in kie_en['desc_KIE_great_building']
 for key in ('KIE_secure_kyiv_desc', 'KIE_great_building', 'desc_KIE_great_building', 'desc_KIE_heir_of_rus'):
     for lang in ('french', 'german', 'spanish'):
         kie_rep = loc_entries(f'localisation/replace/RIP_KIE_content_l_{lang}.yml')
-        assert kie_rep[key] == kie_en[key], (lang, key)
+        assert matches_localised_value(lang, kie_en[key], kie_rep[key]), (lang, key)
 
 heir_mod = named_block(kie_mods, 'KIE_heir_of_rus')
 for token in (

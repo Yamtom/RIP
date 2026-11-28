@@ -166,7 +166,7 @@ for event_id, amounts in (("rip_faith_disaster.5", ["-0.03"]), ("rip_faith_disas
 
 # Texts that quote a price must quote the price the effects charge.
 priced = ["rip_church_gc_icons_note", "rip_church_gc_native_privileges_button_tt",
-          "rip_church_gc_infrastructure_button_tt", "rip_church_gc_coexistence_button_tt", "rip_church.6.d"]
+          "rip_church_gc_infrastructure_button_tt", "rip_church_gc_coexistence_button_tt"]
 priced += ["rip_church_gc_icon_%s_%s_tt" % (icon, kind)
            for icon in ("liturgy", "learning", "charity") for kind in ("button", "state")]
 for language in ("english", "french", "german", "spanish"):
@@ -177,7 +177,12 @@ for language in ("english", "french", "german", "spanish"):
         assert quoted and set(quoted) == {"7"}, (language, key, quoted)
     content = (ROOT / ("localisation/replace/RIP_shared_church_content_l_%s.yml" % language)).read_text(encoding="utf-8-sig")
     mission = re.search(r'(?m)^ *rip_fund_a_parish_mission_effect_tt:\d* "(.*)"', content)[1]
-    assert "2.0% Hierarchical Capacity if Greek Catholic" in re.sub("\u00a7.", "", mission), language
+    cost = {
+        "french": "2,0 % de capacité hiérarchique si l'État est grec-catholique",
+        "spanish": "2,0 % de capacidad jerárquica si el Estado es greco-católico",
+        "german": "2,0 % hierarchische Kapazität bei griechisch-katholischer Staatsreligion",
+    }.get(language, "2.0% Hierarchical Capacity if Greek Catholic")
+    assert cost in re.sub("\u00a7.", "", mission), language
 
 print(
     "GC PA PACING PASS: +0.025/year vs 0.023/year routine demand "

@@ -154,7 +154,10 @@ def check_recurring_events(failures: list[str]) -> None:
     require(failures, "valid_for_personal_unions_trigger = yes" in uzh,
             "uz_crown_of_saint_stephen: HUN PU eligibility guard is missing")
 
-    svydrigaylo = event_block(read("events/RIP_shared_west_ruthenian_svydrigaylo_independence.txt"), "svydrigaylo.001")
+    svydrigaylo = event_block(
+        read("tests/dev_tools/archived_events/RIP_shared_west_ruthenian_svydrigaylo_independence.txt"),
+        "svydrigaylo.001",
+    )
     require(failures, "months = 120" in svydrigaylo,
             "svydrigaylo.001: vassal CB needs an explicit 120-month duration")
 

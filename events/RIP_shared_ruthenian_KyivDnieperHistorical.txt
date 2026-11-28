@@ -57,6 +57,7 @@ country_event = {
 		}
 		add_treasury = -150
 		add_mercantilism = 1
+		custom_tooltip = rip_dnieper_trade_network_tt
 		set_country_flag = dnieper_trade_network_established
 		280 = {
 			add_province_modifier = {
@@ -91,6 +92,7 @@ country_event = {
 			factor = 35
 		}
 		add_treasury = -75
+		custom_tooltip = rip_dnieper_trade_network_tt
 		set_country_flag = dnieper_trade_network_established
 		280 = {
 			add_base_production = 1
@@ -105,6 +107,7 @@ country_event = {
 		}
 		add_mil_power = 25
 		add_prestige = -5
+		custom_tooltip = rip_dnieper_trade_network_deferred_tt
 	}
 }
 
@@ -893,7 +896,15 @@ country_event = {
 country_event = {
 	id = kyiv_dnieper_history.9
 	title = kyiv_dnieper_history.9.t
-	desc = kyiv_dnieper_history.9.d
+	desc = {
+		trigger = { NOT = { is_year = 1616 } }
+		desc = kyiv_dnieper_history.9.d
+	}
+	desc = {
+		# The Podil deed was entered in the city books in October 1615.
+		trigger = { is_year = 1616 }
+		desc = kyiv_dnieper_history.9.d_hulevychivna
+	}
 	picture = UNIVERSITY_eventPicture
 	trigger = {
 		# Kyiv-Mohyla belongs to the Hetmanate, which has its own event

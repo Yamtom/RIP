@@ -18,6 +18,7 @@ from collections import defaultdict
 from pathlib import Path
 import re
 
+from localisation_testlib import matches_localised_value
 from clausewitz_testlib import ROOT, named_block, read, vanilla_root
 
 EXPECTED_PORTS: dict[str, tuple[str, ...]] = {
@@ -422,7 +423,7 @@ def main() -> int:
         for lang in ("french", "german", "spanish"):
             fb = loc_map(ROOT / rep_tmpl.format(lang=lang))
             for k in keys:
-                assert fb.get(k) == en[k], (owner, lang, k)
+                assert matches_localised_value(lang, en[k], fb.get(k)), (owner, lang, k)
 
     vln_desc = loc_map(ROOT / "localisation/RIP_VLN_realm_l_english.yml")["VLN_ostrozkyi_patrons_desc"]
     assert "Ostroh" in vln_desc and "Rivne (2962)" in vln_desc

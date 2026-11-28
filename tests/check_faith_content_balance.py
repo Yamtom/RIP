@@ -75,7 +75,10 @@ for language in ('english', 'german', 'french', 'spanish'):
     mission_localisation = read(f'localisation/replace/RIP_shared_church_content_l_{language}.yml')
     assert 'rip_gc_faith_funded_mission:0' in mission_localisation, language
     assert 'desc_rip_gc_faith_funded_mission:0' in mission_localisation, language
-    assert '+3 percentage points' in mission_localisation, language
+    points = {'french': '+3 points de pourcentage', 'spanish': '+3 puntos porcentuales',
+              'german': '+3 Prozentpunkte'}.get(
+        language, '+3 percentage points')
+    assert points in mission_localisation, language
 options = [b for _, b in keyed_blocks(visit, 'option')]
 assert len(options) == 3
 for option, modifier in zip(options[:2], ('rip_parish_service_books', 'rip_parish_alms_register')):

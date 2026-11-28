@@ -501,16 +501,22 @@ def clause(name: str, facts: dict, seat: str) -> str:
 
 def accept_sentence(row: dict, facts: dict) -> str:
     o = row['outcome']
-    verbs = [clause(m['name'], facts, row['seat']) for m in o['modifiers']]
-    days = years_words(o['modifiers'][0]['days'])
+    roles = {facts[m['name']]['role'] for m in o['modifiers']}
     if o['convert']:
-        text = f"Acceptance makes the province Greek Catholic at the cost of {o['autonomy']} local autonomy; it also {join_and(verbs)} for {days}."
+        if 'metropolitan' in roles:
+            text = f"Acceptance brings {row['seat']} into the Union and raises its cathedral as a metropolitan see."
+        elif 'diocese' in roles:
+            text = f"Acceptance settles the eparchy of {row['seat']} under the Union and shelters its church lands."
+        else:
+            text = f"Acceptance places the community of {row['seat']} under the Union with protected parish charters."
     else:
-        text = f'Acceptance {join_and(verbs)} for {days}.'
+        if 'metropolitan' in roles:
+            text = f"Acceptance confirms {row['seat']} as a metropolitan see while its existing churches remain intact."
+        else:
+            text = f"Acceptance confirms diocesan charters in {row['seat']} while existing churches keep their rite."
     for extra in o['also']:
         nouns = {'protection': 'the protection', 'diocese': 'the diocese', 'metropolitan': 'the metropolitan see'}
         items = [nouns[facts[m['name']]['role']] for m in extra['modifiers']]
-        # The diocese reads better before the protection it comes with.
         items.sort(key=lambda s: s == 'the protection')
         text += f" A {extra['require_religion'].replace('_', ' ').title()} {extra['seat']} receives {join_and(items)} as well."
     return text
@@ -521,9 +527,7 @@ def refusal_modifier(data: dict) -> str:
 
 
 def refusal_sentence(data: dict) -> str:
-    fact = data['modifier_facts'][refusal_modifier(data)]
-    return (f"If the crown declines, the province keeps its faith and gains "
-            f"{join_and(shown_stats(fact))} for {years_words(data['refusal_days'])}.")
+    return 'If the crown declines, the see keeps its present obedience while clerical and local discontent deepens.'
 
 
 def desc_text(data: dict, row: dict, late: bool) -> str:

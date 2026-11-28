@@ -40,6 +40,7 @@ country_event = {
 	title = polesian_belarus.2.t
 	desc = polesian_belarus.2.d
 	picture = UNIVERSITY_eventPicture
+	fire_only_once = yes
 	trigger = {
 		tag = PLT
 		owns = 275
@@ -49,17 +50,31 @@ country_event = {
 		NOT = {
 			has_country_modifier = polotsk_renaissance
 		}
+		NOT = {
+			has_country_modifier = polotsk_magistracy_collegium
+		}
 	}
 	mean_time_to_happen = {
 		months = 180
 	}
 	option = {
 		name = polesian_belarus.2.a
+		ai_chance = {
+			factor = 50
+		}
+		add_adm_power = -50
 		add_country_modifier = {
 			name = polotsk_renaissance
 			duration = -1
 		}
-		add_adm_power = -50
+		rip_estate_mood_effect = {
+			ESTATE = estate_church
+			LOYALTY = 10
+		}
+		rip_estate_mood_effect = {
+			ESTATE = estate_burghers
+			LOYALTY = -5
+		}
 		275 = {
 			add_base_tax = 2
 			add_institution_embracement = {
@@ -70,8 +85,30 @@ country_event = {
 	}
 	option = {
 		name = polesian_belarus.2.b
-		add_prestige = 10
-		add_adm_power = -25
+		ai_chance = {
+			factor = 50
+		}
+		add_adm_power = -50
+		add_country_modifier = {
+			name = polotsk_magistracy_collegium
+			duration = -1
+		}
+		rip_estate_mood_effect = {
+			ESTATE = estate_burghers
+			LOYALTY = 10
+		}
+		rip_estate_mood_effect = {
+			ESTATE = estate_church
+			LOYALTY = -5
+		}
+		275 = {
+			add_base_tax = 1
+			add_base_production = 1
+			add_institution_embracement = {
+				which = renaissance
+				value = 25
+			}
+		}
 	}
 }
 
@@ -410,112 +447,5 @@ country_event = {
 	option = {
 		name = polesian_belarus.10.b
 		add_absolutism = 5
-	}
-}
-
-country_event = {
-	id = polesian_belarus.20
-	title = polesian_belarus.20.t
-	desc = polesian_belarus.20.d
-	picture = CULTURE_eventPicture
-	is_triggered_only = yes
-	trigger = {
-		tag = BLR
-	}
-	option = {
-		name = polesian_belarus.20.a
-		trigger = {
-			OR = {
-				primary_culture = byelorussian
-				primary_culture = byelorussian_new
-				primary_culture = byelorussian_west_ruthenian
-				primary_culture = byelorussian_west_slavic
-				primary_culture = ruthenian
-			}
-		}
-		ai_chance = {
-			factor = 60
-		}
-		if = {
-			limit = {
-				NOT = {
-					primary_culture = byelorussian
-				}
-				NOT = {
-					primary_culture = byelorussian_new
-				}
-				NOT = {
-					primary_culture = byelorussian_west_ruthenian
-				}
-				NOT = {
-					primary_culture = byelorussian_west_slavic
-				}
-			}
-			change_primary_culture = byelorussian
-		}
-		every_owned_province = {
-			limit = {
-				culture = ruthenian
-			}
-			change_culture = byelorussian
-		}
-		add_prestige = 15
-		add_stability_or_adm_power = yes
-		add_country_modifier = {
-			name = belarus_national_identity
-			duration = 7300
-		}
-	}
-	option = {
-		name = polesian_belarus.20.b
-		trigger = {
-			OR = {
-				primary_culture = byelorussian
-				primary_culture = byelorussian_new
-				primary_culture = byelorussian_west_ruthenian
-				primary_culture = byelorussian_west_slavic
-				primary_culture = ruthenian
-			}
-		}
-		ai_chance = {
-			factor = 30
-		}
-		if = {
-			limit = {
-				NOT = {
-					primary_culture = ruthenian
-				}
-			}
-			change_primary_culture = ruthenian
-		}
-		every_owned_province = {
-			limit = {
-				OR = {
-					culture = byelorussian
-					culture = byelorussian_new
-					culture = byelorussian_west_ruthenian
-					culture = byelorussian_west_slavic
-				}
-			}
-			change_culture = ruthenian
-		}
-		add_prestige = 10
-		add_republican_tradition = 5
-		add_country_modifier = {
-			name = belarus_ruthenian_heritage
-			duration = 7300
-		}
-	}
-	option = {
-		name = polesian_belarus.20.c
-		ai_chance = {
-			factor = 10
-		}
-		add_stability_or_adm_power = yes
-		add_dip_power = 20
-		add_country_modifier = {
-			name = belarus_mixed_heritage
-			duration = -1
-		}
 	}
 }

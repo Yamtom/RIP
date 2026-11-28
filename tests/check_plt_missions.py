@@ -26,6 +26,7 @@ from __future__ import annotations
 import re
 import sys
 
+from localisation_testlib import matches_localised_value
 from clausewitz_testlib import ROOT, _mask_comments_and_strings, named_block, read, vanilla_read
 
 MISSIONS = "missions/PLT_Polotsk_Missions.txt"
@@ -368,13 +369,14 @@ def loc_violations(text: str, english: dict[str, str], fallbacks: dict[str, dict
         if "!" in value or '"' in value:
             out.append(f"{key}: no exclamation marks or quotation marks in the text")
         for lang, table in fallbacks.items():
-            if table.get(key) != english.get(key):
+            if not matches_localised_value(lang, english.get(key), table.get(key)):
                 out.append(f"{lang} replace copy of {key} differs from the English text")
     titles = [english.get(f"{name}_title", "") for name in missions]
     if len(set(titles)) != len(titles):
         out.append("two missions share a title")
-    if "alternative-history" not in english.get("plt_city_of_sophia_desc", ""):
-        out.append("plt_city_of_sophia: the description must label a sovereign Polotsk an alternative-history path")
+    sophia = english.get("plt_city_of_sophia_desc", "")
+    if "voivodeship" not in sophia or "alternative-history" in sophia.lower():
+        out.append("plt_city_of_sophia: the description must contrast a sovereign Polotsk conditionally with its historical voivodeship without meta-labels")
     return out
 
 
@@ -447,8 +449,8 @@ def run_planted(text: str) -> int:
     # Contracts that live outside the mission text: a French copy that drifted, a second series
     # gating PLT, a Third Rome tree that lists PLT again.
     english, fallbacks, modifiers = corpus()
-    drifted = {**fallbacks, "french": {**fallbacks["french"], "plt_riga_road_desc": "changed"}}
-    assert any("differs from the English" in v for v in loc_violations(text, english, drifted, modifiers)), "french drift"
+    drifted = {**fallbacks, "german": {**fallbacks["german"], "plt_riga_road_desc": "changed $BOGUS$"}}
+    assert any("differs from the English" in v for v in loc_violations(text, english, drifted, modifiers)), "german token drift"
     assert any("another series gates PLT" in v for v in world_violations({"Other.txt": "potential = { tag = PLT }"})), "second series"
     assert not world_violations({"Quiet.txt": "# tag = PLT is only a comment\npotential = { tag = LIT }"}), "comment tripped it"
     assert any("a region-wide" in v for v in claim_violations(text.replace("smolensk_area = {", "balkan_region = {"))), "region"

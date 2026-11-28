@@ -2,7 +2,10 @@ country_decisions = {
 	rip_ro_convene_the_sobor = {
 		potential = { rip_church_ro_jurisdiction = yes }
 		allow = { rip_ro_can_hold_sobor_trigger = yes }
-		effect = { country_event = { id = rip_faith.1 } }
+		effect = {
+			custom_tooltip = rip_ro_sobor_terms_tt
+			country_event = { id = rip_faith.1 }
+		}
 		ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { treasury = 300 } } }
 	}
 	rip_kyiv_convene_the_council = {
@@ -11,7 +14,10 @@ country_decisions = {
 			OR = { capital_scope = { region = ruthenia_region } tag = CHR tag = PRL tag = VLN tag = VOL tag = HLC tag = KIE tag = KRU }
 		}
 		allow = { rip_kyiv_can_hold_council_trigger = yes }
-		effect = { country_event = { id = rip_church_council.1 } }
+		effect = {
+			custom_tooltip = rip_kyiv_council_terms_tt
+			country_event = { id = rip_church_council.1 }
+		}
 		ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { treasury = 300 } } }
 	}
 	rip_fund_a_parish_mission = {

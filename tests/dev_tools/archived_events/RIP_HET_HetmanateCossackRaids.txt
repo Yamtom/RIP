@@ -1,0 +1,16 @@
+namespace = het_cossack_raids
+
+country_event = {
+	id = het_cossack_raids.7
+	title = rip_hidden_sync_event.t
+	desc = rip_hidden_sync_event.d
+	picture = REFORM_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		remove_country_modifier = het_raid_cooldown
+	}
+	option = {
+		name = "OK"
+	}
+}

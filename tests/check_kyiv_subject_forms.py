@@ -19,7 +19,6 @@ CREATION_PATHS = {
     "common/on_actions/RIP_KIE_on_actions.txt": {"princedom"},
     "decisions/KyivTriggers.txt": {"senior_udil"},
     "events/RIP_KIE_KyivShogunate.txt": {"senior_udil"},
-    "events/RIP_KIE_kyiv_independence.txt": {"princedom"},
 }
 # Files that add the rota-counted modifier. The rota counts it, not the subject type.
 HELD_AS_AN_UDIL_ADDED_IN = {
@@ -96,7 +95,7 @@ def main():
     extra = dict(files)
     extra["events/RIP_planted.txt"] = "option = {\n\tcreate_subject = {\n\t\tsubject_type = princedom\n\t}\n}\n"
     assert check(extra, doc), "a new princedom creation path was not caught"
-    missing = {k: v for k, v in files.items() if k != "events/RIP_KIE_kyiv_independence.txt"}
+    missing = {k: v for k, v in files.items() if k != "events/RIP_KIE_KyivShogunate.txt"}
     assert check(missing, doc), "a vanished creation path was not caught"
     extra = dict(files)
     extra["decisions/RIP_planted.txt"] = "effect = {\n\tadd_country_modifier = {\n\t\tname = rip_held_as_an_udil\n\t}\n}\n"

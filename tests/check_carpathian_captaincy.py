@@ -27,6 +27,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from localisation_testlib import matches_localised_value
 from clausewitz_testlib import ROOT, read, named_block, matching_brace, normalized, _mask_comments_and_strings  # noqa: E402
 
 LANGUAGES = ("english", "french", "german", "spanish")
@@ -329,7 +330,7 @@ def check_localisation():
             value = loc_value(text, key)
             if value is None:
                 problems.append(f"{language}: missing {key}")
-            elif language != "english" and value != loc_value(english, key):
+            elif language != "english" and not matches_localised_value(language, loc_value(english, key), value):
                 problems.append(f"{language}: {key} differs from the English source (run tools/build_border_mechanics_localisation.py)")
     desc = loc_value(english, "uzh_carpathian_captaincy_reform_desc") or ""
     if "!" in desc:

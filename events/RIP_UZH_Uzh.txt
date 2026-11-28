@@ -346,79 +346,7 @@ country_event = {
 	}
 }
 
-country_event = {
-	id = uzh.9
-	title = "uzh.9.t"
-	desc = "uzh.9.d"
-	picture = LAND_MILITARY_eventPicture
-	is_triggered_only = yes
-	option = {
-		name = "uzh.9.a"
-		carpathia_region = {
-			limit = {
-				NOT = {
-					owned_by = ROOT
-				}
-			}
-			add_permanent_claim = ROOT
-		}
-		add_country_modifier = {
-			name = "uz_frontier_expansion"
-			duration = 5475
-		}
-		add_mil_power = 75
-		add_army_tradition = 5
-	}
-	option = {
-		name = "uzh.9.b"
-		carpathia_region = {
-			limit = {
-				NOT = {
-					owned_by = ROOT
-				}
-			}
-			add_permanent_claim = ROOT
-		}
-		add_country_modifier = {
-			name = "uz_frontier_charters"
-			duration = 5475
-		}
-		add_dip_power = 75
-		add_mercantilism = 1
-	}
-}
 
-country_event = {
-	id = uzh.10
-	title = "uzh.10.t"
-	desc = "uzh.10.d"
-	picture = DIPLOMACY_eventPicture
-	is_triggered_only = yes
-	option = {
-		name = "uzh.10.a"
-		add_country_modifier = {
-			name = "uz_pannonian_league"
-			duration = 9125
-		}
-		every_owned_province = {
-			limit = {
-				region = carpathia_region
-				uzh_identity_core_culture = yes
-			}
-			add_local_autonomy = -5
-		}
-		add_dip_power = 100
-	}
-	option = {
-		name = "uzh.10.b"
-		add_country_modifier = {
-			name = "uz_border_guard_union"
-			duration = 9125
-		}
-		add_manpower = 3
-		add_mil_power = 100
-	}
-}
 
 country_event = {
 	id = uzh.201

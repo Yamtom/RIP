@@ -3,8 +3,8 @@ import re
 from clausewitz_testlib import ROOT, read
 from check_religion_settlement import parse
 
-event_path = 'events/RIP_shared_greek_catholic_GreekCatholicTest.txt'
-effect_path = 'common/scripted_effects/rip_gc_test_effects.txt'
+event_path = 'tests/dev_tools/archived_events/RIP_shared_greek_catholic_GreekCatholicTest.txt'
+effect_path = 'tests/dev_tools/archived_events/rip_gc_test_effects.txt'
 events = [dict(v) for k, v in parse(read(event_path)) if k == 'country_event']
 assert len(events) == 10
 assert {e['id'] for e in events} == {f'rip_gc_test.{n}' for n in range(1, 11)}
@@ -15,18 +15,19 @@ for event in events:
 # A test fixture must never be invoked by ordinary gameplay.
 for directory in ('common', 'events', 'decisions', 'missions', 'interface'):
     for path in (ROOT / directory).rglob('*.txt'):
-        if path.relative_to(ROOT).as_posix() in (event_path, effect_path):
-            continue
         text = re.sub(r'#[^\n]*', '', path.read_bytes().decode('latin-1'))
         assert not re.search(r'\brip_gc_test[._]', text), str(path)
 
-loc_path = ROOT / 'localisation/RIP_shared_church_test_events_l_english.yml'
-assert loc_path.read_bytes().startswith(b'\xef\xbb\xbf')
-loc = loc_path.read_text(encoding='utf-8-sig')
-keys = re.findall(r'^\s+(\S+):\d*\s+"', loc, re.M)
-assert len(keys) == len(set(keys))
-for key in re.findall(r'\b(?:title|desc|name)\s*=\s*(rip_gc_test\.[\w.]+)', read(event_path)):
-    assert key in keys, key
+for path in (ROOT / 'localisation').rglob('*.yml'):
+    assert not re.search(rb'(?m)^\s*rip_gc_test[._]', path.read_bytes()), str(path)
+
+archive = ROOT / 'tests/dev_tools/archived_events/localisation'
+needed = set(re.findall(r'\b(?:title|desc|name)\s*=\s*(rip_gc_test\.[\w.]+)', read(event_path)))
+for language in ('english', 'french', 'german', 'spanish'):
+    loc_path = archive / f'RIP_shared_church_test_events_l_{language}.yml'
+    assert loc_path.read_bytes().startswith(b'\xef\xbb\xbf'), language
+    entries = re.findall(r'^\s+(\S+):\d*\s+"', loc_path.read_text(encoding='utf-8-sig'), re.M)
+    assert len(entries) == len(set(entries)) and set(entries) == needed, language
 
 raw_events = [v for k, v in parse(read(event_path)) if k == 'country_event']
 by_id = {dict(e)['id']: e for e in raw_events}

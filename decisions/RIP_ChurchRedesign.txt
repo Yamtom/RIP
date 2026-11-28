@@ -21,6 +21,7 @@ country_decisions = {
  potential = { OR = { religion = orthodox religion = russian_orthodox religion = catholic } NOT = { has_country_flag = rip_church_supports_union } }
  allow = { dip_power = 25 OR = { NOT = { has_country_flag = rip_church_union_policy_changed } had_country_flag = { flag = rip_church_union_policy_changed days = 1825 } } }
  effect = {
+ custom_tooltip = rip_church_oppose_union_tt
  if = { limit = { dip_power = 25 OR = { NOT = { has_country_flag = rip_church_union_policy_changed } had_country_flag = { flag = rip_church_union_policy_changed days = 1825 } } }
  add_dip_power = -25 set_country_flag = rip_church_union_policy_changed
  if = { limit = { has_country_flag = rip_church_opposes_union } clr_country_flag = rip_church_opposes_union }
@@ -39,7 +40,10 @@ country_decisions = {
  rip_church_reconcile = {
  potential = { religion = russian_orthodox has_country_flag = rip_church_ro_schismatic }
  allow = { rip_church_can_reconcile = yes }
- effect = { rip_church_ro_begin_reconciliation_effect = yes }
+ effect = {
+ custom_tooltip = rip_church_reconcile_tt
+ rip_church_ro_begin_reconciliation_effect = yes
+ }
  ai_will_do = { factor = 0.1 modifier = { factor = 5 num_of_loans = 3 } }
  }
  rip_church_florence = {

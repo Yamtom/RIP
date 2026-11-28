@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 import sys
 
+from localisation_testlib import matches_localised_value
 from clausewitz_testlib import keyed_blocks, matching_brace, named_block, read
 
 
@@ -279,6 +280,7 @@ def check_localisation() -> None:
         "rip_lysianskyi_circumnavigation_desc",
         "rip_dec_settlers_colonial_100_tt", "rip_dec_settlers_colonial_140_tt",
         "rip_dec_settlers_mainland_100_tt", "rip_dec_settlers_mainland_140_tt",
+        "rip_diaspora_settlers_terms_tt", "rip_diaspora_settlers_faith_terms_tt",
         "rip_diaspora_colonial_settlers_desc", "rip_diaspora_colonial_settlers_faith_desc",
         "rip_diaspora_mainland_settlers_desc", "rip_diaspora_mainland_settlers_faith_desc",
         "rip_diaspora.10.t", "rip_diaspora.10.d", "rip_diaspora.10.a", "rip_diaspora.10.b",
@@ -295,11 +297,13 @@ def check_localisation() -> None:
         assert exp_en.get(key), f"missing {key} in expeditions english"
     assert "From 1750" not in exp_en["rip_diaspora_root_desc"]
     assert "From 1806" in exp_en["rip_lysianskyi_circumnavigation_desc"]
-    assert "three-year" in exp_en["rip_diaspora_colonial_settlers_desc"]
+    assert "three-year" in exp_en["rip_diaspora_settlers_terms_tt"]
+    assert "three-year" in exp_en["rip_diaspora_settlers_faith_terms_tt"]
+    assert "cooldown" not in exp_en["rip_diaspora_colonial_settlers_desc"]
     for lang in ("french", "german", "spanish"):
         fb = loc_entries(f"localisation/replace/RIP_shared_ruthenian_content_l_{lang}.yml")
         for key in exp_keys:
-            assert fb.get(key) == exp_en[key], (lang, key)
+            assert matches_localised_value(lang, exp_en[key], fb.get(key)), (lang, key)
 
     mos_en = loc_entries("localisation/RIP_MOS_RUS_realm_l_english.yml")
     mos_keys = [
@@ -317,7 +321,7 @@ def check_localisation() -> None:
     for lang in ("french", "german", "spanish"):
         fb = loc_entries(f"localisation/replace/RIP_MOS_RUS_content_l_{lang}.yml")
         for key in mos_keys:
-            assert fb.get(key) == mos_en[key], (lang, key)
+            assert matches_localised_value(lang, mos_en[key], fb.get(key)), (lang, key)
 
 
 def check_dom_russia_compat() -> None:

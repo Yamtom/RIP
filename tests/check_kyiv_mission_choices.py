@@ -14,6 +14,7 @@ The reviewer's six points, each as a script contract:
 Static only: nothing here proves the events fire in the game.
 """
 import re
+from localisation_testlib import matches_localised_value
 from clausewitz_testlib import matching_brace, named_block, read
 
 shared = read('missions/Kyiv_Shared_Missions.txt')
@@ -230,7 +231,7 @@ def check_localisation():
     for lang in ('french', 'german', 'spanish'):
         fallback = loc_entries(f'localisation/replace/RIP_KIE_content_l_{lang}.yml')
         for key in kie_keys:
-            assert fallback.get(key) == kie[key], (lang, key)
+            assert matches_localised_value(lang, kie[key], fallback.get(key)), (lang, key)
     # The mission texts name what the trigger really asks for.
     assert 'Pereiaslav' in kie['UKR_dniepr_desc'] and 'fort' in kie['UKR_dniepr_desc']
     assert '1620' in kie['KIE_brotherhood_schools_desc'] and 'Sahaidachnyi' in kie['KIE_brotherhood_schools_desc']
@@ -242,7 +243,7 @@ def check_localisation():
                 'rip_diaspora_counterfactual_epilogue_tt'):
         for lang in ('french', 'german', 'spanish'):
             fallback = loc_entries(f'localisation/replace/RIP_shared_ruthenian_content_l_{lang}.yml')
-            assert fallback[key] == expeditions[key], (lang, key)
+            assert matches_localised_value(lang, expeditions[key], fallback[key]), (lang, key)
     assert 'Saratov' not in expeditions['rip_diaspora_of_rus_desc']
     assert 'Yellow Wedge' not in expeditions['rip_diaspora_of_rus_desc']
     assert 'Taman' not in expeditions['rip_diaspora_of_rus_desc']

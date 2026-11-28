@@ -55,7 +55,8 @@ def main() -> int:
     # A localisation value is one physical line; a raw newline splits the key.
     import re
     # The engine reads [..] as a command, never as literal text, so the last
-    # segment is a Get* command or a custom localisation this mod defines.
+    # segment is a Get* command, a vanilla field, or custom localisation.
+    vanilla_fields = {"GovernmentName"}  # Used by the native EU4 descriptions we override.
     custom = set()
     for path in (ROOT / "customizable_localization").rglob("*.txt"):
         custom.update(re.findall(r'(?m)^\s*name\s*=\s*"?(\w+)', path.read_text(encoding="cp1252", errors="replace")))
@@ -69,7 +70,7 @@ def main() -> int:
                 continue
             for command in re.findall(r"\[([^\[\]]*)\]", line):
                 last = command.split(".")[-1]
-                if not last.startswith("Get") and last not in custom:
+                if not last.startswith("Get") and last not in custom and last not in vanilla_fields:
                     failures.append(f"{path.relative_to(ROOT)}:{number}: [{command}] is read as a command, not as text")
 
     if failures:

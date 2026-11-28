@@ -2,14 +2,16 @@
  # --- the ladder of the Grand Duchy
  #
  # grand_duchy_reform itself keeps vanilla's name. Its description is
- # deliberately overridden in localisation/zzz_lit_grand_duchy_override_l_english.yml,
+ # deliberately overridden (version-sensitive vs EU4 1.37.5) in
+ # localisation/zzz_RIP_shared_ruthenian_overrides_l_english.yml (EN) and
+ # localisation/replace/RIP_LIT_content_l_{french,german,spanish}.yml (FR/DE/ES),
  # because this mod replaces the reform's contents by key.
 
  lit_pany_rada_reform:0 "Pany-Rada"
  lit_pany_rada_reform_desc:0 "The Grand Duke may not treat with a foreign power, spend the treasury or grant a starostwo without the lords of the council, and the council is drawn from the same eight families it was drawn from under his father. A ruler who quarrels with it finds out how much of the Grand Duchy answers to it directly."
 
  lit_ruthenian_chancery_reform:0 "Ruthenian Chancery"
- lit_ruthenian_chancery_reform_desc:0 "Charters, court rolls and land grants are written in the language the palatinates actually read, so a scribe from Vilnius is understood in Kyiv without an interpreter. It costs nothing and holds more ground than a garrison does. The Crown's clerks find it provincial. In the government window the chancery may pass one resolution every ten years: examine the service rolls or confirm the local rights."
+ lit_ruthenian_chancery_reform_desc:0 "Charters, court rolls and land grants are written in the language the palatinates actually read, so a scribe from Vilnius is understood in Kyiv without an interpreter. It costs nothing and holds more ground than a garrison does. The Crown's clerks find it provincial."
 
  lit_confessional_guarantee_reform:0 "Guarantee of the Rites"
  lit_confessional_guarantee_reform_desc:0 "No man in the Grand Duchy loses his land or his office for the rite he was baptised in, and the promise is old enough that breaking it would be a constitutional matter rather than a religious one. Rome reads the clause with distaste. The lords of the council read it as their own insurance."
@@ -29,7 +31,7 @@
  lit_union_of_two_nations_reform_desc:0 "One elected monarch, one diet and one foreign policy, over two treasuries, two armies, two codes of law and two sets of offices that will not admit each other's holders. Every crisis is argued through both halves before it is answered. Its defenders point out that neither half has yet overthrown the other."
 
  lit_separate_crown_reform:0 "Crown of the Grand Duchy"
- lit_separate_crown_reform_desc:0 "Vilnius crowns its own and stops sending deputies to a diet in Lublin. The Grand Duchy keeps its Statute, its levy and its Ruthenian palatinates, and keeps them without help. Krakow's usual answer to this has been to find a candidate of its own for our throne."
+ lit_separate_crown_reform_desc:0 "Vilnius crowns its own and stops sending deputies to a diet in Lublin. The Grand Duchy keeps its Statute, its levy and its Ruthenian palatinates, and keeps them without help. Kraków's usual answer to this has been to find a candidate of its own for our throne."
 
  # --- lit_pany_rada_mechanic ---
  ability_lit_pany_rada_mechanic:0 "The Pany Rada"
@@ -72,7 +74,7 @@
  lit_hold_the_union_on_our_terms_desc:0 "Confirm the union as a bargain between two realms rather than a swallowing of one by the other: one monarch and one foreign policy, and everything else kept separate and kept ours. It will make every decision slower and every decision joint. It will also make the Grand Duchy impossible to legislate out of existence."
 
  lit_take_a_separate_crown_title:0 "Take a Crown of Our Own"
- lit_take_a_separate_crown_desc:0 "Crown the Grand Duke at Vilnius and stop sending deputies south. The Statute, the levy, the treasury and the Ruthenian palatinates stay where they are, and stay ours to defend. Krakow will not answer this with a letter."
+ lit_take_a_separate_crown_desc:0 "Crown the Grand Duke at Vilnius and stop sending deputies south. The Statute, the levy, the treasury and the Ruthenian palatinates stay where they are, and stay ours to defend. Kraków will not answer this with a letter."
 
  pol_press_the_incorporation_title:0 "Press for the Palatinates"
  pol_press_the_incorporation_desc:0 "Podlasie, Volhynia, Bratslav and Kyiv are held from Vilnius and taxed by Vilnius, and the Crown's szlachta have been buying land in all four for two generations. Put the act before the diet while the king's signature is available. No army needs to move for this."
@@ -115,8 +117,8 @@
 
  # --- the union quarrel
 
- union_dispute.1.t:0 "Krakow Has No King"
- union_dispute.1.d:0 "The king is dead in the field beyond the Danube and the Crown has nobody to crown. The lords of Vilnius have a grand duke already - ours - and Krakow's envoys have come to ask whether he would care to be king as well. They did not bring a copy of the terms. The last union was written by whoever held the pen, and the two chanceries still keep different copies of it."
+ union_dispute.1.t:0 "Kraków Has No King"
+ union_dispute.1.d:0 "The king is dead in the field beyond the Danube and the Crown has nobody to crown. The lords of Vilnius have a grand duke already - ours - and Kraków's envoys have come to ask whether he would care to be king as well. They did not bring a copy of the terms. The last union was written by whoever held the pen, and the two chanceries still keep different copies of it."
  union_dispute.1.a:0 "Send him south, on our terms"
  union_dispute.1.b:0 "He stays in Vilnius"
  union_dispute.1.c:0 "Let the envoys wait"
@@ -133,7 +135,7 @@
  union_dispute.3.c:0 "Let the local princes hold them"
 
  union_dispute.4.t:0 "Two Treasuries, One King"
- union_dispute.4.d:0 "The Grand Duchy pays its own levy, keeps its own chest and audits it at Vilnius; the Crown does the same at Krakow, and the king signs both sets of accounts without setting them side by side. It works, in the sense that nothing has fallen over. It works badly whenever both halves are at war at once."
+ union_dispute.4.d:0 "The Grand Duchy pays its own levy, keeps its own chest and audits it at Vilnius; the Crown does the same at Kraków, and the king signs both sets of accounts without setting them side by side. It works, in the sense that nothing has fallen over. It works badly whenever both halves are at war at once."
  union_dispute.4.a:0 "The chest stays in Vilnius"
  union_dispute.4.b:0 "Let the chests be joined"
 
@@ -151,7 +153,7 @@
  union_dispute.7.a:0 "Seal it in both chanceries"
 
  union_dispute.8.t:0 "A Crown at Vilnius"
- union_dispute.8.d:0 "The Grand Duke has been crowned in his own cathedral with a crown made here, and the deputies who used to ride to Lublin have been told to stay home. The Statute, the levy, the treasury and the palatinates are ours to hold - and ours alone to hold. Krakow's first letter was courteous. The second asked whose candidate would stand at our next election."
+ union_dispute.8.d:0 "The Grand Duke has been crowned in his own cathedral with a crown made here, and the deputies who used to ride to Lublin have been told to stay home. The Statute, the levy, the treasury and the palatinates are ours to hold - and ours alone to hold. Kraków's first letter was courteous. The second asked whose candidate would stand at our next election."
  union_dispute.8.a:0 "Let the crown stand"
 
  union_dispute.9.t:0 "Signed About Us, Without Us"
@@ -222,7 +224,7 @@
  lit_confession.10.a:0 "Have the clause struck"
  lit_confession.10.b:0 "Tell Rome whose Statute it is"
 
- lit_confession.11.t:0 "Our Statute, Read Out in Krakow"
+ lit_confession.11.t:0 "Our Statute, Read Out in Kraków"
  lit_confession.11.d:0 "The Crown has raised our confessional clause at its own diet, and the speeches have been reported here word for word. The lords of the council are less exercised about the rite than about who imagines he may amend our code. The palatinates that furnish the horse have written in already."
  lit_confession.11.a:0 "Then the Statute answers first"
  lit_confession.11.b:0 "Let the king have his way"
@@ -234,8 +236,10 @@
  # Deliberate override of a vanilla key.
  #
  # common/government_reforms/RIP_LIT_government_reforms.txt replaces vanilla's
- # grand_duchy_reform by key: the stub had one modifier and said nothing about
- # what the Grand Duchy was. The reform name stays vanilla's; only the
- # description is rewritten, and the zzz_ prefix is what makes this file sort
- # after vanilla's own reform localisation so the override actually wins.
+ # grand_duchy_reform by key (version-sensitive vs EU4 1.37.5): the stub had one
+ # modifier and said nothing about what the Grand Duchy was. The reform name stays
+ # vanilla's; only the description is rewritten in
+ # localisation/zzz_RIP_shared_ruthenian_overrides_l_english.yml (with zzz_ so it
+ # sorts after vanilla's own reform localisation) and in
+ # localisation/replace/RIP_LIT_content_l_{french,german,spanish}.yml.
 

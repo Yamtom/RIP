@@ -111,6 +111,14 @@ def test_catalogue() -> None:
         payload = json.dumps(sorted(entries), separators=(",", ":")).encode()
         assert sha256(payload).hexdigest() == manifest["catalogue_key_digests"][layer][lang], (layer, lang)
     assert len(by_layer) == 2 * len(layout.LANGUAGES)
+    keys_by_language = {
+        lang: {key for layer in ("root", "replace") for key, _ in by_layer[layer, lang]}
+        for lang in layout.LANGUAGES
+    }
+    english_keys = keys_by_language["english"]
+    for lang in ("french", "german", "spanish"):
+        keys = keys_by_language[lang]
+        assert keys == english_keys, (lang, sorted(english_keys - keys), sorted(keys - english_keys))
 
 
 def test_planted_violations() -> None:

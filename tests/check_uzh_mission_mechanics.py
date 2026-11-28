@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 
 from clausewitz_testlib import ROOT, keyed_blocks, line_number, named_block, normalized, read
+from localisation_testlib import matches_localised_value
 
 
 SYNCED_LOC_KEYS = (
@@ -139,7 +140,7 @@ def main() -> int:
     for lang in ("french", "german", "spanish"):
         fallback = loc_entries(ROOT / f"localisation/replace/RIP_UZH_content_l_{lang}.yml")
         for key in SYNCED_LOC_KEYS:
-            assert fallback.get(key) == en[key], (lang, key)
+            assert matches_localised_value(lang, en[key], fallback.get(key)), (lang, key)
 
     print("PASS: UZH provinces_to_highlight, farm_estate, no-DLC coal fallback, and theocracy reachability contracts")
     return 0

@@ -47,6 +47,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from localisation_testlib import matches_localised_value
 from clausewitz_testlib import read_scripted_trigger_family
 from clausewitz_testlib import (  # noqa: E402
     ROOT, read, named_block, keyed_blocks, matching_brace, normalized, vanilla_read, vanilla_grep,
@@ -542,7 +543,7 @@ def check_text(texts, mech, action, privilege, vanilla=None):
                 problems.append(f"{language}: the fallback file is missing")
                 continue
             for key in NEW_KEYS + REWORDED_KEYS:
-                if loc_value(fallback, key) != loc_value(english, key):
+                if not matches_localised_value(language, loc_value(english, key), loc_value(fallback, key)):
                     problems.append(f"{language}: the fallback of {key} differs from the English text")
             for key in RETIRED_KEYS:
                 if loc_value(fallback, key) is not None:
@@ -699,9 +700,11 @@ def planted_cases(s, texts, vanilla):
         return check_text({**texts, **overrides}, mech_, action, privilege, vanilla_)
 
     def everywhere(old, new):
-        """The same wording change in every language and its fallback file, so only the content checks can see it."""
+        """Plant a wording change in the English source."""
         out = {}
         for language, (full, fallback) in texts.items():
+            if language != 'english':
+                continue
             assert old in full, f"sabotage anchor missing in the {language} text: {old!r}"
             out[language] = (full.replace(old, new), fallback.replace(old, new) if fallback else fallback)
         return out
@@ -805,7 +808,9 @@ def planted_cases(s, texts, vanilla):
         "an ordinance button without a name": text(english=(en.replace(" hlc_enact_toleration_ordinance_desc:0 ", " hlc_enact_toleration_ordinance_gone:0 "), None)),
         "new key missing in Spanish": text(spanish=(texts["spanish"][0].replace(" hlc_incorporate_appanage_limit_tt:0 ", " hlc_x:0 "), texts["spanish"][1])),
         "new ordinance key missing in German": text(german=(texts["german"][0].replace(" hlc_enact_frontier_ordinance:0 ", " hlc_x:0 "), texts["german"][1])),
-        "fallback that drifts from English": text(french=(texts["french"][0], (texts["french"][1] or "").replace("Fewer than three of the crown's ordinances", "Fewer than four of the crown's ordinances"))),
+        "translated tooltip with a broken token": text(german=(texts["german"][0], re.sub(
+            r'(?m)^( hlc_ordinance_slot_free_tt:0 ")(.*)"$',
+            r'\1\2 $BOGUS$"', texts["german"][1] or ""))),
         "retired key still in a fallback": text(spanish=(texts["spanish"][0], (texts["spanish"][1] or "") + ' hlc_rescind_cadastral_ordinance:0 "Rescind the Cadastral Ordinance"\n')),
         "retired key still in English": text(english=(en + ' hlc_chancery_ordinance_in_force_tt:0 "The Chancery Ordinance is in force."\n', None)),
         "text without its price": text(**everywhere("Costs §Y50§! military power", "Costs nothing")),

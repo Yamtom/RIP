@@ -63,6 +63,7 @@ scripts = [
     "tests/check_estate_layer.py",
     "tests/check_gc_privileges.py",
     "tests/check_event_modifier_layer.py",
+    "tests/check_event_reachability.py",
     "tests/check_opinion_modifier_layer.py",
     "tests/check_province_names.py",
     "tests/check_government_reforms.py",

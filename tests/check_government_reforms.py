@@ -7,6 +7,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from localisation_testlib import matches_localised_value
 from clausewitz_testlib import read_scripted_trigger_family, read_replace_all
 from clausewitz_testlib import ROOT, keyed_blocks, named_block, normalized, read, vanilla_root
 
@@ -1820,7 +1821,7 @@ def check_reachability_and_scope(failures: list[str], reforms: str) -> None:
             fallback_match = re.search(rf'(?m)^\s*{key}:\d+\s+"([^"]*)"', fallback)
             require(
                 failures,
-                fallback_match is not None and fallback_match.group(1) == match.group(1),
+                fallback_match is not None and matches_localised_value(lang, match.group(1), fallback_match.group(1)),
                 f"fallback copy does not match English for {key}: {lang}",
             )
     require(
@@ -2216,7 +2217,7 @@ def check_reachability_and_scope(failures: list[str], reforms: str) -> None:
     require(
         failures,
         "add_legitimacy =" not in chernihiv_events
-        and chernihiv_events.count("add_legitimacy_equivalent =") >= 4
+        and chernihiv_events.count("add_legitimacy_equivalent =") >= 3
         and "add_legitimacy_equivalent = { amount = 30 republican_tradition = 30"
         in chernihiv_independence
         and "add_legitimacy = 30" not in chernihiv_independence

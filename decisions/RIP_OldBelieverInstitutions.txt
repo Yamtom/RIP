@@ -6,6 +6,7 @@ country_decisions = {
 			NOT = { has_country_flag = rip_ob_accord_pending }
 		}
 		effect = {
+			custom_tooltip = rip_ob_accord_terms_tt
 			set_country_flag = rip_ob_accord_pending
 			country_event = { id = rip_ob_institutions.1 }
 		}
@@ -27,6 +28,7 @@ country_decisions = {
 			NOT = { has_country_flag = rip_ob_assembly_pending }
 		}
 		effect = {
+			custom_tooltip = rip_ob_assembly_terms_tt
 			set_country_flag = rip_ob_assembly_pending
 			country_event = { id = rip_ob_institutions.2 }
 		}
@@ -40,6 +42,7 @@ country_decisions = {
 			any_owned_province = { rip_ob_refuge_site = yes }
 		}
 		effect = {
+			custom_tooltip = rip_ob_endow_refuge_terms_tt
 			set_country_flag = rip_ob_refuge_pending
 			random_owned_province = {
 				limit = { rip_ob_refuge_site = yes }
