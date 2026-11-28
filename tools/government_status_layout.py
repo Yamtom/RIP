@@ -122,11 +122,11 @@ def build_panels(g):
                        effect.split(';')[0].replace('tolerance of heretics and heathens', 'heretic/heathen tolerance'), tip, font='vic_16')]
     add('hlc_crown', 'has_reform = hlc_crown_authority_reform', crown)
 
-    kru = heading('kru', 'Rada of Three Estates', 'Balance the ruling coalition and contain court decadence.', g['coalition_tip'])
+    kru = heading('kru', 'Rada of Three Estates', 'Balance the ruling coalition and contain court decadence.', g['kru_tips']['title'])
     for key, y, label, value in [('leader', 66, 'Right (leads): ', g['leader']), ('second', 90, 'Left (second): ', g['second']),
                                  ('opposition', 114, 'Opposition: ', g['opposition']), ('voice', 138, 'Junior voice: ', g['voice']),
                                  ('bar', 162, 'Balance: ', g['bar'])]:
-        kru += [text('kru_' + key, y, label + value, g['coalition_tip'], font='vic_16')]
+        kru += [text('kru_' + key, y, label + value, g['kru_tips'][key], font='vic_16')]
     kru += [section('kru_domestic', 194, 'COURT STABILITY'), text('kru_decay', 218, 'Decadence: ' + g['decadence_shown'], g['annual_tip'], font='vic_16'),
             text('kru_annual', 244, 'Yearly change: inspect the active causes', g['annual_tip'], font='vic_16'),
             text('kru_crisis', 270, 'Risk at 90 | Recedes below 75\nEnd crisis: below 60 and stability at least +1', g['crisis_tip'], height=40, font='vic_16')]

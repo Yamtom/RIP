@@ -77,7 +77,7 @@ help_text = (
     "Liturgy grants +1 yearly prestige",
     "Learning grants -5% development cost and -5% technology cost",
     "Almsgiving grants -1 global unrest and -10% stability cost",
-    "7 HC plus 75 ducats for Infrastructure",
+    "7 HC plus 75 ducats for Foundations",
     "7 HC plus 100 ducats for Coexistence",
     "A parish visit costs 2 HC, 100 ducats and 25 ADM",
     "five-point bands",

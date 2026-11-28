@@ -9,7 +9,7 @@ rip_frontier_crimea_one_effect = {
 	 limit = { rip_frontier_crimea_target = yes }
 	 add_claim = ROOT
 	 set_province_flag = rip_frontier_batch_step_@ROOT
-	 ROOT = { set_country_flag = rip_frontier_batch_started change_variable = { which = rip_frontier_claims_issued value = 1 } }
+	 ROOT = { hidden_effect = { set_country_flag = rip_frontier_batch_started change_variable = { which = rip_frontier_claims_issued value = 1 } } }
 	}
 }
 
@@ -18,12 +18,12 @@ rip_frontier_crimea_purchase_effect = {
 	 limit = { rip_frontier_crimea_can_buy = yes }
 	 rip_frontier_clear_batch_effect = yes
 	 add_treasury = -100
-	 change_variable = { which = rip_frontier_ducats_spent value = 100 }
+	 hidden_effect = { change_variable = { which = rip_frontier_ducats_spent value = 100 } }
 	 add_dip_power = -50
-	change_variable = { which = rip_frontier_dip_spent value = 50 }
+	hidden_effect = { change_variable = { which = rip_frontier_dip_spent value = 50 } }
 	 set_country_flag = rip_frontier_expedition_recent
 	 set_country_flag = rip_frontier_crimea_purchased
-	 change_variable = { which = rip_frontier_batches value = 1 }
+	 hidden_effect = { change_variable = { which = rip_frontier_batches value = 1 } }
 	 rip_frontier_crimea_one_effect = yes
 	 rip_frontier_crimea_one_effect = yes
 	 rip_frontier_crimea_one_effect = yes
@@ -45,7 +45,7 @@ rip_frontier_ural_one_effect = {
 	 limit = { rip_frontier_ural_target = yes }
 	 add_claim = ROOT
 	 set_province_flag = rip_frontier_batch_step_@ROOT
-	 ROOT = { set_country_flag = rip_frontier_batch_started change_variable = { which = rip_frontier_claims_issued value = 1 } }
+	 ROOT = { hidden_effect = { set_country_flag = rip_frontier_batch_started change_variable = { which = rip_frontier_claims_issued value = 1 } } }
 	}
 }
 
@@ -54,14 +54,14 @@ rip_frontier_ural_purchase_effect = {
 	 limit = { rip_frontier_ural_can_buy = yes }
 	 rip_frontier_clear_batch_effect = yes
 	 add_treasury = -150
-	 change_variable = { which = rip_frontier_ducats_spent value = 150 }
+	 hidden_effect = { change_variable = { which = rip_frontier_ducats_spent value = 150 } }
 	 add_dip_power = -50
-	change_variable = { which = rip_frontier_dip_spent value = 50 }
+	hidden_effect = { change_variable = { which = rip_frontier_dip_spent value = 50 } }
 	add_mil_power = -50
-	change_variable = { which = rip_frontier_mil_spent value = 50 }
+	hidden_effect = { change_variable = { which = rip_frontier_mil_spent value = 50 } }
 	 set_country_flag = rip_frontier_expedition_recent
 	 set_country_flag = rip_frontier_ural_purchased
-	 change_variable = { which = rip_frontier_batches value = 1 }
+	 hidden_effect = { change_variable = { which = rip_frontier_batches value = 1 } }
 	 rip_frontier_ural_one_effect = yes
 	 rip_frontier_ural_one_effect = yes
 	 rip_frontier_ural_one_effect = yes
@@ -83,7 +83,7 @@ rip_frontier_manchuria_one_effect = {
 	 limit = { rip_frontier_manchuria_target = yes }
 	 add_claim = ROOT
 	 set_province_flag = rip_frontier_batch_step_@ROOT
-	 ROOT = { set_country_flag = rip_frontier_batch_started change_variable = { which = rip_frontier_claims_issued value = 1 } }
+	 ROOT = { hidden_effect = { set_country_flag = rip_frontier_batch_started change_variable = { which = rip_frontier_claims_issued value = 1 } } }
 	}
 }
 
@@ -92,14 +92,14 @@ rip_frontier_manchuria_purchase_effect = {
 	 limit = { rip_frontier_manchuria_can_buy = yes }
 	 rip_frontier_clear_batch_effect = yes
 	 add_treasury = -200
-	 change_variable = { which = rip_frontier_ducats_spent value = 200 }
+	 hidden_effect = { change_variable = { which = rip_frontier_ducats_spent value = 200 } }
 	 add_adm_power = -50
-	change_variable = { which = rip_frontier_adm_spent value = 50 }
+	hidden_effect = { change_variable = { which = rip_frontier_adm_spent value = 50 } }
 	add_dip_power = -50
-	change_variable = { which = rip_frontier_dip_spent value = 50 }
+	hidden_effect = { change_variable = { which = rip_frontier_dip_spent value = 50 } }
 	 set_country_flag = rip_frontier_expedition_recent
 	 set_country_flag = rip_frontier_manchuria_purchased
-	 change_variable = { which = rip_frontier_batches value = 1 }
+	 hidden_effect = { change_variable = { which = rip_frontier_batches value = 1 } }
 	 rip_frontier_manchuria_one_effect = yes
 	 rip_frontier_manchuria_one_effect = yes
 	 rip_frontier_manchuria_one_effect = yes

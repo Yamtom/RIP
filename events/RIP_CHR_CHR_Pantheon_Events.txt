@@ -14,8 +14,11 @@ country_event = {
 		clr_country_flag = chr_pantheon_candidate_dip
 		clr_country_flag = chr_pantheon_candidate_adm
 		clr_country_flag = chr_pantheon_candidate_mil
+		# A place in the Pantheon is posthumous: Doroshenko died in 1698, Mazepa in 1709
+		# (Samoylovych, d. 1690, waits for Doroshenko's place to be filled).
 		if = {
 			limit = {
+				is_year = 1699
 				NOT = {
 					has_country_modifier = chr_pantheon_min_interval
 				}
@@ -57,6 +60,7 @@ country_event = {
 		}
 		if = {
 			limit = {
+				is_year = 1710
 				NOT = {
 					has_country_modifier = chr_pantheon_min_interval
 				}

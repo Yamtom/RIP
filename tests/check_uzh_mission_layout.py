@@ -285,7 +285,7 @@ def main() -> int:
     assert "tooltip = UZH_pannonian_compact_government_tt" in missions["uzh_pannonian_republic"]["trigger"]
 
     en = loc_entries(ROOT / "localisation/RIP_UZH_realm_l_english.yml")
-    assert "Codify the Huszt Statute" in en["UZH_pannonian_compact_government_tt"]
+    assert "Codify the Khust Statute" in en["UZH_pannonian_compact_government_tt"]
     assert "Komitat System" in en["UZH_revival_komitat_condition_tt"]
     for lang in ("french", "german", "spanish"):
         fb = loc_entries(ROOT / f"localisation/replace/RIP_UZH_content_l_{lang}.yml")

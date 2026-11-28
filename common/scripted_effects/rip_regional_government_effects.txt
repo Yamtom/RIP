@@ -337,8 +337,10 @@ rip_rg_cleanup_effect = {
 }
 
 rip_rg_grain_census_effect = {
+	hidden_effect = {
 	set_variable = { which = rip_rg_grain_dev value = 0 }
 	every_owned_province = { limit = { OR = { province_id = 280 province_id = 281 province_id = 1942 province_id = 1943 province_id = 1944 province_id = 4247 province_id = 4540 province_id = 290 province_id = 2407 province_id = 4542 province_id = 289 province_id = 1945 province_id = 4543 province_id = 291 province_id = 298 province_id = 299 province_id = 2408 province_id = 282 province_id = 1974 province_id = 2406 province_id = 283 province_id = 2411 province_id = 2412 } controlled_by = ROOT trade_goods = grain } owner = { export_to_variable = { which = rip_rg_grain_piece value = development who = PREV } change_variable = { which = rip_rg_grain_dev which = rip_rg_grain_piece } } }
+	}
 }
 
 rip_rg_grain_refresh_effect = {

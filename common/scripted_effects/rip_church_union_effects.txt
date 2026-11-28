@@ -70,18 +70,20 @@ rip_church_revoke_rite_effect = {
  }
 }
 rip_church_gc_refresh_parishes_effect = {
- set_variable = { which = rip_church_recognized_parishes value = 0 }
- every_owned_province = {
-  remove_province_modifier = rip_church_rite_favoured
-  remove_province_modifier = rip_church_rite_ecumenical
-  remove_province_modifier = rip_church_gc_roman_resistance
-  if = { limit = { has_province_flag = rip_church_rite_recognized }
-   if = { limit = { NOT = { owner = { religion = greek_catholic } } } rip_church_clear_rite_effect = yes }
-   else_if = { limit = { NOT = { OR = { religion = orthodox religion = russian_orthodox religion = catholic } } } rip_church_clear_rite_effect = yes }
-   else = {
-    owner = { change_variable = { which = rip_church_recognized_parishes value = 1 } }
-    if = { limit = { owner = { has_country_flag = rip_church_ecumenical } } add_province_modifier = { name = rip_church_rite_ecumenical duration = -1 } }
-    else = { add_province_modifier = { name = rip_church_rite_favoured duration = -1 } }
+ hidden_effect = {
+  set_variable = { which = rip_church_recognized_parishes value = 0 }
+  every_owned_province = {
+   remove_province_modifier = rip_church_rite_favoured
+   remove_province_modifier = rip_church_rite_ecumenical
+   remove_province_modifier = rip_church_gc_roman_resistance
+   if = { limit = { has_province_flag = rip_church_rite_recognized }
+    if = { limit = { NOT = { owner = { religion = greek_catholic } } } rip_church_clear_rite_effect = yes }
+    else_if = { limit = { NOT = { OR = { religion = orthodox religion = russian_orthodox religion = catholic } } } rip_church_clear_rite_effect = yes }
+    else = {
+     owner = { change_variable = { which = rip_church_recognized_parishes value = 1 } }
+     if = { limit = { owner = { has_country_flag = rip_church_ecumenical } } add_province_modifier = { name = rip_church_rite_ecumenical duration = -1 } }
+     else = { add_province_modifier = { name = rip_church_rite_favoured duration = -1 } }
+    }
    }
   }
  }

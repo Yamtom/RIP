@@ -6,11 +6,11 @@ rip_het_authority_active = {
 }
 rip_het_can_confirm_rights = {
     rip_het_authority_active = yes dip_power = 50
-    check_variable = { which = rip_het_position value = 1 }
+    custom_trigger_tooltip = { tooltip = rip_het_room_starshyna_tt check_variable = { which = rip_het_position value = 1 } }
     NOT = { has_country_modifier = rip_het_authority_session }
 }
 rip_het_can_review_chancery = {
     rip_het_authority_active = yes adm_power = 50
-    NOT = { check_variable = { which = rip_het_position value = 1000 } }
+    custom_trigger_tooltip = { tooltip = rip_het_room_hetman_tt NOT = { check_variable = { which = rip_het_position value = 1000 } } }
     NOT = { has_country_modifier = rip_het_authority_session }
 }

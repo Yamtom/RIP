@@ -253,6 +253,13 @@ def contract_events(events):
         req(literal in late, 'late')
     req('NOT = { rip_uzh_union_scheduled_fresh = yes }' in late, 'late-fresh')
     req('is_triggered_only' not in late, 'late')
+    # an Orthodox owner reaches the late petition through a Catholic overlord or
+    # ally, so that owner has its own description; the two conditions complement
+    for literal in ('desc = { trigger = { owner = { religion = orthodox } } '
+                    'desc = rip_uzh_union.2.d_orthodox }',
+                    'desc = { trigger = { NOT = { owner = { religion = orthodox } } } '
+                    'desc = rip_uzh_union.2.d }'):
+        req(literal in late, 'late-desc')
     # the scheduled flag is set once only: setting it again refreshes its date
     req(events.count('set_province_flag = rip_uzh_union_scheduled') == 1, 'scheduled-once')
     for eid in ('rip_uzh_union.1', 'rip_uzh_union.2'):
@@ -341,18 +348,23 @@ def contract_texts(loc, doc, province, country):
     for eid in (1, 2):
         for suffix in ('t', 'd', 'a', 'b'):
             text(f'rip_uzh_union.{eid}.{suffix}')
-    popup, late = text('rip_uzh_union.1.d'), text('rip_uzh_union.2.d')
+    popup = text('rip_uzh_union.1.d')
+    lates = [text('rip_uzh_union.2.d'), text('rip_uzh_union.2.d_orthodox')]
     req('sixty-three priests' in popup.lower() and '24 april 1646' in popup.lower(), 'loc-history')
     req('Jakusics' in popup, 'loc-jakusics')
-    for d in (popup, late):
+    for d in [popup, *lates]:
         req('[Root.GetName]' in d and ('faith of the realm' in d or 'state confession' in d), 'loc-standin')
         req('!' not in d.replace('§!', ''), 'loc-shout')
     # the popup states the record's date, never its own
-    req('24 April' not in late and not re.search(r'\b[Tt]oday\b', popup + late), 'loc-day')
+    req(all('24 April' not in d for d in lates)
+        and not re.search(r'\b[Tt]oday\b', popup + ''.join(lates)), 'loc-day')
     req(re.search(r'On 24 April 1646, sixty-three priests .* before Bishop Jakusics of Eger', popup), 'loc-day')
     req('lternative history' not in text('rip_uzh_union.2.t')
-        and 'lternative history' not in late
-        and 'appointed hour of Uzhhorod Castle has long since passed' in late, 'loc-marked')
+        and all('lternative history' not in d
+                and 'appointed hour of Uzhhorod Castle has long since passed' in d for d in lates), 'loc-marked')
+    # the owner may be Greek Catholic, or Orthodox with a Catholic patron
+    req(all('Catholic crown' not in d for d in lates), 'loc-patron')
+    req('Our own court is Orthodox' in lates[1] and 'Orthodox' not in lates[0], 'loc-patron')
     req('lternative history' not in text('rip_uzh_union.1.t'), 'loc-marked')
     for eid in (1, 2):
         req(text(f'rip_uzh_union.{eid}.a') == 'Guarantee their rite.', 'loc-options')
@@ -481,6 +493,12 @@ PLANTED = [
     ('popup drops province name', 'loc', '[Root.GetName]', 'Mukachevo',
      'loc-standin'),
     ('late text loses its timing clause', 'loc', 'appointed hour of Uzhhorod Castle has long since passed', 'petition arrives from the valleys', 'loc-marked'),
+    ('late text names a Catholic crown again', 'loc', 'They ask our court to guarantee it.',
+     'They petition the Catholic crown.', 'loc-patron'),
+    ('Orthodox variant stops saying whose court it is', 'loc', 'Our own court is Orthodox.',
+     'Our court listens.', 'loc-patron'),
+    ('late event shows an Orthodox owner the general text', 'events',
+     'desc = rip_uzh_union.2.d_orthodox', 'desc = rip_uzh_union.2.d', 'late-desc'),
     ('concord comment returns', 'province',
      'Vanilla converts the province here', 'Concord of Huszt affirms Orthodox rites',
      'history-comment'),

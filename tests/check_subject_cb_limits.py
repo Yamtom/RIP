@@ -155,7 +155,7 @@ def check_recurring_events(failures: list[str]) -> None:
             "uz_crown_of_saint_stephen: HUN PU eligibility guard is missing")
 
     svydrigaylo = event_block(
-        read("tests/dev_tools/archived_events/RIP_shared_west_ruthenian_svydrigaylo_independence.txt"),
+        read("events/RIP_shared_west_ruthenian_svydrigaylo_independence.txt"),
         "svydrigaylo.001",
     )
     require(failures, "months = 120" in svydrigaylo,

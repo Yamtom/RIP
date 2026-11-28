@@ -960,6 +960,7 @@ rip_church_node_english_channel_toggle_effect = {
  rip_church_ro_recount_effect = yes
 }
 rip_church_ro_recount_nodes_effect = {
+hidden_effect = {
 set_variable = { which = funded_nodes_count value = 0 }
 if = { limit = { has_country_flag = rip_church_node_african_great_lakes } change_variable = { which = funded_nodes_count value = 1 } }
 if = { limit = { has_country_flag = rip_church_node_kongo } change_variable = { which = funded_nodes_count value = 1 } }
@@ -1047,7 +1048,9 @@ if = { limit = { has_country_flag = rip_church_node_english_channel } change_var
  }
  else = { remove_country_modifier = rip_ro_funded_trade_missions }
 }
+}
 rip_church_ro_close_all_nodes_effect = {
+hidden_effect = {
 clr_country_flag = rip_church_node_african_great_lakes
 clr_country_flag = rip_church_node_kongo
 clr_country_flag = rip_church_node_zambezi
@@ -1136,7 +1139,9 @@ every_owned_province = { limit = { has_province_modifier = rip_church_node_court
  }
  else = { remove_country_modifier = rip_ro_funded_trade_missions }
 }
+}
 rip_church_ro_maintain_nodes_effect = {
+hidden_effect = {
 rip_church_ro_refresh_connections_effect = yes
 every_province = { limit = { has_province_flag = rip_church_ro_trade_target@ROOT } clr_province_flag = rip_church_ro_trade_target@ROOT }
 every_owned_province = { limit = { has_province_modifier = rip_church_node_courtyards } remove_province_modifier = rip_church_node_courtyards }
@@ -1786,6 +1791,7 @@ if = { limit = { has_country_flag = rip_church_node_english_channel }
   add_country_modifier = { name = rip_ro_funded_trade_missions duration = -1 }
  }
  else = { remove_country_modifier = rip_ro_funded_trade_missions }
+}
 }
 rip_church_ro_ai_nodes_effect = {
 if = { limit = { rip_church_node_african_great_lakes_can_open = yes check_variable = { which = muscovy_fervor value = 30 } } rip_church_node_african_great_lakes_toggle_effect = yes }

@@ -26,25 +26,27 @@ rip_church_ro_history_monthly_effect = {
 # still calls a different religion 'heretic'; these supported local modifiers
 # neutralize its practical penalties without tolerating Catholicism by accident.
 rip_church_ro_refresh_communion_effect = {
- remove_country_modifier = rip_ro_unbroken_communion
- every_owned_province = {
-  if = { limit = { religion = orthodox owner = { religion = russian_orthodox NOT = { has_country_flag = rip_church_ro_schismatic } } }
-   if = { limit = { owner = { OR = { has_country_modifier = orthodox_inquisition has_country_modifier = persecution_of_heretics has_country_modifier = forced_russification } } }
-    remove_province_modifier = rip_ro_shared_communion
-    if = { limit = { NOT = { has_province_modifier = rip_ro_restricted_communion } }
-     add_province_modifier = { name = rip_ro_restricted_communion duration = -1 }
+ hidden_effect = {
+  remove_country_modifier = rip_ro_unbroken_communion
+  every_owned_province = {
+   if = { limit = { religion = orthodox owner = { religion = russian_orthodox NOT = { has_country_flag = rip_church_ro_schismatic } } }
+    if = { limit = { owner = { OR = { has_country_modifier = orthodox_inquisition has_country_modifier = persecution_of_heretics has_country_modifier = forced_russification } } }
+     remove_province_modifier = rip_ro_shared_communion
+     if = { limit = { NOT = { has_province_modifier = rip_ro_restricted_communion } }
+      add_province_modifier = { name = rip_ro_restricted_communion duration = -1 }
+     }
+    }
+    else = {
+     remove_province_modifier = rip_ro_restricted_communion
+     if = { limit = { NOT = { has_province_modifier = rip_ro_shared_communion } }
+      add_province_modifier = { name = rip_ro_shared_communion duration = -1 }
+     }
     }
    }
    else = {
+    remove_province_modifier = rip_ro_shared_communion
     remove_province_modifier = rip_ro_restricted_communion
-    if = { limit = { NOT = { has_province_modifier = rip_ro_shared_communion } }
-     add_province_modifier = { name = rip_ro_shared_communion duration = -1 }
-    }
    }
-  }
-  else = {
-   remove_province_modifier = rip_ro_shared_communion
-   remove_province_modifier = rip_ro_restricted_communion
   }
  }
 }

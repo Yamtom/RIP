@@ -207,8 +207,11 @@ network_status = '''
  else = { remove_country_modifier = rip_ro_funded_trade_missions }
 '''
 for helper in ('rip_church_ro_recount_nodes_effect','rip_church_ro_maintain_nodes_effect','rip_church_ro_close_all_nodes_effect'):
+    # Node bookkeeping: hidden so a decision or event tooltip does not list every trade node.
     block = named_block(effects,helper)
-    effects = effects.replace(block,block[:block.rfind('}')]+network_status+'}',1)
+    opening = block.index('{')+1
+    body = block[opening:block.rfind('}')]+network_status
+    effects = effects.replace(block,block[:opening]+'\nhidden_effect = {'+body+'}\n}',1)
 output('common/scripted_effects/rip_church_nodes_generated.txt', effects)
 output('events/RIP_ChurchNodes_generated.txt', '''namespace = rip_church_nodes
 country_event = {

@@ -2192,11 +2192,8 @@ mos_rus_russian_consolidation = {
 			if = {
 				limit = { religion = russian_orthodox }
 				add_patriarch_authority = 0.1
-				change_variable = { which = rip_church_fervor value = 20 }
-				if = {
-					limit = { check_variable = { which = rip_church_fervor value = 100 } }
-					set_variable = { which = rip_church_fervor value = 100 }
-				}
+				change_variable = { which = muscovy_fervor value = 20 }
+				hidden_effect = { if = { limit = { check_variable = { which = muscovy_fervor value = 100 } } set_variable = { which = muscovy_fervor value = 100 } } }
 				rip_church_ro_recount_effect = yes
 			}
 			else = {

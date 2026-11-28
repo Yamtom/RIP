@@ -1,4 +1,5 @@
 rip_het_sync_effect = {
+    hidden_effect = {
     if = { limit = { NOT = { check_variable = { which = rip_het_position value = 0 } } } set_variable = { which = rip_het_position value = 0 } }
     if = { limit = { check_variable = { which = rip_het_position value = 1001 } } set_variable = { which = rip_het_position value = 1000 } }
     if = { limit = { rip_het_authority_active = yes }
@@ -35,6 +36,7 @@ rip_het_sync_effect = {
             subtract_variable = { which = rip_het_projection value = 1 } add_government_power = { mechanic_type = rip_het_authority_mechanic power_type = rip_het_authority value = 0.1 }
         }
     }
+    }
 }
 
 rip_het_migrate_effect = {
@@ -56,14 +58,14 @@ rip_het_rights_effect = {
     if = { limit = { rip_het_can_confirm_rights = yes }
         add_dip_power = -50
         add_country_modifier = { name = rip_het_authority_session duration = 1825 }
-        change_variable = { which = rip_het_position value = -150 } rip_het_sync_effect = yes
+        custom_tooltip = rip_het_shift_starshyna_15_tt hidden_effect = { change_variable = { which = rip_het_position value = -150 } rip_het_sync_effect = yes }
     }
 }
 rip_het_chancery_effect = {
     if = { limit = { rip_het_can_review_chancery = yes }
         add_adm_power = -50
         add_country_modifier = { name = rip_het_authority_session duration = 1825 }
-        change_variable = { which = rip_het_position value = 150 } rip_het_sync_effect = yes
+        custom_tooltip = rip_het_shift_hetman_15_tt hidden_effect = { change_variable = { which = rip_het_position value = 150 } rip_het_sync_effect = yes }
         if = { limit = { has_estate = estate_nobles } add_estate_loyalty = { estate = estate_nobles loyalty = -5 } }
     }
 }
@@ -71,14 +73,14 @@ rip_het_polk_rights_effect = {
     if = { limit = { rip_het_authority_active = yes NOT = { has_country_modifier = rip_het_polk_term }
         event_target:het_target_polk = { owned_by = ROOT controlled_by = ROOT } }
         add_country_modifier = { name = rip_het_polk_term duration = 1095 }
-        change_variable = { which = rip_het_position value = -50 } rip_het_sync_effect = yes
+        custom_tooltip = rip_het_shift_starshyna_5_tt hidden_effect = { change_variable = { which = rip_het_position value = -50 } rip_het_sync_effect = yes }
     }
 }
 rip_het_polk_centralization_effect = {
     if = { limit = { rip_het_authority_active = yes NOT = { has_country_modifier = rip_het_polk_term }
         event_target:het_target_polk = { owned_by = ROOT controlled_by = ROOT } }
         add_country_modifier = { name = rip_het_polk_term duration = 1095 }
-        change_variable = { which = rip_het_position value = 50 } rip_het_sync_effect = yes
+        custom_tooltip = rip_het_shift_hetman_5_tt hidden_effect = { change_variable = { which = rip_het_position value = 50 } rip_het_sync_effect = yes }
     }
 }
 

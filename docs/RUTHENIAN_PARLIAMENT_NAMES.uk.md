@@ -187,13 +187,13 @@
 | Тег | Держава | Монархія | Республіка | Теократія |
 |---|---|---|---|---|
 | `KIE` | Kyiv | Kyivan Veche | Kyivan Veche | Kyivan Sobor |
-| `KRU` | Kyivan Rus (назва держави залежить від обраного устрою) | Kyivan Rada | Kyivan Rada | Kyivan Sobor |
+| `KRU` | Kyivan Rus' (назва держави залежить від обраного устрою) | Kyivan Rada | Kyivan Rada | Kyivan Sobor |
 | `UKR` | Ukraine | Ukrainian Rada | Ukrainian Rada | Ukrainian Sobor |
 | `RUT` | Ruthenian Tsardom | Ruthenian Zemsky Sobor | Ruthenian Zemsky Sobor | Ruthenian Sobor |
 | `CHR` | Chernihiv | Chernihivan Veche | Chernihivan Veche | Chernihivan Sobor |
 | `VLN` | Volyn | Volhynian Sejmik | Volhynian Sejmik | Volhynian Sobor |
 | `HLC` | Halych | Halych Sejm | Halych Veche | Halych Sobor |
-| `UZH` | Huszt March | Husztian Komitat Assembly | Husztian Komitat Assembly | Husztian Sobor |
+| `UZH` | Khust March | Khustian Komitat Assembly | Khustian Komitat Assembly | Khustian Sobor |
 | `PRL` | Pereiaslav | Pereiaslavlian Rada | Pereiaslavlian Rada | Pereiaslavlian Sobor |
 | `PDL` | Podillia | Podilian Sejmik | Podilian Sejmik | Podilian Sobor |
 | `ODS` | Odesa | Odesan Merchant Council | Odesan Merchant Council | Odesan Sobor |

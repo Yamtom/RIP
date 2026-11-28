@@ -6,60 +6,64 @@
 # without a node drains 1/month. At 65% authority two nodes can sustain three policies;
 # all four still drain the pool. Node capacity does not depend on communion status.
 rip_church_ro_recount_effect = {
- if = { limit = { check_variable = { which = muscovy_fervor value = 100 } } set_variable = { which = muscovy_fervor value = 100 } }
- if = { limit = { NOT = { check_variable = { which = muscovy_fervor value = 0 } } } set_variable = { which = muscovy_fervor value = 0 } }
- set_variable = { which = rip_church_icons value = 0 }
- set_variable = { which = rip_church_fervor_base value = 2 }
- set_variable = { which = rip_church_capacity value = 1 }
- if = { limit = { patriarch_authority = 0.9 } set_variable = { which = rip_church_fervor_base value = 5 } set_variable = { which = rip_church_capacity value = 4 } }
- else_if = { limit = { patriarch_authority = 0.65 } set_variable = { which = rip_church_fervor_base value = 4 } set_variable = { which = rip_church_capacity value = 3 } }
- else_if = { limit = { patriarch_authority = 0.3 } set_variable = { which = rip_church_fervor_base value = 3 } set_variable = { which = rip_church_capacity value = 2 } }
- if = { limit = { has_country_flag = rip_church_icon_war } change_variable = { which = rip_church_icons value = 1 } }
- if = { limit = { has_country_flag = rip_church_icon_mercy } change_variable = { which = rip_church_icons value = 1 } }
- if = { limit = { has_country_flag = rip_church_icon_building } change_variable = { which = rip_church_icons value = 1 } }
- if = { limit = { has_country_flag = rip_church_icon_mission } change_variable = { which = rip_church_icons value = 1 } }
- set_variable = { which = rip_church_node_income which = funded_nodes_count }
- multiply_variable = { which = rip_church_node_income value = 3 }
- set_variable = { which = rip_church_fervor_income which = rip_church_fervor_base }
- change_variable = { which = rip_church_fervor_income which = rip_church_node_income }
- set_variable = { which = rip_church_fervor_cost which = rip_church_icons }
- multiply_variable = { which = rip_church_fervor_cost value = 3 }
- set_variable = { which = rip_church_fervor_net which = rip_church_fervor_income }
- subtract_variable = { which = rip_church_fervor_net which = rip_church_fervor_cost }
+ hidden_effect = {
+  if = { limit = { check_variable = { which = muscovy_fervor value = 100 } } set_variable = { which = muscovy_fervor value = 100 } }
+  if = { limit = { NOT = { check_variable = { which = muscovy_fervor value = 0 } } } set_variable = { which = muscovy_fervor value = 0 } }
+  set_variable = { which = rip_church_icons value = 0 }
+  set_variable = { which = rip_church_fervor_base value = 2 }
+  set_variable = { which = rip_church_capacity value = 1 }
+  if = { limit = { patriarch_authority = 0.9 } set_variable = { which = rip_church_fervor_base value = 5 } set_variable = { which = rip_church_capacity value = 4 } }
+  else_if = { limit = { patriarch_authority = 0.65 } set_variable = { which = rip_church_fervor_base value = 4 } set_variable = { which = rip_church_capacity value = 3 } }
+  else_if = { limit = { patriarch_authority = 0.3 } set_variable = { which = rip_church_fervor_base value = 3 } set_variable = { which = rip_church_capacity value = 2 } }
+  if = { limit = { has_country_flag = rip_church_icon_war } change_variable = { which = rip_church_icons value = 1 } }
+  if = { limit = { has_country_flag = rip_church_icon_mercy } change_variable = { which = rip_church_icons value = 1 } }
+  if = { limit = { has_country_flag = rip_church_icon_building } change_variable = { which = rip_church_icons value = 1 } }
+  if = { limit = { has_country_flag = rip_church_icon_mission } change_variable = { which = rip_church_icons value = 1 } }
+  set_variable = { which = rip_church_node_income which = funded_nodes_count }
+  multiply_variable = { which = rip_church_node_income value = 3 }
+  set_variable = { which = rip_church_fervor_income which = rip_church_fervor_base }
+  change_variable = { which = rip_church_fervor_income which = rip_church_node_income }
+  set_variable = { which = rip_church_fervor_cost which = rip_church_icons }
+  multiply_variable = { which = rip_church_fervor_cost value = 3 }
+  set_variable = { which = rip_church_fervor_net which = rip_church_fervor_income }
+  subtract_variable = { which = rip_church_fervor_net which = rip_church_fervor_cost }
+ }
 }
 # Country scope. Rebuilds what the active policies do to the land: every policy modifier is
 # lifted from every owned province, then laid again where its policy applies. Modifiers last
 # 62 days, so anything this effect stops refreshing lapses by itself.
 rip_church_ro_sync_policies_effect = {
- every_owned_province = {
-  remove_province_modifier = rip_church_frontier_watch
-  remove_province_modifier = rip_church_eastern_clemency
-  remove_province_modifier = rip_church_cathedral_drive
-  remove_province_modifier = rip_church_preaching
+ hidden_effect = {
+  every_owned_province = {
+   remove_province_modifier = rip_church_frontier_watch
+   remove_province_modifier = rip_church_eastern_clemency
+   remove_province_modifier = rip_church_cathedral_drive
+   remove_province_modifier = rip_church_preaching
+  }
+  if = { limit = { rip_church_ro_jurisdiction = yes has_country_flag = rip_church_icon_war }
+   every_owned_province = { limit = { rip_church_steppe_frontier = yes } add_province_modifier = { name = rip_church_frontier_watch duration = 62 } }
+  }
+  if = { limit = { rip_church_ro_jurisdiction = yes has_country_flag = rip_church_icon_mercy }
+   every_owned_province = { limit = { rip_church_eastern_land = yes } add_province_modifier = { name = rip_church_eastern_clemency duration = 62 } }
+  }
+  if = { limit = { rip_church_ro_jurisdiction = yes has_country_flag = rip_church_icon_building }
+   every_owned_province = { limit = { rip_church_cathedral_candidate = yes } add_province_modifier = { name = rip_church_cathedral_drive duration = 62 } }
+  }
+  if = { limit = { rip_church_ro_jurisdiction = yes has_country_flag = rip_church_icon_mission }
+   every_owned_province = { limit = { rip_church_mission_field = yes } add_province_modifier = { name = rip_church_preaching duration = 62 } }
+  }
+  if = { limit = { rip_church_ro_jurisdiction = yes has_country_flag = rip_church_icon_war rip_church_at_war_with_steppe = yes }
+   add_country_modifier = { name = rip_church_icon_war_steppe duration = -1 }
+  }
+  else = { remove_country_modifier = rip_church_icon_war_steppe }
  }
- if = { limit = { rip_church_ro_jurisdiction = yes has_country_flag = rip_church_icon_war }
-  every_owned_province = { limit = { rip_church_steppe_frontier = yes } add_province_modifier = { name = rip_church_frontier_watch duration = 62 } }
- }
- if = { limit = { rip_church_ro_jurisdiction = yes has_country_flag = rip_church_icon_mercy }
-  every_owned_province = { limit = { rip_church_eastern_land = yes } add_province_modifier = { name = rip_church_eastern_clemency duration = 62 } }
- }
- if = { limit = { rip_church_ro_jurisdiction = yes has_country_flag = rip_church_icon_building }
-  every_owned_province = { limit = { rip_church_cathedral_candidate = yes } add_province_modifier = { name = rip_church_cathedral_drive duration = 62 } }
- }
- if = { limit = { rip_church_ro_jurisdiction = yes has_country_flag = rip_church_icon_mission }
-  every_owned_province = { limit = { rip_church_mission_field = yes } add_province_modifier = { name = rip_church_preaching duration = 62 } }
- }
- if = { limit = { rip_church_ro_jurisdiction = yes has_country_flag = rip_church_icon_war rip_church_at_war_with_steppe = yes }
-  add_country_modifier = { name = rip_church_icon_war_steppe duration = -1 }
- }
- else = { remove_country_modifier = rip_church_icon_war_steppe }
 }
 rip_church_deactivate_war_effect = {
  clr_country_flag = rip_church_icon_war
  remove_country_modifier = rip_church_icon_war
  remove_country_modifier = rip_church_icon_war_steppe
  every_owned_province = { limit = { has_province_modifier = rip_church_frontier_watch } remove_province_modifier = rip_church_frontier_watch }
- set_variable = { which = rip_church_order_war value = 0 }
+ hidden_effect = { set_variable = { which = rip_church_order_war value = 0 } }
  rip_church_ro_recount_effect = yes
 }
 rip_church_toggle_war_effect = {
@@ -67,8 +71,8 @@ rip_church_toggle_war_effect = {
  if = { limit = { has_country_flag = rip_church_icon_war } rip_church_deactivate_war_effect = yes }
  else_if = { limit = { rip_church_can_activate_war = yes }
  subtract_variable = { which = muscovy_fervor value = 10 }
- change_variable = { which = rip_church_icon_sequence value = 1 }
- set_variable = { which = rip_church_order_war which = rip_church_icon_sequence }
+ hidden_effect = { change_variable = { which = rip_church_icon_sequence value = 1 } }
+ hidden_effect = { set_variable = { which = rip_church_order_war which = rip_church_icon_sequence } }
  set_country_flag = rip_church_icon_war
  set_country_flag = rip_church_icon_war_used
  add_country_modifier = { name = rip_church_icon_war duration = -1 }
@@ -80,7 +84,7 @@ rip_church_deactivate_mercy_effect = {
  clr_country_flag = rip_church_icon_mercy
  remove_country_modifier = rip_church_icon_mercy
  every_owned_province = { limit = { has_province_modifier = rip_church_eastern_clemency } remove_province_modifier = rip_church_eastern_clemency }
- set_variable = { which = rip_church_order_mercy value = 0 }
+ hidden_effect = { set_variable = { which = rip_church_order_mercy value = 0 } }
  rip_church_ro_recount_effect = yes
 }
 rip_church_toggle_mercy_effect = {
@@ -88,8 +92,8 @@ rip_church_toggle_mercy_effect = {
  if = { limit = { has_country_flag = rip_church_icon_mercy } rip_church_deactivate_mercy_effect = yes }
  else_if = { limit = { rip_church_can_activate_mercy = yes }
  subtract_variable = { which = muscovy_fervor value = 10 }
- change_variable = { which = rip_church_icon_sequence value = 1 }
- set_variable = { which = rip_church_order_mercy which = rip_church_icon_sequence }
+ hidden_effect = { change_variable = { which = rip_church_icon_sequence value = 1 } }
+ hidden_effect = { set_variable = { which = rip_church_order_mercy which = rip_church_icon_sequence } }
  set_country_flag = rip_church_icon_mercy
  set_country_flag = rip_church_icon_mercy_used
  add_country_modifier = { name = rip_church_icon_mercy duration = -1 }
@@ -101,7 +105,7 @@ rip_church_deactivate_building_effect = {
  clr_country_flag = rip_church_icon_building
  remove_country_modifier = rip_church_icon_building
  every_owned_province = { limit = { has_province_modifier = rip_church_cathedral_drive } remove_province_modifier = rip_church_cathedral_drive }
- set_variable = { which = rip_church_order_building value = 0 }
+ hidden_effect = { set_variable = { which = rip_church_order_building value = 0 } }
  rip_church_ro_recount_effect = yes
 }
 rip_church_toggle_building_effect = {
@@ -109,8 +113,8 @@ rip_church_toggle_building_effect = {
  if = { limit = { has_country_flag = rip_church_icon_building } rip_church_deactivate_building_effect = yes }
  else_if = { limit = { rip_church_can_activate_building = yes }
  subtract_variable = { which = muscovy_fervor value = 10 }
- change_variable = { which = rip_church_icon_sequence value = 1 }
- set_variable = { which = rip_church_order_building which = rip_church_icon_sequence }
+ hidden_effect = { change_variable = { which = rip_church_icon_sequence value = 1 } }
+ hidden_effect = { set_variable = { which = rip_church_order_building which = rip_church_icon_sequence } }
  set_country_flag = rip_church_icon_building
  set_country_flag = rip_church_icon_building_used
  add_country_modifier = { name = rip_church_icon_building duration = -1 }
@@ -122,7 +126,7 @@ rip_church_deactivate_mission_effect = {
  clr_country_flag = rip_church_icon_mission
  remove_country_modifier = rip_church_icon_mission
  every_owned_province = { limit = { has_province_modifier = rip_church_preaching } remove_province_modifier = rip_church_preaching }
- set_variable = { which = rip_church_order_mission value = 0 }
+ hidden_effect = { set_variable = { which = rip_church_order_mission value = 0 } }
  rip_church_ro_close_all_nodes_effect = yes
  rip_church_ro_recount_effect = yes
 }
@@ -131,8 +135,8 @@ rip_church_toggle_mission_effect = {
  if = { limit = { has_country_flag = rip_church_icon_mission } rip_church_deactivate_mission_effect = yes }
  else_if = { limit = { rip_church_can_activate_mission = yes }
  subtract_variable = { which = muscovy_fervor value = 10 }
- change_variable = { which = rip_church_icon_sequence value = 1 }
- set_variable = { which = rip_church_order_mission which = rip_church_icon_sequence }
+ hidden_effect = { change_variable = { which = rip_church_icon_sequence value = 1 } }
+ hidden_effect = { set_variable = { which = rip_church_order_mission which = rip_church_icon_sequence } }
  set_country_flag = rip_church_icon_mission
  set_country_flag = rip_church_icon_mission_used
  add_country_modifier = { name = rip_church_icon_mission duration = -1 }
@@ -153,10 +157,13 @@ rip_church_deactivate_building_effect = yes
 rip_church_deactivate_mission_effect = yes
 }
 rip_church_ro_enforce_capacity_effect = {
- rip_church_ro_recount_effect = yes
- if = { limit = { rip_church_ro_over_capacity = yes } rip_church_ro_disable_last_effect = yes }
- if = { limit = { rip_church_ro_over_capacity = yes } rip_church_ro_disable_last_effect = yes }
- if = { limit = { rip_church_ro_over_capacity = yes } rip_church_ro_disable_last_effect = yes }
+	custom_tooltip = rip_church_icons_over_capacity_tt
+	hidden_effect = {
+	 rip_church_ro_recount_effect = yes
+	 if = { limit = { rip_church_ro_over_capacity = yes } rip_church_ro_disable_last_effect = yes }
+	 if = { limit = { rip_church_ro_over_capacity = yes } rip_church_ro_disable_last_effect = yes }
+	 if = { limit = { rip_church_ro_over_capacity = yes } rip_church_ro_disable_last_effect = yes }
+	}
 }
 rip_church_ro_monthly_effect = {
  rip_church_ro_maintain_nodes_effect = yes

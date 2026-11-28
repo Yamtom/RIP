@@ -250,7 +250,7 @@ def generate():
         )
     # Three physical buttons per frontier government, not one button per price.
     tooltips = {
-        'chr_bell': 'Choose an owned city; pay 50 ADM on confirmation.\\nTarget land gains -3 Nationalism and Veche Municipal Judges (-2 Local Unrest) for 5 years.\\nCountry gains Veche Deliberations (-0.05 Yearly Corruption, +10% Stability Cost; halved under Magistrat Rule) for 5 years.\\nInstitution shared term: 10 years.',
+        'chr_bell': 'Choose an owned city; pay 50 ADM on confirmation.\\nTarget land gains -3 Separatism and Veche Municipal Judges (-2 Local Unrest) for 5 years.\\nCountry gains Veche Deliberations (-0.05 Yearly Corruption, +10% Stability Cost; halved under Magistrat Rule) for 5 years.\\nInstitution shared term: 10 years.',
         'chr_staple': 'Choose an owned city; pay 50 DIP on confirmation.\\nTarget land gains +5 Local Autonomy and Desna Staple Right (+15% Province Trade Power) for 10 years.\\nInstitution shared term: 10 years.',
         'chr_militia': 'Choose an owned fort city; pay 50 MIL on confirmation.\\nTarget land gains Guild Militia (+20% Local Defensiveness, -10% Local Production Efficiency) for 5 years.\\nCountry gains Municipal Muster Rolls (-10% Reinforce Cost) for 3 years.\\nInstitution shared term: 10 years.',
         'uzh_salt': 'Choose an owned salt land; pay 50 DIP on confirmation.\\nTarget land gains Maramorosh Salt Regalia (+15% Goods Produced, +10% Province Trade Power, +2 Local Unrest) for 5 years.\\nInstitution shared term: 5 years.',
@@ -330,7 +330,7 @@ def generate():
         body+='\nevery_owned_province = { '+' '.join('remove_province_modifier = '+k for k in sorted(provincemods))+' }'
         cleanup.append('if = { limit = { '+condition+' } '+body+' }')
     effects.append(block('rip_rg_cleanup_effect','if = { limit = { has_country_flag = rip_rg_used }\n'+'\n'.join(cleanup)+'\n}'))
-    effects.append(block('rip_rg_grain_census_effect','set_variable = { which = rip_rg_grain_dev value = 0 }\nevery_owned_province = { limit = { '+ids(GRAIN)+' controlled_by = ROOT trade_goods = grain } owner = { export_to_variable = { which = rip_rg_grain_piece value = development who = PREV } change_variable = { which = rip_rg_grain_dev which = rip_rg_grain_piece } } }'))
+    effects.append(block('rip_rg_grain_census_effect','hidden_effect = {\nset_variable = { which = rip_rg_grain_dev value = 0 }\nevery_owned_province = { limit = { '+ids(GRAIN)+' controlled_by = ROOT trade_goods = grain } owner = { export_to_variable = { which = rip_rg_grain_piece value = development who = PREV } change_variable = { which = rip_rg_grain_dev which = rip_rg_grain_piece } } }\n}'))
     refresh='\n'.join(f'remove_country_modifier = rip_rg_ods_grain_{n}' for n in range(2,11))
     refresh+='\nif = { limit = { rip_rg_ods = yes has_country_modifier = rip_rg_ods_export any_owned_province = { rip_rg_port = yes } } rip_rg_grain_census_effect = yes\n'
     for n in range(10,1,-1): refresh+=('if' if n==10 else 'else_if')+f' = {{ limit = {{ check_variable = {{ which = rip_rg_grain_dev value = {n*5} }} }} '+cm(f'rip_rg_ods_grain_{n}',35)+' }\n'

@@ -350,7 +350,7 @@ country_event = {
     tone_errs = check_english_glossary_and_tone(
         ' fake.1.d:0 "Istanbul raiders struck Kiev across the Dnipro!"\n'
     )
-    assert len(tone_errs) == 4, f"Expected 3 glossary hits + 1 tone hit, got {tone_errs}"
+    assert len(tone_errs) == 5, f"Expected 3 spelling hits, 1 shout and 1 tone hit, got {tone_errs}"
     dropped = set(expected_loc_keys(all_decisions)) - set(
         k for k in eng_entries if k != "rip_tur_reckoning.1.a"
     )

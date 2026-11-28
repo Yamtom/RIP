@@ -19,22 +19,24 @@
 # stay mutually exclusive once one road is open.
 
 rip_kyiv_succession_check_threshold_effect = {
-	if = {
-		limit = {
-			NOT = { has_country_flag = kyiv_seniorate_road_open }
-			NOT = { has_country_flag = kyiv_cesarstvo_road_open }
-			check_variable = { which = rip_kyiv_seniorate_lean value = 100 }
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = { has_country_flag = kyiv_seniorate_road_open }
+				NOT = { has_country_flag = kyiv_cesarstvo_road_open }
+				check_variable = { which = rip_kyiv_seniorate_lean value = 100 }
+			}
+			set_country_flag = kyiv_seniorate_road_open
+			set_variable = { which = rip_kyiv_cesarstvo_lean value = 0 }
 		}
-		set_country_flag = kyiv_seniorate_road_open
-		set_variable = { which = rip_kyiv_cesarstvo_lean value = 0 }
-	}
-	else_if = {
-		limit = {
-			NOT = { has_country_flag = kyiv_seniorate_road_open }
-			NOT = { has_country_flag = kyiv_cesarstvo_road_open }
-			check_variable = { which = rip_kyiv_cesarstvo_lean value = 100 }
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = kyiv_seniorate_road_open }
+				NOT = { has_country_flag = kyiv_cesarstvo_road_open }
+				check_variable = { which = rip_kyiv_cesarstvo_lean value = 100 }
+			}
+			set_country_flag = kyiv_cesarstvo_road_open
+			set_variable = { which = rip_kyiv_seniorate_lean value = 0 }
 		}
-		set_country_flag = kyiv_cesarstvo_road_open
-		set_variable = { which = rip_kyiv_seniorate_lean value = 0 }
 	}
 }

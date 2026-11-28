@@ -14,65 +14,68 @@ country_event = {
 		ai_chance = {
 			factor = 10
 		}
-		set_variable = {
-			which = rip_het_compromise_before
-			which = rip_het_position
-		}
-		if = {
-			limit = {
-				rip_het_authority_active = yes
-				NOT = {
-					check_variable = {
-						which = rip_het_compromise_before
-						value = 500
-					}
-				}
-			}
-			change_variable = {
+		custom_tooltip = rip_het_compromise_tt
+		hidden_effect = {
+			set_variable = {
+				which = rip_het_compromise_before
 				which = rip_het_position
-				value = 200
 			}
 			if = {
 				limit = {
-					check_variable = {
-						which = rip_het_position
-						value = 501
-					}
-				}
-				set_variable = {
-					which = rip_het_position
-					value = 500
-				}
-			}
-		}
-		if = {
-			limit = {
-				rip_het_authority_active = yes
-				check_variable = {
-					which = rip_het_compromise_before
-					value = 501
-				}
-			}
-			change_variable = {
-				which = rip_het_position
-				value = -200
-			}
-			if = {
-				limit = {
+					rip_het_authority_active = yes
 					NOT = {
 						check_variable = {
-							which = rip_het_position
+							which = rip_het_compromise_before
 							value = 500
 						}
 					}
 				}
-				set_variable = {
+				change_variable = {
 					which = rip_het_position
-					value = 500
+					value = 200
+				}
+				if = {
+					limit = {
+						check_variable = {
+							which = rip_het_position
+							value = 501
+						}
+					}
+					set_variable = {
+						which = rip_het_position
+						value = 500
+					}
 				}
 			}
+			if = {
+				limit = {
+					rip_het_authority_active = yes
+					check_variable = {
+						which = rip_het_compromise_before
+						value = 501
+					}
+				}
+				change_variable = {
+					which = rip_het_position
+					value = -200
+				}
+				if = {
+					limit = {
+						NOT = {
+							check_variable = {
+								which = rip_het_position
+								value = 500
+							}
+						}
+					}
+					set_variable = {
+						which = rip_het_position
+						value = 500
+					}
+				}
+			}
+			rip_het_sync_effect = yes
 		}
-		rip_het_sync_effect = yes
 	}
 	option = {
 		name = rip_het_authority.1.b
