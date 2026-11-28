@@ -28,7 +28,7 @@
 | Рішення `kyiv_establish_princedoms` (шогунат) | `decisions/KyivTriggers.txt` | `senior_udil` | **ні** | **ні** |
 | Подія `kyiv_shogunate.1` (кілька держав за варіантами) | `events/RIP_KIE_KyivShogunate.txt` | `senior_udil` | **ні** | **ні** |
 | Подія `kyiv_shogunate.2` (перехід старшинства) | там само | `senior_udil` | **ні** | так |
-| Подія `kyiv_independence.3` (`KRU` робить київського володаря князівством) | `events/RIP_KIE_kyiv_independence.txt` | `princedom` | ні | ні |
+| Подія `kyiv_independence.3` (`KIE` робить князівством підданого, який прийняв акт старшинства) | `events/RIP_KIE_kyiv_independence.txt` | `princedom` | ні | ні |
 | Дія «Гадяч» Речі Посполитої | `common/new_diplomatic_actions/RIP_PLC_diplomatic_actions.txt` | `princedom` | ні | ні |
 | Торгове місто, зроблене під `kyivan_rus_reform` (потрібен Mare Nostrum) | `common/on_actions/RIP_KIE_on_actions.txt` | `princedom` | так | через `trade_city_reform` |
 

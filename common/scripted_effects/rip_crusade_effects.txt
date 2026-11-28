@@ -52,6 +52,7 @@ rip_crusade_start_effect = {
 				set_country_flag = $TARGET_FLAG$
 				ROOT = { add_casus_belli = { type = $CB$ target = PREV months = 120 } }
 				add_opinion = { who = ROOT modifier = declared_orthodox_crusade }
+				country_event = { id = $WARNING$ }
 			}
 		}
 		every_country = {
@@ -84,6 +85,28 @@ rip_crusade_join_effect = {
 	}
 }
 
+# Run in the leader's scope before rip_crusade_end_effect: the cleanup drops the
+# participant modifiers and the campaign flags these two effects read.
+rip_crusade_notify_participants_effect = {
+	every_country = {
+		limit = { has_country_modifier = orthodox_crusade_participant }
+		country_event = { id = $EVENT$ }
+	}
+}
+
+rip_crusade_report_failure_effect = {
+	if = {
+		limit = { has_country_flag = orthodox_crusade_constantinople_active }
+		country_event = { id = orthodox_crusade.6 }
+		rip_crusade_notify_participants_effect = { EVENT = orthodox_crusade.8 }
+	}
+	if = {
+		limit = { has_country_flag = orthodox_crusade_jerusalem_active }
+		country_event = { id = orthodox_crusade.16 }
+		rip_crusade_notify_participants_effect = { EVENT = orthodox_crusade.18 }
+	}
+}
+
 # Rewards run before cleanup, synchronously. Queued presentation events cannot
 # award a second victory or attach themselves to a later campaign.
 rip_crusade_resolve_effect = {
@@ -95,11 +118,19 @@ rip_crusade_resolve_effect = {
 				limit = { is_constantinople_crusade_successful = yes }
 				constantinople_liberation_rewards = yes
 				country_event = { id = orthodox_crusade.5 }
+				rip_crusade_notify_participants_effect = { EVENT = orthodox_crusade.7 }
 			}
-			else = { jerusalem_liberation_rewards = yes country_event = { id = orthodox_crusade.15 } }
+			else = {
+				jerusalem_liberation_rewards = yes
+				country_event = { id = orthodox_crusade.15 }
+				rip_crusade_notify_participants_effect = { EVENT = orthodox_crusade.17 }
+			}
 			reward_crusade_participants = yes
 		}
-		else = { crusade_failure_penalties = yes }
+		else = {
+			crusade_failure_penalties = yes
+			rip_crusade_report_failure_effect = yes
+		}
 		rip_crusade_end_effect = yes
 	}
 }

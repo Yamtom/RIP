@@ -1,0 +1,29 @@
+# ukr_flavor.2: scope is a would-be protector, ROOT is the country under attack.
+# The strength check is made against the enemy ROOT is actually fighting.
+rip_ruthenian_protector_of_novgorod = {
+	exists = yes
+	is_subject = no
+	NOT = {
+		war_with = ROOT
+	}
+	OR = {
+		AND = {
+			ROOT = {
+				defensive_war_with = MOS
+			}
+			army_strength = {
+				who = MOS
+				value = 1
+			}
+		}
+		AND = {
+			ROOT = {
+				defensive_war_with = RUS
+			}
+			army_strength = {
+				who = RUS
+				value = 1
+			}
+		}
+	}
+}

@@ -5,91 +5,90 @@ country_event = {
 	title = "ukr_flavor.2t"
 	desc = "ukr_flavor.2d"
 	picture = CIVIL_WAR_eventPicture
-	is_triggered_only = yes
 	trigger = {
 		is_date = 1470.01.01
 		tag = NOV
+		is_subject = no
+		NOT = {
+			has_country_flag = rip_sought_ruthenian_protection
+		}
 		OR = {
 			defensive_war_with = MOS
 			defensive_war_with = RUS
 		}
+		# Losing, not winning: war_score is true at or above the given score.
 		OR = {
 			war_exhaustion = 7
-			war_score = 90
+			NOT = {
+				war_score = -50
+			}
 		}
 		OR = {
 			KIE = {
-				army_strength = {
-					who = MOS
-					value = 1
-				}
+				rip_ruthenian_protector_of_novgorod = yes
 			}
 			KRU = {
-				army_strength = {
-					who = MOS
-					value = 1
-				}
+				rip_ruthenian_protector_of_novgorod = yes
 			}
 			UKR = {
-				army_strength = {
-					who = MOS
-					value = 1
+				rip_ruthenian_protector_of_novgorod = yes
+			}
+		}
+	}
+	mean_time_to_happen = {
+		months = 6
+	}
+	# Asked once per country, whatever the answer. The last saved target wins,
+	# so the order of preference is Kyiv, then Kyivan Rus, then Ruthenia.
+	immediate = {
+		hidden_effect = {
+			set_country_flag = rip_sought_ruthenian_protection
+			if = {
+				limit = {
+					UKR = {
+						rip_ruthenian_protector_of_novgorod = yes
+					}
+				}
+				UKR = {
+					save_event_target_as = rip_novgorod_protector
 				}
 			}
-			KIE = {
-				army_strength = {
-					who = RUS
-					value = 1
+			if = {
+				limit = {
+					KRU = {
+						rip_ruthenian_protector_of_novgorod = yes
+					}
+				}
+				KRU = {
+					save_event_target_as = rip_novgorod_protector
 				}
 			}
-			KRU = {
-				army_strength = {
-					who = RUS
-					value = 1
+			if = {
+				limit = {
+					KIE = {
+						rip_ruthenian_protector_of_novgorod = yes
+					}
 				}
-			}
-			UKR = {
-				army_strength = {
-					who = RUS
-					value = 1
+				KIE = {
+					save_event_target_as = rip_novgorod_protector
 				}
 			}
 		}
 	}
 	option = {
 		name = "ukr_flavor.2a"
-		if = {
-			limit = {
-				exists = KIE
-			}
-			KIE = {
-				vassalize = ROOT
-			}
+		ai_chance = {
+			factor = 75
 		}
-		if = {
-			limit = {
-				NOT = {
-					exists = KIE
-				}
-				exists = KRU
-			}
-			KRU = {
-				vassalize = ROOT
-			}
+		event_target:rip_novgorod_protector = {
+			vassalize = ROOT
 		}
-		if = {
-			limit = {
-				NOT = {
-					exists = KIE
-				}
-				NOT = {
-					exists = KRU
-				}
-				exists = UKR
-			}
-			UKR = {
-				vassalize = ROOT
-			}
+	}
+	option = {
+		name = "ukr_flavor.2b"
+		ai_chance = {
+			factor = 25
 		}
+		add_prestige = 5
 	}
 }

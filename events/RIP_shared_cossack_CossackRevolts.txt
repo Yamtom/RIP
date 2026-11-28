@@ -869,7 +869,26 @@ country_event = {
 				}
 			}
 		}
-		else = {
+		# The camp still holds after the first six months: offer the parley once.
+		# The siege stays polled, so a refused parley still ends in the storm.
+		if = {
+			limit = {
+				has_country_flag = PLC_nalyvaiko_lubnie
+				4542 = {
+					controlled_by = REB
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = PLC_nalyvaiko_parley_offered
+					}
+				}
+				set_country_flag = PLC_nalyvaiko_parley_offered
+				country_event = {
+					id = zaz.17
+				}
+			}
 			country_event = {
 				id = zaz.1005
 				days = 120
@@ -915,6 +934,9 @@ country_event = {
 	desc = "zaz_17_desc"
 	picture = GENERALS_DISCUSSING_eventPicture
 	is_triggered_only = yes
+	trigger = {
+		has_country_flag = PLC_nalyvaiko_lubnie
+	}
 	option = {
 		name = "zaz_17_a"
 		add_prestige = 5
@@ -941,6 +963,9 @@ country_event = {
 	desc = "zaz_18_desc"
 	picture = GENERALS_DISCUSSING_eventPicture
 	is_triggered_only = yes
+	trigger = {
+		has_country_flag = PLC_nalyvaiko_lubnie
+	}
 	option = {
 		name = "zaz_18_a"
 	}
@@ -952,6 +977,9 @@ country_event = {
 	desc = "zaz_19_desc"
 	picture = GENERALS_DISCUSSING_eventPicture
 	is_triggered_only = yes
+	trigger = {
+		has_country_flag = PLC_nalyvaiko_lubnie
+	}
 	option = {
 		name = "zaz_19_a"
 		add_prestige = 5
@@ -978,6 +1006,9 @@ country_event = {
 	desc = "zaz_20_desc"
 	picture = MILITARY_CAMP_eventPicture
 	is_triggered_only = yes
+	trigger = {
+		has_country_flag = PLC_nalyvaiko_lubnie
+	}
 	immediate = {
 		hidden_effect = {
 			if = {
@@ -994,6 +1025,7 @@ country_event = {
 			4542 = {
 				change_controller = ROOT
 			}
+			clr_country_flag = PLC_nalyvaiko_lubnie
 			set_country_flag = PLC_dealt_with_nalyvaiko_uprising_peacefully_3
 		}
 	}
@@ -1017,6 +1049,9 @@ country_event = {
 	desc = "zaz_21_desc"
 	picture = VILLAGE_RAIDED_eventPicture
 	is_triggered_only = yes
+	trigger = {
+		has_country_flag = PLC_nalyvaiko_lubnie
+	}
 	immediate = {
 		if = {
 			limit = {
@@ -1032,6 +1067,7 @@ country_event = {
 		4542 = {
 			change_controller = ROOT
 		}
+		clr_country_flag = PLC_nalyvaiko_lubnie
 		set_country_flag = PLC_dealt_with_nalyvaiko_uprising_bloody
 	}
 	option = {

@@ -14,8 +14,11 @@ country_event = {
 	desc = "svydrigaylo.001.d"
 	picture = PROTESTANT_CATHOLIC_DEBATE_eventPicture
 	is_triggered_only = yes
+	# ROOT is the overlord answering the declaration, FROM is the declaring subject.
 	immediate = {
 		hidden_effect = {
+			clr_country_flag = overlord_accepts_independence
+			clr_country_flag = overlord_denies_independence
 			if = {
 				limit = {
 					war_exhaustion = 5
@@ -39,6 +42,7 @@ country_event = {
 			has_country_flag = overlord_accepts_independence
 		}
 		FROM = {
+			grant_independence = yes
 			add_opinion = {
 				who = ROOT
 				modifier = ruthenian_independence_accepted
@@ -54,11 +58,15 @@ country_event = {
 			has_country_flag = overlord_denies_independence
 		}
 		FROM = {
-			add_casus_belli = {
-				type = cb_vassalize_mission
-				target = ROOT
-				months = 120
+			declare_war_with_cb = {
+				who = ROOT
+				casus_belli = cb_liberation
 			}
+		}
+		add_casus_belli = {
+			type = cb_vassalize_mission
+			target = FROM
+			months = 120
 		}
 	}
 }

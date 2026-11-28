@@ -5,40 +5,78 @@ country_event = {
 	title = "ukr_flavor.3t"
 	desc = "ukr_flavor.3d"
 	picture = CIVIL_WAR_eventPicture
-	is_triggered_only = yes
 	trigger = {
 		is_date = 1470.01.01
 		OR = {
 			tag = OKA
 			tag = RYA
 		}
+		is_subject = no
+		NOT = {
+			has_country_flag = rip_sought_ruthenian_protection
+		}
 		OR = {
 			defensive_war_with = MOS
 			defensive_war_with = RUS
 		}
+		# Losing, not winning: war_score is true at or above the given score.
 		OR = {
 			war_exhaustion = 7
-			war_score = 90
-		}
-		OR = {
-			CHR = {
-				army_strength = {
-					who = MOS
-					value = 0.5
-				}
+			NOT = {
+				war_score = -50
 			}
-			CHR = {
-				army_strength = {
-					who = RUS
-					value = 0.5
+		}
+		CHR = {
+			exists = yes
+			is_subject = no
+			NOT = {
+				war_with = ROOT
+			}
+			OR = {
+				AND = {
+					ROOT = {
+						defensive_war_with = MOS
+					}
+					army_strength = {
+						who = MOS
+						value = 0.5
+					}
+				}
+				AND = {
+					ROOT = {
+						defensive_war_with = RUS
+					}
+					army_strength = {
+						who = RUS
+						value = 0.5
+					}
 				}
 			}
 		}
 	}
+	mean_time_to_happen = {
+		months = 6
+	}
+	# Asked once per country, whatever the answer.
+	immediate = {
+		hidden_effect = {
+			set_country_flag = rip_sought_ruthenian_protection
+		}
+	}
 	option = {
 		name = "ukr_flavor.3a"
+		ai_chance = {
+			factor = 75
+		}
 		CHR = {
 			vassalize = ROOT
 		}
+	}
+	option = {
+		name = "ukr_flavor.3b"
+		ai_chance = {
+			factor = 25
+		}
+		add_prestige = 5
 	}
 }

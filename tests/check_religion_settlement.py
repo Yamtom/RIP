@@ -314,8 +314,9 @@ def run_cases():
         w.province(379, target, 'sunni')
         ally = w.country('CHR')
         c['allies'].add('CHR'); ally['allies'].add('KIE')
-        w.run('rip_crusade_start_effect', c, PROVINCE='151', YEAR='1525', ACTIVE_FLAG='orthodox_crusade_constantinople_active', TARGET_FLAG='orthodox_crusade_target_constantinople', CAMPAIGN='orthodox_crusade_for_constantinople', CB='cb_crusade_for_constantinople', INVITATION='orthodox_crusade.2', ANNOUNCEMENT='orthodox_crusade.1')
+        w.run('rip_crusade_start_effect', c, PROVINCE='151', YEAR='1525', ACTIVE_FLAG='orthodox_crusade_constantinople_active', TARGET_FLAG='orthodox_crusade_target_constantinople', CAMPAIGN='orthodox_crusade_for_constantinople', CB='cb_crusade_for_constantinople', INVITATION='orthodox_crusade.2', ANNOUNCEMENT='orthodox_crusade.1', WARNING='orthodox_crusade.3')
         assert c['treasury'] == 800 and c['cbs'] and 'rip_crusade_active' in w.flags
+        assert w.events.count(('TUR', 'orthodox_crusade.3')) == 1, 'the target owner is warned once'
         w.run('rip_crusade_join_effect', ally)
         assert ally['cbs'] and ally['patriarch_authority'] == .95
         if outcome == 'win':
@@ -334,11 +335,19 @@ def run_cases():
             assert not country['cbs'], (outcome, country['id'], country['cbs'])
             assert 'orthodox_crusade_leader' not in country['modifiers']
             assert 'orthodox_crusade_participant' not in country['modifiers']
+        told = [e for e in w.events if e[1] in ('orthodox_crusade.6', 'orthodox_crusade.7', 'orthodox_crusade.8')]
+        if outcome == 'annexed_leader': expected = []
+        elif outcome == 'win': expected = [('CHR', 'orthodox_crusade.7')]
+        # Here the ally joined on day 0, so on day 3650 its participation has lapsed too.
+        elif outcome == 'timeout': expected = [('KIE', 'orthodox_crusade.6')]
+        else: expected = [('KIE', 'orthodox_crusade.6'), ('CHR', 'orthodox_crusade.8')]
+        assert told == expected, (outcome, told)
         if outcome == 'win':
             assert c['adm_power'] == 525 and c['prestige'] == 70
             w.run('rip_crusade_resolve_effect', c)
             w.run('constantinople_liberation_rewards', c)
             assert c['adm_power'] == 525
+            assert w.events.count(('CHR', 'orthodox_crusade.7')) == 1, 'a settled campaign is not reported twice'
         before = deepcopy(ally)
         w.run('rip_crusade_join_effect', ally)
         assert ally == before, 'stale invitation rejoined a completed campaign'
