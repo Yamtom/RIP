@@ -37,14 +37,14 @@ podillia_confessional_crisis = {
 				}
 			}
 			AND = {
-				has_estate = estate_dhimmi
+				has_estate = estate_burghers
 				estate_loyalty = {
-					estate = estate_dhimmi
+					estate = estate_burghers
 					loyalty = 40
 				}
 				NOT = {
 					estate_loyalty = {
-						estate = estate_dhimmi
+						estate = estate_burghers
 						loyalty = 60
 					}
 				}
@@ -144,6 +144,7 @@ podillia_confessional_crisis = {
 	}
 	on_start_effect = {
 		hidden_effect = {
+			pdl_forget_confessional_crisis_events = yes
 			remove_country_modifier = pdl_confessional_peace_enacted
 		}
 	}
@@ -296,6 +297,7 @@ podillia_cossack_upheaval = {
 	}
 	on_start_effect = {
 		hidden_effect = {
+			pdl_forget_cossack_upheaval_events = yes
 			remove_country_modifier = pdl_cossack_autonomy_granted
 		}
 	}
@@ -321,17 +323,30 @@ podillia_cossack_upheaval = {
 podillia_jewish_emancipation = {
 	potential = {
 		tag = PDL
-		has_estate = estate_dhimmi
+		has_estate = estate_burghers
 	}
 	can_start = {
 		has_dlc = "Dharma"
 		is_subject = no
 		NOT = { has_regency = yes }
 
-		has_estate = estate_dhimmi
+		has_estate = estate_burghers
 		estate_influence = {
-			estate = estate_dhimmi
+			estate = estate_burghers
 			influence = 40
+		}
+
+		# Burghers stand for the towns. The kahals have no estate, so the mod's own
+		# Jewish content has to show that they are there to petition.
+		OR = {
+			has_country_flag = pdl_jewish_communities_established
+			has_country_flag = pdl_four_communities_chartered
+			has_country_modifier = pdl_jewish_protection
+			has_country_modifier = jewish_merchant_charters
+			has_estate_privilege = estate_jewish_tax_farmers
+			has_estate_privilege = estate_jewish_loan_banks
+			has_estate_privilege = estate_jewish_kahal_autonomy
+			has_estate_privilege = estate_jewish_black_sea_network
 		}
 
 		OR = {
@@ -357,7 +372,7 @@ podillia_jewish_emancipation = {
 		AND = {
 			stability = 2
 			estate_loyalty = {
-				estate = estate_dhimmi
+				estate = estate_burghers
 				loyalty = 60
 			}
 			estate_loyalty = {
@@ -370,7 +385,7 @@ podillia_jewish_emancipation = {
 		factor = 0
 		modifier = {
 			factor = 1
-			estate_loyalty = { estate = estate_dhimmi loyalty = 50 }
+			estate_loyalty = { estate = estate_burghers loyalty = 50 }
 			stability = 1
 		}
 	}
@@ -383,7 +398,7 @@ podillia_jewish_emancipation = {
 		modifier = {
 			factor = 2
 			estate_influence = {
-				estate = estate_dhimmi
+				estate = estate_burghers
 				influence = 60
 			}
 		}
@@ -415,7 +430,7 @@ podillia_jewish_emancipation = {
 				loyalty = 60
 			}
 			estate_loyalty = {
-				estate = estate_dhimmi
+				estate = estate_burghers
 				loyalty = 60
 			}
 		}
@@ -427,7 +442,7 @@ podillia_jewish_emancipation = {
 			AND = {
 				stability = 2
 				estate_loyalty = {
-					estate = estate_dhimmi
+					estate = estate_burghers
 					loyalty = 50
 				}
 			}
@@ -441,12 +456,15 @@ podillia_jewish_emancipation = {
 	}
 	on_start_effect = {
 		hidden_effect = {
+			pdl_forget_jewish_emancipation_events = yes
 			clr_country_flag = pdl_jewish_emancipation_resolved
 		}
 	}
 	on_start = podillia_disasters.61
 	on_end = podillia_disasters.71
 	on_monthly = {
+		# Each comes once per disaster. No random_events here: a draw from the same
+		# list could deliver an event twice in one month.
 		events = {
 			podillia_disasters.62
 			podillia_disasters.63
@@ -455,17 +473,6 @@ podillia_jewish_emancipation = {
 			podillia_disasters.66
 			podillia_disasters.67
 			podillia_disasters.68
-		}
-
-		random_events = {
-			100 = 0
-			10 = podillia_disasters.62
-			10 = podillia_disasters.63
-			10 = podillia_disasters.64
-			10 = podillia_disasters.65
-			10 = podillia_disasters.66
-			10 = podillia_disasters.67
-			10 = podillia_disasters.68
 		}
 	}
 }
@@ -648,12 +655,15 @@ podillia_ottoman_menace = {
 	}
 	on_start_effect = {
 		hidden_effect = {
+			pdl_forget_ottoman_menace_events = yes
 			clr_country_flag = pdl_ottoman_menace_resolved
 		}
 	}
 	on_start = podillia_disasters.41
 	on_end = podillia_disasters.51
 	on_monthly = {
+		# Each comes once per disaster. No random_events here: a draw from the same
+		# list could deliver an event twice in one month.
 		events = {
 			podillia_disasters.42
 			podillia_disasters.43
@@ -662,17 +672,6 @@ podillia_ottoman_menace = {
 			podillia_disasters.46
 			podillia_disasters.47
 			podillia_disasters.48
-		}
-
-		random_events = {
-			100 = 0
-			10 = podillia_disasters.42
-			10 = podillia_disasters.43
-			10 = podillia_disasters.44
-			10 = podillia_disasters.45
-			10 = podillia_disasters.46
-			10 = podillia_disasters.47
-			10 = podillia_disasters.48
 		}
 	}
 }
