@@ -553,49 +553,6 @@ country_event = {
 	}
 }
 
-country_event = {
-	id = chr_flavor.2
-	title = "chr_flavor.2.t"
-	desc = "chr_flavor.2.d"
-	picture = FEAST_eventPicture
-	is_triggered_only = yes
-	immediate = {
-		clr_country_flag = chernihiv_ruina_active
-		set_country_flag = chernihiv_ruina_resolved
-		if = {
-			limit = {
-				NOT = {
-					has_country_flag = chr_ruina_path_selected
-				}
-			}
-			country_event = {
-				id = chr_flavor.18
-				days = 7
-			}
-		}
-	}
-	option = {
-		name = "chr_flavor.2.a"
-		add_prestige = 10
-		add_country_modifier = {
-			name = chr_collegium_reform
-			duration = 3650
-		}
-		add_adm_power = 50
-	}
-	option = {
-		name = "chr_flavor.2.b"
-		add_legitimacy_equivalent = {
-			amount = 10
-			republican_tradition = 5
-		}
-		add_mil_power = 50
-		add_country_modifier = {
-			name = chr_starshyna_autonomy
-			duration = 3650
-		}
-	}
-}
 
 country_event = {
 	id = chr_flavor.3
@@ -1312,14 +1269,22 @@ country_event = {
 	title = "chr_flavor.30.t"
 	desc = "chr_flavor.30.d"
 	picture = BIG_BOOK_eventPicture
+	fire_only_once = yes
 	trigger = {
 		tag = CHR
+		is_subject = no
+		OR = {
+			has_country_flag = chr_path_chosen
+			has_country_flag = chr_ruina_path_selected
+			num_of_cities = 6
+			is_year = 1550
+		}
 		NOT = {
 			has_country_modifier = chr_polissia_history_chronicle
 		}
 	}
 	mean_time_to_happen = {
-		months = 1
+		months = 12
 	}
 	immediate = {
 		add_country_modifier = {

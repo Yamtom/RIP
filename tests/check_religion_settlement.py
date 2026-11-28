@@ -190,6 +190,7 @@ class World:
                 if not hasattr(self, 'enabled'): self.enabled = set()
                 self.enabled.add(value)
             elif key == 'add_opinion': pass  # No resource payload; API/scope checked separately.
+            elif key == 'custom_tooltip': pass  # UI text key; no simulation payload.
             elif key.startswith('add_') and key[4:] in scope: scope[key[4:]] += float(value)
             else: raise AssertionError('Unsupported effect: ' + key)
 
@@ -1049,25 +1050,13 @@ def guarantee_of_rights_contracts():
     facts = ecumenism_facts(modifiers, read('common/opinion_modifiers/RIP_church_relations.txt'))
     generator = read('tools/build_church_localisation.py')
     english = read_church_redesign_loc('english')
-    fallback_localisations = {
-        f'guarantee_naming_{language}': guarantee_naming_problems(
-            read_church_redesign_loc(language))
-        for language in ('french', 'german', 'spanish')
-    }
     rite_texts = {
         'rite_interpretation_generator': generator,
         'rite_interpretation_english': english,
-        **{f'rite_interpretation_{language}': read_church_redesign_loc(language)
-           for language in ('french', 'german', 'spanish')},
     }
     rite_docs = {
         'rite_documentation_guide': read('docs/GREEK_CATHOLIC_WINDOW_GUIDE.uk.md'),
         'rite_documentation_atlas': read('docs/RELIGION_MECHANICS_ATLAS.uk.md'),
-    }
-    ecumenism_fallbacks = {
-        f'ecumenism_clarification_{language}': ecumenism_scope_problems(
-            read_church_redesign_loc(language))
-        for language in ('french', 'german', 'spanish')
     }
     ecumenism_docs = {
         f'ecumenism_documentation_{name}': ecumenism_documentation_problems(
@@ -1083,11 +1072,64 @@ def guarantee_of_rights_contracts():
         for name, text in {
             'generator': generator,
             'english': english,
-            **{language: read_church_redesign_loc(language)
-               for language in ('french', 'german', 'spanish')},
         }.items()
     }
+    spanish = read_church_redesign_loc('spanish')
+    spanish_requirements = {
+        'rip_church_recognize_rite_button': ('garantizar los derechos de la comunidad',),
+        'rip_church_recognize_rite_button_tt': ('la provincia no se convierte', '15 %', '20 %'),
+        'rip_church_rite_help': ('estatus canónico', 'consentimiento voluntario', 'autonomía local', '-15 %', '-20 %'),
+        'desc_rip_church_rite': ('autonomía', 'no una sanción', 'estatus canónico'),
+        'greek_catholic_religion_desc': ('tradiciones', '6 de julio de 1439', 'unión de brest de 1596'),
+        'rip_church.5.d': ('precedente', '1439', 'brest de 1596'),
+        'rip_church_florence_desc': ('6 de julio de 1439', 'precedente', 'unión de brest de 1596'),
+        'rip_church_gui_florence_tt': ('1439', 'sínodo de brest de 1596'),
+    }
+    ecumenism_keys = ('rip_church_ecumenism_desc', 'rip_church_gui_ecumenism_tt',
+                      'rip_church_gui_ecumenism_reason_tt', 'rip_church_gui_ecumenism_state_tt',
+                      'rip_church_gui_policy_help_tt')
+    for key in ecumenism_keys:
+        spanish_requirements[key] = ('plena comunión eclesial', '+15', 'opinión mutua', 'ortodoxos rusos', 'exclu')
+    french_requirements = {
+        'rip_church_recognize_rite_button': ('garantir les droits de la communauté',),
+        'rip_church_recognize_rite_button_tt': ('la province garde sa foi', '15 %', '20 %'),
+        'rip_church_rite_help': ('statut canonique', 'adhésion volontaire', 'autonomie locale', '-15 %', '-20 %'),
+        'desc_rip_church_rite': ('statut canonique', 'autonomie locale', 'sans sanction'),
+        'greek_catholic_religion_desc': ('traditions', '6 juillet 1439', 'brest en 1596'),
+        'rip_church.5.d': ('précédent', '1439', 'brest de 1596'),
+        'rip_church_florence_desc': ('6 juillet 1439', 'précédent', 'brest de 1596'),
+        'rip_church_gui_florence_tt': ('1439', 'synode de brest de 1596'),
+    }
+    for key in ecumenism_keys:
+        french_requirements[key] = ('pleine communion ecclésiale', '+15', "d'opinion mutuelle", 'orthodoxes russes', 'exclus')
+    german_requirements = {
+        'rip_church_recognize_rite_button': ('gemeinderechte garantieren',),
+        'rip_church_recognize_rite_button_tt': ('behält ihr bekenntnis', '15 %', '20 %'),
+        'rip_church_rite_help': ('kanonische status', 'freiwillige zustimmung', 'örtliche selbstverwaltung', '-15 %', '-20 %'),
+        'desc_rip_church_rite': ('kanonische status', 'örtlichen selbstverwaltung', 'keine strafe'),
+        'greek_catholic_religion_desc': ('unionstraditionen', '6. juli 1439', 'union von brest von 1596'),
+        'rip_church.5.d': ('präzedenzfall', '1439', 'brest von 1596'),
+        'rip_church_florence_desc': ('6. juli 1439', 'präzedenzfall', 'union von brest von 1596'),
+        'rip_church_gui_florence_tt': ('1439', 'synode von brest von 1596'),
+    }
+    for key in ecumenism_keys:
+        german_requirements[key] = ('vollen kirchengemeinschaft', '+15', 'gegenseitige meinung', 'russisch-orthodoxe staaten', 'ausgenommen')
+
+    def translated_requirements(text, requirements):
+        problems = []
+        for key, phrases in requirements.items():
+            values = _literals(text, key)
+            if not values:
+                problems.append(f'{key}: missing translated value')
+            for value in values:
+                problems.extend(f'{key}: missing wording {phrase!r}'
+                                for phrase in phrases if phrase not in value.lower())
+        return problems
+
     checks = {
+        'spanish_loc': translated_requirements(spanish, spanish_requirements),
+        'french_loc': translated_requirements(read_church_redesign_loc('french'), french_requirements),
+        'german_loc': translated_requirements(read_church_redesign_loc('german'), german_requirements),
         'ecumenical_rite_strictly_deeper': ecumenical_rite_problems(modifiers),
         'rite_modifiers_are_alternatives': alternative_rite_modifier_problems(
             read('common/scripted_effects/rip_church_union_effects.txt')),
@@ -1099,14 +1141,12 @@ def guarantee_of_rights_contracts():
             read('common/scripted_triggers/rip_church_redesign_triggers.txt')),
         'guarantee_naming_generator': guarantee_naming_problems(generator),
         'guarantee_naming_english': guarantee_naming_problems(english),
-        **fallback_localisations,
         **{name: rite_interpretation_problems(text) for name, text in rite_texts.items()},
         **{name: rite_documentation_problems(text) for name, text in rite_docs.items()},
         'ecumenism_text_generator': ecumenism_text_problems(generator, facts),
         'ecumenism_text_english': ecumenism_text_problems(english, facts),
         'ecumenism_scope_generator': ecumenism_scope_problems(generator),
         'ecumenism_scope_english': ecumenism_scope_problems(english),
-        **ecumenism_fallbacks,
         **ecumenism_docs,
         **florentine_localisations,
     }

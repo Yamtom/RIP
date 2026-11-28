@@ -18,6 +18,7 @@ import argparse
 import re
 from pathlib import Path
 import sys
+from generated_localisation import render_localisation
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "localisation" / "RIP_shared_frontier_border_watch_l_english.yml"
@@ -52,7 +53,7 @@ def render(language: str, lines_out: list[str]) -> bytes:
         *lines_out,
         "",
     ]
-    return b"\xef\xbb\xbf" + "\r\n".join(lines).encode("utf-8")
+    return b"\xef\xbb\xbf" + render_localisation(language, "\r\n".join(lines)).encode("utf-8")
 
 
 def main() -> int:

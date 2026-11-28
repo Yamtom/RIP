@@ -61,6 +61,11 @@ def check_specialization_contract(failures: list[str]) -> None:
             "set_country_flag = dniester_estuary_specialized" in effect,
             f"{decision_id}: missing shared exclusion flag in effect",
         )
+        require(
+            failures,
+            "custom_tooltip = rip_dniester_specialization_choice_tt" in effect,
+            f"{decision_id}: mutual exclusion explanation is missing from the effect tooltip",
+        )
 
         # Must check that 1756 does not have other specialization modifiers
         for other_mod in data["other_mods"]:
@@ -101,11 +106,11 @@ def check_localisation_notes(failures: list[str]) -> None:
         "establish_dniester_salt_works_desc:",
     ):
         require(failures, key in loc, f"missing English localisation {key}")
-        require(
-            failures,
-            "mutually exclusive with other estuary specializations" in loc,
-            f"English localisation {key} does not indicate mutual exclusivity",
-        )
+    require(
+        failures,
+        'rip_dniester_specialization_choice_tt:0 "This choice closes the other two specializations at Akkerman."' in loc,
+        "English decision tooltip does not explain the shared choice",
+    )
 
 
 def main() -> int:

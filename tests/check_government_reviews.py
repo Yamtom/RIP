@@ -124,6 +124,8 @@ def execute(items, state):
             state["modifiers"][fields["name"]] = state["day"] + int(fields["duration"])
         elif key == "remove_country_modifier":
             state["modifiers"].pop(value, None)
+        elif key == "custom_tooltip":
+            pass
         else:
             raise AssertionError(f"unsupported effect in tested script: {key}")
 

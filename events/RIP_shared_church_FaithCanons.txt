@@ -65,21 +65,3 @@ country_event = {
 		}
 	}
 }
-# Greek Catholic synod options are handled by rip_church.6 in
-# RIP_ChurchRedesign.txt; the former rip_faith.2 article set was orphaned.
-# --- 2. The zeal runs out and the focus goes dark.
-
-country_event = {
-	id = rip_faith.3
-	title = rip_faith.3.t
-	desc = rip_faith.3.d
-	picture = RELIGIOUS_TURMOIL_eventPicture
-	is_triggered_only = yes
-	option = {
-		name = rip_faith.3.a
-		ai_chance = {
-			factor = 100
-		}
-		add_patriarch_authority = 0.05
-	}
-}

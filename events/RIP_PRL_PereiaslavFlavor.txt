@@ -215,6 +215,9 @@ country_event = {
 	}
 	option = {
 		name = "prl_flavor.3.a"
+		ai_chance = {
+			factor = 55
+		}
 		add_country_modifier = {
 			name = prl_brotherhood_schools
 			duration = 5475
@@ -224,10 +227,21 @@ country_event = {
 		2407 = {
 			add_base_tax = 1
 		}
+		rip_estate_mood_effect = {
+			ESTATE = estate_burghers
+			LOYALTY = 10
+		}
+		rip_estate_mood_effect = {
+			ESTATE = estate_church
+			LOYALTY = -5
+		}
 		clr_country_flag = prl_brotherhood_prepared
 	}
 	option = {
 		name = "prl_flavor.3.b"
+		ai_chance = {
+			factor = 45
+		}
 		add_country_modifier = {
 			name = prl_monastic_patronage
 			duration = 5475
@@ -235,6 +249,14 @@ country_event = {
 		add_patriarch_authority = 0.05
 		2407 = {
 			add_base_manpower = 1
+		}
+		rip_estate_mood_effect = {
+			ESTATE = estate_church
+			LOYALTY = 10
+		}
+		rip_estate_mood_effect = {
+			ESTATE = estate_burghers
+			LOYALTY = -5
 		}
 		clr_country_flag = prl_brotherhood_prepared
 	}

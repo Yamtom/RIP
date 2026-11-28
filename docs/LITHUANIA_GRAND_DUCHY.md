@@ -159,13 +159,15 @@
 
 ## 7. Свідомі перекриття ванілі
 
-Два, обидва навмисні й позначені в самих файлах:
+Два, обидва навмисні, version-sensitive (звірені з EU4 1.37.5) і позначені в самих файлах:
 
 - **`grand_duchy_reform` за ключем** — реформу переписано в
-  `common/government_reforms/RIP_LIT_government_reforms.txt`. Ім'я реформи лишається
-  ванільним.
+  `common/government_reforms/RIP_LIT_government_reforms.txt` (із гейтом на `LIT`).
+  Ім'я реформи лишається ванільним.
 - **`grand_duchy_reform_desc` у локалізації** — опис мусив описувати нову
-  реформу, тож лежить у `localisation/RIP_LIT_realm_l_english.yml`.
+  реформу, тож лежить у `localisation/zzz_RIP_shared_ruthenian_overrides_l_english.yml`
+  (для EN) та `localisation/replace/RIP_LIT_content_l_{french,german,spanish}.yml`
+  (для FR/DE/ES), під охороною `tests/check_localisation_replace_layout.py`.
   Префікс `zzz_` тут не прикраса: без нього файл сортувався б раніше за ванільний
   і ваніль виграла б.
 

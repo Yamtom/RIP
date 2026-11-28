@@ -2,9 +2,10 @@
 # Raiding and captive-taking as a system.
 # Authenticity: M - mechanical. Flavour or systems support; no historical claim.
 # Sources:
-#   The yasyr trade through Perekop and Kaffa is documented; the events here
-#   are the mechanical frame for it rather than a claim about particular
-#   raids.
+#   The yasyr trade through Perekop and Kaffa is documented. The Haji Giray
+#   variant uses his exile in Lithuania and silver struck at Qirim. The
+#   scenes are imagined and do not describe a particular recorded raid.
+#   https://devletsaray.org/article-2.html
 # ========================================================================
 
 namespace = steppe_raid
@@ -12,7 +13,21 @@ namespace = steppe_raid
 country_event = {
 	id = steppe_raid.1
 	title = steppe_raid.1.t
-	desc = steppe_raid.1.d
+	desc = {
+		trigger = {
+			tag = CRI
+			has_ruler = "Haji I"
+			dynasty = "Giray"
+			has_regency = no
+			owns = 284
+			NOT = { is_year = 1467 }
+		}
+		desc = steppe_raid.1.d_haji
+	}
+	desc = {
+		trigger = { always = yes }
+		desc = steppe_raid.1.d
+	}
 	picture = HORDE_ON_HORSEBACK_eventPicture
 	trigger = {
 		OR = {
@@ -354,6 +369,7 @@ country_event = {
 		add_prestige = 5
 		add_horde_unity = 5
 		remove_country_modifier = steppe_raid_party
+		custom_tooltip = steppe_raid.4.b.tt
 		FROM = {
 			country_event = {
 				id = steppe_raid.5
@@ -1375,6 +1391,7 @@ province_event = {
 			name = crimean_yasyr_market
 			duration = -1
 		}
+		custom_tooltip = steppe_raid.16.a.tt
 	}
 	option = {
 		name = steppe_raid.16.b
@@ -1389,5 +1406,6 @@ province_event = {
 			name = kaffa_ransom_exchange
 			duration = 3650
 		}
+		custom_tooltip = steppe_raid.16.b.tt
 	}
 }

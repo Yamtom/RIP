@@ -244,7 +244,12 @@ def contracts():
     assert '282' in named_block(read('decisions/OdesaGovernmentDecisions.txt'),'establish_hajibey_free_port')
     for lang in ('english','french','german','spanish'):
         text=read('localisation/RIP_shared_frontier_settlements_l_'+lang+'.yml')
-        assert 'Shared ten-year term' in text and 'five NEW normal claims' in text
+        phrases = {
+            'spanish': ('Plazo compartido de diez años', 'cinco NUEVAS reivindicaciones normales'),
+            'french': ('Délai commun de dix ans', 'cinq NOUVELLES revendications ordinaires'),
+            'german': ('Gemeinsame Frist von zehn Jahren', 'fünf NEUE gewöhnliche Ansprüche'),
+        }.get(lang, ('Shared ten-year term', 'five NEW normal claims'))
+        assert all(phrase in text for phrase in phrases), lang
 
 
 if __name__=='__main__':

@@ -233,21 +233,16 @@ def parse_gfx_sprites(gfx_text: str) -> tuple[set[str], list[str]]:
 
 
 def check_english_glossary_and_tone(text: str) -> list[str]:
-    violations: list[str] = []
+    violations = [
+        f"L{line_no} {key}: {found!r} -> {preferred}"
+        for line_no, key, _, found, preferred in check_glossary.scan_text(text)
+    ]
     for line_no, line in enumerate(text.splitlines(), 1):
         m = check_glossary.ENTRY.match(line)
-        if not m or m.group(1) in check_glossary.SKIP_KEYS:
+        if not m:
             continue
         key = m.group(1)
-        val = check_glossary.BRACKET.sub("", m.group(3))
-        for pat, want in check_glossary.BANNED_SPELLING:
-            hit = re.search(pat, val)
-            if hit:
-                violations.append(f"L{line_no} {key}: {hit.group(0)!r} -> {want}")
-        for pat, want in check_glossary.BANNED_REGISTER:
-            hit = re.search(pat, val, re.I)
-            if hit:
-                violations.append(f"L{line_no} {key}: {hit.group(0)!r} -> {want}")
+        val = check_glossary.NON_PROSE.sub(" ", m.group(3))
         if (key.endswith(".d") or key.endswith("_desc")) and "!" in val:
             violations.append(f"L{line_no} {key}: exclamation mark forbidden in prose")
     return violations

@@ -76,6 +76,8 @@ TAG_FAMILIES = {
     "HAB": ("rip_hab_ruthenian", 3),
 }
 
+TWO_OPTION_FINALES = {"rip_pol_ruthenian.6"}
+
 COUNTRY_MODS = {
     "rip_tur_ruthenian_palace_waqf",
     "rip_tur_salonika_ruthenian_factors",
@@ -190,7 +192,16 @@ def validate_family(
                 errors.append(f"{odd_id}: option A missing result_tt")
             if re.search(r"(?m)^\t\ttrigger\s*=", odd_opts[1]):
                 errors.append(f"{odd_id}: option B fallback must not have blocking trigger")
-        if len(even_opts) != 1:
+        if even_id in TWO_OPTION_FINALES:
+            if len(even_opts) != 2:
+                errors.append(f"{even_id}: expected 2 options, found {len(even_opts)}")
+            else:
+                for opt_idx, opt in enumerate(even_opts):
+                    if re.search(r"(?m)^\t\ttrigger\s*=", opt):
+                        errors.append(
+                            f"{even_id}: finale option {opt_idx + 1} must not have blocking trigger"
+                        )
+        elif len(even_opts) != 1:
             errors.append(f"{even_id}: expected 1 option, found {len(even_opts)}")
 
     if "government_power" in ev_text:
@@ -214,21 +225,10 @@ def parse_loc_file(lang: str) -> tuple[bytes, dict[str, str]]:
 
 
 def check_english_glossary_text(text: str) -> list[str]:
-    violations: list[str] = []
-    for line_no, line in enumerate(text.splitlines(), 1):
-        m = check_glossary.ENTRY.match(line)
-        if not m or m.group(1) in check_glossary.SKIP_KEYS:
-            continue
-        val = check_glossary.BRACKET.sub("", m.group(3))
-        for pat, want in check_glossary.BANNED_SPELLING:
-            hit = re.search(pat, val)
-            if hit:
-                violations.append(f"L{line_no} {m.group(1)}: {hit.group(0)!r} -> {want}")
-        for pat, want in check_glossary.BANNED_REGISTER:
-            hit = re.search(pat, val, re.I)
-            if hit:
-                violations.append(f"L{line_no} {m.group(1)}: {hit.group(0)!r} -> {want}")
-    return violations
+    return [
+        f"L{line_no} {key}: {found!r} -> {preferred}"
+        for line_no, key, _, found, preferred in check_glossary.scan_text(text)
+    ]
 
 
 def expected_loc_keys(all_decisions: list[str]) -> set[str]:
@@ -252,6 +252,8 @@ def expected_loc_keys(all_decisions: list[str]) -> set[str]:
                     f"{ns}.{even}.a",
                 }
             )
+            if f"{ns}.{even}" in TWO_OPTION_FINALES:
+                keys.add(f"{ns}.{even}.b")
     for mod in COUNTRY_MODS | PROVINCE_MODS:
         keys.add(mod)
         keys.add(f"desc_{mod}")
@@ -360,6 +362,15 @@ def main() -> int:
         assert not missing, f"{lang}: missing keys: {missing[:10]}"
         assert not extra, f"{lang}: unexpected extra keys: {extra[:10]}"
         assert not empty, f"{lang}: empty keys: {empty[:10]}"
+        cond_tok = {"english": "if ", "french": "si ", "german": "falls ", "spanish": "si "}[lang]
+        assert cond_tok in entries["rip_pol_ruthenian.5.result_tt"].lower(), (
+            f"{lang}: rip_pol_ruthenian.5.result_tt must qualify conditional estate loyalty"
+        )
+        assert "Kors" in entries["rip_pol_ruthenian.6.d"] and (
+            "Cherkasy" in entries["rip_pol_ruthenian.6.d"]
+            or "Tcherkassy" in entries["rip_pol_ruthenian.6.d"]
+            or "Tscherkassy" in entries["rip_pol_ruthenian.6.d"]
+        ), f"{lang}: rip_pol_ruthenian.6.d lost Korsun/Cherkasy colour"
         if lang == "english":
             eng_entries = entries
 

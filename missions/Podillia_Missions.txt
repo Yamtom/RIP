@@ -93,8 +93,11 @@ PDL_missions_1_carpathian = {
 		# column behind this row for two centuries; the Khotyn of 1621 was a
 		# sixteenth-century trace italienne anyway.
 		trigger = {
-			281 = { owned_by = ROOT }
-			281 = { OR = { has_building = fort_15th has_building = fort_16th has_building = fort_17th has_building = fort_18th } }
+			custom_trigger_tooltip = {
+				tooltip = rip_pdl_khotyn_fort_tt
+				281 = { owned_by = ROOT }
+				281 = { OR = { has_building = fort_15th has_building = fort_16th has_building = fort_17th has_building = fort_18th } }
+			}
 		}
 
 		effect = {

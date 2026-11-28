@@ -5,6 +5,7 @@ from collections import defaultdict
 import re
 
 from clausewitz_testlib import ROOT, keyed_blocks, normalized, read, vanilla_root
+from localisation_testlib import matches_localised_value
 
 
 BRANCH_SERIES = {
@@ -289,7 +290,7 @@ def main() -> int:
     for lang in ("french", "german", "spanish"):
         fb = loc_entries(ROOT / f"localisation/replace/RIP_UZH_content_l_{lang}.yml")
         for key in ("UZH_pannonian_compact_government_tt", "UZH_revival_komitat_condition_tt"):
-            assert fb.get(key) == en[key], (lang, key)
+            assert matches_localised_value(lang, en[key], fb.get(key)), (lang, key)
 
     # 5. Palanok scale direction & permanent modifier balance contracts
     komitat_norm = normalized(missions["uzh_komitat_system"]["body"])
@@ -400,7 +401,7 @@ def main() -> int:
             "UZH_federative_statutes_reward_tt",
             "UZH_congress_subject_hegemony_subject_tt",
         ):
-            assert fb.get(key) == en[key], (lang, key)
+            assert matches_localised_value(lang, en[key], fb.get(key)), (lang, key)
 
     # 6. Smooth reward spikes, remove event duplicates, remove rigid idea gates, fix 1444 start bottlenecks
     pannonian_eff = missions["uzh_pannonian_republic"]["effect"]

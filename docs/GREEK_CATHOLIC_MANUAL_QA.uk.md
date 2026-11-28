@@ -15,7 +15,7 @@
    змінює власників провінцій, конфесію, ресурси, автономію та прапорці.
 2. Збережіть `GC_00_ORIGINAL`. Залиште гру на паузі. Відкрийте консоль
    клавішею `~` / клавішею під Esc, залежно від розкладки.
-3. Виконайте `event rip_gc_test.1`, оберіть **Prepare Greek Catholic laboratory**.
+3. У тестовій копії мода скопіюйте `RIP_shared_greek_catholic_GreekCatholicTest.txt` з [архіву](../tests/dev_tools/archived_events/) до `events/`, а `rip_gc_test_effects.txt` до `common/scripted_effects/`. Скопіюйте також файл потрібної мови з [архівної локалізації](../tests/dev_tools/archived_events/localisation/) до `localisation/` тестової копії. Після перезапуску виконайте `event rip_gc_test.1` і оберіть **Prepare Greek Catholic laboratory**.
    Це передасть вам 280 (Київ, греко-католицька віра), 2961 (Львів, православна)
    і 1952 (Мараморош/Хуст, католицька); додасть cores і контроль, виставить у цих
    провінціях автономію 50, надасть ресурси та 100 HC, звільнить синод і ікони.

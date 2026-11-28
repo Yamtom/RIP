@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse
 import re
 from event_layout import layout
+from generated_localisation import render_localisation
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECK = False
@@ -107,7 +108,7 @@ def generate():
          'rip_rg_term_tt':'This institution has no order serving its shared term. Hover the active country modifier for its expiry date.',
          'rip_rg_grain_req_tt':'At least 10 development in controlled regional grain lands.',
          'rip_rg_second':'Extend the Order to Another Town',
-         'rip_rg_second_desc':'The Town Union may extend the order to one different town for 25 power. Neither the national effect nor the shared term is renewed. Declining is free.'}
+         'rip_rg_second_desc':'The Town Union may extend the standing order to another chartered town, leaving the national term as it stands.'}
     triggers=[]; effects=[]; events=['namespace = rip_rg']; mods={}; mechanics=[]; decisions=[]; actions=[]; gates={}
     def modifier(key,name,payload,desc):
         mods[key]=payload; loc[key]=name; loc['desc_'+key]=desc
@@ -121,8 +122,14 @@ def generate():
         triggers.append(block('rip_rg_'+f+'_land',ids(LANDS[f])+'\nis_city = yes'))
     triggers.append(block('rip_rg_fort','OR = { has_building = fort_15th has_building = fort_16th has_building = fort_17th has_building = fort_18th }'))
     triggers.append(block('rip_rg_port','rip_rg_ods_land = yes\nhas_port = yes\nowned_by = ROOT\ncontrolled_by = ROOT\nis_blockaded = no'))
-    for f in ['chr','uzh','ods']:
-        modifier(f'rip_rg_{f}_term',f'{f.upper()} Shared Ordinance Term','',f'All orders of this institution remain closed until the displayed expiry date. Reform changes never refund the {10 if f=="chr" else 5}-year term.')
+    terms = {
+        'chr': ('Desna Ordinances', 10),
+        'uzh': ('Carpathian Ordinances', 5),
+        'ods': ('Odesa Port Ordinances', 5),
+    }
+    for family, (title, years) in terms.items():
+        modifier(f'rip_rg_{family}_term', title, '',
+                 f'All orders of this institution remain closed until the displayed expiry date. Reform changes never refund the {years}-year term.')
     definitions=[
      ('chr_bell','Veche Municipal Judges','local_unrest = -2','Town judges and militia keep order for five years.'),
      ('chr_debate','Veche Deliberations','yearly_corruption = -0.05\nstability_cost_modifier = 0.1','Audits reduce national corruption; competing petitions raise the cost of stability.'),
@@ -169,6 +176,23 @@ def generate():
     action('ods_freight','ods','Charter Mediterranean Freight',{'dip':50,'ducats':30},'rip_rg_port = yes','',cm('rip_rg_ods_export',1825)+'\nrip_rg_grain_refresh_effect = yes',extra='is_at_war = no\nnum_of_light_ship = 3',ai='factor = 3 modifier = { factor = 0 is_at_war = yes }')
     action('ods_corsairs','ods','Outfit Black Sea Corsairs',{'mil':50,'ducats':50},'rip_rg_port = yes','',cm('rip_rg_ods_corsairs',1825),extra='num_of_light_ship = 3\nOR = { has_dlc = "Wealth of Nations" has_dlc = "El Dorado" }',ai='factor = 1 modifier = { factor = 4 is_at_war = yes }')
 
+    group_descs = {
+        'chr_bell': 'The bell in the town tower calls burghers, elders, and sworn clerks to hear pleas and audit the treasury before grievances harden into feud.',
+        'chr_staple': 'Boats carrying hemp, timber, and grain must break bulk and pay toll at the chartered Desna landing before passing downriver.',
+        'chr_militia': 'Craft guilds turn out from their workshops under wardens and standard-bearers to man the ramparts when frontier riders approach.',
+        'uzh_salt': 'The crown salt chambers at Solotvyno and Maramorosh lock the shafts and road tolls under a single regalian account.',
+        'uzh_guides': "Local highlanders know the beech ridges and smugglers' tracks well enough to starve an invader between the passes.",
+        'uzh_pass': 'Stone bastions and log barricades seal the Carpathian defiles against armies descending from the ridge.',
+        'pdl_patrol': 'Light horsemen ride the Dniester ferries and steppe draws, reading hoofprints in the grass before a raiding party crosses the ford.',
+        'pdl_charter': 'The Podillian town magistrates receive confirmed courts and market stalls in return for keeping their own walls in repair.',
+        'pdl_mobile': 'Armed landowners and town banners muster on horseback at short notice to shadow raids along the open march.',
+        'prl_patrol': 'Riders out of Pereiaslav watch the Sula and Trubizh crossings so river ferries and steppe farms get warning before smoke rises.',
+        'prl_charter': 'Left-Bank market towns govern their guilds and weighing scales under sealed charters that hold households to the frontier.',
+        'prl_mobile': "Registered horsemen and frontier landowners ride together behind the starosta's standard when the southern horizon darkens.",
+        'ods_freight': 'Black Sea brigs load steppe wheat at the estuary quays under state freight contracts bound for Mediterranean ports.',
+        'ods_corsairs': 'Swift galiots and Cossack sea-captains take letters of marque to harry hostile convoys across the Black Sea lanes.',
+    }
+
     for i,a in enumerate(actions):
         k=a['key']; f=a['f']; start=100+i*20; years=10 if f=='chr' else 5
         term='pdl_recent_border_policy' if f in ('pdl','prl') else f'rip_rg_{f}_term'
@@ -177,8 +201,8 @@ def generate():
         target=f'owned_by = ROOT\ncontrolled_by = ROOT\nrip_rg_{f}_land = yes\n'+a['target']
         triggers += [block(f'rip_rg_{k}_target',target),block(f'rip_rg_{k}_can',guard)]
         loc[f'rip_rg_{k}']=a['title']; loc[f'rip_rg_{k}.t']=a['title']
-        costs=', '.join(f'{n} '+{'adm':'ADM','dip':'DIP','mil':'MIL','ducats':'ducats','manpower':'thousand manpower'}[c] for c,n in a['cost'].items())
-        loc[f'rip_rg_{k}_desc']=f'Choose a target; pay {costs} only on confirmation. Shared term: {years} years. Active country and province modifiers show expiry dates. Reform changes never refund the term.'
+        desc_group = '_'.join(k.split('_')[:2]) if f in ('pdl','prl') else k
+        loc[f'rip_rg_{k}_desc']=group_descs[desc_group]
         modifier(f'rip_rg_{k}_active',a['title']+': Order in Force','',f'This order occupies the shared {years}-year term. Its chosen land carries the local effect. Shorter effects can expire before the shared term.')
         payment='\n'.join(f'{ {"ducats":"add_treasury","manpower":"add_manpower"}.get(c,"add_"+c+"_power")} = -{n}' for c,n in a['cost'].items())
         execute=payment+'\nset_country_flag = rip_rg_used\n'+cm(term,years*365)+'\n'+cm(f'rip_rg_{k}_active',years*365)+'\nevent_target:rip_rg_target = {\n'+a['payload']+'\n}\n'+a['national']
@@ -232,14 +256,14 @@ def generate():
         'uzh_salt': 'Choose an owned salt land; pay 50 DIP on confirmation.\\nTarget land gains Maramorosh Salt Regalia (+15% Goods Produced, +10% Province Trade Power, +2 Local Unrest) for 5 years.\\nInstitution shared term: 5 years.',
         'uzh_guides': 'Choose an owned highland, hills or mountain land; pay 50 MIL and 30 ducats on confirmation.\\nTarget land gains +10 Local Autonomy and Highland Guides Compact (+1 Hostile Attrition) for 5 years.\\nCountry gains Highland Supply Guides (-10% Land Attrition) for 5 years and loses 5 Nobles loyalty.\\nInstitution shared term: 5 years.',
         'uzh_pass': 'Choose an owned fort land; pay 50 ADM and 50 ducats on confirmation.\\nTarget land gains Carpathian Pass Works (+20% Local Defensiveness, -15% Local Fort Maintenance, -10% Local Production Efficiency) for 5 years.\\nInstitution shared term: 5 years.',
-        'pdl_patrol': 'Choose an owned marchland; pay MIL and ducats on confirmation.\\nTarget land gains Frontier Watch Patrols (+1 Hostile Attrition; or Carpathian Watch: +15% Local Defensiveness) for 5 years.\\nInstitution shared term: 5 years.',
-        'pdl_charter': 'Choose an owned marchland town; pay ADM and ducats on confirmation.\\nTarget land gains Frontier Town Charter (+15% Local Production Efficiency, +10 Local Autonomy; or Magnate Charter: +20% efficiency, +15 autonomy) for 5 years.\\nInstitution shared term: 5 years.',
-        'pdl_mobile': 'Muster mounted banners; pay MIL and 1,000 manpower on confirmation.\\nCountry gains Mobile Frontier Defense (+10% Cavalry Combat Ability, +5% Land Maintenance) for 5 years.\\nInstitution shared term: 5 years.',
-        'prl_patrol': 'Choose an owned frontier land; pay 35 MIL and 40 ducats on confirmation.\\nTarget land gains Frontier Watch Patrols (+1 Hostile Attrition) for 5 years.\\nInstitution shared term: 5 years.',
-        'prl_charter': 'Choose an owned regimental town; pay 35 ADM and 30 ducats on confirmation.\\nTarget land gains Frontier Town Charter (+15% Local Production Efficiency, +10 Local Autonomy) for 5 years.\\nInstitution shared term: 5 years.',
-        'prl_mobile': 'Muster mounted regiments; pay 50 MIL and 1,000 manpower on confirmation.\\nCountry gains Mobile Frontier Defense (+10% Cavalry Combat Ability, +5% Land Maintenance) for 5 years.\\nInstitution shared term: 5 years.',
-        'ods_freight': 'Commission merchant freight; pay 50 ADM and 50 ducats on confirmation.\\nControlled regional grain lands support up to +10% National Trade Efficiency for 5 years.\\nInstitution shared term: 5 years.',
-        'ods_corsairs': 'Choose an owned unblocked port; pay 50 DIP and 40 ducats on confirmation.\\nTarget port becomes a corsair haven for 5 years.\\nCountry gains Black Sea Corsair Charter (+15% Privateer Efficiency, -10% Trade Efficiency) for 5 years.\\nInstitution shared term: 5 years.',
+        'pdl_patrol': 'Choose an owned marchland; Base path costs 35 MIL and 40 ducats (-10 Devastation), Frontier path costs 25 MIL and 30 ducats (-15 Devastation), Carpathian path requires a fort and costs 35 MIL and 60 ducats.\\nTarget land gains Frontier Watch Patrols (+1 Hostile Attrition; or Carpathian Watch: +15% Local Defensiveness) for 5 years, plus +3 Army Tradition.\\nInstitution shared term: 5 years.',
+        'pdl_charter': 'Choose an owned marchland town; Base path costs 50 ADM and 30 ducats (+10 Local Autonomy, +5 Burghers loyalty), Magnate path costs 35 ADM and 30 ducats (+15 Local Autonomy, +5 Burghers and +5 Nobles loyalty).\\nTarget land gains Frontier Town Charter (+15% Local Production Efficiency; or Magnate Town Charter: +20%) for 5 years.\\nInstitution shared term: 5 years.',
+        'pdl_mobile': 'Choose an owned marchland; Base path costs 50 MIL and 50 ducats, Frontier path costs 35 MIL, 50 ducats and 1,000 manpower, Carpathian path costs 50 MIL and 75 ducats.\\nCountry gains Mobile Frontier Defense (+10% Cavalry Combat Ability, +5% Land Maintenance) for 3 years and +5 Nobles loyalty.\\nInstitution shared term: 5 years.',
+        'prl_patrol': 'Choose an owned frontier land; pay 35 MIL and 40 ducats on confirmation.\\nTarget land loses 10 Devastation and gains Frontier Watch Patrols (+1 Hostile Attrition) for 5 years; country gains +3 Army Tradition.\\nInstitution shared term: 5 years.',
+        'prl_charter': 'Choose an owned frontier town; pay 50 ADM and 30 ducats on confirmation.\\nTarget land gains +10 Local Autonomy and Frontier Town Charter (+15% Local Production Efficiency) for 5 years; Burghers gain +5 loyalty.\\nInstitution shared term: 5 years.',
+        'prl_mobile': 'Choose an owned frontier land; pay 50 MIL and 50 ducats on confirmation.\\nCountry gains Mobile Frontier Defense (+10% Cavalry Combat Ability, +5% Land Maintenance) for 3 years and +5 Cossacks or Nobles loyalty.\\nInstitution shared term: 5 years.',
+        'ods_freight': 'Requires peace, 3 light ships, an unblocked port and at least 10 development in controlled regional grain lands; pay 50 DIP and 30 ducats on confirmation.\\nCountry gains Black Sea Grain Freight Contract and up to +10% National Trade Efficiency from controlled grain lands for 5 years.\\nInstitution shared term: 5 years.',
+        'ods_corsairs': 'Requires 3 light ships and an unblocked port; pay 50 MIL and 50 ducats on confirmation.\\nCountry gains Black Sea Corsair Charter (+15% Privateer Efficiency, -10% Trade Efficiency) for 5 years.\\nInstitution shared term: 5 years.',
     }
     for f in LANDS:
         groups={}
@@ -272,9 +296,10 @@ def generate():
                 allow = ''.join(clauses).rstrip()
             decision_effect = 'custom_tooltip = rip_rg_'+group+'_tt\n'+block('hidden_effect',launch)
             decisions.append(block('rip_rg_'+group+'_decision',f'color = {{ 185 140 30 }}\npotential = {{ rip_rg_{f} = yes }}\n'+block('allow',allow)+f'provinces_to_highlight = {{ {highlight} }}\n'+block('effect',decision_effect)+'ai_will_do = { factor = 0 }'))
-            loc['rip_rg_'+group]=first['title']; loc['rip_rg_'+group+'_desc']=loc['rip_rg_'+first['key']+'_desc']+(' The Podillian path changes the final price; inspect the confirmation tooltip.' if len(variants)>1 else '')
-            loc['rip_rg_'+group+'_decision_title']=first['title']; loc['rip_rg_'+group+'_decision_desc']=loc['rip_rg_'+group+'_desc']
-            loc['rip_rg_'+group+'_tt']=tooltips.get(group, loc['rip_rg_'+group+'_desc'])
+            description = loc[f'rip_rg_{first["key"]}_desc']
+            loc['rip_rg_'+group]=first['title']; loc['rip_rg_'+group+'_desc']=description
+            loc['rip_rg_'+group+'_decision_title']=first['title']; loc['rip_rg_'+group+'_decision_desc']=description
+            loc['rip_rg_'+group+'_tt']=tooltips[group]
         mechanics.append(block('rip_rg_'+f+'_mechanic','alert_icon_gfx = GFX_alerticons_government_mechanics\nalert_icon_index = 1\n'+block('available',inline_gate(gates[f]))+block('interactions','\n'.join(interactions))))
     for f in LANDS:
         loc['ability_rip_rg_'+f+'_mechanic']={'chr':'Desna River Confederation','uzh':'Carpathian Border Captaincy','pdl':'Podillian Starosta Watch','prl':'Pereiaslav Frontier Watch','ods':'Black Sea Grain Emporium'}[f]
@@ -285,7 +310,7 @@ def generate():
         old_pdl+=block('option',f'name = pdl_border_policy.1.{label}\ntrigger = {{ {guard} }}\n{launch_ifs(variants)}\nai_chance = {{ factor = 1 }}')
         loc[f'pdl_border_policy.1.{label}']=variants[0]['title']
     old_pdl+=block('option','name = rip_rg_cancel\nai_chance = { factor = 0 }')
-    loc['pdl_border_policy.1.desc']='The starosta can commission patrols, charter a town or muster mounted banners. Each order uses the existing five-year border-policy term. Inspect the exact land and price before confirming.'
+    loc['pdl_border_policy.1.desc']='The starosta may dispatch watch patrols along the steppe roads, confirm a frontier town\'s magistrate charter, or summon mounted banners from the marchlands.'
     emit('events/PodilliaBorderPolicy.txt','namespace = pdl_border_policy\n\n# Generated by tools/build_regional_governments.py; old entry point, one payment.\n'+block('country_event',old_pdl))
     events.append(block('country_event','id = rip_rg.900\ntitle = none\ndesc = none\npicture = none\nhidden = yes\nis_triggered_only = yes\nimmediate = { rip_rg_grain_refresh_effect = yes }\noption = { }'))
     # province modifiers are the ones the actions add to a province; the old test for a `local_` key stopped matching once
@@ -328,7 +353,8 @@ def generate():
     emit('events/RIP_RegionalGovernments.txt','\n'.join(events))
     emit('decisions/RIP_RegionalGovernments.txt',block('country_decisions','\n'.join(decisions)))
     for language in ['english','french','german','spanish']:
-        emit(f'localisation/RIP_shared_government_orders_l_{language}.yml',f'l_{language}:\n'+'\n'.join(f' {k}:0 "{v.replace(chr(34),chr(39))}"' for k,v in loc.items())+'\n',True)
+        rows = f'l_{language}:\n'+'\n'.join(f' {k}:0 "{v.replace(chr(34),chr(39))}"' for k,v in loc.items())+'\n'
+        emit(f'localisation/RIP_shared_government_orders_l_{language}.yml', render_localisation(language, rows), True)
     emit('common/on_actions/RIP_shared_regional_government_on_actions.txt', '''# Generated by tools/build_regional_governments.py; edit its hook template.
 # RIP - shared regional government.
 on_startup = {

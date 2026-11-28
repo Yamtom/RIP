@@ -1,6 +1,7 @@
 """Static chronology and regional-name regression checks; no runtime claim."""
 import re
 
+from localisation_testlib import matches_localised_value
 from clausewitz_testlib import ROOT, keyed_blocks, named_block, read
 from check_uzh_local_union import get, parse, walk, window_true
 
@@ -72,5 +73,6 @@ keys = ['UZH_Zakarpattia_Name', 'UZH_laws', 'UZH_roads', 'uzh.53.t', 'uzh.53.d',
         'uzh_srem_metropolis_desc', 'uzh_banat_colonization_desc', 'uzh_backa_settlements_desc']
 for path in (ROOT / 'localisation/replace').glob('RIP_UZH_content_l_*.yml'):
     fallback = entries(path)
-    assert all(fallback[k] == english[k] for k in keys), path
+    lang = path.stem.rsplit('_', 1)[-1]
+    assert all(matches_localised_value(lang, english[k], fallback[k]) for k in keys), path
 print('PASS: UZH date boundaries 1444-1821, mission dependencies/flags, event windows, regional names and fallbacks')

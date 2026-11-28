@@ -3,6 +3,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from custom_localization_layout import split_custom_localization
+from generated_localisation import render_localisation
 from decimal import Decimal
 import json,argparse,re
 ROOT=Path(__file__).resolve().parents[1]
@@ -106,11 +107,11 @@ DATA={
   "rip_church_request_recognition_title": "Seek recognition of our patriarchate",
   "rip_church_request_recognition_desc": "Seek recognition within the wider Orthodox communion from 1589. Delay leaves the question open; rejection establishes a deliberate schism. Constantinople need not be an independent state.",
   "rip_church_reconcile_title": "Reconcile with the eastern patriarchates",
-  "rip_church_reconcile_desc": "Costs 100 DIP and 20 Authority. Negotiations last at least five years and conclude at peace with stability 1. Universal claims are renounced; internal discontent lasts ten years.",
+  "rip_church_reconcile_desc": "Open envoys to the ancient Eastern sees to mend our canonical breach and renounce universal supremacy claims. Reconciliation restores regional church harmony at the price of domestic unrest.",
   "rip_church_florence_title": "Invoke the Florentine Precedent",
-  "rip_church_florence_desc": "Available 1444-1501. Look back to the union of 6 July 1439 at Florence as a precedent for early communion with Rome, distinct from the later Union of Brest in 1596. Pay 200 ADM, 100 DIP and one year's income for five years of negotiations. Requires stability 2, peace and Papal opinion +100. The Eastern hierarchy keeps its rite while entering communion with Rome; Catholic patrons retain their state religion.",
+  "rip_church_florence_desc": "Look back to the union of 6 July 1439 at Florence as a precedent for early communion with Rome, distinct from the later Union of Brest in 1596. Envoys sound out our bishops and Roman legates; the Eastern hierarchy keeps its rite while Catholic patrons retain their state religion.",
   "rip_church_sponsor_union_title": "Sponsor an Eastern Catholic union",
-  "rip_church_sponsor_union_desc": "From 1596, a Catholic crown may support an Eastern union without changing its state religion. Pay 100 ADM, 100 DIP and one year's income. The state action changes one eligible core province's religion to Greek Catholic; it is separate from a community-rights guarantee and does not report local consent.",
+  "rip_church_sponsor_union_desc": "Support an Eastern Catholic union without changing the state religion of a Catholic crown. This state settlement brings an Eastern parish into communion with Rome separately from any provincial community-rights charter.",
   "rip_church_ecumenism_title": "Conclude the ecumenical settlement",
   "rip_church_ecumenism_desc": ECUMENISM_DESC,
   "rip_church_icon_war_button": "Military Intercession",
@@ -493,9 +494,9 @@ DATA.update({
  'rip_church_icon_mission_button': 'Muscovite Mission',
  'rip_church_ro_status': '[Root.GetChurchROStatus] · RD [Root.GetChurchROReformDesire]%',
  'rip_church_break_communion_title': 'Renounce the patriarchal settlement',
- 'rip_church_break_communion_desc': 'Renounce recognized communion and claim an independent universal church. Costs 100 DIP and 1 stability. This deepens confessional conflict and imposes -1 diplomatic reputation. Earlier reconciliation payments are not refunded.',
+ 'rip_church_break_communion_desc': 'Renounce recognized communion with the Eastern sees and proclaim an independent universal church. Such a breach deepens confessional distrust abroad and cancels earlier reconciliation settlements.',
  'rip_church_oppose_union_title': 'Change our policy toward the Union',
- 'rip_church_oppose_union_desc': 'For 25 DIP, adopt or end state opposition to the Union. Opposition multiplies its conversion target weights in our provinces by 0.25 and adds a mutual -10 opinion with Greek Catholic countries. The policy can be changed once every five years.',
+ 'rip_church_oppose_union_desc': 'Adopt or lift state opposition to the Union of the Churches, stiffening local parish resistance against unionist conversion.',
  'rip_church_withdraw_union_support_title': 'Withdraw royal support for the Union',
  'rip_church_withdraw_union_support_desc': 'End the Catholic crown\'s patronage. Any Centre of Union under our rule loses its eligible patron and ceases to operate. Earlier foundation and negotiation payments are not refunded.',
  'rip_church_opinion_union_opposition': 'State opposition to the Union',
@@ -1091,7 +1092,11 @@ DATA.update({
     'rip_church_withdraw_union_support_desc':
         "End the Catholic crown's patronage of the Union. Existing parish faiths do not change; earlier foundation and negotiation payments are not refunded.",
     'rip_church_oppose_union_desc':
-        'For 25 DIP, adopt or end state opposition to the Union. Opposition imposes a mutual -10 opinion with Greek Catholic countries. The policy can be changed once every five years.',
+        'Adopt or lift official state opposition to the Union, straining relations with Greek Catholic courts and stiffening parish resistance.',
+    'rip_church_oppose_union_tt':
+        'Costs §Y25 DIP§! and may be changed once every §Y5 years§!. Opposition adds §R-10§! mutual opinion with Greek Catholic states and slows Union conversion targeting.',
+    'rip_church_reconcile_tt':
+        'Costs §Y100 DIP§! and §Y20 Authority§!. Requires §Y5 years§! of negotiations, peace, and §Y1 stability§!; triggers §Y10 years§! of internal discontent upon completion.',
     'rip_church_recognize_rite_button_tt': RITE_BUTTON_TT,
 })
 DATA.update({
@@ -1543,7 +1548,9 @@ UX_COPY={
  'rip_church_rite_panel_show_button_tt': 'Show the Community Rights panel for this province again.',
  'rip_church_rite_panel_hide_button_tt': 'Hide this panel. The Community Rights button in the state window shows it again.',
  'rip_church_gc_window_toggle_tt': 'Show or hide the Union of the Churches window.',
- 'rip_church.6.d': 'Eastern infrastructure costs 7 HC and 75 ducats. A compact of coexistence costs 7 HC and 100 ducats and needs a province with guaranteed rights. Each lasts 10 years and fills the single synod slot. An option is listed only while its conditions are met.',
+ 'rip_church.6.d': 'The local synod sits under the Uniate metropolitan to settle the institutions of our eparchies. While communion with Rome stands in diplomacy, the Eastern hierarchy orders its schools, parishes, and charters of coexistence at home.',
+ 'rip_church_gc_infrastructure_button_tt': 'The local synod\'s infrastructure institution costs §Y7 HC§! and §Y75 ducats§! and lasts §Y10 years§! (occupies the single synod slot).',
+ 'rip_church_gc_coexistence_button_tt': 'The local synod\'s coexistence compact costs §Y7 HC§! and §Y100 ducats§!, requires a province with guaranteed community rights, and lasts §Y10 years§! (occupies the single synod slot).',
 }
 DATA.update(UX_COPY)
 # derived tooltips that were copied from keys changed above, before this block ran
@@ -1592,7 +1599,8 @@ for lang in ('english','french','german','spanish'):
     language_data = dict(DATA)
     language_data['current_patriarch_authority_text'] = authority_labels[lang]
     language_data['rip_church_gc_window_toggle'] = union_labels[lang]
-    outputs[f'localisation/replace/RIP_shared_church_redesign_l_{lang}.yml']='\ufeffl_'+lang+':\n'+''.join(f' {k}:0 "{v.replace(chr(34),chr(39))}"\n' for k,v in sorted(language_data.items()))
+    rows = '\ufeffl_'+lang+':\n'+''.join(f' {k}:0 "{v.replace(chr(34),chr(39))}"\n' for k,v in sorted(language_data.items()))
+    outputs[f'localisation/replace/RIP_shared_church_redesign_l_{lang}.yml'] = render_localisation(lang, rows)
 # Regression guard: the province action is a guarantee of community rights, never the
 # recognition of a parish or a rite. Patriarchate recognition (rip_church.3, ro_recognized)
 # is a different mechanic and does not match.

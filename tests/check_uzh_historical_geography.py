@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 
+from localisation_testlib import matches_localised_value
 from clausewitz_testlib import ROOT, named_block, normalized, read
 
 
@@ -117,7 +118,7 @@ def main() -> int:
     for lang in ("french", "german", "spanish"):
         fallback = loc_entries(ROOT / f"localisation/replace/RIP_UZH_content_l_{lang}.yml")
         for key in MODIFIED_LOC_KEYS:
-            assert fallback.get(key) == en[key], (lang, key)
+            assert matches_localised_value(lang, en[key], fallback.get(key)), (lang, key)
 
     print("PASS: UZH historical geography contracts (ironworks/coal, Koriatovych 1444, Petrovaradin/Hajduk, Wien/Krakow downstream, 4 languages)")
     return 0

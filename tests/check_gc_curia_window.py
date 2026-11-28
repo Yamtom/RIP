@@ -105,8 +105,18 @@ for level in ('low', 'high'):
 assert 'grants +25 opinion in both directions, decaying by 2 per year' in localisation_generator
 for language in ('english', 'french', 'german', 'spanish'):
     localisation = read_church_redesign_loc(language)
-    assert 'grants +25 opinion in both directions, decaying by 2 per year' in localisation
-    assert 'Effect: +25 opinion in both directions, decaying by 2 per year' in localisation
+    if language == 'spanish':
+        assert '+25 de opinión en ambos sentidos, con una disminución de 2 al año' in localisation
+        assert 'Efecto: +25 de opinión mutua, que disminuye en 2 al año' in localisation
+    elif language == 'french':
+        assert 'donne +25 d\'opinion mutuelle, perdue au rythme de 2 par an' in localisation
+        assert 'Effet : +25 d\'opinion mutuelle, perdue au rythme de 2 par an' in localisation
+    elif language == 'german':
+        assert 'gewährt +25 gegenseitige Meinung, die jährlich um 2 sinkt' in localisation
+        assert 'Effekt: +25 gegenseitige Meinung, die jährlich um 2 sinkt' in localisation
+    else:
+        assert 'grants +25 opinion in both directions, decaying by 2 per year' in localisation
+        assert 'Effect: +25 opinion in both directions, decaying by 2 per year' in localisation
 assert 'grants +10 opinion in both directions' not in english
 assert 'may improve the Pope’s opinion temporarily' not in english
 gift_gate = named_block(curia_triggers, 'rip_church_gc_can_offer_gift_to_holy_see')
@@ -124,9 +134,18 @@ assert '+25 opinion of us, decaying by 5 per year' in localisation_generator
 assert 'no Patriarch Authority, Curia vote, cardinal or electoral influence' in localisation_generator
 for language in ('english', 'french', 'german', 'spanish'):
     localisation = read_church_redesign_loc(language)
-    assert 'rip_church_gc_holy_see_gift_button:0 "Send a gift to Rome"' in localisation
-    assert 'The Papal State gains +25 opinion of us, decaying by 5 per year' in localisation
-    assert 'rip_church_opinion_gc_donation:0 "Donation from an Eastern Catholic church"' in localisation
+    gift, effect, donation = {
+        'spanish': ('Envía un regalo a Roma', 'El Estado Pontificio gana +25 puntos de opinión hacia nosotros, que se reducen en 5 cada año',
+                    'Donación de una Iglesia católica oriental'),
+        'french': ('Envoyer un présent à Rome', "L'État pontifical gagne envers nous +25 d'opinion, perdue au rythme de 5 par an",
+                   "Don d'une Église catholique orientale"),
+        'german': ('Ein Geschenk nach Rom senden', 'Der Kirchenstaat erhält +25 Meinung über uns, die jährlich um 5 sinkt',
+                   'Gabe einer katholischen Ostkirche'),
+    }.get(language, ('Send a gift to Rome', 'The Papal State gains +25 opinion of us, decaying by 5 per year',
+                     'Donation from an Eastern Catholic church'))
+    assert f'rip_church_gc_holy_see_gift_button:0 "{gift}"' in localisation
+    assert effect in localisation
+    assert f'rip_church_opinion_gc_donation:0 "{donation}"' in localisation
 
 # All three pages share a fixed header/navigation rail.  Devotional icon art is
 # the click target's card, not an empty blue button floating above the icon.

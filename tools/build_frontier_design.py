@@ -1,6 +1,7 @@
 """Generate the agreed regional-host and bounded-frontier policy helpers."""
 from pathlib import Path
 import argparse
+from generated_localisation import render_localisation
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = {
@@ -230,7 +231,8 @@ rip_expedition_clear_province_effect = yes"""
         text[decision_ids[key]+'_title']=text.pop('rip_frontier_'+key+'_purchase_title')
         text[decision_ids[key]+'_desc']=text.pop('rip_frontier_'+key+'_purchase_desc')
     for lang in ('english','french','german','spanish'):
-        result[f'localisation/RIP_shared_frontier_settlements_l_{lang}.yml']='\ufeffl_'+lang+':\n'+''.join(f' {k}:0 "{v}"\n' for k,v in sorted(text.items()))
+        rows = '\ufeffl_'+lang+':\n'+''.join(f' {k}:0 "{v}"\n' for k,v in sorted(text.items()))
+        result[f'localisation/RIP_shared_frontier_settlements_l_{lang}.yml'] = render_localisation(lang, rows)
     return result
 
 def main():

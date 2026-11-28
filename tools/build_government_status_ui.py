@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from custom_localization_layout import split_custom_localization
+from generated_localisation import render_localisation
 import argparse
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tests'))
@@ -249,7 +250,7 @@ outputs = {'interface/RIP_shared_government_status.gfx': backgrounds, 'interface
 outputs.update(split_custom_localization('\n'.join(DYNAMIC)+'\n', 'government_status'))
 body = '\n'.join(f' {k}:0 "{v.replace(chr(10), chr(92)+"n")}"' for k, v in LOC.items()) + '\n'
 for language in ('english', 'french', 'german', 'spanish'):
-    outputs[f'localisation/replace/RIP_shared_government_status_l_{language}.yml'] = 'l_' + language + ':\n' + body
+    outputs[f'localisation/replace/RIP_shared_government_status_l_{language}.yml'] = render_localisation(language, 'l_' + language + ':\n' + body)
 
 def main():
     parser = argparse.ArgumentParser(); parser.add_argument('--check',action='store_true'); args=parser.parse_args()

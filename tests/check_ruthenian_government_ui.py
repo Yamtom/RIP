@@ -7,6 +7,8 @@ loc = dict(re.findall(r'^ ([\w]+):\d+ "(.*)"$',read('localisation/RIP_shared_gov
 assert loc['kyivan_peoples_gathering'] == 'Concord of Peoples'
 assert 'Prosperity' not in loc['kyivan_peoples_gathering_desc']
 import importlib.util
+import sys
+sys.path.insert(0, str(ROOT / 'tools'))
 spec = importlib.util.spec_from_file_location('build_kru_rada', ROOT/'tools/build_kru_rada.py')
 rada = importlib.util.module_from_spec(spec); spec.loader.exec_module(rada)
 reforms = read('common/government_reforms/RIP_KRU_rada_reforms.txt')

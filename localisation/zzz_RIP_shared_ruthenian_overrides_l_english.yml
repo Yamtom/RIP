@@ -1,4 +1,12 @@
 ﻿l_english:
+ # Intentional, version-sensitive overrides of vanilla EU4 1.37.5 localisation keys.
+ # The zzz_ prefix loads this file after vanilla *_l_english.yml (FR/DE/ES equivalents
+ # live in localisation/replace/RIP_LIT_content_l_*.yml). Pinned by
+ # tests/check_localisation_replace_layout.py (priority_files).
+ # - grand_duchy_reform_desc: paired with the LIT-gated override of grand_duchy_reform
+ #   in common/government_reforms/RIP_LIT_government_reforms.txt.
+ # - conquest_of_constantinople, POSADNIK, GRAND_POSADNIK, POSADNITSA, GRAND_POSADNITSA,
+ #   zasechnaya_cherta: deliberate shared Ruthenian naming overrides.
  grand_duchy_reform_desc:0 "The dynasty is Catholic and the country mostly is not, and the two have agreed not to raise it. The Grand Duke rules through the lords of his council, the chancery writes to the palatinates in Ruthenian, and the boyars hold their land against a levy of horse. None of this is written down anywhere a lawyer could produce it."
  conquest_of_constantinople:0 "Conquest of Constantinople"
  POSADNIK:0 "Posadnik"

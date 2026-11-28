@@ -162,17 +162,45 @@ assert 'for ten years; no rebel army is raised.' in localisation
 assert 'uniate_church.3.a:0 "Suppress the brotherhoods"' in localisation
 assert 'uniate_church.3.b:0 "Negotiate coexistence"' in localisation
 assert 'uniate_church.3.c:0 "Grant brotherhoods local autonomy"' in localisation
-for language in ('french', 'german', 'spanish'):
-    fallback = read(f'localisation/replace/RIP_shared_greek_catholic_content_l_{language}.yml')
-    assert 'uniate_church.1.a:0 "Let the bishops negotiate communion with Rome"' in fallback
-    assert 'uniate_church.2.a:0 "Impose the union by royal decree"' in fallback
-    assert 'uniate_church.2.b:0 "Honor the Eastern rite and allow a negotiated transition"' in fallback
-    assert "The bishops' agreement concerned communion and hierarchy" in fallback
-    assert 'uniate_church.3.a:0 "Suppress the brotherhoods"' in fallback
-    assert 'uniate_church.3.b:0 "Negotiate coexistence"' in fallback
-    assert 'uniate_church.3.c:0 "Grant brotherhoods local autonomy"' in fallback
-    assert 'orthodox_brotherhood_jurisdiction:0 "Brotherhood Jurisdiction Dispute"' in fallback
-    assert 'desc_orthodox_brotherhood_jurisdiction:0' in fallback
+german = read('localisation/replace/RIP_shared_greek_catholic_content_l_german.yml')
+for key, line in {
+    'uniate_church.1.a': 'Die Bischöfe sollen mit Rom über die Kirchengemeinschaft verhandeln',
+    'uniate_church.2.a': 'Die Union durch königlichen Erlass durchsetzen',
+    'uniate_church.2.b': 'Den östlichen Ritus wahren und den Übergang aushandeln',
+    'uniate_church.3.a': 'Die Bruderschaften unterdrücken',
+    'uniate_church.3.b': 'Ein Auskommen aushandeln',
+    'uniate_church.3.c': 'Den Bruderschaften örtliche Selbstverwaltung gewähren',
+    'orthodox_brotherhood_jurisdiction': 'Streit um die Rechte der Bruderschaft',
+}.items():
+    assert f'{key}:0 "{line}"' in german, key
+assert 'Die Einigung der Bischöfe regelte Kirchengemeinschaft und Hierarchie' in german
+assert 'desc_orthodox_brotherhood_jurisdiction:0' in german
+french = read('localisation/replace/RIP_shared_greek_catholic_content_l_french.yml')
+for key, line in {
+    'uniate_church.1.a': 'Laissons les évêques négocier la communion avec Rome',
+    'uniate_church.2.a': "Imposons l'union par décret royal",
+    'uniate_church.2.b': "Respectons le rite d'Orient et négocions la transition",
+    'uniate_church.3.a': 'Supprimons les confréries',
+    'uniate_church.3.b': 'Négocions la coexistence',
+    'uniate_church.3.c': "Accordons l'autonomie locale aux confréries",
+}.items():
+    assert f'{key}:0 "{line}"' in french, key
+assert "L'accord des évêques portait sur la communion et la hiérarchie" in french
+assert 'orthodox_brotherhood_jurisdiction:0' in french
+assert 'desc_orthodox_brotherhood_jurisdiction:0' in french
+spanish = read('localisation/replace/RIP_shared_greek_catholic_content_l_spanish.yml')
+for key, line in {
+    'uniate_church.1.a': 'Que los obispos negocien la comunión con Roma',
+    'uniate_church.2.a': 'Imponer la unión mediante decreto real',
+    'uniate_church.2.b': 'Respetar el rito oriental y permitir una transición negociada',
+    'uniate_church.3.a': 'Acabar con las cofradías',
+    'uniate_church.3.b': 'Negociar la convivencia',
+    'uniate_church.3.c': 'Conceder autonomía local a las cofradías',
+    'orthodox_brotherhood_jurisdiction': 'Conflicto jurisdiccional en la Hermandad',
+}.items():
+    assert f'{key}:0 "{line}"' in spanish, key
+assert 'El acuerdo de los obispos se refería a la comunión y a la jerarquía' in spanish
+assert 'desc_orthodox_brotherhood_jurisdiction:0' in spanish
 historical_docs = read('docs/CHURCH_REDESIGN_20260911.uk.md')
 assert 'одна придатна' in historical_docs
 assert 'на 10 років +1 місцевого' in historical_docs

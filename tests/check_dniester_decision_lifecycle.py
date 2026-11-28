@@ -166,7 +166,10 @@ def static_contracts():
                     'rip_church_restore_compact_desc', 'rip_ob_endow_refuge_desc',
                     'rip_church_sponsor_union_desc', 'rip_church_florence_desc'):
             matches = re.findall(r'(?m)^\s*'+key+r':\d*\s+"([^"]+)"', alltext)
-            assert matches and all('random' in text.lower() for text in matches), (lang, key)
+            random = {'spanish': r'\bal azar\b|\baleatori[oa]\b',
+                      'german': r'\bzufällig\w*\b|\bnach dem Zufallsprinzip\b',
+                      'french': r'\bau hasard\b|\baléatoires?\b'}.get(lang, r'\brandom(?:ly)?\b')
+            assert matches and all(re.search(random, text, re.I) for text in matches), (lang, key)
 
 
 if __name__ == '__main__':

@@ -10,7 +10,10 @@ from __future__ import annotations
 import re
 import sys
 
-from clausewitz_testlib import keyed_blocks, named_block, normalized, read
+from clausewitz_testlib import ROOT, keyed_blocks, named_block, normalized, read
+
+sys.path.insert(0, str(ROOT / "tools"))
+from event_layout import statements
 
 
 def require(failures: list[str], condition: bool, message: str) -> None:
@@ -33,17 +36,32 @@ def event_block(text: str, event_id: str, kind: str = "country_event") -> str:
     raise KeyError(f"{kind} id {event_id!r} not found")
 
 
+def event_fields(event: str):
+    return statements(event.split("{", 1)[1].rsplit("}", 1)[0])
+
+
 def check_core_cycle(failures: list[str]) -> None:
     text = read("events/RIP_shared_steppe_SteppeRaiding.txt")
     organize = event_block(text, "steppe_raid.1")
+    trigger = next(block for field, block in event_fields(organize) if field == "trigger")
     for eligibility in (
         "tag = CRI", "tag = NOG", "tag = KAZ", "tag = AST", "tag = GOL",
         "has_reform = steppe_horde", "has_reform = great_mongol_state_reform",
     ):
-        require(failures, eligibility in organize,
+        require(failures, eligibility in trigger,
                 f"steppe_raid.1: missing explicit raider eligibility {eligibility}")
-    require(failures, "government_rank" not in organize,
+    require(failures, "government_rank" not in trigger,
             "steppe_raid.1: government rank must not make every OPM a horde raider")
+
+    descriptions = [block for field, block in event_fields(organize) if field == "desc"]
+    require(failures, len(descriptions) == 2, "steppe_raid.1: missing historical or general description")
+    if len(descriptions) == 2:
+        historical, general = descriptions
+        for marker in ('tag = CRI', 'has_ruler = "Haji I"', 'dynasty = "Giray"', 'has_regency = no',
+                       'owns = 284', 'NOT = { is_year = 1467 }', 'desc = steppe_raid.1.d_haji'):
+            require(failures, marker in historical, f"steppe_raid.1: missing Giray description guard {marker}")
+        require(failures, 'trigger = { always = yes }' in general and 'desc = steppe_raid.1.d' in general,
+                "steppe_raid.1: the last description must be the general fallback")
 
     target = event_block(text, "steppe_raid.2")
     for protection in (
@@ -61,6 +79,8 @@ def check_core_cycle(failures: list[str]) -> None:
             "steppe_raid.4.b: ransom offer must go to the raided country")
     require(failures, "add_years_of_income" not in offer and "add_opinion" not in offer,
             "steppe_raid.4.b: the offer must wait for acceptance before paying or improving relations")
+    require(failures, "custom_tooltip = steppe_raid.4.b.tt" in offer,
+            "steppe_raid.4.b: the response-dependent ransom needs its option tooltip")
     response = event_block(text, "steppe_raid.5")
     peace = "NOT = { war_with = FROM }"
     require(failures, all(peace in normalized(named_block(branch, "trigger")) for branch in (offer, response)),
@@ -163,6 +183,11 @@ def check_new_chains(failures: list[str]) -> None:
     require(failures, any(tag in market for tag in ("tag = GEN", "tag = CRI", "tag = TUR"))
             and "religion_group = muslim" in market,
             "steppe_raid.16: market-compatible owners are not explicitly bounded")
+    exchange = next((block for _, block in keyed_blocks(kaffa, "option")
+                     if "name = kaffa_ransom_exchange" in block), "")
+    require(failures, "custom_tooltip = steppe_raid.16.a.tt" in market and "duration = -1" in market
+            and "custom_tooltip = steppe_raid.16.b.tt" in exchange and "duration = 3650" in exchange,
+            "steppe_raid.16: the two policy duration tooltips must match their options")
 
 
 def check_helpers_and_callers(failures: list[str]) -> None:
@@ -184,10 +209,35 @@ def check_helpers_and_callers(failures: list[str]) -> None:
     raid_mechanics = read("events/RIP_shared_steppe_RaidMechanics.txt")
     seasonal = event_block(raid_mechanics, "raid_mechanics.1")
     seasonal_norm = normalized(seasonal)
-    require(failures, re.search(r"OR = \{ is_month = 3 is_month = 5 \}", seasonal_norm) is not None,
-            "raid_mechanics.1: March/May are still an impossible AND")
+    require(failures, "is_month = 2" in seasonal_norm and "NOT = { is_month = 5 }" in seasonal_norm,
+            "raid_mechanics.1: spring season must span March-May cleanly (is_month = 2 and NOT is_month = 5)")
+    require(failures, "rip_raid_valid_land_target_country = yes" in seasonal_norm,
+            "raid_mechanics.1: seasonal raids must gate on real map neighbor targets")
     require(failures, "id = raid_mechanics.2" in seasonal,
             "raid_mechanics.2: no caller remains in the seasonal chain")
+    choose = normalized(event_block(raid_mechanics, "raid_mechanics.10"))
+    require(failures, "rip_raid_target_border_is_fortified_or_watched = yes" in choose
+            and "rip_raid_valid_deep_target_country = yes" in choose
+            and "rip_raid_valid_yasyr_target_country = yes" in choose,
+            "raid_mechanics.10: target selection and weights must respond to map defenses")
+    slave = normalized(event_block(raid_mechanics, "raid_mechanics.40"))
+    require(failures, "rip_feed_kaffa_market_effect = yes" in slave
+            and "rip_raid_valid_yasyr_target_country = yes" in slave,
+            "raid_mechanics.40: yasyr raid must target valid neighbors and feed Kaffa when licensed")
+    slave_victim = normalized(event_block(raid_mechanics, "raid_mechanics.52"))
+    require(failures, "NOT = { rip_raid_province_is_guarded = yes }" in slave_victim,
+            "raid_mechanics.52: guarded frontier provinces must resist yasyr depopulation")
+    marsh = normalized(event_block(raid_mechanics, "raid_mechanics.43"))
+    require(failures, "rip_raid_valid_land_target_country = yes" in marsh
+            and "rip_raid_threat_raise_effect = yes" in marsh,
+            "raid_mechanics.43: marsh raids must strike actual frontier neighbors")
+    retaliate = normalized(event_block(raid_mechanics, "raid_mechanics.61"))
+    require(failures, "rip_raid_can_counter_raid_country = yes" in retaliate,
+            "raid_mechanics.61: counter-raids must require an offending border neighbor")
+    ambush_win = normalized(event_block(raid_mechanics, "raid_mechanics.51"))
+    fortify_ev = normalized(event_block(raid_mechanics, "raid_mechanics.60"))
+    require(failures, "rip_border_readiness" in ambush_win and "rip_border_readiness" in fortify_ev,
+            "raid_mechanics.51/.60: frontier defense outcomes must feed Border Watch readiness")
     chaiky = event_block(raid_mechanics, "raid_mechanics.42")
     require(failures, "any_known_country" in chaiky and "random_known_country" in chaiky,
             "raid_mechanics.42: maritime raids are incorrectly limited to land neighbors")
@@ -263,7 +313,7 @@ def horde_pause_gaps(text: str) -> list[str]:
     gaps: list[str] = []
     for event_id in ("steppe_raid.1", "steppe_raid.14"):
         block = event_block(text, event_id)
-        trigger = normalized(named_block(block, "trigger"))
+        trigger = normalized(next(field for key, field in event_fields(block) if key == "trigger"))
         for modifier in ("recent_raid_cooldown", "spring_raid_season"):
             if f"NOT = {{ has_country_modifier = {modifier} }}" not in trigger:
                 gaps.append(f"{event_id} trigger {modifier}")
@@ -478,6 +528,7 @@ def check_localisation_and_docs(failures: list[str]) -> None:
     for key in (
         "ottoman_crimean_reaction_cooldown:", "kaffa_ransom_exchange:",
         "desc_kaffa_ransom_exchange:",
+        "steppe_raid.1.d_haji:", "steppe_raid.4.b.tt:", "steppe_raid.16.a.tt:", "steppe_raid.16.b.tt:",
     ):
         require(failures, key in loc, f"missing English localisation {key}")
 

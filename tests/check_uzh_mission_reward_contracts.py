@@ -1,6 +1,7 @@
 """Static UZH AI parity, permanent rewards and player-visible effects."""
 import re
 from clausewitz_testlib import ROOT, keyed_blocks, named_block, read
+from localisation_testlib import matches_localised_value
 
 
 def event(text, eid):
@@ -55,5 +56,6 @@ for key in keys[2:]:
 assert all(s in english[keys[0]] for s in ('Tier 10', '-10%', '+5%', 'Ugro-Rusyn'))
 for path in (ROOT / 'localisation/replace').glob('RIP_UZH_content_l_*.yml'):
     fallback = dict(re.findall(r'^ ([\w.]+):\d+ "(.*)"$', path.read_text(encoding='utf-8-sig'), re.M))
-    assert all(fallback[key] == english[key] for key in keys), path
+    language = path.stem.rsplit('_', 1)[-1]
+    assert all(matches_localised_value(language, english[key], fallback[key]) for key in keys), path
 print('PASS: shared AI/player identity event, permanent rewards, visible reforms and matching reward tooltips')

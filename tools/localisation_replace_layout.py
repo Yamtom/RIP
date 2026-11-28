@@ -629,6 +629,17 @@ def main() -> int:
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
         # Keep the original file migration snapshot alongside the edited catalogue.
         manifest["current_language_digests"] = snapshot_current()["language_digests"]
+        manifest["catalogue_key_digests"] = {}
+        for layer, directory in (("root", ROOT / "localisation"), ("replace", REPLACE_DIR)):
+            manifest["catalogue_key_digests"][layer] = {}
+            for lang in LANGUAGES:
+                keys = sorted(
+                    (key, version)
+                    for path in directory.glob(f"*_l_{lang}.yml")
+                    for key, version, _ in parse_yml_entries(path)
+                )
+                payload = json.dumps(keys, separators=(",", ":")).encode()
+                manifest["catalogue_key_digests"][layer][lang] = hashlib.sha256(payload).hexdigest()
         manifest["allowed_tags"] = sorted(ALLOWED_TAGS)
         manifest["allowed_shared"] = sorted(ALLOWED_SHARED)
         manifest["generator_groups"] = dict(sorted(GENERATOR_OWNED_GROUPS.items()))

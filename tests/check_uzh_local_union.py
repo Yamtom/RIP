@@ -19,6 +19,9 @@ SOURCES = {
     'country': 'history/countries/UZH - Huszt.txt',
     'province': 'history/provinces/1952 - Maramaros.txt',
     'doc': 'docs/UZHHOROD_LOCAL_UNION.uk.md',
+    'replace_fr': 'localisation/replace/RIP_UZH_content_l_french.yml',
+    'replace_de': 'localisation/replace/RIP_UZH_content_l_german.yml',
+    'replace_es': 'localisation/replace/RIP_UZH_content_l_spanish.yml',
 }
 
 
@@ -365,6 +368,33 @@ def contract_texts(loc, doc, province, country):
     req('MTTH 12 місяців' not in doc, 'doc-stale')
 
 
+def contract_translations(en_loc, replace_fr, replace_de, replace_es):
+    def entries(text):
+        return dict(re.findall(r'^ ([A-Za-z0-9_.]+):\d+\s+"(.*)"$', text, re.M))
+
+    en = entries(en_loc)
+    required_keys = [
+        'rip_uzh_union.1.t', 'rip_uzh_union.1.d', 'rip_uzh_union.1.a', 'rip_uzh_union.1.b',
+        'rip_uzh_union.2.t', 'rip_uzh_union.2.d', 'rip_uzh_union.2.a', 'rip_uzh_union.2.b',
+        'rip_uzh_union_patron_tt', 'rip_uzh_synod_closed_tt',
+    ]
+    for code, raw in (('fr', replace_fr), ('de', replace_de), ('es', replace_es)):
+        kv = entries(raw)
+        for key in required_keys:
+            req(key in kv and kv[key].strip(), f'loc-trans-{code}')
+            req(kv[key] != en[key], f'loc-trans-{code}')
+            req('!' not in kv[key].replace('§!', ''), f'loc-trans-{code}')
+            try:
+                kv[key].encode('cp1252')
+            except UnicodeEncodeError as exc:
+                raise AssertionError(f'loc-trans-{code}') from exc
+        for eid in (1, 2):
+            desc = kv[f'rip_uzh_union.{eid}.d']
+            req('[Root.GetName]' in desc and '\\n\\n' in desc, f'loc-trans-{code}')
+        for tt in ('rip_uzh_union_patron_tt', 'rip_uzh_synod_closed_tt'):
+            req('§Y' in kv[tt] and '§!' in kv[tt], f'loc-trans-{code}')
+
+
 def contracts(src):
     contract_possible(src['triggers'])
     contract_windows(src['triggers'])
@@ -373,6 +403,7 @@ def contracts(src):
     contract_sequel(src['uzh'])
     contract_mission(src['missions'])
     contract_texts(src['loc'], src['doc'], src['province'], src['country'])
+    contract_translations(src['loc'], src['replace_fr'], src['replace_de'], src['replace_es'])
 
 
 # (description, source, old text, new text, code the contract must fail with)
@@ -454,6 +485,8 @@ PLANTED = [
      'Vanilla converts the province here', 'Concord of Huszt affirms Orthodox rites',
      'history-comment'),
     ('doc loses the starter', 'doc', 'rip_uzh_union.10', 'rip_uzh_union.X', 'doc-ids'),
+    ('missing French Uzhhorod union key', 'replace_fr', 'rip_uzh_union.1.a:0 "Garantir leur rite."',
+     'rip_uzh_union.1.a_removed:0 "Garantir leur rite."', 'loc-trans-fr'),
 ]
 
 

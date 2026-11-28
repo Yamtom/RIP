@@ -129,10 +129,34 @@ country_event = {
 
 	option = {
 		name = rip_pol_ruthenian.6.a
+		ai_chance = { factor = 2 }
 		add_army_tradition = 8
-		if = {
-			limit = { has_estate = estate_cossacks }
-			add_estate_loyalty = { estate = estate_cossacks loyalty = 10 }
+		add_yearly_manpower = 0.25
+		rip_estate_mood_effect = {
+			ESTATE = estate_cossacks
+			LOYALTY = 10
+		}
+		rip_estate_mood_effect = {
+			ESTATE = estate_nobles
+			LOYALTY = -5
+		}
+		add_country_modifier = {
+			name = rip_pol_ruthenian_border_register
+			duration = 5475
+		}
+	}
+	option = {
+		name = rip_pol_ruthenian.6.b
+		ai_chance = { factor = 1 }
+		add_army_tradition = 5
+		add_adm_power = 25
+		rip_estate_mood_effect = {
+			ESTATE = estate_nobles
+			LOYALTY = 10
+		}
+		rip_estate_mood_effect = {
+			ESTATE = estate_cossacks
+			LOYALTY = -5
 		}
 		add_country_modifier = {
 			name = rip_pol_ruthenian_border_register

@@ -13,6 +13,7 @@ trade node that has a temple or cathedral it adds the rip_church_node_courtyards
 from pathlib import Path
 import argparse, json, re, sys
 from event_layout import layout
+from generated_localisation import render_localisation
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tests'))
 from clausewitz_testlib import named_block, matching_brace, vanilla_root
 ROOT = Path(__file__).resolve().parents[1]
@@ -264,7 +265,7 @@ node_loc = ''.join(
     f' rip_church_node_{name}_close:0 "Close ${name}$: §R-{NODE_YIELD} Fervor§! a month; the {NODE_COST} Fervor are not refunded"\n'
     for name,_ in nodes)
 for lang in ('english','french','german','spanish'):
-    output(f'localisation/replace/RIP_shared_church_nodes_l_{lang}.yml', '﻿l_'+lang+':\n'+node_loc)
+    output(f'localisation/replace/RIP_shared_church_nodes_l_{lang}.yml', render_localisation(lang, '﻿l_'+lang+':\n'+node_loc))
 changed=[]
 for path, text in outputs.items():
     target=ROOT/path

@@ -87,13 +87,56 @@ help_text = (
 localisation_generator = read("tools/build_church_localisation.py")
 for phrase in help_text:
     assert phrase in localisation_generator, ("generator", phrase)
+spanish_help_text = (
+    "jerarquía local oriental (0-100)",
+    "+2,5 HC al año (aproximadamente +0,208 al mes)",
+    "Las decisiones específicas de cada país, los acontecimientos y las recompensas de las misiones",
+    "«Liturgia» otorga +1 de prestigio anual",
+    "un -5 % en el coste de desarrollo y un -5 % en el coste de tecnología",
+    "La «Limosna» otorga -1 de agitación global y un -10 % en el coste de estabilidad",
+    "7 HC más 75 ducados en infraestructura",
+    "7 HC más 100 ducados para la «Coexistencia»",
+    "Una visita parroquial cuesta 2 HC, 100 ducados y 25 ADM",
+    "intervalos de cinco puntos",
+    "un 0 % de fuerza misionera global y un 0 % de influencia eclesiástica",
+    "-0,375 de agitación local y un 0 % de mano de obra local",
+)
+french_help_text = (
+    "hiérarchie orientale locale (0–100)",
+    "+2,5 HC par an (environ +0,208 par mois)",
+    "Les décisions propres au pays, les événements et les récompenses de mission",
+    "La liturgie rapporte +1 de prestige annuel",
+    "-5 % au coût du développement et -5 % au coût des technologies",
+    "L'aumône donne -1 d'agitation nationale et -10 % au coût de stabilité",
+    "7 HC et 75 ducats pour les infrastructures",
+    "7 HC et 100 ducats pour la coexistence",
+    "Une visite paroissiale coûte 2 HC, 100 ducats et 25 ADM",
+    "tranches de cinq points",
+    "0 % de puissance missionnaire et 0 % d'influence du clergé",
+    "-0,375 d'agitation locale et 0 % de réserves militaires locales",
+)
+german_help_text = (
+    "örtlichen Ostkirche (0–100)",
+    "+2,5 HC pro Jahr (etwa +0,208 pro Monat)",
+    "Entscheidungen, Ereignisse und Missionsbelohnungen",
+    "Liturgie gewährt +1 jährliches Prestige",
+    "-5 % Entwicklungskosten und -5 % Technologiekosten",
+    "Almosen gewähren -1 nationale Unruhe und -10 % Stabilitätskosten",
+    "7 HC und 75 Dukaten für Infrastruktur",
+    "7 HC und 100 Dukaten für Zusammenleben",
+    "Ein Pfarrbesuch kostet 2 HC, 100 Dukaten und 25 ADM",
+    "Fünf-Punkte-Stufen",
+    "0 % nationale Missionarsstärke und 0 % Einfluss des Klerus",
+    "-0,375 lokale Unruhe und 0 % lokale Mannstärke",
+)
 for language in ("english", "french", "german", "spanish"):
     localisation = read_church_redesign_loc(language)
     tooltip = next(
         line for line in localisation.splitlines()
         if line.startswith(" rip_church_gc_resources_tt:")
     )
-    for phrase in help_text:
+    for phrase in {"spanish": spanish_help_text, "french": french_help_text,
+                   "german": german_help_text}.get(language, help_text):
         assert phrase in tooltip, (language, phrase)
 
 # Check the arithmetic against the installed engine bonuses and the live RIP
@@ -143,14 +186,42 @@ for language in ("english", "french", "german", "spanish"):
     assert labels["rip_church_gc_capacity_hover_tt"] == "[Root.GetChurchCapacityTooltip]"
     assert labels["rip_church_authority_heading_tt"] == "[Root.GetChurchAuthorityTooltip]"
     assert labels["rip_church_native_authority_tooltip"] == "$PATRIARCH_DESCRIPTION$"
-    assert "Patriarchal Authority" in labels["rip_church_ro_authority_communion_tt"]
-    assert "+5 local tolerance of heretics" in labels["rip_church_ro_authority_communion_tt"]
-    assert "local religious-unity weight is removed" in labels["rip_church_ro_authority_communion_tt"]
-    assert "+3 local tolerance" in labels["rip_church_ro_authority_communion_tt"]
-    assert "half the religious-unity weight is removed" in labels["rip_church_ro_authority_communion_tt"]
-    assert "never converted automatically" in labels["rip_church_ro_authority_communion_tt"]
-    assert "deliberately broken communion" in labels["rip_church_ro_authority_schism_tt"]
-    assert "remain Orthodox and in communion" in labels["rip_church_orthodox_authority_jurisdiction_tt"]
+    spanish = language == "spanish"
+    communion = labels["rip_church_ro_authority_communion_tt"]
+    communion_phrases = (
+        ("autoridad patriarcal", "+5 de tolerancia local hacia los herejes", "se elimina su peso de unidad religiosa local",
+         "+3 de tolerancia local", "se elimina la mitad del peso de unidad religiosa", "nunca se convierten automáticamente")
+        if spanish else
+        ("autorité patriarcale", "+5 de tolérance locale des hérétiques", "cesse de peser dans le calcul de l'unité religieuse",
+         "+3 de tolérance locale", "la moitié du poids dans l'unité religieuse disparaît", "sans conversion automatique")
+        if language == "french" else
+        ("Patriarchenautorität", "+5 lokale Toleranz gegenüber Häretikern", "zählt nicht zur Berechnung der religiösen Einheit",
+         "+3 lokale Toleranz", "zählt nur halb zur religiösen Einheit", "nie automatisch bekehrt")
+        if language == "german" else
+        ("Patriarchal Authority", "+5 local tolerance of heretics", "local religious-unity weight is removed",
+         "+3 local tolerance", "half the religious-unity weight is removed", "never converted automatically")
+    )
+    assert all(phrase in communion for phrase in communion_phrases), language
+    schism = {"spanish": "roto deliberadamente la comunión", "french": "rompu délibérément la communion",
+              "german": "Kirchengemeinschaft mit den Ostkirchen bewusst aufgekündigt"}.get(
+        language, "deliberately broken communion")
+    jurisdiction = {"spanish": "siguen siendo ortodoxos y permanecen en comunión", "french": "demeurent orthodoxes et en communion",
+                    "german": "bleiben orthodox und in Kirchengemeinschaft"}.get(
+        language, "remain Orthodox and in communion")
+    assert schism in labels["rip_church_ro_authority_schism_tt"]
+    assert jurisdiction in labels["rip_church_orthodox_authority_jurisdiction_tt"]
+    captions = (
+        ("Fuerza misionera nacional", "Influencia del clero", "Malestar en provincias propias greco-católicas",
+         "Mano de obra en provincias propias greco-católicas") if spanish else
+        ("Puissance missionnaire nationale", "Influence du clergé",
+         "Agitation dans les provinces grecques-catholiques possédées",
+         "Réserves dans les provinces grecques-catholiques possédées") if language == "french" else
+        ("Nationale Missionarsstärke", "Einfluss des Klerus",
+         "Unruhe in eigenen griechisch-katholischen Provinzen",
+         "Mannstärke in eigenen griechisch-katholischen Provinzen") if language == "german" else
+        ("Country missionary strength", "Clergy influence", "Owned Greek Catholic province unrest",
+         "Owned Greek Catholic province manpower")
+    )
     for fraction, key in rows:
         tooltip = labels[key]
         assert "[" not in tooltip and ".GetValue" not in tooltip, "numeric leaf must be literal"
@@ -158,23 +229,37 @@ for language in ("english", "french", "german", "spanish"):
         band = percent // 5
         corrections = values(named_block(pa_modifiers, f"rip_church_gc_pa_country_{band}"))
         corrections.update(values(named_block(pa_modifiers, f"rip_church_gc_middle_pa_local_{band}")))
-        for caption, field, multiplier in () if native_values is None else (
-            ("Country missionary strength", "global_missionary_strength", 100),
-            ("Clergy influence", "church_influence_modifier", 100),
-            ("Owned Greek Catholic province unrest", "local_unrest", 1),
-            ("Owned Greek Catholic province manpower", "local_manpower_modifier", 100),
-        ):
-            actual = Decimal(re.search(re.escape(caption) + r": §[WGR]([+-]?[\d.]+)", tooltip)[1])
+        fields = (("global_missionary_strength", 100), ("church_influence_modifier", 100),
+                  ("local_unrest", 1), ("local_manpower_modifier", 100))
+        for caption, (field, multiplier) in () if native_values is None else zip(captions, fields):
+            number = re.search(re.escape(caption) + r": §[WGR]([+-]?[\d.,]+)", tooltip)[1]
+            actual = Decimal(number.replace(",", "."))
             expected = (native_values[field] * fraction + corrections[field]) * multiplier
             assert actual == expected.quantize(Decimal("0.001")), (language, percent, caption, actual, expected)
         assert "Native bonuses" not in tooltip and "correction band" not in tooltip
-        assert "Whole capacity points shown; province effects apply to owned Greek Catholic provinces" in tooltip
         assert len(tooltip) < 850, "HC hover should stay concise; individual bonus tooltips explain effects"
-        assert "Icon: §Y7 HC§! · §Y5 years§!" in tooltip
-        assert "Synod: §Y7 HC + 75 / 100 ducats§! · §Y10 years§!" in tooltip
-        assert "Parish visit: §Y2 HC + 100 ducats + 25 ADM§! · §Y10 years§!" in tooltip
-        assert "+2.5 HC per year (about +0.208 per month)" in tooltip
-        assert "Country modifiers affect growth" in tooltip
+        phrases = (
+            ("Se muestran puntos enteros. Los efectos locales se aplican a las provincias propias greco-católicas",
+             "Icono: §Y7 HC§! · §Y5 años§!", "Sínodo: §Y7 HC + 75 / 100 ducados§! · §Y10 años§!",
+             "Visita parroquial: §Y2 HC + 100 ducados + 25 ADM§! · §Y10 años§!",
+             "+2,5 HC al año (aprox. +0,208 al mes)", "Los modificadores nacionales afectan al aumento")
+            if spanish else
+            ("Affichage en points entiers. Effets locaux dans vos provinces grecques-catholiques",
+             "Icône : §Y7 HC§! · §Y5 ans§!", "Synode : §Y7 HC + 75 / 100 ducats§! · §Y10 ans§!",
+             "Visite paroissiale : §Y2 HC + 100 ducats + 25 ADM§! · §Y10 ans§!",
+             "+2,5 HC par an (environ +0,208 par mois)", "Les modificateurs nationaux influent sur le gain")
+            if language == "french" else
+            ("Anzeige in ganzen Punkten. Lokale Effekte gelten in eigenen griechisch-katholischen Provinzen",
+             "Ikone: §Y7 HC§! · §Y5 Jahre§!", "Synode: §Y7 HC + 75 / 100 Dukaten§! · §Y10 Jahre§!",
+             "Pfarrbesuch: §Y2 HC + 100 Dukaten + 25 ADM§! · §Y10 Jahre§!",
+             "+2,5 HC pro Jahr (etwa +0,208 pro Monat)", "Landesmodifikatoren beeinflussen den Zuwachs")
+            if language == "german" else
+            ("Whole capacity points shown; province effects apply to owned Greek Catholic provinces",
+             "Icon: §Y7 HC§! · §Y5 years§!", "Synod: §Y7 HC + 75 / 100 ducats§! · §Y10 years§!",
+             "Parish visit: §Y2 HC + 100 ducats + 25 ADM§! · §Y10 years§!",
+             "+2.5 HC per year (about +0.208 per month)", "Country modifiers affect growth")
+        )
+        assert all(phrase in tooltip for phrase in phrases), (language, percent)
     if language == "english":
         tooltip_labels = labels
 

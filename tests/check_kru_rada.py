@@ -26,6 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from clausewitz_testlib import ROOT, keyed_blocks, named_block, normalized, read  # noqa: E402
+sys.path.insert(0, str(ROOT / 'tools'))
 
 spec = importlib.util.spec_from_file_location('build_kru_rada', ROOT / 'tools/build_kru_rada.py')
 rada = importlib.util.module_from_spec(spec)
@@ -403,13 +404,11 @@ def check_sprites_and_text(loc):
         body = path.read_text(encoding='utf-8-sig')
         if 'kru_rada_coalition' in body or 'kru_rada_opposition' in body:
             problems.append(f'{path.name} still localises the retired coalition/opposition sides')
-    # The two vanilla texts the Rada corrects (English only): the left end's election sentence and the "reform abolished" window of every swap.
+    # The Rada corrects the left end of the bar and the reform-end window in every locale.
     for key, _, _ in rada.VANILLA_OVERRIDES:
-        if key not in loc['english']:
-            problems.append(f'english: the corrected vanilla key {key} is missing')
-        for language in LANGUAGES[1:]:
-            if key in loc[language]:
-                problems.append(f'{language}: {key} must stay the vanilla translation, not an English fallback')
+        for language in LANGUAGES:
+            if key not in loc[language]:
+                problems.append(f'{language}: the corrected vanilla key {key} is missing')
     if 'elected every 4 years' in loc['english'].get('STATISTS_DRO', ''):
         problems.append('STATISTS_DRO still promises elected rulers on the left end of the Rada bar')
     if 'abolished' in loc['english'].get('REFORM_DESELECTED_DESC', '') or 'abolished' in loc['english'].get('REFORM_DESELECTED_TITLE', ''):
