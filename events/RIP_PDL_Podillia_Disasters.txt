@@ -28,6 +28,12 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		has_disaster = podillia_confessional_crisis
+		NOT = {
+			has_country_flag = pdl_disaster_event_2_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_2_seen
 	}
 	option = {
 		name = podillia_disasters.2.a
@@ -72,12 +78,18 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		has_disaster = podillia_confessional_crisis
+		NOT = {
+			has_country_flag = pdl_disaster_event_3_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_3_seen
 	}
 	option = {
 		name = podillia_disasters.3.a
 		add_estate_loyalty = {
-			estate = estate_dhimmi
-			loyalty = 15
+			estate = estate_burghers
+			loyalty = -15
 		}
 		add_estate_loyalty = {
 			estate = estate_church
@@ -87,8 +99,8 @@ country_event = {
 	option = {
 		name = podillia_disasters.3.b
 		add_estate_loyalty = {
-			estate = estate_dhimmi
-			loyalty = -15
+			estate = estate_burghers
+			loyalty = 15
 		}
 		add_years_of_income = -0.5
 	}
@@ -107,6 +119,12 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		has_disaster = podillia_confessional_crisis
+		NOT = {
+			has_country_flag = pdl_disaster_event_4_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_4_seen
 	}
 	option = {
 		name = podillia_disasters.4.a
@@ -135,6 +153,12 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		has_disaster = podillia_confessional_crisis
+		NOT = {
+			has_country_flag = pdl_disaster_event_5_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_5_seen
 	}
 	option = {
 		name = podillia_disasters.5.a
@@ -143,8 +167,8 @@ country_event = {
 			loyalty = 15
 		}
 		add_estate_loyalty = {
-			estate = estate_dhimmi
-			loyalty = -20
+			estate = estate_burghers
+			loyalty = 20
 		}
 		add_stability = -1
 	}
@@ -155,8 +179,8 @@ country_event = {
 			loyalty = -10
 		}
 		add_estate_loyalty = {
-			estate = estate_dhimmi
-			loyalty = 10
+			estate = estate_burghers
+			loyalty = -10
 		}
 	}
 }
@@ -241,6 +265,9 @@ country_event = {
 	desc = podillia_disasters.11.d
 	picture = GOOD_WITH_MONARCH_eventPicture
 	is_triggered_only = yes
+	immediate = {
+		pdl_forget_confessional_crisis_events = yes
+	}
 	option = {
 		name = podillia_disasters.11.a
 		add_prestige = 15
@@ -278,6 +305,12 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		has_disaster = podillia_cossack_upheaval
+		NOT = {
+			has_country_flag = pdl_disaster_event_22_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_22_seen
 	}
 	option = {
 		name = podillia_disasters.22.a
@@ -319,6 +352,12 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		has_disaster = podillia_cossack_upheaval
+		NOT = {
+			has_country_flag = pdl_disaster_event_23_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_23_seen
 	}
 	option = {
 		name = podillia_disasters.23.a
@@ -347,6 +386,12 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		has_disaster = podillia_cossack_upheaval
+		NOT = {
+			has_country_flag = pdl_disaster_event_24_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_24_seen
 	}
 	option = {
 		name = podillia_disasters.24.a
@@ -363,6 +408,12 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		has_disaster = podillia_cossack_upheaval
+		NOT = {
+			has_country_flag = pdl_disaster_event_25_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_25_seen
 	}
 	option = {
 		name = podillia_disasters.25.a
@@ -459,6 +510,9 @@ country_event = {
 	desc = podillia_disasters.31.d
 	picture = MILITARY_CAMP_eventPicture
 	is_triggered_only = yes
+	immediate = {
+		pdl_forget_cossack_upheaval_events = yes
+	}
 	option = {
 		name = podillia_disasters.31.a
 		add_prestige = 10

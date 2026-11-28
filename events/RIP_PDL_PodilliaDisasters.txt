@@ -53,6 +53,12 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		has_disaster = podillia_ottoman_menace
+		NOT = {
+			has_country_flag = pdl_disaster_event_42_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_42_seen
 	}
 	option = {
 		name = podillia_disasters.42.a
@@ -102,6 +108,12 @@ country_event = {
 		CRI = {
 			exists = yes
 		}
+		NOT = {
+			has_country_flag = pdl_disaster_event_43_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_43_seen
 	}
 	option = {
 		name = podillia_disasters.43.a
@@ -173,6 +185,12 @@ country_event = {
 				}
 			}
 		}
+		NOT = {
+			has_country_flag = pdl_disaster_event_44_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_44_seen
 	}
 	option = {
 		name = podillia_disasters.44.a
@@ -219,6 +237,12 @@ country_event = {
 	trigger = {
 		has_disaster = podillia_ottoman_menace
 		has_estate = estate_cossacks
+		NOT = {
+			has_country_flag = pdl_disaster_event_45_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_45_seen
 	}
 	option = {
 		name = podillia_disasters.45.a
@@ -267,6 +291,12 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		has_disaster = podillia_ottoman_menace
+		NOT = {
+			has_country_flag = pdl_disaster_event_46_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_46_seen
 	}
 	option = {
 		name = podillia_disasters.46.a
@@ -357,6 +387,12 @@ country_event = {
 	trigger = {
 		has_disaster = podillia_ottoman_menace
 		manpower_percentage = 0.8
+		NOT = {
+			has_country_flag = pdl_disaster_event_48_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_48_seen
 	}
 	option = {
 		name = podillia_disasters.48.a
@@ -388,6 +424,7 @@ country_event = {
 	picture = GOOD_WITH_MONARCH_eventPicture
 	is_triggered_only = yes
 	immediate = {
+		pdl_forget_ottoman_menace_events = yes
 		clr_country_flag = pdl_ottoman_diplomatic_approach
 	}
 	option = {
@@ -410,8 +447,8 @@ country_event = {
 	option = {
 		name = podillia_disasters.61.a
 		add_estate_loyalty = {
-			estate = estate_dhimmi
-			loyalty = 15
+			estate = estate_burghers
+			loyalty = -15
 		}
 		add_estate_loyalty = {
 			estate = estate_nobles
@@ -434,8 +471,8 @@ country_event = {
 			loyalty = 10
 		}
 		add_estate_loyalty = {
-			estate = estate_dhimmi
-			loyalty = -10
+			estate = estate_burghers
+			loyalty = 10
 		}
 	}
 	option = {
@@ -454,17 +491,23 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		has_disaster = podillia_jewish_emancipation
-		has_estate = estate_dhimmi
+		has_estate = estate_burghers
+		NOT = {
+			has_country_flag = pdl_disaster_event_62_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_62_seen
 	}
 	option = {
 		name = podillia_disasters.62.a
 		add_estate_loyalty = {
-			estate = estate_dhimmi
-			loyalty = 20
+			estate = estate_burghers
+			loyalty = -20
 		}
 		add_estate_influence_modifier = {
-			estate = estate_dhimmi
-			influence = 15
+			estate = estate_burghers
+			influence = -15
 			duration = 5475
 		}
 		add_disaster_progress = {
@@ -476,8 +519,8 @@ country_event = {
 	option = {
 		name = podillia_disasters.62.b
 		add_estate_loyalty = {
-			estate = estate_dhimmi
-			loyalty = 10
+			estate = estate_burghers
+			loyalty = -10
 		}
 		add_estate_loyalty = {
 			estate = estate_nobles
@@ -491,8 +534,8 @@ country_event = {
 	option = {
 		name = podillia_disasters.62.c
 		add_estate_loyalty = {
-			estate = estate_dhimmi
-			loyalty = -20
+			estate = estate_burghers
+			loyalty = 20
 		}
 		add_estate_loyalty = {
 			estate = estate_nobles
@@ -514,6 +557,12 @@ country_event = {
 	trigger = {
 		has_disaster = podillia_jewish_emancipation
 		has_estate = estate_nobles
+		NOT = {
+			has_country_flag = pdl_disaster_event_63_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_63_seen
 	}
 	option = {
 		name = podillia_disasters.63.a
@@ -522,7 +571,7 @@ country_event = {
 			loyalty = 15
 		}
 		add_estate_loyalty = {
-			estate = estate_dhimmi
+			estate = estate_burghers
 			loyalty = -10
 		}
 		add_disaster_progress = {
@@ -538,7 +587,7 @@ country_event = {
 			loyalty = -20
 		}
 		add_estate_loyalty = {
-			estate = estate_dhimmi
+			estate = estate_burghers
 			loyalty = 15
 		}
 		add_absolutism = 5
@@ -554,7 +603,7 @@ country_event = {
 			loyalty = 5
 		}
 		add_estate_loyalty = {
-			estate = estate_dhimmi
+			estate = estate_burghers
 			loyalty = 5
 		}
 		add_adm_power = -50
@@ -570,6 +619,12 @@ country_event = {
 	trigger = {
 		has_disaster = podillia_jewish_emancipation
 		has_idea_group = humanist_ideas
+		NOT = {
+			has_country_flag = pdl_disaster_event_64_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_64_seen
 	}
 	option = {
 		name = podillia_disasters.64.a
@@ -582,8 +637,8 @@ country_event = {
 			value = -25
 		}
 		add_estate_loyalty = {
-			estate = estate_dhimmi
-			loyalty = 15
+			estate = estate_burghers
+			loyalty = -15
 		}
 	}
 	option = {
@@ -602,8 +657,8 @@ country_event = {
 			loyalty = 15
 		}
 		add_estate_loyalty = {
-			estate = estate_dhimmi
-			loyalty = -15
+			estate = estate_burghers
+			loyalty = 15
 		}
 		add_prestige = 10
 	}
@@ -617,6 +672,12 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		has_disaster = podillia_jewish_emancipation
+		NOT = {
+			has_country_flag = pdl_disaster_event_65_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_65_seen
 	}
 	option = {
 		name = podillia_disasters.65.a
@@ -658,6 +719,12 @@ country_event = {
 	trigger = {
 		has_disaster = podillia_jewish_emancipation
 		has_estate = estate_church
+		NOT = {
+			has_country_flag = pdl_disaster_event_66_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_66_seen
 	}
 	option = {
 		name = podillia_disasters.66.a
@@ -666,8 +733,8 @@ country_event = {
 			loyalty = 20
 		}
 		add_estate_loyalty = {
-			estate = estate_dhimmi
-			loyalty = -15
+			estate = estate_burghers
+			loyalty = 15
 		}
 		if = {
 			limit = {
@@ -709,8 +776,8 @@ country_event = {
 			loyalty = -20
 		}
 		add_estate_loyalty = {
-			estate = estate_dhimmi
-			loyalty = 15
+			estate = estate_burghers
+			loyalty = -15
 		}
 		add_absolutism = 5
 		add_disaster_progress = {
@@ -725,8 +792,8 @@ country_event = {
 			loyalty = 5
 		}
 		add_estate_loyalty = {
-			estate = estate_dhimmi
-			loyalty = 5
+			estate = estate_burghers
+			loyalty = -5
 		}
 		add_adm_power = -50
 		add_prestige = 5
@@ -745,6 +812,12 @@ country_event = {
 			has_idea_group = humanist_ideas
 			is_great_power = yes
 		}
+		NOT = {
+			has_country_flag = pdl_disaster_event_67_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_67_seen
 	}
 	option = {
 		name = podillia_disasters.67.a
@@ -791,6 +864,12 @@ country_event = {
 	is_triggered_only = yes
 	trigger = {
 		has_disaster = podillia_jewish_emancipation
+		NOT = {
+			has_country_flag = pdl_disaster_event_68_seen
+		}
+	}
+	immediate = {
+		set_country_flag = pdl_disaster_event_68_seen
 	}
 	option = {
 		name = podillia_disasters.68.a
@@ -839,6 +918,7 @@ country_event = {
 	picture = GOOD_WITH_MONARCH_eventPicture
 	is_triggered_only = yes
 	immediate = {
+		pdl_forget_jewish_emancipation_events = yes
 		clr_country_flag = pdl_jewish_reform_path
 		clr_country_flag = pdl_jewish_commission
 		clr_country_flag = pdl_noble_compromise
