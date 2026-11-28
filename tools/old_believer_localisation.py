@@ -74,7 +74,7 @@ COPY.update({
  'rip_ob_priestly_accord': 'Patronage of Visiting Priests',
  'desc_rip_ob_priestly_accord': 'Communities receive clergy from outside the old-rite settlements. Missionary strength +1%, yearly prestige +0.5; tax income -5% pays for their support. This grants neither a patriarchate nor an independent episcopal succession.',
  'rip_ob_lay_accord': 'Worship under Lay Elders',
- 'desc_rip_ob_lay_accord': 'Readers and lay elders direct communal worship and preserve the old books. Tolerance of the true faith +1 and idea cost -5%, at the cost of missionary strength -1%. Communities retain their diversity.',
+ 'desc_rip_ob_lay_accord': 'Readers and lay elders direct communal worship and preserve the old books. Tolerance of the true faith +1 and idea cost -5%, at the cost of missionary strength -1%. Each community keeps its own ways.',
  'rip_ob_manuscript_mandate': 'Manuscript Schools',
  'desc_rip_ob_manuscript_mandate': 'The community assembly supports readers, scribes and the study of old books. For 10 years: idea cost -5%, missionary strength -0.5%.',
  'rip_ob_mutual_aid_mandate': 'Communal Mutual Aid',

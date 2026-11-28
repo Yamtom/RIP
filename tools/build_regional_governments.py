@@ -226,7 +226,7 @@ def generate():
         )
     # Three physical buttons per frontier government, not one button per price.
     tooltips = {
-        'chr_bell': 'Choose an owned city; pay 50 ADM on confirmation.\\nTarget land gains -3 Nationalism and Veche Municipal Judges (-2 Local Unrest) for 5 years.\\nCountry gains Veche Deliberations (-0.05 Yearly Corruption, +10% Stability Cost; halved under Magistrat Rule) for 5 years.\\nInstitution shared term: 10 years.',
+        'chr_bell': 'Choose an owned city; pay 50 ADM on confirmation.\\nTarget land gains -3 Separatism and Veche Municipal Judges (-2 Local Unrest) for 5 years.\\nCountry gains Veche Deliberations (-0.05 Yearly Corruption, +10% Stability Cost; halved under Magistrat Rule) for 5 years.\\nInstitution shared term: 10 years.',
         'chr_staple': 'Choose an owned city; pay 50 DIP on confirmation.\\nTarget land gains +5 Local Autonomy and Desna Staple Right (+15% Province Trade Power) for 10 years.\\nInstitution shared term: 10 years.',
         'chr_militia': 'Choose an owned fort city; pay 50 MIL on confirmation.\\nTarget land gains Guild Militia (+20% Local Defensiveness, -10% Local Production Efficiency) for 5 years.\\nCountry gains Municipal Muster Rolls (-10% Reinforce Cost) for 3 years.\\nInstitution shared term: 10 years.',
         'uzh_salt': 'Choose an owned salt land; pay 50 DIP on confirmation.\\nTarget land gains Maramorosh Salt Regalia (+15% Goods Produced, +10% Province Trade Power, +2 Local Unrest) for 5 years.\\nInstitution shared term: 5 years.',

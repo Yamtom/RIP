@@ -81,7 +81,7 @@ DATA={
   "rip_church_reconcile_button": "Negotiate reconciliation",
   "rip_church_privileges_button": "Church privileges",
   "rip_church_ecumenism_button": "Conclude ecumenical settlement",
-  "rip_church_gc_infrastructure_button": "Eastern infrastructure",
+  "rip_church_gc_infrastructure_button": "Eastern foundations",
   "rip_church_gc_coexistence_button": "Agreement of coexistence",
   "rip_church_rite_heading": "COMMUNITY RIGHTS",
   "rip_church_rite_state": "[Root.GetChurchRiteBadge]",
@@ -514,7 +514,7 @@ DATA.update({
  'rip_church_ro_max_recognized': 'Recognized intensive centralization',
  'rip_church_ro_schism': 'Universal claims in schism',
  'rip_church_reconciliation_unrest': 'Opposition to reconciliation',
- 'rip_church_gc_infrastructure': 'Eastern church infrastructure',
+ 'rip_church_gc_infrastructure': 'Eastern church foundations',
  'rip_church_gc_coexistence': 'Agreement on coexistence',
  'rip_church_gc_legate': 'Papal legate',
  'rip_church_gc_dynastic': 'Papal support for legitimacy',
@@ -595,7 +595,7 @@ DATA.update({
  'rip_church_eastern_clemency': 'Clemency in the east',
  'desc_rip_church_eastern_clemency': 'The church pleads for the peoples of the east: less unrest and a firmer hold on the province.',
  'rip_church_cathedral_drive': 'Church building drive',
- 'desc_rip_church_cathedral_drive': 'An established cathedral supports local infrastructure: construction costs are reduced for all buildings here while the policy is active.',
+ 'desc_rip_church_cathedral_drive': 'An established cathedral keeps masons and workshops busy: construction costs are reduced for all buildings here while the policy is active.',
  'rip_church_preaching': 'Preaching to other faiths',
  'desc_rip_church_preaching': 'The Mission policy strengthens the missionaries working in this province.',
  'rip_church_node_courtyards': 'Monastic trade courtyards',
@@ -661,7 +661,7 @@ DATA.update({
 })
 DATA.update({
  'rip_church_privileges_button': 'Synod',
- 'rip_church_privileges_button_tt': 'Convene the local Greek Catholic synod. Choose Eastern infrastructure or a compact of coexistence, which needs guaranteed community rights in at least one province. These use Patriarch Authority and ducats, and occupy a separate local ten-year slot. One Curia petition may run at the same time. Opening the menu is free.\\nCurrent institution: [Root.GetChurchLocalInstitution]',
+ 'rip_church_privileges_button_tt': 'Convene the local Greek Catholic synod. Choose Eastern foundations or a compact of coexistence, which needs guaranteed community rights in at least one province. These use Patriarch Authority and ducats, and occupy a separate local ten-year slot. One Curia petition may run at the same time. Opening the menu is free.\\nCurrent institution: [Root.GetChurchLocalInstitution]',
  'rip_church_gc_native_privileges_button': 'Synod',
  'rip_church_gc_native_privileges_button_tt': 'Choose an institution of the Greek Catholic hierarchy. The picture shows the active local institution; these are not Orthodox icon bonuses. Opening the synod is free.\\nCurrent institution: [Root.GetChurchLocalInstitution]',
  'rip_church.6.t': 'The Local Synod',
@@ -742,7 +742,7 @@ DATA.update({
  'rip_church_gui_slot_free':'Shared privilege: §G0 / 1§!',
  'rip_church_gui_slot_used':'Shared privilege: §Y1 / 1§!',
  'rip_church_gui_slot_patron':'Catholic patron: local GC slot unavailable',
- 'rip_church_gui_slot_state_tt':'Eastern infrastructure and coexistence share one ten-year local synod slot. One Curia petition may operate at the same time, but Curia petitions share their own ten-year slot. A saint or trade charter gives an immediate reward but reserves the Curia slot. Opening menus never pays for an institution or petition.',
+ 'rip_church_gui_slot_state_tt':'Eastern foundations and coexistence share one ten-year local synod slot. One Curia petition may operate at the same time, but Curia petitions share their own ten-year slot. A saint or trade charter gives an immediate reward but reserves the Curia slot. Opening menus never pays for an institution or petition.',
  'rip_church_gui_active_institution':'Active institution\\n§H[Root.GetChurchPrivilege]§!',
  'rip_church_gui_synod':'Local synod',
  'rip_church_gui_ecumenism':'Ecumenism',
@@ -811,7 +811,7 @@ DATA.update({
  'rip_church_gui_slot_state_tt':'Infrastructure and coexistence share one ten-year local synod slot. One Curia petition can coexist, with its own one-at-a-time ten-year slot. Opening the synod is free.',
  'rip_church_gui_active_institution':'Active institution\\n§H[Root.GetChurchPrivilege]§!',
  'rip_church_gui_synod':'Local synod',
- 'rip_church_gui_synod_tt':'Choose Eastern infrastructure, or a compact of coexistence once community rights are guaranteed in at least one province. These use Patriarch Authority and ducats and last ten years.',
+ 'rip_church_gui_synod_tt':'Choose Eastern foundations, or a compact of coexistence once community rights are guaranteed in at least one province. These use Patriarch Authority and ducats and last ten years.',
  'rip_church_gui_ecumenism':'Ecumenism',
  'rip_church_gui_ecumenism_tt':ECUMENISM_TT,
  'rip_church_gui_local_note':'No automatic centre converts neighbouring provinces.',
@@ -1067,7 +1067,7 @@ for key in ('legate', 'dynastic', 'prestige', 'church_tax', 'blessing',
     DATA['desc_rip_church_gc_' + key] = 'An earlier curial concession that has lapsed and confers no further effect.'
 DATA.update({
     'rip_church_gui_slot_state_tt':
-        'Eastern infrastructure and coexistence share one ten-year local synod slot. Opening the synod is free.',
+        'Eastern foundations and coexistence share one ten-year local synod slot. Opening the synod is free.',
     'rip_church_opinion_synod_schools': 'Synodal cooperation in education',
     'rip_church_opinion_synod_compact': 'Synodal guarantees of coexistence',
     'rip_church_gui_slot_free_tt': 'Local synod institution: §G0 / 1§!',
@@ -1300,7 +1300,7 @@ GC_CAPACITY_HELP=('§YHierarchical Capacity (HC)§! measures the administrative 
  'Learning grants -5% development cost and -5% technology cost.\\n'
  'Almsgiving grants -1 global unrest and -10% stability cost.\\n\\n'
  '§YLocal synod§!: ten years.\\n'
- '7 HC plus 75 ducats for Infrastructure: -10% state maintenance, +5% church loyalty, -5% local autonomy in owned Greek Catholic core cities.\\n'
+ '7 HC plus 75 ducats for Foundations: -10% state maintenance, +5% church loyalty, -5% local autonomy in owned Greek Catholic core cities.\\n'
  '7 HC plus 100 ducats for Coexistence: -0.5 global unrest, +10% improve relations, +5% local autonomy in recognized non-Greek-Catholic communities.\\n\\n'
  '§YParish visit§!\\nA parish visit costs 2 HC, 100 ducats and 25 ADM, once per ten years: +1% local missionary strength or -1 local unrest '
  'in one eligible province, and -5% local tax for ten years.\\n\\n'
@@ -1479,7 +1479,7 @@ UX_COPY={
  'rip_church_gui_slot_state_tt': 'One synod institution at a time, lasting 10 years. Opening the menu is free.',
  'rip_church_gui_synod_active_tt': 'The institution now in force. It lasts 10 years and cannot be replaced early.',
  'rip_church_gc_native_privileges_button': 'Convene a synod',
- 'rip_church_gc_native_privileges_button_tt': 'Choose an institution for our hierarchy. Opening the menu is free; enacting one lasts 10 years.\\n§YEastern infrastructure§!: §Y7 HC§! and §Y75 ducats§!\\n§YCoexistence§!: §Y7 HC§! and §Y100 ducats§!; needs a province with guaranteed rights',
+ 'rip_church_gc_native_privileges_button_tt': 'Choose an institution for our hierarchy. Opening the menu is free; enacting one lasts 10 years.\\n§YEastern foundations§!: §Y7 HC§! and §Y75 ducats§!\\n§YCoexistence§!: §Y7 HC§! and §Y100 ducats§!; needs a province with guaranteed rights',
  'rip_church_gui_policy_done': '§GConcluded§!',
  'rip_church_gui_ecumenism': 'Conclude settlement',
  'rip_church_readout_getchurchecumenismreason_0': '§GSettlement concluded§!',
@@ -1548,7 +1548,7 @@ UX_COPY={
  'rip_church_rite_panel_show_button_tt': 'Show the Community Rights panel for this province again.',
  'rip_church_rite_panel_hide_button_tt': 'Hide this panel. The Community Rights button in the state window shows it again.',
  'rip_church_gc_window_toggle_tt': 'Show or hide the Union of the Churches window.',
- 'rip_church.6.d': 'Eastern infrastructure costs 7 HC and 75 ducats. A compact of coexistence costs 7 HC and 100 ducats and needs a province with guaranteed rights. Each lasts 10 years and fills the single synod slot. An option is listed only while its conditions are met.',
+ 'rip_church.6.d': 'Eastern foundations cost 7 HC and 75 ducats. A compact of coexistence costs 7 HC and 100 ducats and needs a province with guaranteed rights. Each lasts 10 years and fills the single synod slot. An option is listed only while its conditions are met.',
 }
 DATA.update(UX_COPY)
 # derived tooltips that were copied from keys changed above, before this block ran

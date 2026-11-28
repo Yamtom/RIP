@@ -9,6 +9,7 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="repla
 
 ENTRY   = re.compile(r'^\s*([A-Za-z0-9_.\-]+):\s*(\d*)\s*"(.*)"\s*$')
 BRACKET = re.compile(r'\[[^\]]*\]')
+COLOUR  = re.compile(r'§.')             # §Y opens a colour and §! closes it
 
 # Country display names are deliberate - see glossary section 4.
 # KHK/KHK_ADJ used to be exempt (flat "Kharkov Host"/"Kharkovian") but as of
@@ -23,16 +24,17 @@ SKIP_KEYS = {"VLN", "POD", "VOL", "ZAZ", "VLN_ADJ", "POD_ADJ",
              # The Don host really is an ataman. The rule is about our otamans.
              "DON_ATAMAN_TITLE"}
 
+# Section 1: one form for one place or house.
 BANNED_SPELLING = [
-    (r'\bKiev\b',         "Kyiv"),
+    (r'\bKiev(?:an)?\b',  "Kyiv, Kyivan"),
     (r'\bKharkov\b',      "Kharkiv"),
     (r'\bChernigov\b',    "Chernihiv"),
-    (r'\bLwow\b|\bLemberg\b', "Lviv"),
+    (r'\bLw[oó]w\b|\bLvov\b|\bLemberg\b', "Lviv"),
     (r'\bPodolia\b',      "Podillia"),
     (r'\bVolyn\b',        "Volhynia"),
-    (r'\bBraclaw\b',      "Bratslav"),
-    (r'\bZaporizhz?hia\b', "Zaporozhia"),
-    (r'\bDnipro\b',       "Dnieper"),
+    (r'\bBrac[lł]aw\b',   "Bratslav"),
+    (r'\bZaporizh(?:zh)?ia\w*|\bZaporog\w*', "Zaporozhia, Zaporozhian"),
+    (r'\bDnipro\b|\bDniepr\b', "Dnieper"),
     (r'\bsotnya\b',       "sotnia"),
     (r'\b[Aa]taman\b',    "otaman"),
     (r'\bKish Otaman\b',  "Kosh Otaman"),
@@ -47,29 +49,127 @@ BANNED_SPELLING = [
     (r"\bRus\b(?!['’])", "Rus'"),
     (r'\bHuszt',          "Khust"),
     (r'\bCaffa\b',        "Kaffa"),
-    (r'\bVolga-Bolgar\b', "Volga Bulgar (Bolgar is the city)"),
+    (r'\bVolga[ -]Bolgars?\b|\bBolgars\b', "Volga Bulgar (Bolgar is the city)"),
+    (r'\bPereyaslav\b',   "Pereiaslav"),
+    (r'\bCherkassy\b',    "Cherkasy"),
+    (r'\bPoltawa\b',      "Poltava"),
+    (r'\bUzhgorod\b',     "Uzhhorod"),
+    (r'\bPrzemy[sś]l\b',  "Peremyshl"),
+    (r'\bGalician-Lodomeria\b', "Galicia-Lodomeria"),
+    (r'\bPolatsk\w*|\bTurau\w*|\bMstsisla\w*', "Polotsk, Turov, Mstislavl"),
+    (r'\bNavahroud\w*|\bNovogrudok\b|\bNowogr[oó]dek\b', "Navahrudak"),
+    # People and houses.
+    (r'\bKhmelnytski\b|\bKhmelnitsk\w*', "Khmelnytsky"),
+    (r'\bMazeppa\b',      "Mazepa"),
+    (r'\bMogila\b',       "Mohyla"),
+    (r'\bOstrogsk\w*|\bOstrozkyi\b', "Ostrozky"),
+    (r'\bSanguszk\w*',    "Sanhushko"),
+    (r'\bCzartorysk\w*|\bChartoryisk\w*', "Chortoryisky"),
+    (r'\bOlelkovich\w*',  "Olelkovych"),
 ]
+# Section 4: wanted form -> keys that may keep another one.
+SPELLING_EXEMPT = {
+    # The Belarusian branch and Byelorussian colonies speak their own forms.
+    "Polotsk, Turov, Mstislavl": r'_belarus$|^RIP_COLONIAL_\w+_BYELORUSSIAN(?:_ADJ)?$',
+}
+# Section 3: sociology in place of the thing itself.
 BANNED_REGISTER = [
     (r'\bidentity\b',   "name a concrete thing instead"),
     (r'\bdemocratic\b', "name the institution: the Rada, election by acclamation"),
     (r'\bdemocracy\b',  "Cossack liberties, the old liberties"),
     (r'\bethnic\b',     "name the peoples"),
     (r'\bideology\b',   "creed, doctrine"),
-    # Nineteenth- and twentieth-century political vocabulary (glossary section 3).
     (r'\bprogressive\b',         "name the charter or the party that asks for the change"),
     (r'\bhuman rights\b',        "name the right: to buy land, to practise a trade"),
     (r'\bcitizenship\b',         "the town's burgess right, the privileges of the estate"),
-    (r'\bconservative voices\b', "name who objects: the clergy, the magnates, the guilds"),
     (r'\bgeopolitical\b',        "name the powers and the frontier between them"),
+]
+# Section 3: words and notions younger than the centuries the game covers.
+BANNED_ANACHRONISM = [
     (r'\bautocra(?:t|ts|cy|cies|tic|tically)\b',
                                  "name who rules and by what right: the Grand Prince, rule without the Rada"),
+    (r'\bindustrial\b|\bindustriali[sz]\w*', "manufactories, ironworks, workshops"),
+    (r'\binfrastructure\b',      "name it: roads, quays, warehouses, church foundations"),
+    (r'\blogistic\w*',           "supply, wagons, magazines"),
+    (r'\bsustainab\w*',          "say what keeps people fed"),
+    (r'\bguerr?illas?\b|\bpartisans?\b', "ambush, raids from the woods"),
+    (r'\bmilitari[sz](?:ed|ation)\b', "an armed frontier, more men under arms"),
+    (r'\bnationalis[mt]\w*',     "the game calls it Separatism; otherwise name the people"),
+    (r'\bnational (?:awakening|revival|consciousness|character)\b',
+                                 "a revival of letters, schools, brotherhoods"),
+    (r'\bmulticultur\w*|\bdiversity\b', "name the peoples and confessions"),
+    (r'\bethnogenes\w*',         "name the peoples who mixed"),
+    (r'\bintellectuals\b',       "scholars"),
+    (r'\bimperialis\w*',         "empires, or the power by name"),
+    (r'\bconservatives?\b|\breactionar\w*', "name who objects and what they defend"),
+    (r'\bfreedom of movement\b', "name the right: to move, to leave an estate"),
+    (r'\bConstitutional Assembly\b|\bConstituent Assembly\b', "the Great Sejm, the Rada"),
+    (r'\bJosephine\b',           "the Galician cadastre"),
+    (r'\bKryvbas\b',             "the ironworks on the Inhulets"),
+    # Section 3a: no later age and no other world. "premier" as an adjective stays.
+    (r"\bcommissars?\b|(?-i:\bPremier\b)|\bPeople's Republic\b|\bshogun\w*",
+                                 "an office of this age and this country"),
 ]
 # Options are the voice of the council (glossary section 3): no shouting, no slogans.
 BANNED_SHOUT = [
     (r'!',                                   "a full stop, or a plain order with no mark"),
     (r'^(?:Long live|Glory to|Death to)\b',  "say what the council orders"),
 ]
-COLOUR = re.compile(r'§.')             # §Y opens a colour and §! closes it
+
+# (key, English value, kind the value must be rejected as, or None when it must pass)
+SELF_TESTS = [
+    ("k", "The Host holds Zaporizhia.", "spelling"),
+    ("k", "The Zaporozhian Host crosses the Dnieper.", None),
+    ("k", "Merchants ride to §YLwów§!.", "spelling"),
+    ("k", "The Kievan chronicle.", "spelling"),
+    ("k", "Envoys reach Polatsk.", "spelling"),
+    ("wr.1.d_belarus", "Envoys reach Polatsk.", None),
+    ("RIP_COLONIAL_BRAZIL_BYELORUSSIAN", "Novy Turau", None),
+    ("k", "The Volga Bulgar traders of Bolgar.", None),
+    ("k", "A §Yguerrilla§! war.", "anachronism"),
+    ("k", "Conservative magnates object.", "anachronism"),
+    ("k", "The Premier speaks.", "anachronism"),
+    ("k", "Our premier regiments muster.", None),
+    ("k", "An industrious town of old liberties.", None),
+    ("k", "A democratic custom.", "register"),
+    ("k", "Rally the faithful!", "shout"),
+    ("k", "Long live the Host", "shout"),
+    ("k", "§YThe Rada meets.§!", None),
+    ("k", "[Root.GetName] sends a letter.", None),
+]
+
+
+def check_value(key, value, vanilla=False):
+    """Every (kind, found, wanted) the English value breaks."""
+    # scripted-loc calls and colour codes are not prose
+    val = COLOUR.sub("", BRACKET.sub("", value))
+    found = []
+    for pat, want in BANNED_SPELLING:
+        if want in SPELLING_EXEMPT and re.search(SPELLING_EXEMPT[want], key):
+            continue
+        m = re.search(pat, val)
+        if m:
+            found.append(("spelling", m.group(0), want))
+    if vanilla:             # vanilla prose: only the spellings are the mod's
+        return found
+    for kind, rules, flags in (("register", BANNED_REGISTER, re.I),
+                               ("anachronism", BANNED_ANACHRONISM, re.I),
+                               ("shout", BANNED_SHOUT, 0)):
+        for pat, want in rules:
+            m = re.search(pat, val, flags)
+            if m:
+                found.append((kind, m.group(0), want))
+    return found
+
+
+def self_test():
+    broken = []
+    for key, value, expected in SELF_TESTS:
+        kinds = [kind for kind, _, _ in check_value(key, value)]
+        if kinds != ([expected] if expected else []):
+            broken.append("%s «%s»: очікувано %s, отримано %s" % (key, value, expected, kinds or None))
+    return broken
+
 
 def scan():
     fails = []
@@ -83,25 +183,18 @@ def scan():
             if not m or m.group(1) in SKIP_KEYS:
                 continue
             key = m.group(1)
-            val = BRACKET.sub("", m.group(3))      # scripted-loc calls are not prose
-            for pat, want in BANNED_SPELLING:
-                if re.search(pat, val):
-                    fails.append((p, i, key, "spelling", re.search(pat, val).group(0), want))
-            if "vanilla_spelling" in p:        # vanilla prose: only the spellings are the mod's
-                continue
-            for pat, want in BANNED_REGISTER:
-                if re.search(pat, val, re.I):
-                    fails.append((p, i, key, "register", re.search(pat, val, re.I).group(0), want))
-            plain = COLOUR.sub("", val)
-            for pat, want in BANNED_SHOUT:
-                if re.search(pat, plain):
-                    fails.append((p, i, key, "shout", re.search(pat, plain).group(0), want))
+            for kind, found, want in check_value(key, m.group(3), "vanilla_spelling" in p):
+                fails.append((p, i, key, kind, found, want))
     return fails
 
 if __name__ == "__main__":
+    broken = self_test()
+    if broken:
+        print("самоперевірка глосарію зламана:\n  " + "\n  ".join(broken))
+        sys.exit(1)
     fails = scan()
     if not fails:
-        print("глосарій дотримано ✓")
+        print("глосарій дотримано ✓ (самоперевірок: %d)" % len(SELF_TESTS))
         sys.exit(0)
     print("порушень глосарію: %d\n" % len(fails))
     for p, i, key, kind, found, want in fails[:40]:

@@ -10,6 +10,11 @@
 > Vilnius/Wilno, Kraków/Cracow і «the Porte» — були в таблиці, але тест їх не
 > перевіряв. Саме тому в `ZAZ_HET_missions` уціліло «neither Moscow nor
 > Istanbul». Виправлено, правила додано до тесту.
+>
+> Звірено 2026-11-28: тест пропускав «Zaporizhia» й «Lwów» через помилки у двох
+> шаблонах і не бачив слова, перед яким стоїть код кольору (`§YMilitarised`).
+> Усі три виправлено. Тест спершу перевіряє себе на зразках і лише потім читає
+> локалізацію.
 
 Написання й терміни нижче — це те, що мод уже вживає в переважній більшості
 випадків. Файл фіксує вибір, щоб наступний автор не виводив його наново, а
@@ -34,17 +39,17 @@
 
 | Вживати | Не вживати | Примітка |
 |---|---|---|
-| Kyiv | Kiev | 156 : 4 перед редагуванням; поодинокі виправлено |
-| Lviv | Lwów, Lemberg | 24 : 0 |
+| Kyiv, Kyivan | Kiev, Kievan | 156 : 4 перед редагуванням; поодинокі виправлено |
+| Lviv | Lwów, Lvov, Lemberg | 24 : 0 |
 | Chernihiv | Chernigov | 77 : 0 |
 | Kharkiv | Kharkov | у прозі. Назва країни `KHK` тепер теж «Kharkiv»; «Host» уже не входить у сталу назву, а додається динамічно, див. §4 |
 | Halych | Galich | 24 : 0 |
 | Kamianets | Kamieniec, Kamenets | 13 : 0 |
 | Podillia | Podolia | у прозі. **Назва країни POD лишається «Podolia»** — див. §4 |
 | Volhynia | Volyn | у прозі. **Назва країни VLN лишається «Volyn»** — див. §4 |
-| Bratslav | Braclaw | польську форму прибрано |
-| Zaporozhia | Zaporizhia, Zaporizhzhia | за `ZAZ:0 "Zaporozhia"` — проста назва без «Host», див. §4 |
-| Dnieper | Dnipro | усталена англійська назва річки |
+| Bratslav | Braclaw, Bracław | польську форму прибрано |
+| Zaporozhia, Zaporozhian | Zaporizhia, Zaporizhzhia, Zaporogian | за `ZAZ:0 "Zaporozhia"` — проста назва без «Host», див. §4; ванільну назву ареї перекрито так само |
+| Dnieper | Dnipro, Dniepr | усталена англійська назва річки |
 | Vilnius | Wilno, Vilna | 19 : 0 |
 | Kraków | Cracow | 17 : 0 |
 | the Porte | Sublime Porte, Istanbul | про османський уряд |
@@ -52,7 +57,30 @@
 | Rus' | Rus | з апострофом і в назвах: *Kyivan Rus'*, *Nova Rus'* |
 | Khust | Huszt | прикметник *Khustian*; угорська форма лишається в назвах провінцій для HUN |
 | Kaffa | Caffa | |
-| Volga Bulgar | Volga-Bolgar | народ і держава; місто зветься *Bolgar* |
+| Volga Bulgar | Volga-Bolgar, Volga Bolgar, Bolgars | народ і держава; місто зветься *Bolgar* |
+| Pereiaslav | Pereyaslav | |
+| Cherkasy | Cherkassy | |
+| Poltava | Poltawa | |
+| Uzhhorod | Uzhgorod | |
+| Peremyshl | Przemyśl, Przemysl | |
+| Galicia-Lodomeria | Galician-Lodomeria | *Galicia* — край, *Halych* — місто й тег; тест цього розрізнення не ловить |
+| Polotsk, Turov, Mstislavl | Polatsk, Turau, Mstsislau | білоруські форми лишаються в білоруській гілці, див. §4 |
+| Navahrudak | Navahroudak, Novogrudok, Nowogródek | |
+
+Особи й роди передано з української:
+
+| Вживати | Не вживати |
+|---|---|
+| Khmelnytsky | Khmelnytski, Khmelnitsky |
+| Mazepa | Mazeppa |
+| Mohyla | Mogila |
+| Ostrozky | Ostrogski, Ostrozkyi |
+| Sanhushko | Sanguszko |
+| Chortoryisky | Chartoryisky, Czartoryski |
+| Olelkovych | Olelkovich |
+
+Назви козацької фракції (*Starshyna*, *Hetmany*) та двору (*boyars*, *Boyary*)
+ще не зведено: це назви фракцій, і вибір лишається за автором.
 
 Культурна колоніальна назва `RIP_COLONIAL_CANADA_RUTHENIAN` має форму
 **Nova Volyn** як власну руську назву. Це окремий виняток для назви держави та
@@ -127,12 +155,30 @@ hetman» несе світ; «democratic traditions» — ні. Саме так�
 
 Уникайте: `identity`, `democracy`/`democratic`, `ethnic`, `ideology` — це
 соціологія XX століття, і кожне слово траплялося у 15–70 разів частіше, ніж у
-ванілі, доки їх не замінили. Так само не пускайте словник XIX–XX століть:
-`progressive`, `human rights`, `citizenship`, `conservative voices`,
-`geopolitical`. Замість них називайте того, хто просить чи заперечує (кагал,
-сеймик, магістрат, духовенство), і право, про яке йдеться. Не пишіть
-`autocracy`, `autocrat`, `autocratic`: називайте, хто править і з чийого права
-(«the Grand Prince of Moscow», «rule without the Rada's consent»).
+ванілі, доки їх не замінили. Так само не пускайте `progressive`, `human rights`,
+`citizenship`, `geopolitical`. Замість них називайте того, хто просить чи
+заперечує (кагал, сеймик, магістрат, духовенство), і право, про яке йдеться.
+
+Тест відхиляє й слова, молодші за добу гри:
+
+| Не вживати | Натомість |
+|---|---|
+| `autocracy`, `autocrat`, `autocratic` | хто править і з чийого права: «the Grand Prince of Moscow», «rule without the Rada's consent» |
+| `conservative`, `reactionary` | хто заперечує і що боронить |
+| `industrial`, `industrialisation` | мануфактури, залізоробні, майстерні |
+| `infrastructure`, `logistics`, `sustainable` | дороги, пристані, склади, обоз, церковні фундації |
+| `guerrilla`, `partisan` | засідки, набіги з лісу |
+| `militarised`, `militarisation` | озброєний кордон, більше людей під зброєю |
+| `nationalism`, `national awakening` / `revival` / `consciousness` / `character` | відродження письменства, шкіл, братств; ігрова величина зветься *Separatism* |
+| `multicultural`, `diversity`, `ethnogenesis` | назвати народи й віровизнання |
+| `intellectuals`, `imperialists` | учені; імперії або держава на ім'я |
+| `freedom of movement` | право переселитися, покинути маєток |
+| `Constitutional Assembly`, `Josephine`, `Kryvbas` | Великий сейм; галицький кадастр; залізоробні на Інгульці |
+| `commissar`, `Premier`, `People's Republic`, `shogun` | уряд цієї доби й цієї країни (розділ 3a) |
+
+Старші слова, які ваніль уживає сама (`revolution`, `bureaucracy`,
+`centralise`, `mobilise`, `modern`, `secular`), тест не чіпає: за ними стежить
+людина.
 
 Жодних знаків оклику — ні в описах, ні в назвах, ні у варіантах, і жодних гасел,
 що починаються з `Long live`, `Glory to`, `Death to`. Варіант — це наказ ради, а
@@ -256,7 +302,8 @@ Principalities», а отже перейменовував ранг кожног
 | `POD` | Podolia | усталена назва тега |
 | `DON_ATAMAN_TITLE` | Don Ataman | донський отаман справді *ataman*; правило про *otaman* стосується наших |
 | `steppe_raid.11.d` | atamans | рейд із Нижнього Дону, тож це донські отамани |
-| `RIP_shared_ruthenian_vanilla_spelling` | ванільні тексти | мод міняє в них лише написання з розділу 1; список заборонених слів до ванільної прози не застосовується |
+| `*_belarus`, `RIP_COLONIAL_*_BYELORUSSIAN` | Polatsk, Turau, Mstsislau | білоруська гілка й білоруські колонії говорять власними формами |
+| `RIP_shared_ruthenian_vanilla_spelling` | ванільні тексти | мод міняє в них лише написання з розділу 1; заборонені слова та знаки оклику з ванільною прозою не звіряються |
 | `*_mechanic_desc` | порожньо | ваніль не описує базові урядові механіки |
 
 **Більше не виняток (перегляд 2026-09-11):** `KHK`, `ZAZ`, `SMY`, `OKH`, `IZM`
