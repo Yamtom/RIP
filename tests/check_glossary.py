@@ -48,6 +48,9 @@ BANNED_REGISTER = [
     (r'\bdemocracy\b',  "Cossack liberties, the old liberties"),
     (r'\bethnic\b',     "name the peoples"),
     (r'\bideology\b',   "creed, doctrine"),
+    (r'\bprogressive\b', "name who asks, and what they ask for"),
+    (r'\bhuman rights\b', "name the right: land, a craft, a plea in the town court"),
+    (r'\bintellectual potential\b', "name the result: schools, print shops, tolls"),
 ]
 
 def scan_text(text):
