@@ -61,7 +61,15 @@ BANNED_REGISTER = [
     (r'\bcitizenship\b',         "the town's burgess right, the privileges of the estate"),
     (r'\bconservative voices\b', "name who objects: the clergy, the magnates, the guilds"),
     (r'\bgeopolitical\b',        "name the powers and the frontier between them"),
+    (r'\bautocra(?:t|ts|cy|cies|tic|tically)\b',
+                                 "name who rules and by what right: the Grand Prince, rule without the Rada"),
 ]
+# Options are the voice of the council (glossary section 3): no shouting, no slogans.
+BANNED_SHOUT = [
+    (r'!',                                   "a full stop, or a plain order with no mark"),
+    (r'^(?:Long live|Glory to|Death to)\b',  "say what the council orders"),
+]
+COLOUR = re.compile(r'§.')             # §Y opens a colour and §! closes it
 
 def scan():
     fails = []
@@ -84,6 +92,10 @@ def scan():
             for pat, want in BANNED_REGISTER:
                 if re.search(pat, val, re.I):
                     fails.append((p, i, key, "register", re.search(pat, val, re.I).group(0), want))
+            plain = COLOUR.sub("", val)
+            for pat, want in BANNED_SHOUT:
+                if re.search(pat, plain):
+                    fails.append((p, i, key, "shout", re.search(pat, plain).group(0), want))
     return fails
 
 if __name__ == "__main__":

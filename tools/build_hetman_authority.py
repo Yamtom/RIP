@@ -256,7 +256,7 @@ for key, value in {
     'rip_hetman_cossacks_reform_desc': 'The Cossack institutions are retained, while the distribution of authority between the officers and the Hetman replaces the Sich government interactions. Position and previous terms survive reform changes.',
     'ability_rip_het_authority_mechanic': 'Starshyna and Hetman',
     'rip_het_authority': 'Starshyna - Hetman',
-    'rip_het_authority_desc': '0: officers; 100: Hetman. Below 30: -10% state maintenance, -5% manpower, +5 noble loyalty equilibrium if present. Above 70: +10% manpower, -0.025 monthly autonomy, +1 unrest. The centre has no extra modifier. Each month, position moves 0.1 towards 50. Polity changes preserve position. Mazepist autocracy and collegial control suspend the scale and its bonuses.',
+    'rip_het_authority_desc': '0: officers; 100: Hetman. Below 30: -10% state maintenance, -5% manpower, +5 noble loyalty equilibrium if present. Above 70: +10% manpower, -0.025 monthly autonomy, +1 unrest. The centre has no extra modifier. Each month, position moves 0.1 towards 50. Polity changes preserve position. The Baturyn court and collegial control suspend the scale and its bonuses.',
     'monthly_rip_het_authority': 'Monthly Distribution of Authority',
     'rip_het_authority_gain_modifier': 'Distribution of Authority Gain',
     'rip_het_rights': 'Confirm Officers Rights',

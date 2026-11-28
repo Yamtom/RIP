@@ -39,10 +39,28 @@ country_event = {
 			}
 			add_permanent_claim = ROOT
 		}
-		add_casus_belli = {
-			type = cb_crusade_for_constantinople
-			target = PLC
-			months = 120
+		if = {
+			limit = {
+				exists = PLC
+			}
+			add_casus_belli = {
+				type = cb_het_defend_the_old_faith
+				target = PLC
+				months = 120
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					exists = PLC
+				}
+				exists = POL
+			}
+			add_casus_belli = {
+				type = cb_het_defend_the_old_faith
+				target = POL
+				months = 120
+			}
 		}
 	}
 	option = {
@@ -77,9 +95,10 @@ country_event = {
 	trigger = {
 		tag = HET
 		religion = orthodox
+		# Bohdan Khmelnytsky speaks here, and he died in the summer of 1657.
 		is_year = 1648
 		NOT = {
-			is_year = 1670
+			is_year = 1657
 		}
 		OR = {
 			any_rival_country = {
@@ -110,10 +129,28 @@ country_event = {
 			name = khmelnitsky_uprising
 			duration = 3650
 		}
-		add_casus_belli = {
-			type = cb_crusade_for_constantinople
-			target = PLC
-			months = 240
+		if = {
+			limit = {
+				exists = PLC
+			}
+			add_casus_belli = {
+				type = cb_het_defend_the_old_faith
+				target = PLC
+				months = 240
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					exists = PLC
+				}
+				exists = POL
+			}
+			add_casus_belli = {
+				type = cb_het_defend_the_old_faith
+				target = POL
+				months = 240
+			}
 		}
 		add_patriarch_authority = 0.1
 		add_army_tradition = 15
