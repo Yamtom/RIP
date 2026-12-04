@@ -8,9 +8,12 @@ import argparse
 import json
 import re
 import shutil
+import sys
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tests'))
+from clausewitz_testlib import vanilla_root  # noqa: E402
 ART = ROOT / 'gfx/interface/disasters'
 SOURCE = ART / 'source'
 MANIFEST = json.loads((SOURCE / 'manifest.json').read_text(encoding='utf-8'))
@@ -76,12 +79,23 @@ def check() -> None:
             match = re.search(r'\bname\s*=\s*"GFX_disaster_(\w+)"', block)
             if match:
                 sprites.setdefault(match[1], []).append(block)
+    inherited = 0
     for name in sorted(disasters):
         assert len(sprites.get(name, [])) == 1, (name, 'missing/duplicate sprite')
         block = sprites[name][0]
         assert re.search(r'noOfFrames\s*=\s*3\b', block), name
-        path = re.search(r'texturefile\s*=\s*"([^"]+)"', block).group(1)
-        target = ROOT / path.replace('//', '/')
+        path = re.search(r'texturefile\s*=\s*"([^"]+)"', block).group(1).replace('//', '/')
+        target = ROOT / path
+        if not target.exists():
+            # A sprite may point at a vanilla texture by its vanilla path; the engine
+            # inherits it. Verify it in the installed game, or say it was not verified.
+            game = vanilla_root()
+            if game is None:
+                print('SKIP:', name, 'uses inherited', path, '(no vanilla install to verify it)')
+                inherited += 1
+                continue
+            target = game / path
+            assert target.exists(), (name, 'texture in neither the mod nor vanilla', path)
         raw = target.read_bytes()
         assert raw[:4] == b'DDS ' and len(raw) == 23360, name
         assert raw[84:88] == b'\0' * 4, (name, 'expected uncompressed DDS')
