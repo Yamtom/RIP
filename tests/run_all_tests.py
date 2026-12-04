@@ -64,9 +64,11 @@ scripts = [
     "tests/check_gc_privileges.py",
     "tests/check_event_modifier_layer.py",
     "tests/check_event_reachability.py",
+    "tests/check_event_link_audit.py",
     "tests/check_opinion_modifier_layer.py",
     "tests/check_province_names.py",
     "tests/check_government_reforms.py",
+    "tests/check_government_registry_sync.py",
     "tests/check_uzh_states_general.py",
     "tests/check_government_reform_fixture.py",
     "tests/check_government_reviews.py",
@@ -76,6 +78,7 @@ scripts = [
     "tests/check_government_ability_icons.py",
     "tests/check_hlc_ordinances.py",
     "tests/check_hlc_path_gates.py",
+    "tests/check_chr_branch_switching.py",
     "tests/check_glossary.py",
     "tests/check_claim_pacing.py",
     "tests/check_vanilla_mission_sync.py",
@@ -85,6 +88,7 @@ scripts = [
     "tests/check_border_principalities.py",
     "tests/check_steppe_expansions.py",
     "tests/check_docs_language.py",
+    "tests/check_release_package.py",
     "tests/check_script_layer.py"
 ]
 
@@ -101,7 +105,7 @@ for s in scripts:
         print(res.stdout.strip()[:400])
     if res.stderr:
         print("ERR:", res.stderr.strip()[:400])
-    if res.returncode != 0 and "check_script_layer.py" not in s:
+    if res.returncode != 0:
         all_ok = False
 
 print(f"\nALL CRITICAL TESTS PASS: {all_ok}")
