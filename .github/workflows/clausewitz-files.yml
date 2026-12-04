@@ -1,5 +1,6 @@
 name: clausewitz-files
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
@@ -11,6 +12,35 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      # BOM in .gfx/.gui/.txt/.mod, unbalanced braces, split localisation values.
-      - run: python tests/check_clausewitz_braces.py
+      - name: Strict UTF-8 and BOM policy
+        run: |
+          python -B tests/check_file_encoding.py
+          python -B tests/check_encoding_guard.py
+      - run: python -B tests/check_clausewitz_braces.py
       - run: python -B tests/check_mission_coordinates.py
+      - name: Script contracts and unique event IDs
+        run: python -B tests/check_script_layer.py
+      - name: Reproduce church controls and check Union routes
+        run: |
+          python -B tools/build_church_support.py --check
+          python -B tools/build_church_localisation.py --check
+          python -B tools/build_church_gui.py --check
+          python -B tests/check_church_gui_routes.py
+      - name: Reproduce eparchy timeline and colonial name fixtures
+        run: |
+          python -B tools/build_eparchy_timeline.py --check
+          python -B tests/check_colonial_names.py
+      - name: Reproduce regional governments and border localisation
+        run: |
+          python -B tools/build_regional_governments.py --check
+          python -B tools/build_border_mechanics_localisation.py --check
+  installed-eu4:
+    name: Installed EU4 1.37.5 contracts
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, windows, eu4-1.37.5]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require compatible game data
+        run: python -B -c "import sys; sys.path.insert(0,'tests'); from clausewitz_testlib import vanilla_root; assert vanilla_root(), 'EU4 1.37.5 required'"
+      - run: python -B tools/build_church_gui.py --check
+      - run: python -B tests/run_all_tests.py
