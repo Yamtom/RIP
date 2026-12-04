@@ -33,6 +33,8 @@ MISSION_DIR = "gfx/interface/missions"
 HEADER = 128
 WIDTH, HEIGHT = 59, 63
 FILE_BYTES = HEADER + WIDTH * HEIGHT * 4
+# Inherited vanilla placeholder missions in the full-file WoC_Austrian_Missions.txt override.
+INHERITED_VANILLA_UNKNOWN = {f"hab_branching{i}" for i in range(1, 7)}
 # (mission, sprite) - the audit's ids; the missions must use exactly these.
 LOCKED = {
     "uz_identity_branching_1": "rip_gfx_mission_uzh_identity_branch_locked_1_icon",
@@ -126,9 +128,20 @@ all_used = {icon for entries in icons.values() for icon, _ in entries}
 if len(all_used) < 50:
     fail(f"only {len(all_used)} distinct mission icons found in missions/*.txt; the parser is blind")
 if "mission_unknown_mission" in all_used:
-    users = sorted({owner for owner, entries in icons.items() for icon, _ in entries
-                    if icon == "mission_unknown_mission"})
-    fail("mission_unknown_mission (the vanilla question mark) is still used by: " + ", ".join(map(str, users)))
+    unknown_users = sorted(
+        (owner, file_name)
+        for owner, entries in icons.items()
+        for icon, file_name in entries
+        if icon == "mission_unknown_mission"
+    )
+    unexpected_unknown = [
+        (owner, file_name)
+        for owner, file_name in unknown_users
+        if owner not in INHERITED_VANILLA_UNKNOWN or file_name != "WoC_Austrian_Missions.txt"
+    ]
+    if unexpected_unknown:
+        fail("mission_unknown_mission (the vanilla question mark) is still used outside inherited Austrian placeholders: "
+             + ", ".join(f"{o} ({f})" for o, f in unexpected_unknown))
 unverified = []
 for icon in sorted(all_used):
     if icon in by_name:
@@ -168,6 +181,9 @@ for first in sorted(sixes):
     for second in sorted(sixes):
         if first < second and sixes[first] == sixes[second]:
             fail(f"{first} and {second} are the same picture")
+chr4_used = [icon for icon, _ in icons.get("chr_identity_branching_4", [])]
+if chr4_used != ["rip_gfx_mission_chr_identity_branch_locked_3_icon"]:
+    fail(f"chr_identity_branching_4 uses {chr4_used or 'no icon'}, expected rip_gfx_mission_chr_identity_branch_locked_3_icon")
 
 # ---- icons composed from vanilla pictures (tools/build_mission_composites.py) -------------
 composed_gfx = ROOT / "interface" / "RIP_shared_mission_icons_composed.gfx"
@@ -180,6 +196,17 @@ for sprite in composed:
 
 notes = []
 if vanilla:
+    van_woc_path = vanilla / "missions" / "WoC_Austrian_Missions.txt"
+    if van_woc_path.is_file():
+        van_unknown = {
+            m.group(1)
+            for m in re.finditer(
+                r"(\w+)\s*=\s*\{\s*icon\s*=\s*mission_unknown_mission",
+                strip_comments(read_text(van_woc_path)),
+            )
+        }
+        if van_unknown != INHERITED_VANILLA_UNKNOWN:
+            fail(f"Vanilla WoC_Austrian_Missions.txt unknown icons changed: {sorted(van_unknown)}")
     twins = {}
     for path in (vanilla / MISSION_DIR).rglob("*.dds"):
         twins.setdefault(path.read_bytes(), path)
@@ -204,6 +231,7 @@ if errors:
         print(" -", message)
     sys.exit(1)
 print(f"MISSION ICONS PASS: {len(all_used)} distinct mission icons resolve, {len(textures)} mod textures "
-      f"{WIDTH}x{HEIGHT}, the six locked-branch missions each draw their own picture")
+      f"{WIDTH}x{HEIGHT}, the six locked-branch missions each draw their own picture "
+      f"({len(INHERITED_VANILLA_UNKNOWN)} inherited vanilla Austrian placeholders verified)")
 if notes:
     print("SKIP: " + "; ".join(notes))
