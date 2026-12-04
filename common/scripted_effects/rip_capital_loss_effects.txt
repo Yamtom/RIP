@@ -3,7 +3,7 @@
 # The flag is set the first time a realm of the table is found without its
 # namesake seat and cleared the moment it owns the seat again, so the 25 years
 # are one unbroken stretch. A country outside the table never has the flag.
-# Called from common/on_actions/rip_capital_loss_on_actions.txt.
+# Called from common/on_actions/RIP_shared_capital_loss_on_actions.txt.
 rip_namesake_seat_upkeep_effect = {
 	if = {
 		limit = {
@@ -18,5 +18,30 @@ rip_namesake_seat_upkeep_effect = {
 			has_country_flag = rip_namesake_seat_lost
 		}
 		clr_country_flag = rip_namesake_seat_lost
+	}
+}
+
+# Province scope (on_province_owner_change: THIS = province, FROM = old owner).
+# Refreshes the namesake-seat clock for both the new owner and the former owner
+# immediately on ownership transfer so a short regain and re-loss between
+# yearly pulses always resets the 25-year unbroken stretch.
+rip_namesake_seat_owner_change_effect = {
+	if = {
+		limit = {
+			has_owner = yes
+		}
+		owner = {
+			rip_namesake_seat_upkeep_effect = yes
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				exists = yes
+			}
+		}
+		FROM = {
+			rip_namesake_seat_upkeep_effect = yes
+		}
 	}
 }
