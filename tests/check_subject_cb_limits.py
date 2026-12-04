@@ -11,7 +11,9 @@ import re
 import sys
 from pathlib import Path
 
-from clausewitz_testlib import ROOT, keyed_blocks, line_number, named_block, read
+from clausewitz_testlib import (
+    ROOT, keyed_blocks, line_number, named_block, normalized, read, vanilla_root,
+)
 
 
 SUBJECT_CBS = {
@@ -22,6 +24,29 @@ SUBJECT_CBS = {
 }
 VANILLA_PU_FILE = Path("common/scripted_effects/03_scripted_effects_for_mission_rewards.txt")
 VANILLA_PU_TARGETS = {"POL", "PLC"}
+# Whole-file vanilla overrides carry vanilla's own grants. The cap governs CBs
+# that RIP writes, not vanilla content RIP has to copy to change something
+# else in the same file. Each entry is (file, CB type, target, months) and must
+# still appear verbatim in the installed vanilla file, so a local edit to these
+# blocks, or a vanilla patch that changes them, falls back under the cap.
+VANILLA_CARRYOVER = {
+    (Path("missions/WoC_Austrian_Missions.txt"), "cb_restore_personal_union", "BOH", 300),
+    (Path("missions/WoC_Austrian_Missions.txt"), "cb_restore_personal_union", "HUN", 300),
+}
+
+
+def vanilla_carryover(relative: Path, cb_type: str, target: str | None, months: int,
+                      block: str) -> bool:
+    if (relative, cb_type, target, months) not in VANILLA_CARRYOVER:
+        return False
+    game = vanilla_root()
+    if game is None:
+        return True  # offline: trust the documented list; the live check runs with EU4 installed
+    source = game / relative
+    if not source.is_file():
+        return False
+    vanilla_text = source.read_text(encoding="utf-8-sig", errors="replace")
+    return normalized(block) in {normalized(b) for _, b in keyed_blocks(vanilla_text, "add_casus_belli")}
 
 
 def value(block: str, key: str) -> str | None:
@@ -46,16 +71,6 @@ def scan_all_grants(failures: list[str]) -> None:
         for path in sorted((ROOT / directory).rglob("*.txt")):
             relative = path.relative_to(ROOT)
             text = path.read_text(encoding="utf-8-sig")
-            # Pin each inherited 25-year grant to its mission and target.
-            inherited = set()
-            if relative.as_posix() == "missions/WoC_Austrian_Missions.txt":
-                for mission, recipient in (("hab_secure_electors", "BOH"), ("hab_decline_of_hungary", "HUN")):
-                    for start, body in keyed_blocks(text, mission):
-                        grants = [start + index for index, grant in keyed_blocks(body, "add_casus_belli")
-                                  if value(grant, "type") == "cb_restore_personal_union"
-                                  and value(grant, "target") == recipient and value(grant, "months") == "300"]
-                        if len(grants) == 1:
-                            inherited.update(grants)
             for offset, block in keyed_blocks(text, "add_casus_belli"):
                 cb_type = value(block, "type")
                 if cb_type not in SUBJECT_CBS:
@@ -87,7 +102,7 @@ def scan_all_grants(failures: list[str]) -> None:
                     continue
 
                 cap = SUBJECT_CBS[cb_type]
-                if cap and months > cap and offset not in inherited:
+                if cap and months > cap and not vanilla_carryover(relative, cb_type, target, months, block):
                     failures.append(
                         f"{location}: {cb_type} lasts {months} months (cap {cap})"
                     )

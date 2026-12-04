@@ -1,4 +1,4 @@
-"""Check the interface migration paths and custom GUI binding coverage."""
+"""Check the interface rename migration, canonical names and custom GUI binding coverage."""
 from collections import defaultdict
 import json
 from pathlib import Path
@@ -13,10 +13,21 @@ from audit_country_history import read
 manifest = json.loads((ROOT / 'docs/data/interface_rename_manifest.json').read_text())
 fixed = {'countrygovernmentview.gui', 'countryreligionview.gui', 'provinceview.gui', 'parliament.gui'}
 errors = []
+# The rename was a one-off, byte-preserving migration. Its sha256 column is the
+# snapshot of that migration: it records the bytes each file had when renamed and
+# is not compared with today's files, which have been edited since on purpose
+# (docs/INTERFACE_TECHNICAL_DESIGN.uk.md). What stays enforced: the old name is
+# gone, the new one exists, and the snapshot itself is well formed and unique.
+seen_old, seen_new = set(), set()
 for row in manifest:
     old, new = ROOT/'interface'/row['old'], ROOT/'interface'/row['new']
     if old.exists() or not new.exists():
         errors.append('Migration path mismatch: '+row['old'])
+    if not re.fullmatch(r'[0-9a-f]{64}', row.get('sha256', '')):
+        errors.append('Migration snapshot lacks a sha256: '+row['new'])
+    if row['old'] in seen_old or row['new'] in seen_new:
+        errors.append('Migration snapshot repeats a file: '+row['new'])
+    seen_old.add(row['old']); seen_new.add(row['new'])
 for path in (ROOT / 'interface').iterdir():
     if path.suffix in ('.gui', '.gfx') and path.name not in fixed:
         # Files overriding lowercase vanilla sprites (e.g. countryview.gfx, provinceview.gfx)
@@ -48,4 +59,4 @@ def inspect(items,path):
         inspect(val,path)
 for p in (ROOT/'interface').glob('*.gui'):inspect(province_tree(read(p)),p)
 if errors:raise SystemExit('\n'.join(errors))
-print(f'PASS: {len(manifest)} migration paths, 4 native filenames, {len(sprites)} unique sprites, scripted binding coverage')
+print(f'PASS: {len(manifest)} migrated names held, 4 native filenames, {len(sprites)} unique sprites, scripted binding coverage')

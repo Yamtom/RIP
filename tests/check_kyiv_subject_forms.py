@@ -10,16 +10,16 @@ Static only: it reads text, it does not prove any of those paths fires in the ga
 import re
 from pathlib import Path
 
-from clausewitz_testlib import ROOT, named_block, read
+from clausewitz_testlib import ROOT, keyed_blocks, named_block, read
 
 # file -> subject types it creates with `subject_type = ...`
 CREATION_PATHS = {
     "common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt": {"princedom", "senior_udil"},
     "common/new_diplomatic_actions/RIP_PLC_diplomatic_actions.txt": {"princedom"},
-    "events/RIP_KIE_KyivTradeCities.txt": {"princedom", "senior_udil"},
-    "events/RIP_KIE_kyiv_independence.txt": {"princedom"},
     "decisions/KyivTriggers.txt": {"senior_udil"},
     "events/RIP_KIE_KyivShogunate.txt": {"senior_udil"},
+    "events/RIP_KIE_KyivTradeCities.txt": {"princedom", "senior_udil"},
+    "events/RIP_KIE_kyiv_independence.txt": {"princedom"},
 }
 # Files that add the rota-counted modifier. The rota counts it, not the subject type.
 HELD_AS_AN_UDIL_ADDED_IN = {
@@ -83,15 +83,24 @@ def main():
     assert rus.count("can_form_trade_league = yes") >= 2
     appanage = named_block(read("common/government_reforms/RIP_shared_ruthenian_government_reforms.txt"), "principality_appanage")
     assert "has_reform = principality_appanage" in named_block(appanage, "potential"), "principality_appanage must stay script-granted"
-    hook = named_block(read("common/on_actions/RIP_KIE_on_actions.txt"), "on_province_owner_change")
+    # Measured in EU4 1.37.5 (5a0da702): creating a trading city fires neither
+    # on_country_released nor on_create_client_state, only on_province_owner_change
+    # (FROM = founder), and the new country is whole only a day later. So the hook
+    # books kyiv_trade_cities.1 for the next day and the event makes the udil.
+    kie_actions = read("common/on_actions/RIP_KIE_on_actions.txt")
+    assert not re.search(r"(?m)^on_country_released\s*=", kie_actions), \
+        "on_country_released never runs for a trading city; do not bring the dead hook back"
+    hook = named_block(kie_actions, "on_province_owner_change")
     founder = named_block(hook, "FROM")
     assert "is_trade_league_leader = yes" in founder
     assert "has_reform = kyivan_rus_reform" in founder and "has_reform = kyivan_shogunate_reform" in founder
     delivery = named_block(named_block(hook, "owner", occurrence=2), "country_event")
     assert "id = kyiv_trade_cities.1" in delivery and "days = 1" in delivery
-    event = named_block(files["events/RIP_KIE_KyivTradeCities.txt"], "country_event")
-    assert "id = kyiv_trade_cities.1" in event
+    event = next((block for _, block in keyed_blocks(files["events/RIP_KIE_KyivTradeCities.txt"], "country_event")
+                  if re.search(r"\bid\s*=\s*kyiv_trade_cities\.1\b", block)), None)
+    assert event, "kyiv_trade_cities.1 is missing"
     assert "has_reform = principality_appanage" in named_block(event, "trigger")
+    assert "is_in_trade_league_with = ROOT" in event, "kyiv_trade_cities.1 no longer contains is_in_trade_league_with = ROOT"
     for needle in ("subject_type = princedom", "subject_type = senior_udil", "name = rip_held_as_an_udil"):
         assert needle in named_block(event, "immediate"), needle
     assert "Mare Nostrum" in doc and "is_trading_city" in doc

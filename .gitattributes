@@ -1,12 +1,12 @@
 *.txt whitespace=cr-at-eol
 .githooks/* text eol=lf
 
-# tools/build_colonial_names.py generates these two byte-for-byte and
-# tests/check_colonial_names.py enforces the result verbatim (LF-only).
+# Generators write these byte-for-byte with LF, and their checks compare the
+# bytes verbatim (tests/check_colonial_names.py, tests/check_ruthenian_legacy.py).
 # core.autocrlf otherwise flips them to CRLF on every checkout/stash/branch
-# switch, which reads as a false "regression" each time. See docs/HANDOFF.md.
+# switch, which reads as a false "regression" each time. Keep each path in
+# step with the generator's output name: a stale path here silently stops
+# protecting the file. See docs/HANDOFF.md.
 localisation/RIP_shared_ruthenian_colonial_names_l_english.yml eol=lf
+localisation/RIP_shared_ruthenian_legacy_missions_l_*.yml eol=lf
 common/colonial_regions/00_colonial_regions.txt eol=lf
-
-# The legacy mission generator compares exact UTF-8 bytes.
-localisation/RIP_shared_ruthenian_legacy_missions_l_*.yml text eol=lf

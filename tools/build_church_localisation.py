@@ -1617,7 +1617,9 @@ stale=[]
 for path,text in outputs.items():
     p=ROOT/path
     newline = '\n' if path.startswith('customizable_localization/') else '\r\n'
-    if not p.exists() or p.read_bytes()!=text.replace('\n',newline).encode('utf-8'):
+    # Compare without line endings: core.autocrlf checks these files out as CRLF,
+    # which is not drift. Writing still uses the exact newline above.
+    if not p.exists() or p.read_bytes().replace(b'\r\n',b'\n')!=text.replace('\r\n','\n').encode('utf-8'):
         stale.append(path)
         if not args.check:
             p.parent.mkdir(parents=True,exist_ok=True); p.write_text(text,encoding='utf-8',newline=newline)
