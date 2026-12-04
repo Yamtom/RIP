@@ -7,7 +7,7 @@ import struct
 import subprocess
 import sys
 import tempfile
-from church_testlib import World, parse
+from church_testlib import EFFECTS, TRIGGERS, World, parse
 from clausewitz_testlib import ROOT, read, named_block, keyed_blocks, normalized, vanilla_root, read_church_redesign_loc
 from clausewitz_testlib import read_custom_localization
 
@@ -278,8 +278,16 @@ for city, province in (
     progress_tip = f'rip_ro_holy_city_{city}_myth_progress_tt'
     assert dict(bindings['custom_icon', f'rip_ro_holy_city_{city}_myth_bar'])['tooltip'] == progress_tip
     assert dict(bindings['custom_text_box', f'rip_ro_holy_city_{city}_myth_progress'])['tooltip'] == progress_tip
-    assert loc[f'rip_ro_holy_city_{city}_myth_progress'] == f'[Root.GetRipRoMythYears{city.title()}] / 30 years'
+    # The row: years left, then what holds the count; hovering either gives the reason and what unlocks.
+    assert loc[f'rip_ro_holy_city_{city}_myth_progress'] == f'[Root.GetRipRoMythLeft{city.title()}]'
+    assert loc[f'rip_ro_holy_city_{city}_myth_state'] == f'[Root.GetRipRoMythState{city.title()}]'
+    assert loc[f'rip_ro_holy_city_{city}_myth_state_tt'] == f'${progress_tip}$'
+    assert dict(bindings['custom_text_box', f'rip_ro_holy_city_{city}_myth_state'])['tooltip'] == f'rip_ro_holy_city_{city}_myth_state_tt'
     assert f'[Root.GetRipRoMythYears{city.title()}]' in loc[progress_tip]
+    state_box = inside[f'rip_ro_holy_city_{city}_myth_state'][1]
+    progress_box = inside[f'rip_ro_holy_city_{city}_myth_progress'][1]
+    assert int(dict(progress_box['position'])['y']) < int(dict(state_box['position'])['y']) < int(dict(bar['position'])['y'])
+    assert int(dict(bar['position'])['y']) + BAR_H <= 58, 'the bar ends inside the row'
 
     # Blessing: the two modifier icons of the myth, dimmed by a veil until it matures, then glowing.
     for slot, effect in enumerate(myths[city]):
@@ -300,6 +308,72 @@ for city, province in (
         assert world.gate(veil, owner) == (not matured)
         assert all(world.gate(glow, owner) == matured for glow in glows)
     owner['flags'].pop(f'rip_ro_myth_complete_{city}', None)
+
+# ---- Years left, what holds the count, and what unlocks --------------------------------------------
+# The row and the yearly pulse must answer alike, so both are run on the same see in every situation.
+EFFECTS.update(parse(pulse_effects))
+TRIGGERS.update(parse(read('common/scripted_triggers/rip_ro_holy_cities_triggers.txt')))
+sees = (('novgorod', 310), ('moscow', 295), ('kyiv', 280), ('constantinople', 151), ('jerusalem', 379))
+situations = (  # who holds the see, its faith, that country at war with us, what the row must say
+    ('us', 'catholic', False, 'counting'),
+    ('them', 'russian_orthodox', True, 'counting'),
+    ('them', 'orthodox', False, 'counting'),
+    ('them', 'orthodox', True, 'war'),
+    ('them', 'catholic', False, 'faith'),
+    ('them', 'sunni', True, 'faith'),
+)
+
+
+def said(name, country):
+    return next(key for gate, key in ladders[name] if world.gate(gate, country))
+
+
+for city, province in sees:
+    title, variable, flag = city.title(), f'rip_ro_myth_years_{city}', f'rip_ro_myth_complete_{city}'
+    assert pulse_effects.count(f'limit = {{ rip_ro_holy_city_{city}_protected = yes }}') == 1, city
+    for years in (None, *range(31)):
+        world = World()
+        us = world.country('MOS', 'russian_orthodox')
+        if years is not None:
+            us['variables'][variable] = years
+        left = 30 - (years or 0)
+        want = 'Matured' if left == 0 else '1 year left' if left == 1 else f'{left} years left'
+        assert visible(loc[said('GetRipRoMythLeft' + title, us)]) == want, (city, years)
+    for holder, see_faith, war, expected in situations:
+        world = World()
+        us, them = world.country('MOS', 'russian_orthodox'), world.country('TUR', 'sunni')
+        for _, number in sees:
+            world.province(number, them, 'sunni')
+        see = world.province(province, us if holder == 'us' else them, see_faith)
+        if war:
+            them['wars'].add('MOS')
+        us['variables'][variable] = 10
+        case = (city, holder, see_faith, war)
+        assert said('GetRipRoMythState' + title, us) == 'rip_ro_myth_state_' + expected, case
+        assert said('GetRipRoMythWhy' + title, us) == 'rip_ro_myth_why_' + expected, case
+        world.execute(EFFECTS['rip_ro_holy_cities_yearly_pulse_effect'], us)
+        assert us['variables'][variable] == 10 + (expected == 'counting'), case
+        # A matured myth says so whatever happens to the see afterwards.
+        us['variables'][variable] = 30
+        assert said('GetRipRoMythState' + title, us) == 'rip_ro_myth_state_active', case
+        us['variables'][variable] = 0
+        us['flags'][flag] = 0
+        assert said('GetRipRoMythWhy' + title, us) == 'rip_ro_myth_why_active', case
+
+# In every language the tooltip of the years names the modifiers the blessing tooltip promises.
+row_strings = {}
+for language in ('english', 'french', 'german', 'spanish'):
+    texts = {}
+    for layer in (ROOT / 'localisation', ROOT / 'localisation/replace'):  # replace/ wins, so it is read last
+        for path in sorted(layer.glob(f'*_l_{language}.yml')):
+            texts.update(re.findall(r'(?m)^ ([\w.]+):\d* "(.*)"\s*$', path.read_text(encoding='utf-8-sig')))
+    for city, _ in sees:
+        progress = texts[f'rip_ro_holy_city_{city}_myth_progress_tt']
+        promised = texts[f'rip_ro_myth_{city}_pending_tt'].split('\\n\\n')[-1].split('\\n')[1:]
+        assert len(promised) == 2 and all(line in progress.split('\\n') for line in promised), (language, city, promised)
+        assert f'[Root.GetRipRoMythWhy{city.title()}]' in progress, (language, city)
+    row_strings[language] = [value for key, value in texts.items() if key.startswith(('rip_ro_myth_left_', 'rip_ro_myth_state_'))]
+    assert len(row_strings[language]) == 35, (language, len(row_strings[language]))
 
 # Nothing in the register reads a variable directly: that prints nothing until the variable is set
 # ('/30 yrs' with no number), and the window is opened long before the first yearly pulse.
@@ -336,8 +410,11 @@ if vanilla_root():
     for sample in ('Faith: Muscovite Orthodox', 'Faith: Greek Catholic', 'Owner: Constantinople', 'Owner: Holy Roman Empire'):
         assert len(wrapped(sample, int(row_box['maxWidth']))) == 1, sample
     years_box, _ = one('instantTextBoxType', 'rip_ro_holy_city_novgorod_myth_progress')
-    assert len(wrapped('30 / 30 years', int(years_box['maxWidth']))) == 1
-    assert int(years_box['maxWidth']) == BAR_W, 'the number is centred over the bar'
+    state_box, _ = one('instantTextBoxType', 'rip_ro_holy_city_novgorod_myth_state')
+    assert int(years_box['maxWidth']) == int(state_box['maxWidth']) == BAR_W, 'both lines are centred over the bar'
+    for language, strings in row_strings.items():
+        for value in strings:  # one line each: a second line would land on the bar
+            assert sum(advance[ord(ch)] for ch in visible(value)) <= BAR_W, (language, value)
     # Vertical budget of the 560px window: rows, footer and button stack without touching, inside the surface.
     last_row = max(int(dict(one('windowType', f'rip_ro_holy_city_{c}_row')[0]['position'])['y']) for c in myths) + 58
     assert last_row <= int(dict(footer_box['position'])['y'])

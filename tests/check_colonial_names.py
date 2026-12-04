@@ -1,5 +1,6 @@
 """Native cultural choices, source preservation and rejection of a donor map."""
 from pathlib import Path
+import hashlib
 import json
 import sys
 import tempfile
@@ -14,14 +15,14 @@ fixture = ''.join(
     f'{region} = {{\n\tprovinces = {{ 1 2 3 }}\n\t# brace in a string: "}}"\n'
     '\tnames = { name = "COLONIAL_REGION_New_Root_GetName" }\n}\n'
     for region in data['regions'])
-# Native cp1252 bytes and CRLF must survive, as must RNW and generic entries.
-fixture = ('# Nouvelle-\xc9cosse\n' + fixture).replace('\n', '\r\n').encode('latin-1')
+# Native cp1252 characters and CRLF must survive, as must RNW and generic entries.
+fixture = ('# Nouvelle-\xc9cosse\n' + fixture).replace('\n', '\r\n').encode('cp1252')
 rendered = builder.render(fixture, data)
-assert builder.strip_insertions(rendered.decode('latin-1')).encode('latin-1') == fixture
+assert builder.strip_insertions(rendered.decode('utf-8')).encode('cp1252') == fixture
 assert rendered.count(b'name = "RIP_COLONIAL_') == 33
 assert builder.localization(data).startswith(b'\xef\xbb\xbf')
 for region in data['regions']:
-    block = named_block(rendered.decode('latin-1'), region)
+    block = named_block(rendered.decode('utf-8'), region)
     for culture, variants in data['cultures'].items():
         assert f'name = "{builder.key(region, culture)}"' in block
         for variant in variants:
@@ -58,6 +59,11 @@ else:
     print('SKIP: live native source comparison unavailable')
 manifest = json.loads((ROOT / builder.MANIFEST).read_text(encoding='utf-8'))
 assert manifest['game_version'] in ('1.37.5', '1.37.5.0')
-assert manifest['choices'] == 33 and manifest['native_bytes_preserved'] is True
+assert manifest['choices'] == 33 and manifest['native_text_preserved'] is True
+committed = (ROOT / builder.RELATIVE).read_bytes()
+native = builder.strip_insertions(committed.decode('utf-8')).encode('cp1252')
+assert hashlib.sha256(native).hexdigest() == manifest['source_sha256']
+assert builder.render(native, data) == committed
+assert hashlib.sha256(committed).hexdigest() == manifest['output_sha256']
 culture_keys_count = sum(len(variants) for variants in data['cultures'].values())
 print(f'COLONIAL NAMES PASS: 33 choices, {culture_keys_count} culture keys, all 11 American regions; source and rejection checks.')

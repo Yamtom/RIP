@@ -1,12 +1,13 @@
-"""Verify event-picture links, generated DDS textures, and the shared legacy sprite."""
+"""Verify event-picture bindings and the mod's generated DDS textures."""
 
 from __future__ import annotations
 
 import re
 import struct
 import sys
+from zipfile import BadZipFile, ZipFile
 
-from clausewitz_testlib import ROOT, keyed_blocks, read
+from clausewitz_testlib import ROOT, keyed_blocks, read, vanilla_root
 
 
 SPRITE_TEXTURES = {
@@ -58,7 +59,7 @@ SCALAR_EVENTS = (
     (
         "events/RIP_shared_orthodox_RussianOrthodox.txt",
         "russian_orthodox.17",
-        "rip_gfx_event_south_ukraine_zaporozhian_autonomy_charter_eventPicture",
+        "ORTHODOX_eventPicture",
     ),
 )
 
@@ -129,15 +130,56 @@ def check_sprite_textures(failures: list[str]) -> None:
                 failures.append(f"event picture must be opaque: {path}")
 
 
+def check_all_bindings(failures: list[str]) -> None:
+    game = vanilla_root()
+    if game is None:
+        print("SKIP: full event picture registry needs an EU4 installation")
+        return
+    # A mod .gfx replaces the entire vanilla/DLC file at the same virtual path.
+    registry = {}
+    declarations = re.compile(rb'\bspriteType\s*=\s*\{[^{}]*?\bname\s*=\s*"([^"]+)"', re.I)
+
+    def register(path, raw):
+        raw = re.sub(rb'(?m)#.*$', b'', raw)
+        registry[path.lower()] = set(declarations.findall(raw))
+
+    for path in (game / 'interface').rglob('*.gfx'):
+        register(path.relative_to(game).as_posix(), path.read_bytes())
+    archives = 0
+    for path in sorted((game / 'dlc').rglob('*.zip')):
+        try:
+            with ZipFile(path) as archive:
+                for member in archive.namelist():
+                    if member.lower().startswith('interface/') and member.lower().endswith('.gfx'):
+                        register(member, archive.read(member))
+            archives += 1
+        except BadZipFile as exc:
+            print(f"SKIP: {path.relative_to(game)}: {exc}")
+    for path in (ROOT / 'interface').rglob('*.gfx'):
+        register(path.relative_to(ROOT).as_posix(), path.read_bytes())
+    known = set().union(*registry.values())
+    count = 0
+    for path in sorted((ROOT / 'events').rglob('*.txt')):
+        source = re.sub(r'(?m)#.*$', '', path.read_text(encoding='utf-8'))
+        # Conditional pictures use a nested scalar picture field as well.
+        names = re.findall(r'\bpicture\s*=\s*"?([\w.-]+)', source)
+        for name in names:
+            if name != 'none' and name.encode() not in known:
+                failures.append(f"{path.name}: unregistered event picture {name}")
+        count += len(names)
+    print(f"Checked {count} event picture bindings against RIP, base game and {archives} DLC archives")
+
+
 def main() -> int:
     failures: list[str] = []
     check_event_pictures(failures)
     check_sprite_textures(failures)
+    check_all_bindings(failures)
     if failures:
         for failure in failures:
             print(f"FAIL: {failure}")
         return 1
-    print("Event pictures: five original DDS links and the shared legacy sprite verified")
+    print("Event picture contracts passed")
     return 0
 
 

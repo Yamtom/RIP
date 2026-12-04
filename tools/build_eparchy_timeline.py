@@ -566,7 +566,7 @@ def render_loc(data: dict) -> str:
 
 
 def encode_script(text: str) -> bytes:
-    return text.replace('\n', '\r\n').encode('cp1252')
+    return text.replace('\n', '\r\n').encode('utf-8')
 
 
 def encode_loc(text: str) -> bytes:

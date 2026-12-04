@@ -519,3 +519,151 @@ defined_text = {
 		localisation_key = rip_gov_RipGovResStateRegisterSettlement_7
 	}
 }
+
+defined_text = {
+	name = RipGovResNeedPeace
+	random = no
+	text = {
+		trigger = {
+			is_at_war = yes
+		}
+		localisation_key = rip_gov_RipGovResNeedPeace_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_RipGovResNeedPeace_1
+	}
+}
+
+defined_text = {
+	name = RipGovResNeedStability
+	random = no
+	text = {
+		trigger = {
+			NOT = {
+				stability = 0
+			}
+		}
+		localisation_key = rip_gov_RipGovResNeedStability_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_RipGovResNeedStability_1
+	}
+}
+
+defined_text = {
+	name = RipGovResNeedDucats
+	random = no
+	text = {
+		trigger = {
+			NOT = {
+				treasury = 50
+			}
+		}
+		localisation_key = rip_gov_RipGovResNeedDucats_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_RipGovResNeedDucats_1
+	}
+}
+
+defined_text = {
+	name = RipGovResNeedNoneInForce
+	random = no
+	text = {
+		trigger = {
+			rip_gov_resolution_in_force = yes
+		}
+		localisation_key = rip_gov_RipGovResNeedNoneInForce_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_RipGovResNeedNoneInForce_1
+	}
+}
+
+defined_text = {
+	name = RipGovResNeedLockOver
+	random = no
+	text = {
+		trigger = {
+			NOT = {
+				rip_gov_resolution_lock_over = yes
+			}
+		}
+		localisation_key = rip_gov_RipGovResNeedLockOver_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_RipGovResNeedLockOver_1
+	}
+}
+
+defined_text = {
+	name = RipGovResNeedDIP
+	random = no
+	text = {
+		trigger = {
+			NOT = {
+				dip_power = 50
+			}
+		}
+		localisation_key = rip_gov_RipGovResNeedDIP_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_RipGovResNeedDIP_1
+	}
+}
+
+defined_text = {
+	name = RipGovResNeedADM
+	random = no
+	text = {
+		trigger = {
+			NOT = {
+				adm_power = 50
+			}
+		}
+		localisation_key = rip_gov_RipGovResNeedADM_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_RipGovResNeedADM_1
+	}
+}
+
+defined_text = {
+	name = RipGovResNeedMIL
+	random = no
+	text = {
+		trigger = {
+			NOT = {
+				mil_power = 50
+			}
+		}
+		localisation_key = rip_gov_RipGovResNeedMIL_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_RipGovResNeedMIL_1
+	}
+}

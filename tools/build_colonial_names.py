@@ -1,7 +1,7 @@
 """Add RIP names to the exact EU4 1.37.5 native colonial-region file.
 
 This never substitutes a 1.30 map. Native definitions outside marked name
-insertions are preserved byte for byte, including generic choices and RNW data.
+insertions are preserved as Unicode text, including generic choices and RNW data.
 """
 from __future__ import annotations
 
@@ -62,8 +62,8 @@ def strip_insertions(text):
 
 
 def render(base, data):
-    # Latin-1 is a reversible byte mapping; vanilla cp1252 strings stay intact.
-    text = base.decode('latin-1')
+    original = base.decode('cp1252')
+    text = original
     if 'RIP CULTURAL NAMES BEGIN' in text:
         raise ValueError('Source already contains RIP insertions')
     newline = '\r\n' if '\r\n' in text else '\n'
@@ -83,9 +83,9 @@ def render(base, data):
         edits.append((opening + 1 + first.start(), name_insert(region, data, newline)))
     for offset, addition in sorted(edits, reverse=True):
         text = text[:offset] + addition + text[offset:]
-    if strip_insertions(text).encode('latin-1') != base:
+    if strip_insertions(text) != original:
         raise AssertionError('Native colonial data changed outside insertions')
-    return text.encode('latin-1')
+    return text.encode('utf-8')
 
 
 def localization(data):
@@ -114,15 +114,21 @@ def install(source, output=ROOT, check=False):
     original = (source / RELATIVE).read_bytes()
     result = render(original, data)
     destination = output / RELATIVE
-    if destination.exists() and strip_insertions(destination.read_bytes().decode('latin-1')).encode('latin-1') != original:
-        raise ValueError('Existing mod colonial file differs from this vanilla source; review it before replacing.')
+    if destination.exists():
+        existing = destination.read_bytes()
+        try:
+            current = existing.decode('utf-8')
+        except UnicodeDecodeError:
+            current = existing.decode('cp1252')  # Migrate pre-UTF-8 releases.
+        if strip_insertions(current) != original.decode('cp1252'):
+            raise ValueError('Existing mod colonial file differs from this vanilla source; review it before replacing.')
     if check:
         if not destination.exists() or destination.read_bytes() != result:
             raise ValueError('Native colonial file missing or out of date')
         if (output / LOC).read_bytes() != localization(data):
             raise ValueError('Colonial localization out of date')
         choices_count = sum(len(names) for names in data['regions'].values())
-        print(f'VERIFIED {choices_count} native choices; all other source bytes preserved.')
+        print(f'VERIFIED {choices_count} native choices; all other source text preserved.')
         return
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_bytes(result)
@@ -135,7 +141,7 @@ def install(source, output=ROOT, check=False):
         'source_sha256': hashlib.sha256(original).hexdigest(),
         'output_sha256': hashlib.sha256(result).hexdigest(),
         'choices': choices_count, 'classification': data['classification'],
-        'native_bytes_preserved': True,
+        'native_text_preserved': True,
         'runtime_verified': False,
     }, indent=2) + '\n', encoding='utf-8')
     print(f"INSTALLED native names for {len(data['regions'])} regions and {len(data['cultures'])} culture families.")

@@ -1,4 +1,8 @@
-"""EU4 BOM policy; --staged reads the Git index, never the working copy."""
+"""EU4 BOM and UTF-8 policy; --staged reads the Git index, never the working copy.
+
+A pass proves the bytes decode, not that the game renders them: EU4 reads script
+as cp1252, so a non-ASCII letter outside a comment needs an in-game check.
+"""
 from __future__ import annotations
 
 import argparse
@@ -40,6 +44,10 @@ def error(path: str, raw: bytes) -> str | None:
         return "localisation requires a UTF-8 BOM"
     if rule == "required" and raw.startswith(BOM + BOM):
         return "duplicate UTF-8 BOM"
+    try:
+        raw.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        return f"invalid UTF-8 at byte {exc.start}"
     return None
 
 

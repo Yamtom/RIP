@@ -30,18 +30,7 @@ rip_ro_holy_cities_startup_effect = {
 rip_ro_holy_cities_yearly_pulse_effect = {
 	# Novgorod (310) - Saint Sophia Myth
 	if = {
-		limit = {
-			310 = {
-				OR = {
-					owned_by = ROOT
-					religion = russian_orthodox
-					AND = {
-						religion = orthodox
-						owner = { NOT = { war_with = ROOT } }
-					}
-				}
-			}
-		}
+		limit = { rip_ro_holy_city_novgorod_protected = yes }
 		if = {
 			limit = { NOT = { check_variable = { which = rip_ro_myth_years_novgorod value = 30 } } }
 			change_variable = { which = rip_ro_myth_years_novgorod value = 1 }
@@ -50,18 +39,7 @@ rip_ro_holy_cities_yearly_pulse_effect = {
 
 	# Moscow (295) - Third Rome Myth
 	if = {
-		limit = {
-			295 = {
-				OR = {
-					owned_by = ROOT
-					religion = russian_orthodox
-					AND = {
-						religion = orthodox
-						owner = { NOT = { war_with = ROOT } }
-					}
-				}
-			}
-		}
+		limit = { rip_ro_holy_city_moscow_protected = yes }
 		if = {
 			limit = { NOT = { check_variable = { which = rip_ro_myth_years_moscow value = 30 } } }
 			change_variable = { which = rip_ro_myth_years_moscow value = 1 }
@@ -70,18 +48,7 @@ rip_ro_holy_cities_yearly_pulse_effect = {
 
 	# Kyiv (280) - Second Jerusalem Myth
 	if = {
-		limit = {
-			280 = {
-				OR = {
-					owned_by = ROOT
-					religion = russian_orthodox
-					AND = {
-						religion = orthodox
-						owner = { NOT = { war_with = ROOT } }
-					}
-				}
-			}
-		}
+		limit = { rip_ro_holy_city_kyiv_protected = yes }
 		if = {
 			limit = { NOT = { check_variable = { which = rip_ro_myth_years_kyiv value = 30 } } }
 			change_variable = { which = rip_ro_myth_years_kyiv value = 1 }
@@ -90,18 +57,7 @@ rip_ro_holy_cities_yearly_pulse_effect = {
 
 	# Constantinople (151) - Second Rome / Tsargrad Myth
 	if = {
-		limit = {
-			151 = {
-				OR = {
-					owned_by = ROOT
-					religion = russian_orthodox
-					AND = {
-						religion = orthodox
-						owner = { NOT = { war_with = ROOT } }
-					}
-				}
-			}
-		}
+		limit = { rip_ro_holy_city_constantinople_protected = yes }
 		if = {
 			limit = { NOT = { check_variable = { which = rip_ro_myth_years_constantinople value = 30 } } }
 			change_variable = { which = rip_ro_myth_years_constantinople value = 1 }
@@ -110,18 +66,7 @@ rip_ro_holy_cities_yearly_pulse_effect = {
 
 	# Jerusalem (379) - Heavenly Sion / Holy Sepulchre Myth
 	if = {
-		limit = {
-			379 = {
-				OR = {
-					owned_by = ROOT
-					religion = russian_orthodox
-					AND = {
-						religion = orthodox
-						owner = { NOT = { war_with = ROOT } }
-					}
-				}
-			}
-		}
+		limit = { rip_ro_holy_city_jerusalem_protected = yes }
 		if = {
 			limit = { NOT = { check_variable = { which = rip_ro_myth_years_jerusalem value = 30 } } }
 			change_variable = { which = rip_ro_myth_years_jerusalem value = 1 }

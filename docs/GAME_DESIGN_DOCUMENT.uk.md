@@ -405,6 +405,20 @@ localisation використовує style guide.
 `replace_path` використовується лише коли справді треба приховати весь vanilla
 каталог; bookmarks залишаються additive.
 
+### Реєстр файлових перекриттів EU4 1.37.5.0
+
+У [переліку шляхів](data/vanilla_override_paths.txt) зафіксовано 155 збігів відстежуваних шляхів ігрових даних з інсталяцією 1.37.5.0. Для семи пріоритетних файлів нижче наведено призначення та команду перевірки. Для порівняння кожного запишіть відповідний шлях у `$rel` і виконайте з кореня мода `git diff --no-index -- "$env:EU4_DIR/$rel" "$rel"`, де `EU4_DIR` вказує на каталог цієї версії гри. Код виходу 1 означає, що файли відрізняються.
+
+| Шлях | Причина перекриття | Перевірка |
+|---|---|---|
+| `common/governments/00_governments.txt` | Додати реформи RIP до рівнів ванільних форм правління | `python -B tests/check_government_reforms.py` |
+| `common/cultures/00_cultures.txt` | Визначити культурні групи та імена мода зі збереженням ванільних ключів | `python -B tests/check_culture_key_compatibility.py` |
+| `common/on_actions/00_on_actions.txt` | Виправити контекст обробника зміни торгового товару | `python -B tests/check_runtime_scope_fixes.py` |
+| `interface/countrygovernmentview.gui` | Приєднати панель стану уряду до ванільного вікна | `python -B tests/check_government_status_ui.py` |
+| `interface/countryreligionview.gui` | Вбудувати церковні панелі та кнопку Унії | `python -B tools/build_church_gui.py --check` |
+| `interface/parliament.gui` | Відображати назви парламентів мода | `python -B tests/check_parliament_names.py` |
+| `interface/provinceview.gui` | Додати провінційну панель обряду до ванільного вікна | `python -B tools/build_church_gui.py --check` з установленою EU4 |
+
 ## 4.6. Branching і pull requests
 
 - `main` — лише release-ready commits;
@@ -441,6 +455,10 @@ Release створюється з loader allowlist, має SemVer tag, changelog
 `.git`, `.claude`, `.cpatch`, `.venv`, `.pytest_cache`, `.vscode`, `docs`,
 tests, diagnostics і backups. Steam item `2563577714` оновлюється тільки з
 tagged release. Локальну й Workshop-копію моду не можна активувати одночасно.
+Відтворюваний збирач пакунка й передпублікаційну перевірку маніфесту шляхів
+і SHA-256 хешів реалізовано в [tools/build_release_package.py](../tools/build_release_package.py)
+за політикою [tools/data/release_package_policy.json](../tools/data/release_package_policy.json)
+та контрактом [tests/check_release_package.py](../tests/check_release_package.py).
 
 ---
 

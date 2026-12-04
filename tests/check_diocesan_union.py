@@ -219,7 +219,7 @@ def history_file(kind, number):
                     index[path.name.split(' - ')[0].strip()] = path
         _HISTORY_INDEX[kind] = index
     path = _HISTORY_INDEX[kind].get(str(number))
-    return path.read_text(encoding='cp1252', errors='replace') if path else None
+    return path.read_text(encoding='utf-8' if path.is_relative_to(ROOT) else 'cp1252') if path else None
 
 
 _PROVINCES = {}
@@ -294,7 +294,7 @@ AREA_OF = {p: a for a, ids in AREAS.items() for p in ids}
 
 def culture_groups():
     groups = {}
-    for group, body in tree((ROOT / 'common/cultures/00_cultures.txt').read_text(encoding='cp1252')):
+    for group, body in tree((ROOT / 'common/cultures/00_cultures.txt').read_text(encoding='utf-8')):
         if isinstance(body, list):
             for culture, sub in body:
                 if isinstance(sub, list):
@@ -431,7 +431,7 @@ if timeline_data.exists():
             development_flags.add(flag)
 timeline = ROOT / 'events/RIP_shared_greek_catholic_EparchyHistory.txt'
 if timeline.exists():
-    timeline_text = timeline.read_text(encoding='cp1252')
+    timeline_text = timeline.read_text(encoding='utf-8')
     answered = set(re.findall(r'set_province_flag\s*=\s*(rip_eparchy_\w+_answered)', timeline_text))
     uncovered = sorted(f for f in answered if f not in seat_open and f not in development_flags)
     assert 'rip_du_approached' in timeline_text or not uncovered, (

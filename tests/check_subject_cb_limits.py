@@ -70,7 +70,7 @@ def scan_all_grants(failures: list[str]) -> None:
     for directory in ("common", "decisions", "events", "missions"):
         for path in sorted((ROOT / directory).rglob("*.txt")):
             relative = path.relative_to(ROOT)
-            text = path.read_text(encoding="utf-8-sig", errors="replace")
+            text = path.read_text(encoding="utf-8")
             for offset, block in keyed_blocks(text, "add_casus_belli"):
                 cb_type = value(block, "type")
                 if cb_type not in SUBJECT_CBS:

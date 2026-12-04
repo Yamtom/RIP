@@ -145,9 +145,9 @@ def generator_problems(data: dict, actual: dict[str, bytes]) -> list[str]:
             problems.append(f'{relative}: script must have no BOM')
         else:
             try:
-                raw.decode('cp1252')
+                raw.decode('utf-8')
             except UnicodeDecodeError:
-                problems.append(f'{relative}: not Windows-1252')
+                problems.append(f'{relative}: not UTF-8')
     return problems
 
 
@@ -658,7 +658,7 @@ def country_history_text(tag: str) -> str | None:
             continue
         hits = sorted((base / 'history/countries').glob(f'{tag} - *.txt'))
         if hits:
-            return hits[0].read_text(encoding='cp1252', errors='replace')
+            return hits[0].read_text(encoding='utf-8' if base == ROOT else 'cp1252')
     return None
 
 
@@ -681,7 +681,7 @@ def reachability(data: dict) -> list[dict]:
             entry.update(owner='?', owner_religion='?', province_religion='?', verdict='unknown')
             table.append(entry)
             continue
-        text = path.read_text(encoding='cp1252', errors='replace')
+        text = path.read_text(encoding='utf-8' if path.is_relative_to(ROOT) else 'cp1252')
         owners, provinces, faiths, unknown = [], [], [], False
         for date in window_dates(row):
             owner = value_at(text, 'owner', date)
@@ -850,8 +850,8 @@ def planted(data: dict, files: dict[str, str], definitions, doc: str, loc_keys: 
     # Generator table.
     case('a row that mixes kind and outcome', gen.validate(mutate_data(lambda d: d['rows'][2]['outcome'].__setitem__('convert', True))))
     case('a development row with no prerequisite', gen.validate(mutate_data(lambda d: d['rows'][3].__setitem__('requires_row', None))))
-    case('a stale generated file', generator_problems(data, {gen.TRIGGERS: triggers.encode('cp1252') + b'#x\r\n',
-                                                              gen.EVENTS: events.encode('cp1252'), gen.LOC: ('﻿' + loc).encode('utf-8')}))
+    case('a stale generated file', generator_problems(data, {gen.TRIGGERS: triggers.encode('utf-8') + b'#x\r\n',
+                                                              gen.EVENTS: events.encode('utf-8'), gen.LOC: ('﻿' + loc).encode('utf-8')}))
     # Reachability.
     fake = [{'id': 'x', 'window': '1700-06', 'owner': 'TUR', 'owner_religion': 'sunni', 'province_religion': 'orthodox',
              'verdict': 'unreachable', 'province': 1}]
