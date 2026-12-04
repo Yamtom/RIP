@@ -516,17 +516,14 @@ curia+=card('rip_church_contact_card',CX,y,CW,202,contact)
 # Do not advertise them through a permanent religion sidebar.
 religion_panels=(panel('rip_ro_holy_cities_panel','rip_church_ro_jurisdiction = yes has_country_flag = rip_ro_holy_city_register_open',holy_cities,clean=True)+'\n'+
                 panel('rip_church_ro_panel','rip_church_ro_jurisdiction = yes NOT = { has_country_flag = rip_church_ro_window_hidden } NOT = { has_country_flag = rip_ro_holy_city_register_open }',ro,clean=True)+'\n'+
-                panel('rip_church_gc_panel','religion = greek_catholic NOT = { has_country_flag = rip_church_gc_window_hidden } NOT = { has_country_flag = rip_church_gc_curia_view } NOT = { has_country_flag = rip_church_gui_parishes_view }',gc,clean=True)+'\n'+
-                panel('rip_church_gc_curia_panel','religion = greek_catholic NOT = { has_country_flag = rip_church_gc_window_hidden } has_country_flag = rip_church_gc_curia_view NOT = { has_country_flag = rip_church_gui_parishes_view }',curia,clean=True)+'\n'+
-                panel('rip_church_gc_parishes_panel','OR = { religion = greek_catholic rip_church_union_supporter = yes } NOT = { has_country_flag = rip_church_gc_window_hidden } has_country_flag = rip_church_gui_parishes_view',parishes,clean=True))
-# The Union window is shown and hidden by the labelled "Union" button under the faith symbol (native
-# controls below). A second, cross-shaped toggle beside Defender of the Faith sat on top of that header
-# and has been removed. button() is still called for the custom_button binding the labelled button
-# shares; the widget it returns is dropped.
-button(
-    'rip_church_gc_window_toggle',304,300,'religion = greek_catholic',
-    'if = { limit = { has_country_flag = rip_church_gc_window_hidden } clr_country_flag = rip_church_gc_window_hidden } else = { set_country_flag = rip_church_gc_window_hidden }',
-    potential='religion = greek_catholic',sprite='GFX_standard_button_71',label=True)
+                panel('rip_church_gc_panel','religion = greek_catholic has_country_flag = rip_church_gc_window_open NOT = { has_country_flag = rip_church_gc_curia_view } NOT = { has_country_flag = rip_church_gui_parishes_view }',gc,clean=True)+'\n'+
+                panel('rip_church_gc_curia_panel','religion = greek_catholic has_country_flag = rip_church_gc_window_open has_country_flag = rip_church_gc_curia_view NOT = { has_country_flag = rip_church_gui_parishes_view }',curia,clean=True)+'\n'+
+                panel('rip_church_gc_parishes_panel','OR = { AND = { religion = greek_catholic has_country_flag = rip_church_gc_window_open } rip_church_union_supporter = yes } has_country_flag = rip_church_gui_parishes_view',parishes,clean=True))
+# The Union window opens and closes with the labelled "Union" button under the faith symbol (native
+# controls below); it stays closed until the player opens it (rip_church_gc_window_open, 2b1d4ba1).
+# A second, cross-shaped toggle beside Defender of the Faith sat on top of that header and has been
+# removed. The one custom_button binding is appended with the native controls further down: do not
+# add another here, or the engine sees two rip_church_gc_window_toggle bindings with opposite flags.
 outputs['interface/RIP_shared_church_panels.gfx']='spriteTypes = {\n'+'\n'.join(insets)+'''
  spriteType = {
   name = "GFX_rip_church_ro_frame"

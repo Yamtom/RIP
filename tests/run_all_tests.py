@@ -92,6 +92,7 @@ registered = set(scripts)
 scripts += sorted(path.as_posix() for path in Path('tests').glob('check_*.py') if path.as_posix() not in registered)
 
 all_ok = True
+failed = []
 complete_output = []
 for s in scripts:
     res = subprocess.run([sys.executable, "-B", s], capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -101,9 +102,16 @@ for s in scripts:
         print(res.stdout.strip()[:400])
     if res.stderr:
         print("ERR:", res.stderr.strip()[:400])
-    if res.returncode != 0 and "check_script_layer.py" not in s:
-        all_ok = False
+    if res.returncode != 0:
+        failed.append(s)
+        if "check_script_layer.py" not in s:
+            all_ok = False
 
+# Name every red check, so a new failure cannot hide among ones already red
+# (stdout above is cut at 400 characters; --log keeps the full output).
+print(f"\n{len(scripts) - len(failed)}/{len(scripts)} checks passed")
+for s in failed:
+    print(f"  FAILED: {s}" + ("  (non-critical: author decisions)" if "check_script_layer.py" in s else ""))
 print(f"\nALL CRITICAL TESTS PASS: {all_ok}")
 if args.log:
     args.log.parent.mkdir(parents=True, exist_ok=True)

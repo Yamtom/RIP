@@ -125,10 +125,36 @@ icons = mission_icons()
 all_used = {icon for entries in icons.values() for icon, _ in entries}
 if len(all_used) < 50:
     fail(f"only {len(all_used)} distinct mission icons found in missions/*.txt; the parser is blind")
+# Whole-file vanilla overrides keep vanilla's own "?" missions: the Habsburg branching slots of
+# WoC_Austrian_Missions.txt use it in vanilla 1.37.5 too. The rule is about the mod's missions, so a
+# mission is exempt only when the same file in the installed game gives the same mission the "?".
+# Offline, this documented list stands in for that comparison.
+VANILLA_QUESTION_MARKS = {("WoC_Austrian_Missions.txt", f"hab_branching{n}") for n in range(1, 7)}
+
+
+def vanilla_question_marks():
+    if not vanilla:
+        return VANILLA_QUESTION_MARKS
+    marks = set()
+    for path in sorted((vanilla / "missions").glob("*.txt")):
+        if not (ROOT / "missions" / path.name).is_file():
+            continue
+        owner = None
+        text = strip_comments(read_text(path))
+        for token in re.finditer(r"(?m)^\s*([A-Za-z0-9_]+)\s*=\s*\{|\bicon\s*=\s*\"?([^\s\"}]+)\"?", text):
+            if token.group(1):
+                owner = token.group(1)
+            elif token.group(2) == "mission_unknown_mission":
+                marks.add((path.name, owner))
+    return marks
+
+
 if "mission_unknown_mission" in all_used:
-    users = sorted({owner for owner, entries in icons.items() for icon, _ in entries
-                    if icon == "mission_unknown_mission"})
-    fail("mission_unknown_mission (the vanilla question mark) is still used by: " + ", ".join(map(str, users)))
+    inherited = vanilla_question_marks()
+    users = sorted({owner for owner, entries in icons.items() for icon, name in entries
+                    if icon == "mission_unknown_mission" and (name, owner) not in inherited})
+    if users:
+        fail("mission_unknown_mission (the vanilla question mark) is still used by: " + ", ".join(map(str, users)))
 unverified = []
 for icon in sorted(all_used):
     if icon in by_name:
