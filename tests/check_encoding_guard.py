@@ -23,6 +23,13 @@ def main():
     assert guard.error("docs/a.md", guard.BOM + b"documentation") is None
     assert guard.error("diagnostics/old/descriptor.mod", guard.BOM + b"name = old") is None
     assert guard.error(".claude/worktrees/old/descriptor.mod", guard.BOM + b"name = old") is None
+    # No engine file has an encoding exception.
+    assert guard.error("common/countries/a.txt", b'name = "Dob\xf3"')
+    assert guard.error("localisation/a_l_english.yml", guard.BOM + b"\xf3")
+    for donor in ("common/cultures/00_cultures.txt",
+                  "history/advisors/PolandRussia.txt",
+                  "history/provinces/2959 - Tarnow.txt"):
+        assert guard.error(donor, b'name = "Tarn\xf3w"'), donor
     calls = []
     def staged(*args):
         calls.append(args)

@@ -45,7 +45,7 @@ def scan_all_grants(failures: list[str]) -> None:
     for directory in ("common", "decisions", "events", "missions"):
         for path in sorted((ROOT / directory).rglob("*.txt")):
             relative = path.relative_to(ROOT)
-            text = path.read_text(encoding="utf-8-sig")
+            text = path.read_text(encoding="utf-8")
             # Pin each inherited 25-year grant to its mission and target.
             inherited = set()
             if relative.as_posix() == "missions/WoC_Austrian_Missions.txt":

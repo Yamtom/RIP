@@ -70,22 +70,22 @@ def main() -> int:
             failures.append(f"{removed}: Severian province-name override must be removed")
 
     for rel in RUTHENIAN_CONVERTED_PROVINCES:
-        txt = (ROOT / rel).read_text(encoding="cp1252")
+        txt = (ROOT / rel).read_text(encoding="utf-8")
         if re.search(r"(?m)\bculture\s*=\s*ryazanian\b", txt):
             failures.append(f"{rel}: still contains ryazanian culture")
         if not re.search(r"(?m)^\s*culture\s*=\s*ruthenian\b", txt):
             failures.append(f"{rel}: expected culture = ruthenian")
 
     for rel in RYAZANIAN_KEPT_PROVINCES:
-        txt = (ROOT / rel).read_text(encoding="cp1252")
+        txt = (ROOT / rel).read_text(encoding="utf-8")
         if not re.search(r"\bculture\s*=\s*ryazanian\b", txt):
             failures.append(f"{rel}: expected ryazanian culture to remain")
 
-    oka = (ROOT / "history/countries/OKA - Oka.txt").read_text(encoding="cp1252")
+    oka = (ROOT / "history/countries/OKA - Oka.txt").read_text(encoding="utf-8")
     if not re.search(r"(?m)^\s*primary_culture\s*=\s*ruthenian\b", oka):
         failures.append("history/countries/OKA - Oka.txt: expected primary_culture = ruthenian")
 
-    smo = (ROOT / "history/countries/SMO - Smolensk.txt").read_text(encoding="cp1252")
+    smo = (ROOT / "history/countries/SMO - Smolensk.txt").read_text(encoding="utf-8")
     if not re.search(r"(?m)^\s*primary_culture\s*=\s*byelorussian\b", smo):
         failures.append("history/countries/SMO - Smolensk.txt: expected primary_culture = byelorussian")
 

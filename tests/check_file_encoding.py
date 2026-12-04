@@ -1,4 +1,8 @@
-"""EU4 BOM policy; --staged reads the Git index, never the working copy."""
+"""EU4 BOM and UTF-8 policy; --staged reads the Git index, never the working copy.
+
+A pass proves the bytes decode, not that the game renders them: EU4 reads script
+as cp1252, so a non-ASCII letter outside a comment needs an in-game check.
+"""
 from __future__ import annotations
 
 import argparse
