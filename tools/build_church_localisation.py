@@ -1202,6 +1202,34 @@ ro_ladder('GetChurchRONodes','funded_nodes_count',9,lambda n:f'§Y{n}§!')
 for city in ('novgorod','moscow','kyiv','constantinople','jerusalem'):
  ro_ladder('GetRipRoMythYears'+city.title(),f'rip_ro_myth_years_{city}',30,
            lambda n:'§G30§!' if n==30 else '§R0§!' if n==0 else f'§Y{n}§!')
+# The register row says how many years are left, and below it what is holding the count. The five sees share the
+# strings. The protection rule is rip_ro_holy_city_<city>_protected, the same trigger the yearly pulse reads, so
+# the row cannot say "counting" while the pulse skips the see.
+DATA['rip_ro_myth_left_0']='§GMatured§!'
+DATA['rip_ro_myth_left_1']='§Y1§! year left'
+for n in range(2,31):
+ DATA[f'rip_ro_myth_left_{n}']=f'§Y{n}§! years left'
+DATA['rip_ro_myth_state_active']='§GBonus active§!'
+DATA['rip_ro_myth_state_counting']='§GCounting§!'
+DATA['rip_ro_myth_state_war']='§RPaused: war§!'
+DATA['rip_ro_myth_state_faith']='§RPaused: faith§!'
+DATA['rip_ro_myth_why_active']='§GThe myth has matured: its bonus is active.§!'
+DATA['rip_ro_myth_why_counting']='§GCounting: the see is protected now.§!'
+DATA['rip_ro_myth_why_war']='§RPaused: the see is Orthodox, but its owner is at war with us.§!'
+DATA['rip_ro_myth_why_faith']='§RPaused: the see is not ours, and its faith is neither Orthodox nor Muscovite Orthodox.§!'
+for city,province in (('novgorod',310),('moscow',295),('kyiv',280),('constantinople',151),('jerusalem',379)):
+ variable=f'rip_ro_myth_years_{city}'
+ custom+=defined('GetRipRoMythLeft'+city.title(),
+  [(f'check_variable = {{ which = {variable} value = {done} }}',f'rip_ro_myth_left_{30-done}') for done in range(30,0,-1)]
+  +[('always = yes','rip_ro_myth_left_30')])
+ # Order matters: a matured myth first, then the live count, then the two things that stop it. An Orthodox see
+ # that is not protected can only be held by a country at war with us.
+ holds=((f'OR = {{ has_country_flag = rip_ro_myth_complete_{city} check_variable = {{ which = {variable} value = 30 }} }}','active'),
+        (f'rip_ro_holy_city_{city}_protected = yes','counting'),
+        (f'{province} = {{ religion = orthodox }}','war'),
+        ('always = yes','faith'))
+ for kind in ('state','why'):
+  custom+=defined('GetRipRoMyth'+kind.title()+city.title(),[(gate,f'rip_ro_myth_{kind}_{what}') for gate,what in holds])
 # Net monthly change is signed: climb from +15 down through 0 to -29, then clamp.
 ro_net=[(f'check_variable = {{ which = rip_church_fervor_net value = {n} }}',f'§G+{n}§!') for n in range(15,0,-1)]
 ro_net.append(('check_variable = { which = rip_church_fervor_net value = 0 }','§Y0§!'))

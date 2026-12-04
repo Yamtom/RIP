@@ -1,5 +1,6 @@
 # Reconcile every month. A gap in control, alliance or independence resets
 # the waiting period. A concluded treaty resumes its bonus on reconciliation.
+# Until conclusion, a five-year modifier shows the player the running count.
 rip_update_sovereign_accord = {
 	if = {
 		limit = { has_country_flag = $signed$ }
@@ -8,6 +9,10 @@ rip_update_sovereign_accord = {
 			if = {
 				limit = { NOT = { has_country_flag = $held$ } }
 				set_country_flag = $held$
+				if = {
+					limit = { NOT = { has_country_flag = $concluded$ } }
+					add_country_modifier = { name = $maturing$ duration = 1825 }
+				}
 			}
 			if = {
 				limit = {
@@ -19,6 +24,10 @@ rip_update_sovereign_accord = {
 		}
 		else = {
 			clr_country_flag = $held$
+			if = {
+				limit = { has_country_modifier = $maturing$ }
+				remove_country_modifier = $maturing$
+			}
 			if = {
 				limit = { has_country_modifier = $reward$ }
 				remove_country_modifier = $reward$
@@ -35,6 +44,7 @@ rip_update_sovereign_accords = {
 		held = rip_hadiach_accord_held
 		concluded = rip_hadiach_accord_concluded
 		reward = rip_hadiach_accord_reward
+		maturing = rip_hadiach_accord_maturing
 	}
 	rip_update_sovereign_accord = {
 		signed = rip_kyiv_accord_signed
@@ -43,6 +53,7 @@ rip_update_sovereign_accords = {
 		held = rip_kyiv_accord_held
 		concluded = rip_kyiv_accord_concluded
 		reward = rip_kyiv_accord_reward
+		maturing = rip_kyiv_accord_maturing
 	}
 	rip_update_sovereign_accord = {
 		signed = rip_dniester_accord_signed
@@ -51,5 +62,6 @@ rip_update_sovereign_accords = {
 		held = rip_dniester_accord_held
 		concluded = rip_dniester_accord_concluded
 		reward = rip_dniester_accord_reward
+		maturing = rip_dniester_accord_maturing
 	}
 }

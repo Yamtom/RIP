@@ -47,7 +47,7 @@ def build_panels(g):
         # requirements omitted from the short, prioritised blocker messages.
         status = choice('RipGov' + key[:3].title() + 'DossierAction' + key, list(reasons) + [
             (trigger, 'Requirements met; check button timer')], '§RRequirements not met§!')
-        tip = (f'{title}\n{summary}\nCost: {price}\n{detail}\n'
+        tip = (f'{title}\n{summary}\n{price}\n{detail}\n'
                f'Reuse interval: {years} years. The native action button shows the remaining cooldown and all requirements. '
                'An active effect does not mean this action can be used again.')
         return [f'iconType = {{ name = "{key}_seal" spriteType = "{icon}" position = {{ x=18 y={y + 2} }} scale = 0.35 }}',

@@ -24,13 +24,40 @@ class FormationWorld(World):
         return super().condition(key, value, scope, root, prev)
 
 
+def core_requirements(items):
+    """The part of an allow block that decides which cores are needed."""
+    kept = []
+    for key, value in items:
+        if key in ("owns_core_province", "dip", "limit"):
+            kept.append((key, value))
+        elif key in ("if", "OR", "AND", "NOT", "custom_trigger_tooltip"):
+            inner = core_requirements(value)
+            if inner:
+                kept.append((key, inner))
+    return kept
+
+
+# The Rus decision reads as three things: fixed cores, the ruler's exception to
+# the western cores, and the size of the realm.
+rus_allow = named_block(named_block(read("decisions/RuthenianNation.txt"), "ruthenian_nation"), "allow")
+rus_items = parse(rus_allow)[0][1]
+either = [value for key, value in rus_items if key == "OR"]
+assert len(either) == 1 and [key for key, _ in either[0]] == ["custom_trigger_tooltip", "AND"]
+for name in ("kyiv", "zaporizhia", "diplomat", "realm_size"):
+    key = f"rip_rus_form_{name}_tt"
+    assert rus_allow.count(f"tooltip = {key}") == 1, key
+    for language in ("english", "french", "german", "spanish"):
+        loc = read(f"localisation/replace/RIP_shared_ruthenian_content_l_{language}.yml")
+        assert f" {key}:0 " in loc, (language, key)
+
+
 world = FormationWorld()
 country = world.country("KIE")
 heartland = {"280", "283"}
 lands = heartland | {"261", "279", "289", "291"}
 for nation, filename in (("ruthenian_nation", "RuthenianNation"), ("kuyaba_nation", "KuyabaNation")):
     allow = named_block(named_block(read(f"decisions/{filename}.txt"), nation), "allow")
-    requirements = [(k, v) for k, v in parse(allow)[0][1] if k in ("if", "owns_core_province")]
+    requirements = core_requirements(parse(allow)[0][1])
     for world.year in (1774, 1775):
         for country["dip"] in (4, 5):
             needed = heartland if country["dip"] == 5 else lands

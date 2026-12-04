@@ -115,7 +115,7 @@ for s in scripts:
 # (stdout above is cut at 400 characters; --log keeps the full output).
 print(f"\n{len(scripts) - len(failed)}/{len(scripts)} checks passed")
 for s in failed:
-    print(f"  FAILED: {s}" + ("  (non-critical: author decisions)" if "check_script_layer.py" in s else ""))
+    print(f"  FAILED: {s}")
 print(f"\nALL CRITICAL TESTS PASS: {all_ok}")
 if args.log:
     args.log.parent.mkdir(parents=True, exist_ok=True)

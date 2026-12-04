@@ -200,6 +200,10 @@ chr4_used = [icon for icon, _ in icons.get("chr_identity_branching_4", [])]
 if chr4_used != ["rip_gfx_mission_chr_identity_branch_locked_3_icon"]:
     fail(f"chr_identity_branching_4 uses {chr4_used or 'no icon'}, expected rip_gfx_mission_chr_identity_branch_locked_3_icon")
 
+chr4_used = [icon for icon, _ in icons.get("chr_identity_branching_4", [])]
+if chr4_used != ["rip_gfx_mission_chr_identity_branch_locked_3_icon"]:
+    fail(f"chr_identity_branching_4 uses {chr4_used or 'no icon'}, expected rip_gfx_mission_chr_identity_branch_locked_3_icon")
+
 # ---- icons composed from vanilla pictures (tools/build_mission_composites.py) -------------
 composed_gfx = ROOT / "interface" / "RIP_shared_mission_icons_composed.gfx"
 composed = [name for name, _ in sprites(read_text(composed_gfx))] if composed_gfx.is_file() else []

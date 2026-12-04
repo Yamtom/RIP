@@ -1,8 +1,14 @@
 # Country scope is the prospective partner, ROOT is the sponsor.
-rip_accord_border_partner = {
+# Each condition has its own name: the accord tooltips list them one by one.
+rip_accord_free_state = {
 	is_subject = no
-	alliance_with = ROOT
+}
+
+rip_accord_goodwill = {
 	has_opinion = { who = ROOT value = 75 }
+}
+
+rip_accord_border_fort = {
 	any_owned_province = {
 		controlled_by = owner
 		has_fort_building_trigger = yes
@@ -11,6 +17,13 @@ rip_accord_border_partner = {
 			controlled_by = ROOT
 		}
 	}
+}
+
+rip_accord_border_partner = {
+	rip_accord_free_state = yes
+	alliance_with = ROOT
+	rip_accord_goodwill = yes
+	rip_accord_border_fort = yes
 }
 
 rip_hadiach_eligible_partner = {
@@ -31,16 +44,17 @@ rip_accord_hadiach_partner = {
 	rip_hadiach_eligible_partner = yes
 }
 
-rip_accord_kyiv_partner = {
-	rip_accord_border_partner = yes
+rip_accord_kyiv_seat_holder = {
 	rip_hadiach_eligible_partner = yes
 	OR = { owns = 279 owns = 289 owns = 2961 }
 }
 
-rip_accord_dniester_partner = {
-	is_subject = no
-	alliance_with = ROOT
-	has_opinion = { who = ROOT value = 75 }
+rip_accord_kyiv_partner = {
+	rip_accord_border_partner = yes
+	rip_accord_kyiv_seat_holder = yes
+}
+
+rip_accord_dniester_fort = {
 	1756 = {
 		owned_by = PREV
 		controlled_by = owner
@@ -50,6 +64,13 @@ rip_accord_dniester_partner = {
 			controlled_by = ROOT
 		}
 	}
+}
+
+rip_accord_dniester_partner = {
+	rip_accord_free_state = yes
+	alliance_with = ROOT
+	rip_accord_goodwill = yes
+	rip_accord_dniester_fort = yes
 }
 
 # Country scope is the sponsor. The opinion modifier identifies the actual
@@ -78,5 +99,98 @@ rip_accord_offer_ready = {
 			NOT = { has_country_flag = $refused$ }
 			had_country_flag = { flag = $refused$ days = 1825 }
 		}
+	}
+}
+
+# Sponsor scope, for tooltips. The opinion modifier marks the signatory, so every
+# line asks about the same state and the player can see which condition failed.
+rip_accord_signatory_meets = {
+	any_known_country = {
+		has_opinion_modifier = { who = ROOT modifier = $opinion$ }
+		$condition$ = yes
+	}
+}
+
+rip_accord_signatory_status = {
+	custom_trigger_tooltip = {
+		tooltip = rip_accord_partner_exists_tt
+		any_known_country = { has_opinion_modifier = { who = ROOT modifier = $opinion$ } }
+	}
+	custom_trigger_tooltip = {
+		tooltip = rip_accord_partner_allied_tt
+		any_ally = { has_opinion_modifier = { who = ROOT modifier = $opinion$ } }
+	}
+	custom_trigger_tooltip = {
+		tooltip = rip_accord_partner_free_tt
+		rip_accord_signatory_meets = { opinion = $opinion$ condition = rip_accord_free_state }
+	}
+	custom_trigger_tooltip = {
+		tooltip = rip_accord_partner_goodwill_tt
+		rip_accord_signatory_meets = { opinion = $opinion$ condition = rip_accord_goodwill }
+	}
+}
+
+rip_hadiach_accord_status = {
+	custom_trigger_tooltip = {
+		tooltip = rip_hadiach_accord_signed_tt
+		has_country_flag = rip_hadiach_accord_signed
+	}
+	if = {
+		limit = { has_country_flag = rip_hadiach_accord_signed }
+		rip_accord_signatory_status = { opinion = rip_hadiach_accord_opinion }
+		custom_trigger_tooltip = {
+			tooltip = rip_accord_partner_fort_tt
+			rip_accord_signatory_meets = { opinion = rip_hadiach_accord_opinion condition = rip_accord_border_fort }
+		}
+		custom_trigger_tooltip = {
+			tooltip = rip_hadiach_accord_partner_tt
+			rip_accord_signatory_meets = { opinion = rip_hadiach_accord_opinion condition = rip_hadiach_eligible_partner }
+		}
+	}
+	custom_trigger_tooltip = {
+		tooltip = rip_accord_sponsor_free_tt
+		is_subject = no
+	}
+}
+
+rip_kyiv_accord_status = {
+	custom_trigger_tooltip = {
+		tooltip = rip_kyiv_accord_signed_tt
+		has_country_flag = rip_kyiv_accord_signed
+	}
+	if = {
+		limit = { has_country_flag = rip_kyiv_accord_signed }
+		rip_accord_signatory_status = { opinion = rip_kyiv_accord_opinion }
+		custom_trigger_tooltip = {
+			tooltip = rip_accord_partner_fort_tt
+			rip_accord_signatory_meets = { opinion = rip_kyiv_accord_opinion condition = rip_accord_border_fort }
+		}
+		custom_trigger_tooltip = {
+			tooltip = rip_kyiv_accord_partner_seat_tt
+			rip_accord_signatory_meets = { opinion = rip_kyiv_accord_opinion condition = rip_accord_kyiv_seat_holder }
+		}
+	}
+	custom_trigger_tooltip = {
+		tooltip = rip_accord_sponsor_free_tt
+		is_subject = no
+	}
+}
+
+rip_dniester_accord_status = {
+	custom_trigger_tooltip = {
+		tooltip = rip_dniester_accord_signed_tt
+		has_country_flag = rip_dniester_accord_signed
+	}
+	if = {
+		limit = { has_country_flag = rip_dniester_accord_signed }
+		rip_accord_signatory_status = { opinion = rip_dniester_accord_opinion }
+		custom_trigger_tooltip = {
+			tooltip = rip_dniester_accord_partner_fort_tt
+			rip_accord_signatory_meets = { opinion = rip_dniester_accord_opinion condition = rip_accord_dniester_fort }
+		}
+	}
+	custom_trigger_tooltip = {
+		tooltip = rip_accord_sponsor_free_tt
+		is_subject = no
 	}
 }
