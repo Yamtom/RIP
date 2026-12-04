@@ -59,8 +59,11 @@ assert [c['variables'][name] for name in names] == [2, 1]
 assert not any(name in q['variables'] for q in w.provinces.values() for name in names), 'counts belong to the country'
 cases += 1
 
+controls = parse(read('common/custom_gui/RIP_church_controls.txt'))
+assert sum(key == 'custom_button' and dict(body)['name'] == 'rip_church_gc_window_toggle'
+           for key, body in controls) == 1
 windows = {dict(body)['name']:dict(body)['potential']
-           for key,body in parse(read('common/custom_gui/RIP_church_controls.txt'))
+           for key,body in controls
            if key == 'custom_window' and dict(body)['name'] in {
                'rip_church_gc_panel','rip_church_gc_curia_panel',
                'rip_church_gc_parishes_panel'}}
