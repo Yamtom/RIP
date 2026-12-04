@@ -80,20 +80,35 @@ country_decisions = {
 			is_free_or_tributary_trigger = yes
 			is_nomad = no
 			is_at_war = no
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				region = ruthenia_region
-				value = 20
+			# Three things the tooltip keeps apart: the cores nobody skips, the
+			# western cores a strong diplomat skips, and the size of the realm.
+			custom_trigger_tooltip = {
+				tooltip = rip_rus_form_kyiv_tt
+				owns_core_province = 280 # Kyiv
+				280 = { is_state = yes }
 			}
-
-			owns_core_province = 280 # Kyiv
-			owns_core_province = 283 # Zaporizhzhia
-			280 = { is_state = yes }
-			if = {
-				limit = { NOT = { dip = 5 } }
-				owns_core_province = 261 # Halych
-				owns_core_province = 279 # Volhynia
-				owns_core_province = 289 # Chernihiv
-				owns_core_province = 291 # Kharkiv
+			custom_trigger_tooltip = {
+				tooltip = rip_rus_form_zaporizhia_tt
+				owns_core_province = 283 # Zaporizhzhia
+			}
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = rip_rus_form_diplomat_tt
+					dip = 5
+				}
+				AND = {
+					owns_core_province = 261 # Halych
+					owns_core_province = 279 # Volhynia
+					owns_core_province = 289 # Chernihiv
+					owns_core_province = 291 # Kharkiv
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = rip_rus_form_realm_size_tt
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					region = ruthenia_region
+					value = 20
+				}
 			}
 		}
 		effect = {

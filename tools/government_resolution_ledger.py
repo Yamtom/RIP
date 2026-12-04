@@ -119,14 +119,26 @@ def build_ledger(g, status_any):
                   (f'NOT = {{ {power_test} }}', f'§RNeeds 50 {power}§!')]
         ladders[key] = choice('RipGovResState' + key, states, '§GReady§!')
 
-    needs = ('To pass an order you need:\n- peace\n- stability of at least 0\n- 50 ducats, which are paid\n'
-             '- 50 monarch power of the kind named on the button, which is paid\n'
-             '- no other order in force, and ten years since the last one.')
+    # The same six requirements the button checks, each answered live, so the panel never names fewer
+    # blocking reasons than the button does. The last two are the button's own sentences.
+    def need(name, unmet):
+        return choice('RipGovResNeed' + name, [(unmet, '§Rnot met§!')], '§Gmet§!')
+
+    peace = need('Peace', 'is_at_war = yes')
+    stable = need('Stability', 'NOT = { stability = 0 }')
+    ducats = need('Ducats', 'NOT = { treasury = 50 }')
+    free = need('NoneInForce', 'rip_gov_resolution_in_force = yes')
+    term = need('LockOver', 'NOT = { rip_gov_resolution_lock_over = yes }')
+    powers = {power: need(power, f'NOT = {{ {power_test} }}')
+              for _, _, power, power_test, _ in resolutions.values()}
 
     def tooltip(key):
         _, label, power, _, _ = resolutions[key]
         return (f'{label}: {EFFECTS[key].replace(chr(10), " ")}, for ten years.\nCost: 50 ducats and 50 {power} power, paid when you press "{label}" in the mechanics box '
-                f'on the left.\n{needs}\nThe line above says which of these holds now: gold stands, green is ready, red is not met.')
+                f'on the left.\nWhat the button asks:\n- Peace: {peace}\n- Stability 0 or better: {stable}\n- 50 ducats: {ducats}\n'
+                f'- 50 {power} power: {powers[power]}\n- No institutional resolution is in force: {free}\n'
+                f'- Ten years have passed since the last institutional resolution: {term}\n'
+                'The card names the first requirement that stops the button: gold stands, green is ready, red is not met.')
 
     for low in (False, True):
         tag = 'l' if low else 't'

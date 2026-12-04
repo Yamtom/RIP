@@ -5,6 +5,7 @@ import subprocess
 import sys
 from clausewitz_testlib import ROOT, read, keyed_blocks, named_block, normalized
 from clausewitz_testlib import read_custom_localization
+from check_vanilla_mission_sync import dump, parse
 spec = importlib.util.spec_from_file_location('government_status', ROOT/'tools/build_government_status_ui.py')
 g = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(g)
@@ -216,6 +217,17 @@ def snake(camel):
     return re.sub(r'(?<!^)(?=[A-Z])', '_', camel).lower()
 
 
+def button_asks(block):
+    """The separate conditions of a button's trigger, custom tooltips opened up."""
+    asked = set()
+    for key, value in parse(named_block(block, 'trigger'))[0][1]:
+        if key == 'custom_trigger_tooltip':
+            asked |= {dump([item]) for item in value if item[0] != 'tooltip'}
+        else:
+            asked.add(dump([(key, value)]))
+    return asked
+
+
 def check_resolutions(mech, modifiers, reforms, tips, triggers):
     """The six institutional resolutions: priced, shared token, ten-year modifier, quoted numbers, held through the right reforms."""
     problems = []
@@ -239,6 +251,18 @@ def check_resolutions(mech, modifiers, reforms, tips, triggers):
                 problems.append(f'{button} lacks {needle}')
         if f'has_country_modifier = {modifier}' not in in_force:
             problems.append(f'rip_gov_resolution_in_force does not look for {modifier}')
+        # The panel tooltip answers every requirement the button asks, no fewer and no more.
+        listed = {'is_at_war = no': 'Peace', 'stability = 0': 'Stability', 'treasury = 50': 'Ducats',
+                  'NOT = { rip_gov_resolution_in_force = yes }': 'NoneInForce', 'rip_gov_resolution_lock_over = yes': 'LockOver',
+                  f'{power.lower()}_power_cost = 50': power}
+        asked = button_asks(block) - {held}
+        for item in sorted(asked - set(listed)):
+            problems.append(f'{button} asks {item}, which the panel tooltip does not list')
+        for item in sorted(set(listed) - asked):
+            problems.append(f'the panel tooltip lists {item}, which {button} does not ask')
+        shown = [text for name, text in tips.items() if re.fullmatch(rf'rip_gov_rv_state_{key}_\w+_tt', name)]
+        if not shown or any(f'[Root.RipGovResNeed{need}]' not in text for text in shown for need in listed.values()):
+            problems.append(f'{button}: a panel tooltip does not answer every requirement live')
         for mod_key, value in modifier_values(modifiers, modifier).items():
             if MODIFIER_WORDS[mod_key] and said(mod_key, value) not in tips['rip_gov_rv_fx_' + key]:
                 problems.append(f'the resolution list does not quote {said(mod_key, value)} for {label}')
@@ -281,6 +305,8 @@ planted = {
     'a resolution that forgets the shared token': lambda: check_resolutions(MECH_RES.replace('cooldown_token = rip_gov_institutional_resolution', 'cooldown_years = 10', 1), MODS_RES, REFORM_FILES, tips, TRIG_RES),
     'a resolution paid in the wrong power': lambda: check_resolutions(MECH_RES.replace('mil_power_cost = 50', 'adm_power_cost = 50'), MODS_RES, REFORM_FILES, tips, TRIG_RES),
     'a resolution with no stability condition': lambda: check_resolutions(MECH_RES.replace('stability = 0', 'always = yes', 1), MODS_RES, REFORM_FILES, tips, TRIG_RES),
+    'a button condition the panel does not list': lambda: check_resolutions(MECH_RES.replace('treasury = 50', 'treasury = 50 prestige = 0', 1), MODS_RES, REFORM_FILES, tips, TRIG_RES),
+    'a panel tooltip that drops the live answers': lambda: check_resolutions(MECH_RES, MODS_RES, REFORM_FILES, {k: v.replace('[Root.RipGovResNeedPeace]', '') for k, v in tips.items()}, TRIG_RES),
     'a resolution missing from the in-force trigger': lambda: check_resolutions(MECH_RES, MODS_RES, REFORM_FILES, tips, TRIG_RES.replace('has_country_modifier = rip_gov_register_muster', 'always = no')),
     'a reform that lost its resolution buttons': lambda: check_resolutions(MECH_RES, MODS_RES, {**REFORM_FILES, 'lit_ruthenian_chancery_reform': (REFORM_FILES['lit_ruthenian_chancery_reform'][0], REFORM_FILES['lit_ruthenian_chancery_reform'][1].replace('rip_chancery_resolutions_mechanic', 'x', 1))}, tips, TRIG_RES),
 }

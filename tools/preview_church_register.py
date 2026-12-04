@@ -22,7 +22,7 @@ import sys
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tests'))
-from church_testlib import World, parse                     # noqa: E402
+from church_testlib import TRIGGERS, World, parse           # noqa: E402
 from clausewitz_testlib import ROOT, vanilla_root                   # noqa: E402
 from clausewitz_testlib import read_custom_localization
 
@@ -182,6 +182,7 @@ def read_loc(path):
 
 LOC = read_loc(ROOT / 'localisation/replace/RIP_shared_church_redesign_l_english.yml')
 LOC.update(read_loc(ROOT / 'localisation/RIP_shared_church_affairs_l_english.yml'))
+TRIGGERS.update(parse((ROOT / 'common/scripted_triggers/rip_ro_holy_cities_triggers.txt').read_text(encoding='utf-8-sig')))
 LADDERS = {}
 for kind, body in parse(read_custom_localization('church')):
     if kind == 'defined_text':

@@ -340,7 +340,7 @@ insets.extend([
 #   faith slot 0..58 | name, owner, faith 64..230 | years and bar 232..328 | two blessing slots 335..407
 HC_TOP,HC_PITCH,HC_ROW_H=148,60,58
 HC_TEXT_X,HC_TEXT_W=64,166
-HC_BAR_X,HC_BAR_Y,HC_BAR_W=232,30,96             # the number sits above it, y 8
+HC_BAR_X,HC_BAR_Y,HC_BAR_W=232,35,96             # two lines sit above it: years left (y 1), what holds the count (y 18)
 HC_BONUS_X,HC_BONUS_SLOT,HC_BONUS_Y=335,36,11    # the 58px slot sprite at 0.62 scale, two side by side
 HC_SLOT_SCALE,HC_ICON_SCALE,HC_ICON_INSET=0.62,0.46875,3          # modifier icons are 64px: 30px in a 36px slot
 def holy_city_row(i,key,province,effects):
@@ -354,9 +354,11 @@ def holy_city_row(i,key,province,effects):
     row+=text(n('name'),HC_TEXT_X,2,w=HC_TEXT_W,h=18,font='vic_18',tip=False)
     row+=text(n('owner'),HC_TEXT_X,20,w=HC_TEXT_W,h=18,font='vic_18',tip=False)
     row+=text(n('faith'),HC_TEXT_X,38,w=HC_TEXT_W,h=18,font='vic_18',tip=False)
-    # Years of the myth: a number above a capacity bar with one frame per year. Both carry the myth's tooltip,
-    # so both take the mouse (alwaystransparent = no); only the slots, veil and glow let it through.
-    row+=text(n('myth_progress'),HC_BAR_X,8,w=HC_BAR_W,h=18,font='vic_18',align='center')
+    # The myth: years left, then what is holding the count, then a capacity bar with one frame per year. All three
+    # carry the myth's tooltip, so they take the mouse (alwaystransparent = no); only the slots, veil and glow
+    # let it through.
+    row+=text(n('myth_progress'),HC_BAR_X,1,w=HC_BAR_W,h=18,font='vic_18',align='center')
+    row+=text(n('myth_state'),HC_BAR_X,18,w=HC_BAR_W,h=18,font='vic_18',align='center')
     bar_frames=''.join(f' frame = {{ number = {years+1} trigger = {{ check_variable = {{ which = rip_ro_myth_years_{key} value = {years} }} }} }}\n'
                        for years in range(MYTH_YEARS,0,-1))+' frame = { number = 1 trigger = { always = yes } }\n'
     row+=f'iconType = {{ name = "{n("myth_bar")}" scripted = yes spriteType = "GFX_rip_church_ro_myth_bar" position = {{ x={HC_BAR_X} y={HC_BAR_Y} }} alwaystransparent = no }}'

@@ -292,8 +292,19 @@ UKR_missions_2 = {
 		icon = mission_alliances
 		position = 6
 		required_missions = { UKR_princely_compact }
+		# The seats before signature, the signatory's lands afterwards.
+		provinces_to_highlight = {
+			OR = {
+				AND = {
+					ROOT = { NOT = { has_country_flag = rip_kyiv_accord_signed } }
+					OR = { province_id = 279 province_id = 289 province_id = 2961 }
+				}
+				owner = { has_opinion_modifier = { who = ROOT modifier = rip_kyiv_accord_opinion } }
+			}
+		}
 		trigger = {
 			is_at_war = no
+			rip_kyiv_accord_status = yes
 			custom_trigger_tooltip = {
 				tooltip = rip_kyiv_accord_held_tt
 				had_country_flag = { flag = rip_kyiv_accord_held days = 1825 }
@@ -871,6 +882,7 @@ UKR_missions_4 = {
 		effect = {
 			add_prestige = 20
 			add_country_modifier = { name = UKR_princely_compact duration = -1 }
+			custom_tooltip = rip_compact_league_requirement_tt
 		}
 	}
 

@@ -69,8 +69,14 @@ active = named_block(triggers, "rip_sovereign_accord_active")
 assert "is_subject = no" in active
 assert "has_country_flag = $signed$" in active and "$partner$ = yes" in active
 assert "has_opinion_modifier = { who = ROOT modifier = $opinion$ }" in active
+def expanded(name):
+    """A partner trigger plus the named conditions its tooltips list one by one."""
+    block = named_block(triggers, name)
+    return block + "".join(expanded(part) for part in re.findall(r"\b(rip_accord_\w+) = yes", block))
+
+
 for partner in ("rip_accord_border_partner", "rip_accord_dniester_partner"):
-    block = named_block(triggers, partner)
+    block = expanded(partner)
     for token in ("is_subject = no", "alliance_with = ROOT",
                   "has_opinion = { who = ROOT value = 75 }",
                   "controlled_by = owner", "has_fort_building_trigger = yes",
@@ -81,9 +87,9 @@ eligible = named_block(triggers, "rip_hadiach_eligible_partner")
 assert "region = ruthenia_region" in eligible
 for token in ("tag = HET", "tag = ZAZ", "rip_diaspora_eligible_culture = yes", "primary_culture = byelorussian"):
     assert token in eligible
-kyiv_partner = named_block(triggers, "rip_accord_kyiv_partner")
+kyiv_partner = expanded("rip_accord_kyiv_partner")
 assert "OR = { owns = 279 owns = 289 owns = 2961 }" in kyiv_partner
-assert "owned_by = PREV" in named_block(triggers, "rip_accord_dniester_partner")
+assert "owned_by = PREV" in expanded("rip_accord_dniester_partner")
 upkeep = named_block(effects, "rip_update_sovereign_accord")
 assert "clr_country_flag = $held$" in named_block(upkeep, "else")
 assert "remove_country_modifier = $reward$" in named_block(upkeep, "else")

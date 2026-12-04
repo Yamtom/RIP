@@ -454,6 +454,9 @@ POL_re_missions_3 = {
 		icon = mission_empire
 		required_missions = { pol_codify_hadiach_privileges }
 		position = 17
+		provinces_to_highlight = {
+			owner = { has_opinion_modifier = { who = ROOT modifier = rip_hadiach_accord_opinion } }
+		}
 		trigger = {
 			has_country_flag = pol_hadiach_privileges_codified
 			is_at_war = no
@@ -463,10 +466,13 @@ POL_re_missions_3 = {
 				NOT = { has_country_flag = pol_crown_ruthenia_integrated }
 			}
 			OR = {
-				custom_trigger_tooltip = {
-					tooltip = POL_hadiach_sovereign_border_tt
-					rip_hadiach_accord_live = yes
-					had_country_flag = { flag = rip_hadiach_accord_held days = 1825 }
+				AND = {
+					rip_hadiach_accord_status = yes
+					custom_trigger_tooltip = {
+						tooltip = POL_hadiach_sovereign_border_tt
+						rip_hadiach_accord_live = yes
+						had_country_flag = { flag = rip_hadiach_accord_held days = 1825 }
+					}
 				}
 				custom_trigger_tooltip = {
 					tooltip = POL_triatomic_partner_preserved_tt

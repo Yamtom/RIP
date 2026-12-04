@@ -41,7 +41,35 @@ upkeep = named_block(effects, "rip_update_sovereign_accord")
 assert "rip_sovereign_accord_active" in upkeep
 inactive = named_block(upkeep, "else")
 assert "clr_country_flag = $held$" in inactive and "remove_country_modifier = $reward$" in inactive
-assert "owned_by = PREV" in named_block(triggers, "rip_accord_dniester_partner")
+assert "rip_accord_dniester_fort = yes" in named_block(triggers, "rip_accord_dniester_partner")
+assert "owned_by = PREV" in named_block(triggers, "rip_accord_dniester_fort")
+
+# The tooltips show each condition by itself, and the countdown is visible.
+modifiers = read("common/event_modifiers/rip_sovereign_accord_modifiers.txt")
+assert "add_country_modifier = { name = $maturing$ duration = 1825 }" in upkeep
+assert "remove_country_modifier = $maturing$" in inactive
+for route, entry, finale in (
+    ("hadiach", poland, "pol_triatomic_commonwealth"),
+    ("kyiv", kyiv, "UKR_defensive_league"),
+    ("dniester", dniester, "rip_conclude_dniester_accord"),
+):
+    final = named_block(entry, finale)
+    assert f"rip_{route}_accord_status = yes" in final, route
+    assert "provinces_to_highlight" in final and f"modifier = rip_{route}_accord_opinion" in final, route
+    assert named_block(modifiers, f"rip_{route}_accord_maturing")
+    status = named_block(triggers, f"rip_{route}_accord_status")
+    assert f"has_country_flag = rip_{route}_accord_signed" in status, route
+    assert f"rip_accord_signatory_status = {{ opinion = rip_{route}_accord_opinion }}" in status, route
+assert "custom_tooltip = rip_compact_league_requirement_tt" in named_block(kyiv, "UKR_princely_compact")
+
+# Every language warns before the single signature. The recipient's consent
+# window is covered by check_sovereign_accord_dialogs.
+for language, marker in (("english", "Binding choice"), ("french", "Choix définitif"),
+                         ("german", "Bindende Wahl"), ("spanish", "Elección vinculante")):
+    loc = read(f"localisation/RIP_shared_ruthenian_accords_l_{language}.yml")
+    for route in ("hadiach", "kyiv", "dniester"):
+        desc = next(line for line in loc.splitlines() if line.startswith(f" rip_sign_{route}_accord_desc:"))
+        assert marker in desc, (language, route)
 assert "rip_dniester_port_access = yes" in named_block(dniester, "develop_dniester_estuary_trade")
 assert "required_missions = { UKR_princely_compact }" in named_block(kyiv, "UKR_defensive_league")
 assert "pol_triatomic_commonwealth_realized" in named_block(poland, "pol_crown_ruthenian_integration")

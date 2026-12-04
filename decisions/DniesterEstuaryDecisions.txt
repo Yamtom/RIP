@@ -6,8 +6,15 @@ country_decisions = {
 			has_country_flag = rip_dniester_accord_signed
 			NOT = { has_country_flag = rip_dniester_accord_concluded }
 		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 1756
+				owner = { has_opinion_modifier = { who = ROOT modifier = rip_dniester_accord_opinion } }
+			}
+		}
 		allow = {
 			is_at_war = no
+			rip_dniester_accord_status = yes
 			custom_trigger_tooltip = {
 				tooltip = rip_dniester_accord_held_tt
 				had_country_flag = { flag = rip_dniester_accord_held days = 1825 }
