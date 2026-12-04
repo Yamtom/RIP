@@ -13,7 +13,7 @@ MISSIONS = {
     'ukr_restore_kyiv': ('Restore Kyiv', 'Unite the western Dnieper lands and restore the prosperity of Kyiv.'),
     'ukr_dnipro': ('Across the Dnieper', 'Secure and develop the lands along the eastern Dnieper.'),
     'ukr_chernihiv': ('The Chernihiv Lands', 'Unite Chernihiv, Novhorod-Siverskyi and Starodub under our rule.'),
-    'ukr_ostrozkyi_princes': ('The Ostrozkyi Patrons', 'Support learning in the Volhynian lands around Ostroh and Rivne.'),
+    'ukr_ostrozkyi_princes': ('The Ostrozky Patrons', 'Support learning in the Volhynian lands around Ostroh and Rivne.'),
     'ukr_sweden_alliance': ('The Swedish Question', 'While a king sits in Sweden, our envoys must decide whether to seek his friendship or challenge his power in the Baltic. If the Swedish crown falls, the question settles itself.'),
     'ukr_take_smolensk': ('Secure Smolensk', 'Bring the Smolensk lands under our rule or that of our subjects.'),
     'ukr_defeat_muscowy': ('Break Muscovite Power', 'Control Moscow and the Oka lands, and end Muscovite or Russian rule over Novgorod.'),
