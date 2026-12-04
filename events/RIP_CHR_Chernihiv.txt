@@ -218,17 +218,17 @@ country_event = {
 	}
 	option = {
 		name = "chr_flavor.36.opt_d"
-		trigger = {
-			OR = {
-				NOT = {
-					exists = event_target:chr_border_compact_partner
-				}
-				is_at_war = yes
-				event_target:chr_border_compact_partner = {
-					war_with = ROOT
-				}
-			}
-		}
+		# trigger = {
+		# 	OR = {
+		# 		NOT = {
+		# 			exists = event_target:chr_border_compact_partner
+		# 		}
+		# 		is_at_war = yes
+		# 		event_target:chr_border_compact_partner = {
+		# 			war_with = ROOT
+		# 		}
+		# 	}
+		# }
 		custom_tooltip = chr_border_compacts_dissolved_tt
 		if = {
 			limit = {
