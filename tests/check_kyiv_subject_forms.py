@@ -16,14 +16,15 @@ from clausewitz_testlib import ROOT, named_block, read
 CREATION_PATHS = {
     "common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt": {"princedom", "senior_udil"},
     "common/new_diplomatic_actions/RIP_PLC_diplomatic_actions.txt": {"princedom"},
-    "common/on_actions/RIP_KIE_on_actions.txt": {"princedom"},
+    "events/RIP_KIE_KyivTradeCities.txt": {"princedom", "senior_udil"},
+    "events/RIP_KIE_kyiv_independence.txt": {"princedom"},
     "decisions/KyivTriggers.txt": {"senior_udil"},
     "events/RIP_KIE_KyivShogunate.txt": {"senior_udil"},
 }
 # Files that add the rota-counted modifier. The rota counts it, not the subject type.
 HELD_AS_AN_UDIL_ADDED_IN = {
     "common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt",
-    "common/on_actions/RIP_KIE_on_actions.txt",
+    "events/RIP_KIE_KyivTradeCities.txt",
 }
 SCRIPT_DIRS = ("common", "events", "decisions", "missions")
 CREATES = re.compile(r"(?m)^[^#\n]*\bsubject_type\s*=\s*(princedom|senior_udil)\b")
@@ -82,10 +83,17 @@ def main():
     assert rus.count("can_form_trade_league = yes") >= 2
     appanage = named_block(read("common/government_reforms/RIP_shared_ruthenian_government_reforms.txt"), "principality_appanage")
     assert "has_reform = principality_appanage" in named_block(appanage, "potential"), "principality_appanage must stay script-granted"
-    hook = named_block(read("common/on_actions/RIP_KIE_on_actions.txt"), "on_country_released")
-    for needle in ("has_reform = principality_appanage", "has_reform = kyivan_rus_reform",
-                   "subject_type = princedom", "name = rip_held_as_an_udil"):
-        assert needle in hook, f"on_country_released no longer contains {needle}"
+    hook = named_block(read("common/on_actions/RIP_KIE_on_actions.txt"), "on_province_owner_change")
+    founder = named_block(hook, "FROM")
+    assert "is_trade_league_leader = yes" in founder
+    assert "has_reform = kyivan_rus_reform" in founder and "has_reform = kyivan_shogunate_reform" in founder
+    delivery = named_block(named_block(hook, "owner", occurrence=2), "country_event")
+    assert "id = kyiv_trade_cities.1" in delivery and "days = 1" in delivery
+    event = named_block(files["events/RIP_KIE_KyivTradeCities.txt"], "country_event")
+    assert "id = kyiv_trade_cities.1" in event
+    assert "has_reform = principality_appanage" in named_block(event, "trigger")
+    for needle in ("subject_type = princedom", "subject_type = senior_udil", "name = rip_held_as_an_udil"):
+        assert needle in named_block(event, "immediate"), needle
     assert "Mare Nostrum" in doc and "is_trading_city" in doc
     assert "мертва" not in doc, "the trade-city route was wrongly called dead; see the vanilla plutocratic_reform"
 
