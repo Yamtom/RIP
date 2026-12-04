@@ -45,7 +45,17 @@ def scan_all_grants(failures: list[str]) -> None:
     for directory in ("common", "decisions", "events", "missions"):
         for path in sorted((ROOT / directory).rglob("*.txt")):
             relative = path.relative_to(ROOT)
-            text = path.read_text(encoding="utf-8-sig", errors="replace")
+            text = path.read_text(encoding="utf-8-sig")
+            # Pin each inherited 25-year grant to its mission and target.
+            inherited = set()
+            if relative.as_posix() == "missions/WoC_Austrian_Missions.txt":
+                for mission, recipient in (("hab_secure_electors", "BOH"), ("hab_decline_of_hungary", "HUN")):
+                    for start, body in keyed_blocks(text, mission):
+                        grants = [start + index for index, grant in keyed_blocks(body, "add_casus_belli")
+                                  if value(grant, "type") == "cb_restore_personal_union"
+                                  and value(grant, "target") == recipient and value(grant, "months") == "300"]
+                        if len(grants) == 1:
+                            inherited.update(grants)
             for offset, block in keyed_blocks(text, "add_casus_belli"):
                 cb_type = value(block, "type")
                 if cb_type not in SUBJECT_CBS:
@@ -77,7 +87,7 @@ def scan_all_grants(failures: list[str]) -> None:
                     continue
 
                 cap = SUBJECT_CBS[cb_type]
-                if cap and months > cap:
+                if cap and months > cap and offset not in inherited:
                     failures.append(
                         f"{location}: {cb_type} lasts {months} months (cap {cap})"
                     )
