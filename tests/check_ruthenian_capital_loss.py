@@ -25,6 +25,11 @@ class Realm(World):
         super().__init__()
         self.done = []
 
+    def condition(self, key, value, scope, root, prev):
+        if key == 'exists' and value in ('yes', 'no'):
+            return (scope['id'] in self.countries) == (value == 'yes')
+        return super().condition(key, value, scope, root, prev)
+
     def execute(self, items, scope, root=None, prev=None):
         rest = []
         for key, value in items:
@@ -137,7 +142,7 @@ assert 'HLC' not in offered(w, c) and 'ZAZ' not in offered(w, c), 'only the seat
 w.country('CHR', 'orthodox')
 assert offered(w, c) == ['KIE']
 
-# Regaining the seat stops the clock; losing it again starts a new one.
+# Regaining the seat on a pulse stops the clock; losing it again starts a new one.
 w.provinces[str(table['HLC'])]['owner'] = 'HLC'
 w.run('rip_namesake_seat_upkeep_effect', c)
 assert 'rip_namesake_seat_lost' not in c['flags'] and offered(w, c) == []
@@ -148,6 +153,44 @@ w.day = 20000 + DAYS - 1
 assert offered(w, c) == [], 'the 25 years are one unbroken stretch'
 w.day = 20000 + DAYS
 assert offered(w, c) == ['KIE']
+cases += 1
+
+# Between-pulses province ownership transfers must reset and restart the clock
+# immediately without waiting for on_yearly_pulse.
+def transfer(world_obj, prov_id, new_owner_tag, from_override=None):
+    prov = world_obj.provinces[str(prov_id)]
+    old_owner = from_override if from_override is not None else world_obj.countries.get(prov['owner'])
+    prov['owner'] = new_owner_tag
+    world_obj.run('rip_namesake_seat_owner_change_effect', prov, from_scope=old_owner)
+
+w, c = world('HLC', [table['HLC'], table['KIE']])
+w.run('rip_namesake_seat_upkeep_effect', c)
+assert 'rip_namesake_seat_lost' not in c['flags']
+w.day = 100
+transfer(w, table['HLC'], 'NEU')
+assert c['flags'].get('rip_namesake_seat_lost') == 100
+# Brief regain and re-loss between yearly pulses (no upkeep pulse called).
+w.day = 5000
+transfer(w, table['HLC'], 'HLC')
+assert 'rip_namesake_seat_lost' not in c['flags'] and offered(w, c) == []
+w.day = 5050
+transfer(w, table['HLC'], 'NEU')
+assert c['flags'].get('rip_namesake_seat_lost') == 5050
+w.day = 100 + DAYS
+assert offered(w, c) == [], 'old counter from day 100 must not survive brief regain'
+w.day = 5050 + DAYS - 1
+assert offered(w, c) == []
+w.day = 5050 + DAYS
+assert offered(w, c) == ['KIE']
+# Edge cases: null FROM and annexed FROM must not crash or set flags on dead tags.
+w_edge, c_edge = world('HLC', [table['HLC']])
+prov_edge = w_edge.provinces[str(table['HLC'])]
+prov_edge['owner'] = 'NEU'
+w_edge.run('rip_namesake_seat_owner_change_effect', prov_edge, from_scope=None)
+dead_hlc = w_edge.countries.pop('HLC')
+prov_edge['owner'] = 'HLC'
+w_edge.run('rip_namesake_seat_owner_change_effect', prov_edge, from_scope=dead_hlc)
+assert 'rip_namesake_seat_lost' not in dead_hlc['flags']
 cases += 1
 
 # A realm that holds its seat never starts a clock; a country outside the table never does.
@@ -174,13 +217,24 @@ for tag in ('CHR', 'PLT'):
 cases += 1
 
 # --- 6. wiring ----------------------------------------------------------------
-hooks = read('common/on_actions/rip_capital_loss_on_actions.txt')
-for hook in ('on_startup', 'on_yearly_pulse'):
-    assert re.search(hook + r'\s*=\s*\{\s*rip_namesake_seat_upkeep_effect = yes\s*\}', hooks), hook
+assert not (ROOT / 'common/on_actions/rip_capital_loss_on_actions.txt').exists(), 'duplicate capital loss on_actions must stay deleted'
+capital_loss_refs = [
+    path.name for path in sorted((ROOT / 'common/on_actions').glob('*.txt'))
+    if re.search(r'\b(?:rip_namesake_seat_upkeep_effect|rip_namesake_seat_owner_change_effect|rip_namesake_seat_lost)\b',
+                 path.read_text(encoding='utf-8-sig'))
+]
+assert capital_loss_refs == ['RIP_shared_capital_loss_on_actions.txt'], f'single state owner violated: {capital_loss_refs}'
+hooks = read('common/on_actions/RIP_shared_capital_loss_on_actions.txt')
+for hook, eff in (
+    ('on_startup', 'rip_namesake_seat_upkeep_effect'),
+    ('on_yearly_pulse', 'rip_namesake_seat_upkeep_effect'),
+    ('on_province_owner_change', 'rip_namesake_seat_owner_change_effect'),
+):
+    assert re.search(hook + r'\s*=\s*\{\s*' + eff + r'\s*=\s*yes\s*\}', hooks), (hook, eff)
 lost = read('common/scripted_triggers/rip_capital_loss_triggers.txt')
 assert f'days = {DAYS}' in lost, '25 years are 9125 days'
 for path in ('common/scripted_triggers/rip_capital_loss_triggers.txt', 'common/scripted_effects/rip_capital_loss_effects.txt',
-             'decisions/RIP_CapitalLoss.txt'):
+             'common/on_actions/RIP_shared_capital_loss_on_actions.txt', 'decisions/RIP_CapitalLoss.txt'):
     text = read(path)
     assert not re.search(r'\belse(_if)?\s*=', text), path + ': else/else_if is the trap the engine measured; use exclusive ifs'
     assert 'add_opinion' not in text, path

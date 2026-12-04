@@ -42,8 +42,9 @@ rip_namesake_seat_missing = {
 }
 
 # Country scope. The seat has been missing for more than 25 years (9125 days).
-# rip_namesake_seat_upkeep_effect sets the flag on the yearly pulse, so the
-# measured time can run up to a year short of the true loss.
+# rip_namesake_seat_owner_change_effect refreshes the flag on on_province_owner_change,
+# while rip_namesake_seat_upkeep_effect runs on on_startup and on_yearly_pulse as
+# startup and reconciliation hooks.
 rip_namesake_seat_lost_long = {
 	rip_namesake_seat_missing = yes
 	had_country_flag = {
