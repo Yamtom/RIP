@@ -40,6 +40,10 @@ def error(path: str, raw: bytes) -> str | None:
         return "localisation requires a UTF-8 BOM"
     if rule == "required" and raw.startswith(BOM + BOM):
         return "duplicate UTF-8 BOM"
+    try:
+        raw.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        return f"invalid UTF-8 at byte {exc.start}"
     return None
 
 

@@ -28,7 +28,7 @@ def name_pool(text, culture, field):
 
 def main():
     failures = []
-    text = (ROOT / "common/cultures/00_cultures.txt").read_bytes().decode("latin-1")
+    text = (ROOT / "common/cultures/00_cultures.txt").read_text(encoding="utf-8")
     for culture in (*BASES, *ALIASES):
         for field, minimum in (("male_names", 20), ("female_names", 12), ("dynasty_names", 12)):
             values = name_pool(text, culture, field)

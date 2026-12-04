@@ -35,7 +35,7 @@ effects = read('common/scripted_effects/uzh_effects.txt')
 events = read('events/RIP_UZH_Uzh.txt')
 # The repository keeps this vanilla-derived file in legacy single-byte encoding.
 # Only ASCII identifiers and braces are inspected here.
-cultures = (ROOT / 'common/cultures/00_cultures.txt').read_text(encoding='latin-1')
+cultures = (ROOT / 'common/cultures/00_cultures.txt').read_text(encoding='utf-8')
 monument = named_block(read('common/great_projects/RIP_UZH_great_projects.txt'), 'palanok_fortress')
 setter = named_block(effects, 'uzh_set_identity_culture')
 top = top_level_clauses(setter)

@@ -13,9 +13,12 @@ def main():
         assert guard.error(path, b"name = ok") is None
         assert guard.error(path, guard.BOM + b"name = ok")
         assert guard.error(path, b"\xff\xfeN\x00")
+        assert guard.error(path, b'name = "Tarn\xf3w"')
+        assert guard.error(path, 'name = "Tarnów"'.encode("utf-8")) is None
     assert guard.error("localisation/replace/a.yml", guard.BOM + b"l_english:\n") is None
     assert guard.error("localisation/a.yml", b"l_english:\n")
     assert guard.error("localisation/a.yml", guard.BOM * 2 + b"l_english:\n")
+    assert guard.error("localisation/a.yml", guard.BOM + b'l_english:\n key:0 "Tarn\xf3w"')
     assert guard.error(".githooks/pre-commit", b"#!/bin/sh\r\nset -eu\r\n")
     assert guard.error("docs/a.md", guard.BOM + b"documentation") is None
     assert guard.error("diagnostics/old/descriptor.mod", guard.BOM + b"name = old") is None

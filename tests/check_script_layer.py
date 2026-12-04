@@ -456,7 +456,7 @@ if EU4_DIR:
         r"^[^#\n]*?\b(?:owns|province_id|owns_core_province|owns_or_non_sovereign_subject_of)"
         r"\s*=\s*(\d+)\s*#\s*([^\n]+)$", re.M)
     # The native colonial file carries five stale province comments. Its map
-    # and native choices must stay byte-identical outside our names insertions.
+    # and native choices must stay text-identical outside our names insertions.
     # Downgrade only verifiably inherited comments, never a mod-authored ID.
     colonial_path = "common/colonial_regions/00_colonial_regions.txt"
     colonial_preserved, colonial_native_lines = False, set()
@@ -465,7 +465,7 @@ if EU4_DIR:
         sys.path.insert(0, "tools")
         from build_colonial_names import strip_insertions
         colonial_native = read(native_colonial_path)
-        colonial_preserved = strip_insertions(read(colonial_path).decode("latin-1")).encode("latin-1") == colonial_native
+        colonial_preserved = strip_insertions(read(colonial_path).decode("utf-8")) == colonial_native.decode("cp1252")
         colonial_native_lines = {line.strip() for line in decode(colonial_native)[0].splitlines()}
     for path in script_files():
         text, _ = decode(read(path))

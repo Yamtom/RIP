@@ -100,7 +100,7 @@ def check_cultures_and_starts() -> None:
     cultures_path = ROOT / "common" / "cultures" / "00_cultures.txt"
     raw = cultures_path.read_bytes()
     assert not raw.startswith(b"\xef\xbb\xbf"), "00_cultures.txt must not have a UTF-8 BOM"
-    text = raw.decode("cp1252")
+    text = raw.decode("utf-8")
 
     east_block = extract_brace_block(text, "east_slavic")
     slavic_block = extract_brace_block(text, "slavic")

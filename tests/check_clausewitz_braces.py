@@ -23,6 +23,13 @@ INTERFACE_SUFFIXES = ("*.gfx", "*.gui")
 DESCRIPTOR_FILES = ("descriptor.mod",)
 
 
+def script_error(raw: bytes) -> str | None:
+    try:
+        return brace_error(raw.decode("utf-8"))
+    except UnicodeDecodeError as exc:
+        return f"invalid UTF-8 at byte {exc.start}"
+
+
 def main() -> int:
     failures: list[str] = []
     for directory in LOADED_DIRS:
@@ -33,7 +40,7 @@ def main() -> int:
                     f"{path.relative_to(ROOT)}: UTF-8 BOM is not valid in Clausewitz data files"
                 )
                 continue
-            error = brace_error(raw.decode(encoding="utf-8", errors="replace"))
+            error = script_error(raw)
             if error:
                 failures.append(f"{path.relative_to(ROOT)}: {error}")
 
@@ -43,14 +50,19 @@ def main() -> int:
             if raw.startswith(b"\xef\xbb\xbf"):
                 failures.append(f"{path.relative_to(ROOT)}: UTF-8 BOM breaks the interface parser")
                 continue
-            error = brace_error(raw.decode(encoding="utf-8", errors="replace"))
+            error = script_error(raw)
             if error:
                 failures.append(f"{path.relative_to(ROOT)}: {error}")
 
     for name in DESCRIPTOR_FILES:
         path = ROOT / name
-        if path.exists() and path.read_bytes().startswith(b"\xef\xbb\xbf"):
-            failures.append(f"{name}: UTF-8 BOM breaks the mod descriptor parser")
+        if path.exists():
+            raw = path.read_bytes()
+            error = script_error(raw)
+            if raw.startswith(b"\xef\xbb\xbf"):
+                failures.append(f"{name}: UTF-8 BOM breaks the mod descriptor parser")
+            elif error:
+                failures.append(f"{name}: {error}")
 
     # A localisation value is one physical line; a raw newline splits the key.
     import re
@@ -59,9 +71,18 @@ def main() -> int:
     vanilla_fields = {"GovernmentName"}  # Used by the native EU4 descriptions we override.
     custom = set()
     for path in (ROOT / "customizable_localization").rglob("*.txt"):
-        custom.update(re.findall(r'(?m)^\s*name\s*=\s*"?(\w+)', path.read_text(encoding="cp1252", errors="replace")))
+        try:
+            source = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue  # The engine-file pass already recorded this path.
+        custom.update(re.findall(r'(?m)^\s*name\s*=\s*"?(\w+)', source))
     for path in sorted((ROOT / "localisation").rglob("*.yml")):
-        for number, line in enumerate(path.read_text(encoding="utf-8-sig").split("\n"), 1):
+        try:
+            lines = path.read_text(encoding="utf-8-sig").split("\n")
+        except UnicodeDecodeError as exc:
+            failures.append(f"{path.relative_to(ROOT)}: invalid UTF-8 ({exc})")
+            continue
+        for number, line in enumerate(lines, 1):
             if (line.strip() and not line.lstrip().startswith("#")
                     and not re.match(r'^\s*[A-Za-z0-9_.\-]+:\d*\s+"', line)
                     and not re.match(r'^l_\w+:\s*$', line)):
