@@ -66,7 +66,8 @@ def main() -> int:
         path = target(language)
         want = render(language, lines_out)
         if args.check:
-            if not path.is_file() or path.read_bytes() != want:
+            # Git stores these LF and core.autocrlf checks them out CRLF: compare text, write exact bytes.
+            if not path.is_file() or path.read_bytes().splitlines() != want.splitlines():
                 stale.append(path.relative_to(ROOT).as_posix())
         else:
             path.write_bytes(want)
