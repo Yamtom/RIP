@@ -134,7 +134,7 @@ def build_ledger(g, status_any):
 
     def tooltip(key):
         _, label, power, _, _ = resolutions[key]
-        return (f'{label}: {EFFECTS[key].replace(chr(10), " ")}, for ten years.\nCost: 50 ducats and 50 {power} power, paid when you press "{label}" in the mechanics box '
+        return (f'{label}: {EFFECTS[key].replace(chr(10), " ")}, for ten years.\nPaid on confirmation: 50 ducats and 50 {power} power when you confirm {label} using the mechanics box '
                 f'on the left.\nWhat the button asks:\n- Peace: {peace}\n- Stability 0 or better: {stable}\n- 50 ducats: {ducats}\n'
                 f'- 50 {power} power: {powers[power]}\n- No institutional resolution is in force: {free}\n'
                 f'- Ten years have passed since the last institutional resolution: {term}\n'

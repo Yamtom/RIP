@@ -31,6 +31,14 @@ custom=read('common/custom_gui/rip_government_status.txt')
 gui=read('interface/countrygovernmentview.gui')
 dynamic=read_custom_localization('government_status')
 loc=g.LOC
+for language in ('english','french','german','spanish'):
+    government_loc=read(f'localisation/replace/RIP_shared_government_status_l_{language}.yml')
+    resolution_tooltips=re.findall(r'^\s*(rip_gov_rv_state_\w+_[tl]_tt):0 "(.*)"\s*$',government_loc,re.MULTILINE)
+    assert len(resolution_tooltips)==24, (language,len(resolution_tooltips))
+    for key, text in resolution_tooltips:
+        assert '"' not in text, f'unescaped quote in {language}:{key}'
+        assert 'Paid on confirmation:' in text, f'missing payment detail in {language}:{key}'
+        assert 'Cost:' not in text, f'duplicate cost heading in {language}:{key}'
 for name in re.findall(r'custom_text_box = \{ name = (\w+)', custom):
     assert f'name = "{name}" scripted = yes' in gui
     assert name in loc and name+'_tt' in loc
