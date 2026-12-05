@@ -7,11 +7,8 @@ term runs) and a card for each institution the country holds. A row repeats the 
 and says, in the order a player asks: what the order is called, what it costs, what it does for ten
 years and whether it can be passed now.
 
-EU4 windows do not move, so the position of a card depends on what stands above it. Every combination is
-generated as its own window, shown by a `potential`: the head sits at the top of the column, or under the
-status panel of the reform (Lithuania, Volhynia) when there is one, and each card sits under the head and
-under the cards of the institutions that come before it. The text of a row is shared; only the window
-differs.
+The ledger shows one institution at a time. Its next button cycles through institutions
+the country holds. Both the header and card dock below an active status panel.
 """
 
 STATUS_Y = 336       # under the 320-high status panel (12 + 320 + 4)
@@ -69,18 +66,6 @@ def card_sprite(height):
     return f'GFX_rip_government_reviews_card_{height}_bg'
 
 
-def slot_gate(group_index, slot, held):
-    """True when exactly `slot` of the institutions that come before this one are held."""
-    earlier = [held[i] for i in range(group_index)]
-    if slot == 0:
-        return ' '.join(f'NOT = {{ {h} }}' for h in earlier)
-    if slot == len(earlier):
-        return ' '.join(earlier)
-    # one of two
-    a, b = earlier
-    return f'OR = {{ AND = {{ {a} NOT = {{ {b} }} }} AND = {{ {b} NOT = {{ {a} }} }} }}'
-
-
 def build_ledger(g, status_any):
     """Return (windows, geometry): windows are (name, gate, rows), geometry maps a window name to (y, height, sprite)."""
     loc, choice = g['loc'], g['choice']
@@ -106,7 +91,6 @@ def build_ledger(g, status_any):
         loc('rip_gov_rv_fx_' + key, EFFECTS[key])
     for title_key, _, title, _, _ in GROUPS:
         loc('rip_gov_rv_group_' + title_key, '§Y' + title + '§!')
-    loc('rip_gov_rv_note', 'Each order stands for ten years')
 
     ladders = {}
     for key, (holder, label, power, power_test, modifier) in resolutions.items():
@@ -159,30 +143,36 @@ def build_ledger(g, status_any):
 
         for index, (group, short, title, holder, keys) in enumerate(GROUPS):
             height = card_height(keys)
-            for slot in range(index + 1):
-                name = f'rip_gov_rv_{short}{slot}_{tag}'
-                gate = f'{holder} {slot_gate(index, slot, held)} {gate_status}'
-                suffix = f'{short}{slot}_{tag}'
-                card = [widget(f'rip_gov_rv_group_{group}_{suffix}', 'rip_gov_rv_group_' + group, INSET, PAD, 200, 20, False),
-                        widget(f'rip_gov_rv_note_{group}_{suffix}', 'rip_gov_rv_note', INSET + 200, PAD, right - 200, 20, False, fmt='right')]
-                r = CARD_TOP
-                for key in keys:
-                    n = lines(key)
-                    content = LINE * (n + 2)
-                    state_name = f'rip_gov_rv_state_{key}_{suffix}'
-                    card += [
-                        f'iconType = {{ name = "rip_gov_rv_icon_{key}_{suffix}" spriteType = "{ICONS[key]}" position = {{ x=14 y={r + (content - 45) // 2} }} scale = 0.55 }}',
-                        widget(f'rip_gov_rv_title_{key}_{suffix}', 'rip_gov_rv_name_' + key, 68, r, 372, LINE, False),
-                        widget(f'rip_gov_rv_effect_{key}_{suffix}', 'rip_gov_rv_fx_' + key, 68, r + LINE, 372, LINE * n, False),
-                        widget(f'rip_gov_rv_price_{key}_{suffix}', 'rip_gov_rv_cost_' + key, 68, r + LINE * (n + 1), 180, LINE, False),
-                        widget(state_name, ladders[key], 252, r + LINE * (n + 1), WIDTH - INSET_R - 252, LINE, True, fmt='right', tooltip=tooltip(key)),
-                    ]
-                    r += row_height(key)
-                    if key == keys[0]:
-                        card.append(f'iconType = {{ name = "rip_gov_rv_rule_{suffix}" spriteType = "GFX_native_building_divider" position = {{ x=68 y={r - 6 - 2} }} }}')
-                windows.append((name, gate, card))
-                above = [card_height(GROUPS[i][4]) for i in range(index)]
-                # a card of the same group at slot s sits under s earlier cards; the cards of M and C are equally high, so the order among them
-                # does not matter for the offset
-                geometry[name] = (y0 + HEAD_H + GAP + slot * (above[0] + GAP if above else 0), height, card_sprite(height))
+            name = f'rip_gov_rv_{short}0_{tag}'
+            choices = [f'AND = {{ {h} has_country_flag = rip_gov_page_{i} }}' for i, h in enumerate(held)]
+            # With no valid selection, show the first institution still held.
+            fallback = ' '.join(f'NOT = {{ {h} }}' for h in held[:index])
+            gate = f'{holder} {gate_status} OR = {{ {choices[index]} AND = {{ NOT = {{ OR = {{ {" ".join(choices)} }} }} {fallback} }} }}'
+
+            suffix = f'{short}0_{tag}'
+            card = [widget(f'rip_gov_rv_group_{group}_{suffix}', 'rip_gov_rv_group_' + group, INSET, PAD, 360, 20, False)]
+            other = [(index + n) % len(held) for n in range(1, len(held))]
+            available = 'OR = { ' + ' '.join(held[i] for i in other) + ' }'
+            button = 'rip_gov_rv_next_' + suffix
+            clear = ' '.join(f'clr_country_flag = rip_gov_page_{i}' for i in range(len(held)))
+            select = ' '.join(('if' if n == 0 else 'else_if') + f' = {{ limit = {{ {held[i]} }} set_country_flag = rip_gov_page_{i} }}' for n, i in enumerate(other))
+            g['CONTROLS'].append(f'custom_button = {{ name = {button} potential = {{ {available} }} trigger = {{ {holder} {available} }} effect = {{ {clear} {select} }} }}')
+            card.append(f'guiButtonType = {{ name = "{button}" scripted = yes position = {{ x=412 y=12 }} quadTextureSprite = "GFX_arrow_right_big" }}')
+            r = CARD_TOP
+            for key in keys:
+                n = lines(key)
+                content = LINE * (n + 2)
+                state_name = f'rip_gov_rv_state_{key}_{suffix}'
+                card += [
+                    f'iconType = {{ name = "rip_gov_rv_icon_{key}_{suffix}" spriteType = "{ICONS[key]}" position = {{ x=14 y={r + (content - 45) // 2} }} scale = 0.55 }}',
+                    widget(f'rip_gov_rv_title_{key}_{suffix}', 'rip_gov_rv_name_' + key, 68, r, 372, LINE, False),
+                    widget(f'rip_gov_rv_effect_{key}_{suffix}', 'rip_gov_rv_fx_' + key, 68, r + LINE, 372, LINE * n, False),
+                    widget(f'rip_gov_rv_price_{key}_{suffix}', 'rip_gov_rv_cost_' + key, 68, r + LINE * (n + 1), 180, LINE, False),
+                    widget(state_name, ladders[key], 252, r + LINE * (n + 1), WIDTH - INSET_R - 252, LINE, True, fmt='right', tooltip=tooltip(key)),
+                ]
+                r += row_height(key)
+                if key == keys[0]:
+                    card.append(f'iconType = {{ name = "rip_gov_rv_rule_{suffix}" spriteType = "GFX_native_building_divider" position = {{ x=68 y={r - 6 - 2} }} }}')
+            windows.append((name, gate, card))
+            geometry[name] = (y0 + HEAD_H + GAP, height, card_sprite(height))
     return windows, geometry

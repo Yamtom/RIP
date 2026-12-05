@@ -154,8 +154,12 @@ def panel(name,condition,body,x=540,y=8,clean=False):
         scale=''
         height=660
         body=art(name+'_surface','GFX_rip_church_union_surface',13,13)+body
+    position = f'position = {{ x={x} y={y} }}'
+    if height == 660:
+        position = (f'if_resolution = {{ max_height = 807 position = {{ x={x} y=-36 }} }} '
+                    f'if_resolution = {{ min_height = 808 {position} }}')
     return f'''windowType = {{
- name = "{name}" scripted = yes position = {{ x={x} y={y} }} size = {{ x=475 y={height} }}
+ name = "{name}" scripted = yes {position} size = {{ x=475 y={height} }}
  moveable = 0
  iconType = {{ name = "{name}_bg" spriteType = "{background}" position = {{ x=0 y=0 }} {scale} {hit_test} }}
  {body}
@@ -565,18 +569,18 @@ province=section(province,'rip_church_rite_effects_title',112)
 province+=text('rip_church_rite_effects',34,154,w=407,h=54,font='vic_18',align='center')
 province+=button('rip_church_recognize_rite_button',125,223,'owned_by = FROM rip_church_can_recognize_rite = yes','rip_church_recognize_rite_effect = yes',potential='NOT = { has_province_flag = rip_church_rite_recognized }')
 province+=button('rip_church_revoke_rite_button',125,223,'owned_by = FROM rip_church_can_revoke_rite = yes','rip_church_revoke_rite_effect = yes',potential='has_province_flag = rip_church_rite_recognized')
-province+=text('rip_church_rite_note',58,267,w=359,h=18,font='vic_18',align='center')
+province+=text('rip_church_rite_note',34,263,w=407,h=54,font='vic_18',align='center')
 # Shown only where the action applies or is already in force, not on every owned province.
 province_gate='owned_by = FROM FROM = { religion = greek_catholic } OR = { has_province_flag = rip_church_rite_recognized AND = { is_city = yes controlled_by = owner OR = { religion = orthodox religion = russian_orthodox religion = catholic } } }'
 prov_panel=panel('rip_church_rite_panel',province_gate+' NOT = { has_province_flag = rip_church_rite_panel_hidden }',province,x=480,y=0)
 # Hide state belongs to the selected province. The reopen button sits in the
 # state window at the native metropolitan action's position.
 defs.append(f'custom_window = {{ name = rip_church_rite_reopen_panel potential = {{ {province_gate} has_province_flag = rip_church_rite_panel_hidden }} }}')
-defs.append('custom_window = { name = rip_church_gc_state_cover potential = { FROM = { religion = greek_catholic } } }')
+defs.append(f'custom_window = {{ name = rip_church_gc_state_cover potential = {{ {province_gate} has_province_flag = rip_church_rite_panel_hidden }} }}')
 prov_state_cover='''windowType = {
  name = "rip_church_gc_state_cover" scripted = yes position = { x=19 y=414 } size = { x=464 y=50 }
  moveable = 0
- iconType = { name = "rip_church_gc_state_surface" spriteType = "GFX_rip_church_gc_state_surface" position = { x=0 y=0 } alwaystransparent = yes }
+ iconType = { name = "rip_church_gc_state_surface" spriteType = "GFX_rip_church_gc_state_surface" position = { x=0 y=0 } alwaystransparent = no }
 }'''
 prov_reopen_button=button('rip_church_rite_panel_show_button',0,0,'owned_by = FROM',
                           'clr_province_flag = rip_church_rite_panel_hidden',

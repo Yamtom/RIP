@@ -564,7 +564,7 @@ custom_button = {
 custom_text_box = { name = rip_church_rite_note potential = { always = yes } tooltip = rip_church_rite_note_tt }
 custom_window = { name = rip_church_rite_panel potential = { owned_by = FROM FROM = { religion = greek_catholic } OR = { has_province_flag = rip_church_rite_recognized AND = { is_city = yes controlled_by = owner OR = { religion = orthodox religion = russian_orthodox religion = catholic } } } NOT = { has_province_flag = rip_church_rite_panel_hidden } } }
 custom_window = { name = rip_church_rite_reopen_panel potential = { owned_by = FROM FROM = { religion = greek_catholic } OR = { has_province_flag = rip_church_rite_recognized AND = { is_city = yes controlled_by = owner OR = { religion = orthodox religion = russian_orthodox religion = catholic } } } has_province_flag = rip_church_rite_panel_hidden } }
-custom_window = { name = rip_church_gc_state_cover potential = { FROM = { religion = greek_catholic } } }
+custom_window = { name = rip_church_gc_state_cover potential = { owned_by = FROM FROM = { religion = greek_catholic } OR = { has_province_flag = rip_church_rite_recognized AND = { is_city = yes controlled_by = owner OR = { religion = orthodox religion = russian_orthodox religion = catholic } } } has_province_flag = rip_church_rite_panel_hidden } }
 custom_button = {
  name = rip_church_rite_panel_show_button potential = { always = yes } trigger = { owned_by = FROM }
  effect = { clr_province_flag = rip_church_rite_panel_hidden } tooltip = rip_church_rite_panel_show_button_tt

@@ -34,7 +34,7 @@ loc=g.LOC
 for language in ('english','french','german','spanish'):
     government_loc=read(f'localisation/replace/RIP_shared_government_status_l_{language}.yml')
     resolution_tooltips=re.findall(r'^\s*(rip_gov_rv_state_\w+_[tl]_tt):0 "(.*)"\s*$',government_loc,re.MULTILINE)
-    assert len(resolution_tooltips)==24, (language,len(resolution_tooltips))
+    assert len(resolution_tooltips)==12, (language,len(resolution_tooltips))
     for key, text in resolution_tooltips:
         assert '"' not in text, f'unescaped quote in {language}:{key}'
         assert 'Paid on confirmation:' in text, f'missing payment detail in {language}:{key}'
@@ -48,7 +48,11 @@ for key in re.findall(r'localisation_key = (\w+)',dynamic):
     assert key in loc, key
 for func in re.findall(r'\[Root\.(\w+)\]', '\n'.join(loc.values())):
     assert f'name = {func}\n' in dynamic, func
-assert not re.search(r'\b(effect|set_variable|change_variable|add_country_modifier)\s*=',custom)
+for _, button in keyed_blocks(custom, 'custom_button'):
+    effect = dict(parse(button)[0][1])['effect']
+    effect = str(effect)
+    assert set(re.findall(r"'(?:set|clr)_country_flag', '(\w+)'", effect)) <= {f'rip_gov_page_{i}' for i in range(3)}
+assert not re.search(r'\b(set_variable|change_variable|add_country_modifier)\s*=', custom)
 # Explicit first-match semantics keep fallback and percentage buckets deterministic.
 for _, block in keyed_blocks(dynamic,'defined_text'):
     assert 'random = no' in block
@@ -88,6 +92,7 @@ assert 550 + 470 <= 1024
 tall = max(ledger_module.HEIGHTS)
 assert 140 + ledger_module.STATUS_Y + ledger_module.HEAD_H + ledger_module.GAP + tall <= 768
 assert 140 + ledger_module.TOP_Y + ledger_module.HEAD_H + 2 * (ledger_module.GAP + tall) <= 720
+assert all(140 + y + h <= 768 for y, h, _ in g.GEOMETRY.values())
 heights = {group[0]: ledger_module.card_height(group[4]) for group in ledger_module.GROUPS}
 assert heights['Municipal'] == heights['Chancery'], heights
 # Text stays clear of the frame (12 px of ornament on every side) in every window of the ledger.

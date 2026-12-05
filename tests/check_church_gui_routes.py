@@ -130,7 +130,9 @@ assert 'rip_church_rite_reopen_panel' in {
     d.get('name') for _, d, _ in descendants(list(state_window.items()))
 }, 'Community Rights must follow the state window, not float over the map'
 assert 'rip_church_gc_state_cover' in province_widgets['windowType']
-assert 'name = rip_church_gc_state_cover potential = { FROM = { religion = greek_catholic } }' in province_controls
+state_gates = {dict(b)['name']: dict(b)['potential'] for k,b in parse(province_controls) if k == 'custom_window'}
+assert state_gates['rip_church_gc_state_cover'] == state_gates['rip_church_rite_reopen_panel']
+assert ('has_province_flag','rip_church_rite_panel_hidden') in state_gates['rip_church_gc_state_cover']
 assert 'name ="consecrate_patriarch_button"\n' in province_gui, 'retain the native Orthodox callback'
 assert 'rip_church_gc_capacity_bar_hover' not in religion_gui, 'do not paint a second frame over the HC indicator'
 assert 'name = "rip_church_gc_capacity_value"' not in religion_gui, 'the HC percentage is the native marker text, not a second readout'
@@ -181,4 +183,12 @@ for faith in ('catholic','greek_catholic','russian_orthodox','protestant'):
     assert c == before
     cases += 1
 
+for kind, panel, entries in descendants(parse(religion_gui)):
+    if kind == 'windowType' and panel.get('name') in windows:
+        compact = next(dict(v) for k, v in entries if k == 'if_resolution' and 'max_height' in dict(v))
+        assert int(compact['max_height']) >= 768
+        top = 140 + int(dict(compact['position'])['y'])
+        assert 0 <= top and top + int(dict(panel['size'])['y']) <= 768
+from check_church_text_fit import main as check_text_fit
+check_text_fit()
 print(f'PASS: {cases} Union GUI source contracts; native rendering unverified')
