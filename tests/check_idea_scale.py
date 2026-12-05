@@ -18,6 +18,7 @@ import io
 import re
 import sys
 from collections import defaultdict
+from decimal import Decimal, InvalidOperation
 
 from clausewitz_testlib import ROOT, vanilla_root
 
@@ -64,8 +65,8 @@ def read(path):
     return raw.decode("utf-8", "replace")
 
 
-def modifiers(path):
-    for group, body in parse(read(path)):
+def modifiers_in_text(text):
+    for group, body in parse(text):
         if not isinstance(body, list):
             continue
         for slot, content in body:
@@ -73,9 +74,29 @@ def modifiers(path):
                 continue
             for name, value in content:
                 try:
-                    yield group, slot, name, float(value)
-                except (TypeError, ValueError):
+                    yield group, slot, name, Decimal(value)
+                except (TypeError, ValueError, InvalidOperation):
                     pass
+
+
+def modifiers(path):
+    yield from modifiers_in_text(read(path))
+
+
+def group_totals(entries):
+    totals = defaultdict(Decimal)
+    for group, slot, name, value in entries:
+        totals[group, name] += value
+    return totals
+
+
+def check_totals(entries, limits):
+    errors = []
+    for (group, name), value in group_totals(entries).items():
+        low, high = limits.get(name, (0, 0))
+        if value < low < 0 or value > high > 0:
+            errors.append(f"{group}: total {name} = {value} outside [{low}, {high}]")
+    return errors
 
 
 def check_text_against_scale(filename, text, top, bottom):
@@ -139,24 +160,33 @@ def main():
 
     top = defaultdict(float)
     bottom = defaultdict(float)
+    limits = {}
     for name in ("00_country_ideas.txt", "zz_group_ideas.txt"):
-        for _, _, modifier, value in modifiers(vanilla / "common" / "ideas" / name):
+        entries = list(modifiers(vanilla / "common" / "ideas" / name))
+        for (_, modifier), total in group_totals(entries).items():
+            low, high = limits.get(modifier, (0, 0))
+            limits[modifier] = min(low, total), max(high, total)
+        for _, _, modifier, value in entries:
+            value = float(value)
             top[modifier] = max(top[modifier], value)
             bottom[modifier] = min(bottom[modifier], value)
 
     check_planted_unknown_and_overscale(top, bottom)
+    stacked = "test = { start = { discipline = 0.05 } bonus = { discipline = 0.05 } }"
+    assert check_totals(modifiers_in_text(stacked), {"discipline": (0, Decimal("0.05"))})
 
     files = sorted((ROOT / "common" / "ideas").glob("01_*.txt"))
     files += sorted((ROOT / "common" / "ideas").glob("zzz_*.txt"))
     errors = []
     for path in files:
         errors.extend(check_text_against_scale(path.name, read(path), top, bottom))
+        errors.extend(check_totals(modifiers(path), limits))
 
     for line in errors:
         print("FAIL:", line)
     if errors:
         return 1
-    print(f"PASS: {len(files)} файлів ідей у межах ванільної шкали одного слота")
+    print(f"PASS: {len(files)} файлів ідей у межах ванільної шкали слота й повного набору")
     return 0
 
 
