@@ -308,7 +308,7 @@ def comparator_coverage():
             native_definitions.update(re.findall(r"^([a-z0-9_]+)\s*=\s*\{", vanilla_text(path), re.M))
     count = 0
     for reform, row in rows.items():
-        expected_tiers = own_tiers[reform]
+        expected_tiers = set() if reform == "rip_republic_mechanic" else own_tiers[reform]
         assert set(row["tiers"]) == set(row["comparator_by_tier"]) == expected_tiers, reform
         assert row["comparator_role"] and row["comparator_role_match"] in ("відповідна", "часткова")
         assert row["quantitative_certified"] == (reform in data["certified_base_bundles"])
@@ -321,11 +321,11 @@ def comparator_coverage():
                 assert comparator in snapshots and tier in snapshots[comparator]["tiers"], (reform, tier, comparator)
                 if native_tiers is not None:
                     assert comparator in native_definitions and tier in native_tiers.get(comparator, set()), (reform, tier, comparator)
-    assert count == 143
+    assert count == 142
     if installed:
-        print("GOVERNMENT COMPARATOR COVERAGE: PASS (134 definitions; 143 tier rows verified against installed 1.37)")
+        print("GOVERNMENT COMPARATOR COVERAGE: PASS (134 definitions; 142 tier rows verified against installed 1.37)")
     else:
-        print("GOVERNMENT COMPARATOR COVERAGE: PASS (134 definitions; 143 saved tier rows); SKIP live vanilla tier check")
+        print("GOVERNMENT COMPARATOR COVERAGE: PASS (134 definitions; 142 saved tier rows); SKIP live vanilla tier check")
 
 
 def main():

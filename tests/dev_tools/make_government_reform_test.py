@@ -203,6 +203,8 @@ def load_reforms():
     reforms = {}
     for path in sorted((ROOT / "common/government_reforms").glob("*.txt")):
         for name, block in top_blocks(path.read_text(encoding="utf-8-sig")):
+            if name == "rip_republic_mechanic":  # retired basic reform retained for old saves
+                continue
             reforms[name] = {
                 "file": path.name,
                 "potential": child_inner_text(block, "potential"),

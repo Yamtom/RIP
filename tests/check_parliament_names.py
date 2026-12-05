@@ -19,6 +19,7 @@ It cannot show the window in EU4; docs/RUTHENIAN_PARLIAMENT_NAMES.uk.md says wha
 """
 import importlib.util
 import re
+import json
 import subprocess
 import sys
 
@@ -37,6 +38,10 @@ ladder = read('customizable_localization/RIP_shared_parliament_names.txt')
 choices = [(named_block(block, 'trigger'), re.search(r'localisation_key = (\w+)', block)[1]) for _, block in keyed_blocks(ladder, 'text')]
 assert 'name = GetRIPParliamentTitle' in ladder and 'GetRIPParliamentName' not in ladder
 assert re.search(r'name = GetRIPParliamentTitle\s+random = no\b', ladder), 'the ladder must say `random = no`, or the engine draws among the rows that hold'
+
+
+culture_families = json.loads((ROOT / 'tools/data/rip_colonial_names.json').read_text(encoding='utf-8'))['cultures']
+ruthenian_rusyn = set(culture_families['ruthenian'] + culture_families['rusyn'])
 
 
 def evaluate(text, country):
@@ -63,6 +68,8 @@ def evaluate(text, country):
                 result.append(value == country['tag'])
             elif key == 'government':
                 result.append(value == country['government'])
+            elif key == 'rip_ruthenian_or_rusyn_primary':
+                result.append((country['culture'] in ruthenian_rusyn) == (value == 'yes'))
             elif key == 'primary_culture':
                 result.append(value == country['culture'])
             elif key == 'always':

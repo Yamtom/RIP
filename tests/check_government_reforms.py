@@ -171,7 +171,7 @@ def check_registration(failures: list[str], owners: dict[str, Path]) -> None:
         reform_levels = named_block(government, "reform_levels")
         registered_chunks.extend(block for _, block in keyed_blocks(reform_levels, "reforms"))
     registered = normalized("\n".join(registered_chunks))
-    for reform in owners:
+    for reform in owners.keys() - {"rip_republic_mechanic"}:  # historical save definition
         require(
             failures,
             re.search(rf"\b{re.escape(reform)}\b", registered) is not None,
@@ -547,8 +547,14 @@ def check_reachability_and_scope(failures: list[str], reforms: str) -> None:
             "ruthenian_reform_eligible",
         )
     )
+    families = read("common/scripted_triggers/rip_west_ruthenian_triggers.txt")
+    narrow = named_block(read("common/scripted_triggers/kru_ruthenian_reform_triggers.txt"), "rip_ruthenian_or_rusyn_primary")
+    assert "rip_ruthenian_or_rusyn_primary = yes" in ruthenian_gate
+    assert "wr_is_ruthenian_country = yes" in narrow and "wr_is_rusyn_country = yes" in narrow
+    union = named_block(read("common/scripted_triggers/gre_greek_catholic_triggers.txt"), "is_ruthenian_culture_area")
+    assert normalized(union) == "is_ruthenian_culture_area = { OR = { rip_ruthenian_or_rusyn_primary = yes wr_is_byelorussian_country = yes } }"
     primary_cultures = re.findall(
-        r"\bprimary_culture\s*=\s*([A-Za-z0-9_]+)", ruthenian_gate
+        r"\bprimary_culture\s*=\s*([A-Za-z0-9_]+)", narrow + named_block(families, "wr_is_ruthenian_country") + named_block(families, "wr_is_rusyn_country")
     )
     expected_primary_cultures = (
         "ruthenian",
@@ -563,7 +569,7 @@ def check_reachability_and_scope(failures: list[str], reforms: str) -> None:
     )
     require(
         failures,
-        tuple(primary_cultures) == expected_primary_cultures
+        set(primary_cultures) == set(expected_primary_cultures)
         and "accepted_culture" not in ruthenian_gate
         and "dominant_culture" not in ruthenian_gate,
         "Ruthenian reforms must require a primary Ruthenian/Rusyn culture, not acceptance or dominance",

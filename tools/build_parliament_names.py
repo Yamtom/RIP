@@ -29,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from custom_localization_layout import split_custom_localization
 import argparse
 import re
+import json
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,9 +54,8 @@ TAGS = list(NOUNS) + ['LIT']
 # called by it - the "home assembly" rule - once no reform and no church government has named its parliament.
 OWN_RULE_TAGS = ('ZAZ', 'HET', 'SMY', 'OKH', 'IZM', 'KHK', 'HLC', 'VLN')
 HOME_TAGS = [tag for tag in NOUNS if tag not in OWN_RULE_TAGS]
-CULTURES = ('ruthenian', 'ruthenian_new', 'ruthenian_west_ruthenian', 'ruthenian_west_slavic', 'rusyn', 'rusyn_new', 'rusyn_new_new', 'rusyn_west_ruthenian', 'rusyn_west_slavic')
-RUTHENIAN = ('OR = { ' + ' '.join(f'tag = {t}' for t in TAGS) + ' '
-             + ' '.join(f'primary_culture = {c}' for c in CULTURES) + ' }')
+RUTHENIAN = ('OR = { ' + ' '.join(f'tag = {t}' for t in TAGS)
+             + ' rip_ruthenian_or_rusyn_primary = yes }')
 ADJ = '[Root.GetAdjective]'
 
 
@@ -255,6 +255,10 @@ def localisation(language):
             + ''.join(f' {row}\n' for row in rows))
 
 
+culture_families = json.loads((ROOT / 'tools/data/rip_colonial_names.json').read_text(encoding='utf-8'))['cultures']
+ruthenian_rusyn = set(culture_families['ruthenian'] + culture_families['rusyn'])
+
+
 def evaluate(text, country):
     """One trigger of the rules, over the few triggers they use: tag, government, primary_culture, has_reform, always."""
     tokens = re.findall(r'[{}=]|[^\s{}=]+', text)
@@ -276,6 +280,8 @@ def evaluate(text, country):
                 results.append(value == country['tag'])
             elif key == 'government':
                 results.append(value == country['government'])
+            elif key == 'rip_ruthenian_or_rusyn_primary':
+                results.append((country['culture'] in ruthenian_rusyn) == (value == 'yes'))
             elif key == 'primary_culture':
                 results.append(value == country['culture'])
             elif key == 'always':

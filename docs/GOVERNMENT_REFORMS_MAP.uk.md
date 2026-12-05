@@ -86,7 +86,7 @@ flowchart TB
 
 | Тір | Реформи |
 |---|---|
-| `R0 global` | `rip_republic_mechanic` — сумісний зі старими saves namespaced-аналог ванільної базової республіки |
+| `R0 global` | Ванільна `republic_mechanic`. Старе визначення `rip_republic_mechanic` збережено для попередніх збережень. Козацькі механіки надають реформи R1. |
 | `R1` | `rip_cossacks_reform` — спільна козацька база без спалення провінцій |
 | `M1 regional` | `ruthenian_principality_reform`; `principality_appanage` створюється спеціальним appanage-ефектом |
 | `M2` | `elected_assemblies_reform` (`Kyivan`) ≈ `boyar_elite_reform` (`regional`) |

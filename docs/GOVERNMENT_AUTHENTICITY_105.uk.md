@@ -290,7 +290,7 @@ Voivodessa»: решта блоків парує Voivode з Voivodessa. Це з�
 | `prl_border_fortress_reform` | `M5` → `defensive_stance_reform`, `sygnakhs_system_reform` | Прикордонні укріплення | Пакет скорочено |
 | `prl_episcopal_authority_reform` | `M4` → `focus_of_the_patriarchy_reform`, `strengthened_the_patriarchy_reform` | Патріарша та єпископська влада | Пакет скорочено |
 | `rip_cossacks_reform` | `R1` → `cossacks_reform` | Козацький виборний уряд | Пакет скорочено |
-| `rip_republic_mechanic` | `R0` → `republic_mechanic` | Базовий республіканський устрій | Збережено |
+| `rip_republic_mechanic` | Колишній аналог `republic_mechanic` | Визначення для старих збережень | Базову реформу R0 надає ваніль |
 | `ruthenian_principality_reform` | `M1` → `feudalism_reform`, `austrian_archduchy_reform` | Удільні зобов'язання та контроль підлеглих | Збережено |
 | `principality_appanage` | `M1` → `appanage_reform` | Удільний уряд молодшого володаря | Збережено |
 | `elected_assemblies_reform` | `M2` → `grant_nobles_electorate_reform`, `maintain_nobles_status_quo_reform` | Політичне представництво земель і знаті | Збережено |

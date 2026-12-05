@@ -10,19 +10,17 @@
 # of the Ruthenian government types also qualifies, so a country that already
 # took these reforms keeps seeing them.
 
+rip_ruthenian_or_rusyn_primary = {
+	OR = {
+		wr_is_ruthenian_country = yes
+		wr_is_rusyn_country = yes
+		primary_culture = rusyn_new_new
+	}
+}
+
 ruthenian_reform_eligible = {
 	OR = {
-		OR = {
-			primary_culture = ruthenian
-			primary_culture = rusyn
-			primary_culture = ruthenian_new
-			primary_culture = ruthenian_west_ruthenian
-			primary_culture = ruthenian_west_slavic
-			primary_culture = rusyn_new
-			primary_culture = rusyn_new_new
-			primary_culture = rusyn_west_ruthenian
-			primary_culture = rusyn_west_slavic
-		}
+		rip_ruthenian_or_rusyn_primary = yes
 		has_reform = ruthenian_principality_reform
 		has_reform = kyivan_rus_reform
 		has_reform = principality_appanage

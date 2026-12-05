@@ -3,11 +3,10 @@
 Checks that:
   1. Custom mechanics live in separate common/government_mechanics/rip_*.txt files
      and never override vanilla 00_*.txt mechanics files.
-  2. rip_republic_mechanic (R0), rip_cossacks_reform (R1), and
+  2. republic_mechanic (R0), rip_cossacks_reform (R1), and
      rip_hetman_cossacks_reform (R1) are properly registered in 00_governments.txt.
   3. When installed EU4 1.37.x is available:
-     - Only reviewed vanilla replacements (republic_mechanic, cossacks_reform)
-       are absent from mod 00_governments.txt;
+     - All vanilla reforms remain registered;
      - All retained vanilla reforms keep their exact vanilla tier slots;
      - Every added reform in 00_governments.txt matches a live definition in
        common/government_reforms/*.txt (and vice versa);
@@ -22,10 +21,7 @@ import sys
 from check_government_reviews import reform_tiers
 from clausewitz_testlib import ROOT, named_block, normalized, read, vanilla_read, vanilla_root
 
-REVIEWED_VANILLA_REPLACEMENTS = {
-    "republic_mechanic": "replaced by rip_republic_mechanic in republic basic_reform",
-    "cossacks_reform": "replaced by rip_cossacks_reform and rip_hetman_cossacks_reform in republic tier 1",
-}
+REVIEWED_VANILLA_REPLACEMENTS = set()
 
 REVIEWED_PRE_DHARMA_ADDITIONS = {
     "siversk_veche_reform": "Siversk Veche mapping in pre_dharma_mapping",
@@ -67,9 +63,12 @@ def main() -> int:
     mod_tiers = reform_tiers(mod_gov)
 
     # --- 1. Mod-side separation of registration and behavior ---
-    assert "R0" in mod_tiers.get("rip_republic_mechanic", set()), mod_tiers.get("rip_republic_mechanic")
+    assert "R0" in mod_tiers.get("republic_mechanic", set()), mod_tiers.get("republic_mechanic")
     assert "R1" in mod_tiers.get("rip_cossacks_reform", set()), mod_tiers.get("rip_cossacks_reform")
     assert "R1" in mod_tiers.get("rip_hetman_cossacks_reform", set()), mod_tiers.get("rip_hetman_cossacks_reform")
+
+    assert "R1" in mod_tiers["cossacks_reform"]
+    assert "rip_republic_mechanic" not in mod_tiers
 
     mech_files = sorted(p.name for p in (ROOT / "common/government_mechanics").glob("*.txt"))
     assert mech_files and all(name.startswith("rip_") for name in mech_files), (
@@ -101,6 +100,14 @@ def main() -> int:
         return 0
 
     van_gov = vanilla_read("common/governments/00_governments.txt")
+    # Keep Sarai's costs, tiers and vanilla owners in sync with the installed game.
+    sarai = named_block(vanilla_read("common/great_projects/01_monuments.txt"), "city_of_sarai")
+    assert sarai.count("has_reform = cossacks_reform") == 3
+    expected_sarai = sarai.replace("has_reform = cossacks_reform",
+                                   "has_reform = cossacks_reform has_reform = rip_cossacks_reform "
+                                   "has_reform = rip_hetman_cossacks_reform")
+    actual_sarai = named_block(read("common/great_projects/zz_RIP_city_of_sarai.txt"), "city_of_sarai")
+    assert normalized(actual_sarai) == normalized(expected_sarai), "Sarai override drift"
     van_tiers = reform_tiers(van_gov)
     van_defs = _defined_reforms(installed / "common/government_reforms")
     mod_defs = _defined_reforms(ROOT / "common/government_reforms")
@@ -127,7 +134,7 @@ def main() -> int:
     added = set(mod_tiers) - set(van_tiers)
     missing_defs = sorted(added - mod_defs)
     assert not missing_defs, f"00_governments.txt registers undefined reforms: {missing_defs}"
-    unregistered_custom = sorted((mod_defs - van_defs) - added)
+    unregistered_custom = sorted((mod_defs - van_defs) - added - {"rip_republic_mechanic"})
     assert not unregistered_custom, f"Custom reforms missing from 00_governments.txt: {unregistered_custom}"
 
     for gov_name in ("monarchy", "theocracy", "tribal", "native"):
@@ -135,9 +142,7 @@ def main() -> int:
             f"Header mismatch in {gov_name}"
         )
 
-    mod_rep_hdr = _header_without_reform_levels(mod_gov, "republic").replace(
-        "basic_reform = rip_republic_mechanic", "basic_reform = republic_mechanic", 1
-    )
+    mod_rep_hdr = _header_without_reform_levels(mod_gov, "republic")
     van_rep_hdr = _header_without_reform_levels(van_gov, "republic")
     assert mod_rep_hdr == van_rep_hdr, "Unexpected drift in republic header"
 
