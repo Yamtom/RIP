@@ -123,4 +123,24 @@ for chapter, name, start_date, milestone in (
     assert f'set_country_flag = {historical}' in named_block(history, start_date)
     assert 'has_country_modifier' not in trigger
 
-print('PASS: Hadiach outcomes, chronicle milestones, Ruina bridge, owned-area effects, Russian threat and optional war CB')
+from church_testlib import parse
+
+def nested(entries):
+    for key, value in entries:
+        yield key, value
+        if isinstance(value, list):
+            yield from nested(value)
+
+for path in (ROOT / 'events').glob('*.txt'):
+    for kind, body in parse(path.read_text(encoding='utf-8-sig')):
+        if kind not in ('country_event', 'province_event') or dict(body).get('hidden') == 'yes':
+            continue
+        for key, option in body:
+            if key != 'option':
+                continue
+            if any(call in ('country_event', 'province_event')
+                   for block, effects in nested(option) if block == 'hidden_effect'
+                   for call, value in nested(effects)):
+                assert any(k == 'custom_tooltip' for k,v in option), (path.name, dict(option).get('name'))
+
+print('PASS: event chains and visible options with hidden follow-up events')

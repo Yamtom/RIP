@@ -145,11 +145,13 @@ for name, anchor in nodes:
     options.append(f'''option = {{
  name = {key}_fund
  trigger = {{ {key}_can_open = yes }}
+ custom_tooltip = rip_church_nodes_return_tt
  hidden_effect = {{ {key}_toggle_effect = yes country_event = {{ id = rip_church_nodes.1 }} }}
 }}
 option = {{
  name = {key}_close
  trigger = {{ has_country_flag = {key} }}
+ custom_tooltip = rip_church_nodes_return_tt
  hidden_effect = {{ {key}_toggle_effect = yes country_event = {{ id = rip_church_nodes.1 }} }}
 }}''')
 LIFT = ('every_owned_province = { limit = { has_province_modifier = rip_church_node_courtyards } '
@@ -268,7 +270,8 @@ node_loc = ''.join(
     f' rip_church_node_{name}_close:0 "Close ${name}$: §R-{NODE_YIELD} Fervor§! a month; the {NODE_COST} Fervor are not refunded"\n'
     for name,_ in nodes)
 for lang in ('english','french','german','spanish'):
-    output(f'localisation/replace/RIP_shared_church_nodes_l_{lang}.yml', render_localisation(lang, '﻿l_'+lang+':\n'+node_loc))
+    back = {'english': 'Returns to the updated trade-node register.', 'french': 'Revient au registre actualisé des nœuds commerciaux.', 'german': 'Kehrt zum aktualisierten Verzeichnis der Handelsknoten zurück.', 'spanish': 'Vuelve al registro actualizado de nodos comerciales.'}[lang]
+    output(f'localisation/replace/RIP_shared_church_nodes_l_{lang}.yml' , render_localisation(lang, '﻿l_'+lang+':\n'+node_loc) + f' rip_church_nodes_return_tt:0 "{back}"\n')
 changed=[]
 for path, text in outputs.items():
     target=ROOT/path
