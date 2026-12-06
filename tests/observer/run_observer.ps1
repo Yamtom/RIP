@@ -6,6 +6,8 @@ param(
 
     [switch]$Smoke,
 
+    [switch]$ProvisionalPair,
+
     [int[]]$Seeds = (1001..1010),
 
     [string]$GameExe = 'D:\Programs Files(x86)\Steam\steamapps\common\Europa Universalis IV\eu4.exe',
@@ -109,6 +111,31 @@ function Get-DescriptorValue {
     }
 
     return $match.Groups[1].Value
+}
+
+function Set-DescriptorValue {
+    param(
+        [Parameter(Mandatory = $true)][string]$DescriptorPath,
+        [Parameter(Mandatory = $true)][string]$Key,
+        [Parameter(Mandatory = $true)][string]$Value
+    )
+
+    $content = Get-Content -LiteralPath $DescriptorPath -Raw
+    $pattern = '(?m)^' + [regex]::Escape($Key) + '="[^"]+"(?=\r?$)'
+    $matches = [regex]::Matches($content, $pattern)
+    if ($matches.Count -ne 1) {
+        throw "Expected exactly one $Key entry in descriptor: $DescriptorPath"
+    }
+
+    $replacement = '{0}="{1}"' -f $Key, $Value
+    $content = [regex]::Replace(
+        $content,
+        $pattern,
+        [System.Text.RegularExpressions.MatchEvaluator]{ param($match) $replacement },
+        1
+    )
+    $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+    [System.IO.File]::WriteAllText($DescriptorPath, $content, $utf8NoBom)
 }
 
 function Write-JsonFile {
@@ -433,6 +460,75 @@ function New-ObserverCommandBundle {
     }
 }
 
+function New-IsolatedVanillaUserDataProfile {
+    param(
+        [Parameter(Mandatory = $true)][string]$ProfileRoot,
+        [Parameter(Mandatory = $true)][string]$TemplateSettingsPath
+    )
+
+    if (Test-Path -LiteralPath $ProfileRoot) {
+        throw "Refusing to reuse vanilla user-data profile: $ProfileRoot"
+    }
+
+    New-Item -ItemType Directory -Path $ProfileRoot | Out-Null
+    Copy-Item -LiteralPath $TemplateSettingsPath -Destination (Join-Path $ProfileRoot 'settings.txt')
+    $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+    [System.IO.File]::WriteAllText(
+        (Join-Path $ProfileRoot 'dlc_load.json'),
+        "{`n  `"enabled_mods`": []`n}`n",
+        $utf8NoBom
+    )
+    foreach ($directoryName in @('save games', 'logs')) {
+        New-Item -ItemType Directory -Path (Join-Path $ProfileRoot $directoryName) | Out-Null
+    }
+
+    $profileDlcLoad = Get-Content -LiteralPath (Join-Path $ProfileRoot 'dlc_load.json') -Raw | ConvertFrom-Json
+    if (@($profileDlcLoad.enabled_mods).Count -ne 0) {
+        throw "The isolated vanilla profile unexpectedly enables mods: $ProfileRoot"
+    }
+
+    return $ProfileRoot
+}
+
+function New-IsolatedRipUserDataProfile {
+    param(
+        [Parameter(Mandatory = $true)][string]$ProfileRoot,
+        [Parameter(Mandatory = $true)][string]$TemplateSettingsPath,
+        [Parameter(Mandatory = $true)][string]$TemplateDlcLoadPath,
+        [Parameter(Mandatory = $true)][string]$TemplateExternalDescriptorPath,
+        [Parameter(Mandatory = $true)][string]$RepositoryRoot
+    )
+
+    if (Test-Path -LiteralPath $ProfileRoot) {
+        throw "Refusing to reuse RIP user-data profile: $ProfileRoot"
+    }
+
+    New-Item -ItemType Directory -Path $ProfileRoot | Out-Null
+    Copy-Item -LiteralPath $TemplateSettingsPath -Destination (Join-Path $ProfileRoot 'settings.txt')
+    Copy-Item -LiteralPath $TemplateDlcLoadPath -Destination (Join-Path $ProfileRoot 'dlc_load.json')
+    $profileModDirectory = Join-Path $ProfileRoot 'mod'
+    New-Item -ItemType Directory -Path $profileModDirectory | Out-Null
+    $profileDescriptorPath = Join-Path $profileModDirectory 'RIP.mod'
+    Copy-Item -LiteralPath $TemplateExternalDescriptorPath -Destination $profileDescriptorPath
+    foreach ($directoryName in @('save games', 'logs')) {
+        New-Item -ItemType Directory -Path (Join-Path $ProfileRoot $directoryName) | Out-Null
+    }
+
+    $profileDlcLoad = Get-Content -LiteralPath (Join-Path $ProfileRoot 'dlc_load.json') -Raw | ConvertFrom-Json
+    $profileEnabledMods = @($profileDlcLoad.enabled_mods)
+    if ($profileEnabledMods.Count -ne 1 -or [string]$profileEnabledMods[0] -ne 'mod/RIP.mod') {
+        throw "The isolated RIP profile must enable exactly mod/RIP.mod: $ProfileRoot"
+    }
+
+    $profileModPath = Get-DescriptorValue -DescriptorPath $profileDescriptorPath -Key 'path'
+    $profileModPath = Get-NormalizedPath -Path ($profileModPath -replace '/', '\')
+    if (-not $profileModPath.Equals($RepositoryRoot, [System.StringComparison]::OrdinalIgnoreCase)) {
+        throw "RIP.mod in isolated profile points at '$profileModPath', expected '$RepositoryRoot'."
+    }
+
+    return $ProfileRoot
+}
+
 $RepoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).Path
 $RepoRoot = Get-NormalizedPath -Path $RepoRoot
 if ([string]::IsNullOrWhiteSpace($UserDataRoot)) {
@@ -458,11 +554,17 @@ $distinctSeeds = @($Seeds | Sort-Object -Unique)
 if ($distinctSeeds.Count -ne $Seeds.Count) {
     throw 'Seeds must be unique within one batch.'
 }
-if (-not $Smoke -and $Seeds.Count -ne 10) {
+if (-not $Smoke -and -not $ProvisionalPair -and $Seeds.Count -ne 10) {
     Write-Warning "This invocation contains $($Seeds.Count) seed(s), not the required full batch of 10."
 }
 if ($Smoke -and $Seeds.Count -ne 1) {
     throw 'Smoke mode accepts exactly one seed.'
+}
+if ($ProvisionalPair -and $Smoke) {
+    throw 'Provisional paired runs use the full observer horizon; Smoke cannot be combined with ProvisionalPair.'
+}
+if ($ProvisionalPair -and $Seeds.Count -ne 1) {
+    throw 'ProvisionalPair accepts exactly one seed so each invocation produces one reviewable pair.'
 }
 if ($NoGui -and -not $ForceStopAfterCompletion) {
     throw 'NoGui requires ForceStopAfterCompletion because the game window cannot be closed interactively.'
@@ -476,6 +578,16 @@ $SettingsPath = Join-Path $UserDataRoot 'settings.txt'
 $ExternalDescriptorPath = Join-Path $UserDataRoot 'mod\RIP.mod'
 $SaveDirectory = Join-Path $UserDataRoot 'save games'
 $LogDirectory = Join-Path $UserDataRoot 'logs'
+$RipUserDataRoot = $UserDataRoot
+$VanillaUserDataRoot = $null
+if ($ProvisionalPair) {
+    $RipUserDataRoot = Join-Path ([System.IO.Path]::GetTempPath()) (
+        'RIP_observer_rip_' + [guid]::NewGuid().ToString('N')
+    )
+    $VanillaUserDataRoot = Join-Path ([System.IO.Path]::GetTempPath()) (
+        'RIP_observer_vanilla_' + [guid]::NewGuid().ToString('N')
+    )
+}
 $CommandFileDiskPath = Join-Path $RepoRoot ($CommandFileVirtualPath -replace '/', '\')
 $SchemaPath = Join-Path $PSScriptRoot 'run-manifest.schema.json'
 
@@ -542,51 +654,104 @@ if ($Launch -and $gitState.Dirty -and -not $AllowDirty) {
     throw 'The worktree is dirty. Commit the exact test state or explicitly pass -AllowDirty for a non-release smoke run.'
 }
 
-$RuntimeCommandFiles = @()
-$RuntimeCommandFilePath = $CommandFileDiskPath
-$RuntimeCommandFileArgument = $CommandFileVirtualPath
+$RuntimeCommandFilesByVariant = @{
+    RIP = @()
+}
+$RuntimeCommandFileArgumentByVariant = @{
+    RIP = $CommandFileVirtualPath
+}
+if ($ProvisionalPair) {
+    $RuntimeCommandFilesByVariant['vanilla'] = @()
+    $RuntimeCommandFileArgumentByVariant['vanilla'] = $CommandFileVirtualPath
+}
 if ($Launch) {
-    $commandBundleName = 'rip_observer_commands_' + [DateTime]::UtcNow.ToString('yyyyMMdd_HHmmssfffZ')
-    $commandBundle = New-ObserverCommandBundle `
-        -SourceDirectory (Join-Path $PSScriptRoot 'commands') `
-        -DestinationDirectory $UserDataRoot `
-        -BundlePrefix $commandBundleName `
-        -DisableGui:$NoGui
-    $RuntimeCommandFiles = @($commandBundle.Files)
-    $expectedRuntimeName = $commandBundleName + '_' + [System.IO.Path]::GetFileName($CommandFileDiskPath)
-    $RuntimeCommandFilePath = $RuntimeCommandFiles |
-        Where-Object { [System.IO.Path]::GetFileName($_) -eq $expectedRuntimeName } |
-        Select-Object -First 1
-    if ([string]::IsNullOrWhiteSpace([string]$RuntimeCommandFilePath)) {
-        throw "Staged setup command was not found: $expectedRuntimeName"
+    if ($ProvisionalPair) {
+        $RipUserDataRoot = New-IsolatedRipUserDataProfile `
+            -ProfileRoot $RipUserDataRoot `
+            -TemplateSettingsPath $SettingsPath `
+            -TemplateDlcLoadPath $DlcLoadPath `
+            -TemplateExternalDescriptorPath $ExternalDescriptorPath `
+            -RepositoryRoot $RepoRoot
+        $VanillaUserDataRoot = New-IsolatedVanillaUserDataProfile `
+            -ProfileRoot $VanillaUserDataRoot `
+            -TemplateSettingsPath $SettingsPath
     }
-    $RuntimeCommandFileArgument = [System.IO.Path]::GetFileName($RuntimeCommandFilePath)
+
+    $commandBundleName = 'rip_observer_commands_' + [DateTime]::UtcNow.ToString('yyyyMMdd_HHmmssfffZ')
+    $commandDestinations = @{ RIP = $RipUserDataRoot }
+    if ($ProvisionalPair) {
+        $commandDestinations['vanilla'] = $VanillaUserDataRoot
+    }
+    foreach ($variant in $commandDestinations.Keys) {
+        $variantPrefix = $commandBundleName + '_' + $variant
+        $commandBundle = New-ObserverCommandBundle `
+            -SourceDirectory (Join-Path $PSScriptRoot 'commands') `
+            -DestinationDirectory $commandDestinations[$variant] `
+            -BundlePrefix $variantPrefix `
+            -DisableGui:$NoGui
+        $RuntimeCommandFilesByVariant[$variant] = @($commandBundle.Files)
+        $expectedRuntimeName = $variantPrefix + '_' + [System.IO.Path]::GetFileName($CommandFileDiskPath)
+        $runtimeCommandFilePath = $commandBundle.Files |
+            Where-Object { [System.IO.Path]::GetFileName($_) -eq $expectedRuntimeName } |
+            Select-Object -First 1
+        if ([string]::IsNullOrWhiteSpace([string]$runtimeCommandFilePath)) {
+            throw "Staged setup command was not found: $expectedRuntimeName"
+        }
+        $RuntimeCommandFileArgumentByVariant[$variant] = [System.IO.Path]::GetFileName($runtimeCommandFilePath)
+    }
 }
 
 $plannedRuns = @()
-for ($index = 0; $index -lt $Seeds.Count; $index++) {
-    $seed = $Seeds[$index]
-    $quotedUserDataRoot = $UserDataRoot.Replace('"', '\"')
-    $arguments = @(
-        '-debug_mode',
-        '-start_tag=KIE',
-        "-seed=$seed",
-        "-userdir=`"$quotedUserDataRoot`""
-    )
-    if ($BootstrapMode -eq 'AutoRun') {
-        # EU4 itself prefixes this startup value with `run_commands `.
-        $arguments += ("-auto_run=$RuntimeCommandFileArgument")
-    }
-    $plannedRuns += [pscustomobject]@{
-        RunId     = ('run_{0:D2}' -f ($index + 1))
-        Seed      = $seed
-        Arguments = $arguments
+$plannedStartTag = $(if ($ProvisionalPair) { 'POL' } else { 'KIE' })
+for ($seedIndex = 0; $seedIndex -lt $Seeds.Count; $seedIndex++) {
+    $seed = $Seeds[$seedIndex]
+    $variants = $(if ($ProvisionalPair) { @('RIP', 'vanilla') } else { @('RIP') })
+    foreach ($variant in $variants) {
+        $runUserDataRoot = $RipUserDataRoot
+        $runEnabledMods = @('mod/RIP.mod')
+        if ($variant -eq 'vanilla') {
+            $runUserDataRoot = $VanillaUserDataRoot
+            $runEnabledMods = @()
+        }
+        $quotedUserDataRoot = $runUserDataRoot.Replace('"', '\"')
+        $arguments = @(
+            '-debug_mode',
+            "-start_tag=$plannedStartTag",
+            "-seed=$seed",
+            "-userdir=`"$quotedUserDataRoot`""
+        )
+        $runtimeCommandArgument = $RuntimeCommandFileArgumentByVariant[$variant]
+        if ($BootstrapMode -eq 'AutoRun') {
+            # EU4 itself prefixes this startup value with `run_commands `.
+            $arguments += ("-auto_run=$runtimeCommandArgument")
+        }
+        $runNumber = $plannedRuns.Count + 1
+        $runId = if ($ProvisionalPair) {
+            'seed_{0}_{1}' -f $seed, $variant.ToLowerInvariant()
+        }
+        else {
+            'run_{0:D2}' -f $runNumber
+        }
+        $plannedRuns += [pscustomobject]@{
+            RunId             = $runId
+            Seed              = $seed
+            StartTag          = $plannedStartTag
+            Variant           = $variant
+            PairId            = $(if ($ProvisionalPair) { "seed_$seed" } else { $null })
+            EnabledMods       = $runEnabledMods
+            UserDataRoot      = $runUserDataRoot
+            CommandFileArgument = $runtimeCommandArgument
+            RuntimeCommandFiles = @($RuntimeCommandFilesByVariant[$variant])
+            ManualConsoleLine = "run_commands `"$runtimeCommandArgument`""
+            Arguments         = $arguments
+        }
     }
 }
 
 $plan = [pscustomobject]@{
     Mode              = $(if ($Launch) { 'launch' } else { 'dry-run' })
     RepositoryRoot    = $RepoRoot
+    RunMode           = $(if ($ProvisionalPair) { 'provisional-pair' } else { 'single' })
     GitHead           = $gitState.Head
     GitDirty          = $gitState.Dirty
     GameExe           = $GameExe
@@ -598,7 +763,10 @@ $plan = [pscustomobject]@{
     NoGui              = [bool]$NoGui
     Smoke             = [bool]$Smoke
     TargetYear        = $TargetYear
-    ManualConsoleLine = "run_commands `"$RuntimeCommandFileArgument`""
+    StartTag          = $plannedStartTag
+    RipUserDataRoot   = $RipUserDataRoot
+    VanillaUserDataRoot = $VanillaUserDataRoot
+    ManualConsoleLine = "run_commands `"$($RuntimeCommandFileArgumentByVariant['RIP'])`""
     Runs              = $plannedRuns
 }
 
@@ -610,8 +778,8 @@ if (-not $Launch) {
 if (-not (Test-Path -LiteralPath $OutputRoot)) {
     New-Item -ItemType Directory -Path $OutputRoot | Out-Null
 }
-$batchPrefix = $(if ($Smoke) { 'smoke' } else { 'observer' })
-$batchName = '{0}_{1}' -f $batchPrefix, ([DateTime]::UtcNow.ToString('yyyyMMdd_HHmmssZ'))
+$batchPrefix = $(if ($ProvisionalPair) { 'pair' } elseif ($Smoke) { 'smoke' } else { 'observer' })
+$batchName = '{0}_{1}' -f $batchPrefix, ([DateTime]::UtcNow.ToString('yyyyMMdd_HHmmssfffZ'))
 $batchDirectory = Join-Path $OutputRoot $batchName
 if (Test-Path -LiteralPath $batchDirectory) {
     throw "Refusing to reuse existing batch directory: $batchDirectory"
@@ -623,10 +791,24 @@ $sourceEvidence = New-SourceSnapshot `
     -SnapshotRoot (Join-Path $batchDirectory 'source_snapshot') `
     -InventoryPath (Join-Path $batchDirectory 'source-inventory.json')
 
+if ($ProvisionalPair) {
+    $ripDescriptorPath = Join-Path $RipUserDataRoot 'mod\RIP.mod'
+    $snapshotModPath = $sourceEvidence.Root.Replace('\', '/')
+    Set-DescriptorValue -DescriptorPath $ripDescriptorPath -Key 'path' -Value $snapshotModPath
+
+    $configuredModPath = Get-DescriptorValue -DescriptorPath $ripDescriptorPath -Key 'path'
+    $configuredModPath = Get-NormalizedPath -Path ($configuredModPath -replace '/', '\')
+    $snapshotRoot = Get-NormalizedPath -Path $sourceEvidence.Root
+    if (-not $configuredModPath.Equals($snapshotRoot, [System.StringComparison]::OrdinalIgnoreCase)) {
+        throw "Isolated RIP profile points at '$configuredModPath', expected immutable snapshot '$snapshotRoot'."
+    }
+}
+
 $batchResults = @()
 foreach ($plannedRun in $plannedRuns) {
+    $integrityRoot = $(if ($ProvisionalPair) { $sourceEvidence.Root } else { $RepoRoot })
     $preRunFingerprint = Get-InventoryFingerprint -Inventory @(
-        Get-SourceInventory -RepositoryRoot $RepoRoot
+        Get-SourceInventory -RepositoryRoot $integrityRoot
     )
     if ($preRunFingerprint -ne $sourceEvidence.Fingerprint) {
         throw 'Engine-loaded source changed after the batch snapshot was created.'
@@ -635,12 +817,19 @@ foreach ($plannedRun in $plannedRuns) {
     $runDirectory = Join-Path $batchDirectory $plannedRun.RunId
     New-Item -ItemType Directory -Path $runDirectory | Out-Null
 
+    $runUserDataRoot = $plannedRun.UserDataRoot
+    $runSaveDirectory = Join-Path $runUserDataRoot 'save games'
+    $runLogDirectory = Join-Path $runUserDataRoot 'logs'
+    $runDlcLoadPath = Join-Path $runUserDataRoot 'dlc_load.json'
+    $runSettingsPath = Join-Path $runUserDataRoot 'settings.txt'
+    $runExternalDescriptorPath = Join-Path $runUserDataRoot 'mod\RIP.mod'
     $startedUtc = [DateTime]::UtcNow
     $manifestPath = Join-Path $runDirectory 'manifest.json'
     $manifest = [pscustomobject]@{
         schema_version  = '1.0'
         run_id          = $plannedRun.RunId
         status          = 'running'
+        provisional     = [bool]$ProvisionalPair
         seed            = $plannedRun.Seed
         started_at_utc  = $startedUtc.ToString('o')
         completed_at_utc = $null
@@ -661,10 +850,14 @@ foreach ($plannedRun in $plannedRuns) {
             bootstrap_mode    = $BootstrapMode
             no_gui            = [bool]$NoGui
             smoke             = [bool]$Smoke
-            command_file      = $RuntimeCommandFileArgument
+            start_tag         = $plannedRun.StartTag
+            variant           = $plannedRun.Variant
+            pair_id           = $plannedRun.PairId
+            enabled_mods      = @($plannedRun.EnabledMods)
+            command_file      = $plannedRun.CommandFileArgument
             arguments         = @($plannedRun.Arguments)
         }
-        user_data_root   = $UserDataRoot
+        user_data_root   = $runUserDataRoot
         completion       = [pscustomobject]@{
             target_year      = $TargetYear
             detected_save    = $null
@@ -681,6 +874,16 @@ foreach ($plannedRun in $plannedRuns) {
     }
     Write-JsonFile -Path $manifestPath -Value $manifest
 
+    if ($plannedRun.Variant -eq 'vanilla') {
+        $vanillaDlcLoad = Get-Content -LiteralPath $runDlcLoadPath -Raw | ConvertFrom-Json
+        if (@($vanillaDlcLoad.enabled_mods).Count -ne 0) {
+            throw "Refusing vanilla launch because its isolated profile enables mods: $runUserDataRoot"
+        }
+        if (Test-Path -LiteralPath $runExternalDescriptorPath) {
+            throw "Refusing vanilla launch because a RIP descriptor exists in its isolated profile: $runExternalDescriptorPath"
+        }
+    }
+
     Write-Host "Starting $($plannedRun.RunId), seed $($plannedRun.Seed)."
     $launchParameters = @{
         FilePath         = $GameExe
@@ -693,7 +896,7 @@ foreach ($plannedRun in $plannedRuns) {
     }
     $process = Start-Process @launchParameters
     if ($BootstrapMode -eq 'ManualConsole') {
-        Write-Host "When the map loads, enter in the EU4 console: run_commands $RuntimeCommandFileArgument"
+        Write-Host "When the map loads, enter in the EU4 console: $($plannedRun.ManualConsoleLine)"
     }
 
     $deadlineUtc = $startedUtc.AddMinutes($TimeoutMinutes)
@@ -703,7 +906,7 @@ foreach ($plannedRun in $plannedRuns) {
     $saveArchive = Join-Path $runDirectory 'saves'
     New-Item -ItemType Directory -Path $saveArchive | Out-Null
     while ([DateTime]::UtcNow -lt $deadlineUtc) {
-        $freshSaves = @(Get-FreshRunSaves -SaveDirectory $SaveDirectory -RunStartedUtc $startedUtc)
+        $freshSaves = @(Get-FreshRunSaves -SaveDirectory $runSaveDirectory -RunStartedUtc $startedUtc)
         foreach ($requiredYear in $RequiredCheckpointYears) {
             if ($capturedCheckpointByYear.ContainsKey($requiredYear)) {
                 continue
@@ -795,24 +998,29 @@ foreach ($plannedRun in $plannedRuns) {
         $manifest.completion.process_exit_code = $process.ExitCode
     }
 
-    $configurationFiles = @(
-        $DlcLoadPath,
-        $SettingsPath,
-        $ExternalDescriptorPath,
-        $RepoDescriptorPath
-    ) + $RuntimeCommandFiles
+    $configurationFiles = @($runDlcLoadPath, $runSettingsPath) + @($plannedRun.RuntimeCommandFiles)
+    if ($plannedRun.Variant -eq 'RIP') {
+        $configurationFiles += $runExternalDescriptorPath
+        $configurationFiles += $(if ($ProvisionalPair) {
+                Join-Path $sourceEvidence.Root 'descriptor.mod'
+            }
+            else {
+                $RepoDescriptorPath
+            })
+    }
     $finalArtifacts = Copy-FreshArtifacts `
         -RunDirectory $runDirectory `
-        -SaveDirectory $SaveDirectory `
-        -LogDirectory $LogDirectory `
+        -SaveDirectory $runSaveDirectory `
+        -LogDirectory $runLogDirectory `
         -RunStartedUtc $startedUtc `
         -CheckpointSaves @() `
         -ConfigurationFiles $configurationFiles
     $manifest.artifacts.logs = @($finalArtifacts.Logs)
     $manifest.artifacts.configuration = @($finalArtifacts.Configuration)
 
+    $integrityRoot = $(if ($ProvisionalPair) { $sourceEvidence.Root } else { $RepoRoot })
     $postRunFingerprint = Get-InventoryFingerprint -Inventory @(
-        Get-SourceInventory -RepositoryRoot $RepoRoot
+        Get-SourceInventory -RepositoryRoot $integrityRoot
     )
     if ($postRunFingerprint -ne $sourceEvidence.Fingerprint) {
         $manifest.status = 'failed'
