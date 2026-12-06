@@ -318,6 +318,8 @@ def modifier_lines(modifiers: list[dict]) -> list[str]:
         if m['if_absent']:
             lines += ['if = {', f"\tlimit = {{ NOT = {{ has_province_modifier = {m['name']} }} }}", f'\t{add}', '}']
         else:
+            if m['name'] == 'rip_du_rite_guarantee':
+                lines.append('remove_province_modifier = rip_du_rite_guarantee')
             lines.append(add)
     return lines
 

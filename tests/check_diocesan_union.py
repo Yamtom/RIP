@@ -139,13 +139,14 @@ assert 'religion = greek_catholic owner = { religion = catholic }' in guarantee_
 assert 'add_province_modifier = { name = rip_du_rite_guarantee duration = 7300 }' in guarantee_refresh
 assert 'has_province_modifier = rip_du_rite_guarantee' in guarantee_refresh
 assert 'remove_province_modifier = rip_du_rite_guarantee' in guarantee_refresh
+assert 'remove_province_modifier = rip_du_rite_guarantee add_province_modifier = { name = rip_du_rite_guarantee' in guarantee_refresh
 
 can_sponsor = normalized(named_block(sponsor_triggers, 'rip_church_can_sponsor_union'))
 assert 'any_owned_province = { rip_church_sponsor_parish = yes }' in can_sponsor
 assert 'rip_church_florence_parish' not in can_sponsor
 sponsor_effect = normalized(named_block(sponsor_effects, 'rip_church_sponsor_union_effect'))
 assert ('random_owned_province = { limit = { rip_church_sponsor_parish = yes } '
-        'change_religion = greek_catholic add_province_modifier = '
+        'change_religion = greek_catholic remove_province_modifier = rip_du_rite_guarantee add_province_modifier = '
         '{ name = rip_du_rite_guarantee duration = 7300 } }') in sponsor_effect
 assert 'rip_church_florence_parish' not in sponsor_effect
 # The decision hides itself unless the country holds a parish it could convert,
@@ -171,7 +172,7 @@ assert 'rip_church_sponsor_parish' not in florence_decision
 assert 'rip_church_sponsor_parish' not in normalized(named_block(union_triggers, 'rip_church_can_begin_florence'))
 florence_effect = normalized(named_block(union_effects, 'rip_church_complete_florence_effect'))
 assert ('random_owned_province = { limit = { rip_church_florence_parish = yes } '
-        'change_religion = greek_catholic add_province_modifier = '
+        'change_religion = greek_catholic remove_province_modifier = rip_du_rite_guarantee add_province_modifier = '
         '{ name = rip_du_rite_guarantee duration = 7300 } }') in florence_effect
 
 
