@@ -388,7 +388,7 @@ def check_on_action(west, mod_00, vanilla_00):
     # The mod's copy of vanilla's file replaces it by name, so it has to keep every vanilla handler.
     ours = normalized(block_or_empty(mod_00, "on_province_culture_converted"))
     for handler in VANILLA_CONVERTED_HANDLERS:
-        if f"{handler} = yes" not in ours:
+        if not re.search(rf"(?<!\w){re.escape(handler)} = yes", ours):
             problems.append(f"the mod's 00_on_actions.txt lost the vanilla handler {handler}")
     if vanilla_00 is not None:
         if ours != normalized(block_or_empty(vanilla_00, "on_province_culture_converted")):
