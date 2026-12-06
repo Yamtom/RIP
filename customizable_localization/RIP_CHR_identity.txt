@@ -3,6 +3,7 @@
 # Whole definitions are grouped here; keep each text-branch order and random setting.
 defined_text = {
 	name = GetCHRParliamentName
+	random = no
 	text = {
 		localisation_key = CHR_PARL_R2
 		trigger = {
@@ -22,10 +23,11 @@ defined_text = {
 
 defined_text = {
 	name = GetCHRParliamentBase
+	random = no
 	text = {
-		localisation_key = CHR_PARL_POL_DUCHY
+		localisation_key = CHR_PARL_POL_EMPIRE
 		trigger = {
-			government_rank = 1
+			government_rank = 3
 			has_country_flag = chr_border_compacts_diplomatic_path
 		}
 	}
@@ -37,16 +39,16 @@ defined_text = {
 		}
 	}
 	text = {
-		localisation_key = CHR_PARL_POL_EMPIRE
+		localisation_key = CHR_PARL_POL_DUCHY
 		trigger = {
-			government_rank = 3
+			government_rank = 1
 			has_country_flag = chr_border_compacts_diplomatic_path
 		}
 	}
 	text = {
-		localisation_key = CHR_PARL_MOS_DUCHY
+		localisation_key = CHR_PARL_MOS_EMPIRE
 		trigger = {
-			government_rank = 1
+			government_rank = 3
 			has_country_flag = chr_border_compacts_militarized_path
 		}
 	}
@@ -58,16 +60,16 @@ defined_text = {
 		}
 	}
 	text = {
-		localisation_key = CHR_PARL_MOS_EMPIRE
+		localisation_key = CHR_PARL_MOS_DUCHY
 		trigger = {
-			government_rank = 3
+			government_rank = 1
 			has_country_flag = chr_border_compacts_militarized_path
 		}
 	}
 	text = {
-		localisation_key = CHR_PARL_NEU_DUCHY
+		localisation_key = CHR_PARL_NEU_EMPIRE
 		trigger = {
-			government_rank = 1
+			government_rank = 3
 			NOT = {
 				OR = {
 					has_country_flag = chr_border_compacts_diplomatic_path
@@ -89,9 +91,9 @@ defined_text = {
 		}
 	}
 	text = {
-		localisation_key = CHR_PARL_NEU_EMPIRE
+		localisation_key = CHR_PARL_NEU_DUCHY
 		trigger = {
-			government_rank = 3
+			government_rank = 1
 			NOT = {
 				OR = {
 					has_country_flag = chr_border_compacts_diplomatic_path
@@ -104,10 +106,11 @@ defined_text = {
 
 defined_text = {
 	name = GetCHRParliamentR1
+	random = no
 	text = {
-		localisation_key = CHR_PARL_POL_R1_DUCHY
+		localisation_key = CHR_PARL_POL_R1_EMPIRE
 		trigger = {
-			government_rank = 1
+			government_rank = 3
 			has_country_flag = chr_border_compacts_diplomatic_path
 		}
 	}
@@ -119,16 +122,16 @@ defined_text = {
 		}
 	}
 	text = {
-		localisation_key = CHR_PARL_POL_R1_EMPIRE
+		localisation_key = CHR_PARL_POL_R1_DUCHY
 		trigger = {
-			government_rank = 3
+			government_rank = 1
 			has_country_flag = chr_border_compacts_diplomatic_path
 		}
 	}
 	text = {
-		localisation_key = CHR_PARL_MOS_R1_DUCHY
+		localisation_key = CHR_PARL_MOS_R1_EMPIRE
 		trigger = {
-			government_rank = 1
+			government_rank = 3
 			has_country_flag = chr_border_compacts_militarized_path
 		}
 	}
@@ -140,16 +143,16 @@ defined_text = {
 		}
 	}
 	text = {
-		localisation_key = CHR_PARL_MOS_R1_EMPIRE
+		localisation_key = CHR_PARL_MOS_R1_DUCHY
 		trigger = {
-			government_rank = 3
+			government_rank = 1
 			has_country_flag = chr_border_compacts_militarized_path
 		}
 	}
 	text = {
-		localisation_key = CHR_PARL_NEU_R2_DUCHY
+		localisation_key = CHR_PARL_NEU_R2_EMPIRE
 		trigger = {
-			government_rank = 1
+			government_rank = 3
 			NOT = {
 				OR = {
 					has_country_flag = chr_border_compacts_diplomatic_path
@@ -171,9 +174,9 @@ defined_text = {
 		}
 	}
 	text = {
-		localisation_key = CHR_PARL_NEU_R2_EMPIRE
+		localisation_key = CHR_PARL_NEU_R2_DUCHY
 		trigger = {
-			government_rank = 3
+			government_rank = 1
 			NOT = {
 				OR = {
 					has_country_flag = chr_border_compacts_diplomatic_path
@@ -186,10 +189,11 @@ defined_text = {
 
 defined_text = {
 	name = GetCHRParliamentR2
+	random = no
 	text = {
-		localisation_key = CHR_PARL_POL_R2_DUCHY
+		localisation_key = CHR_PARL_POL_R2_EMPIRE
 		trigger = {
-			government_rank = 1
+			government_rank = 3
 		}
 	}
 	text = {
@@ -199,15 +203,15 @@ defined_text = {
 		}
 	}
 	text = {
-		localisation_key = CHR_PARL_POL_R2_EMPIRE
+		localisation_key = CHR_PARL_POL_R2_DUCHY
 		trigger = {
-			government_rank = 3
+			government_rank = 1
 		}
 	}
 	text = {
-		localisation_key = CHR_PARL_MOS_R2_DUCHY
+		localisation_key = CHR_PARL_MOS_R2_EMPIRE
 		trigger = {
-			government_rank = 1
+			government_rank = 3
 			has_country_flag = chr_border_compacts_militarized_path
 		}
 	}
@@ -219,16 +223,16 @@ defined_text = {
 		}
 	}
 	text = {
-		localisation_key = CHR_PARL_MOS_R2_EMPIRE
+		localisation_key = CHR_PARL_MOS_R2_DUCHY
 		trigger = {
-			government_rank = 3
+			government_rank = 1
 			has_country_flag = chr_border_compacts_militarized_path
 		}
 	}
 	text = {
-		localisation_key = CHR_PARL_NEU_R2_DUCHY
+		localisation_key = CHR_PARL_NEU_R2_EMPIRE
 		trigger = {
-			government_rank = 1
+			government_rank = 3
 			NOT = {
 				OR = {
 					has_country_flag = chr_border_compacts_diplomatic_path
@@ -250,9 +254,9 @@ defined_text = {
 		}
 	}
 	text = {
-		localisation_key = CHR_PARL_NEU_R2_EMPIRE
+		localisation_key = CHR_PARL_NEU_R2_DUCHY
 		trigger = {
-			government_rank = 3
+			government_rank = 1
 			NOT = {
 				OR = {
 					has_country_flag = chr_border_compacts_diplomatic_path

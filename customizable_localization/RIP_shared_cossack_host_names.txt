@@ -10,6 +10,7 @@
 
 defined_text = {
 	name = GetCossackHostName
+	random = no
 	text = {
 		trigger = {
 			tag = ZAZ
@@ -57,9 +58,10 @@ defined_text = {
 
 defined_text = {
 	name = GetCossackHostRank
+	random = no
 	text = {
 		trigger = {
-			government_rank = 1
+			government_rank = 3
 			OR = {
 				has_reform = cossacks_reform
 				has_reform = cossacks_legacy_reform
@@ -67,7 +69,7 @@ defined_text = {
 				has_reform = zaz_sich_brotherhood_reform
 			}
 		}
-		localisation_key = COSSACK_HOST_RANK_1
+		localisation_key = COSSACK_HOST_RANK_3
 	}
 	text = {
 		trigger = {
@@ -83,7 +85,7 @@ defined_text = {
 	}
 	text = {
 		trigger = {
-			government_rank = 3
+			government_rank = 1
 			OR = {
 				has_reform = cossacks_reform
 				has_reform = cossacks_legacy_reform
@@ -91,7 +93,7 @@ defined_text = {
 				has_reform = zaz_sich_brotherhood_reform
 			}
 		}
-		localisation_key = COSSACK_HOST_RANK_3
+		localisation_key = COSSACK_HOST_RANK_1
 	}
 	# Default
 	text = {
@@ -101,6 +103,7 @@ defined_text = {
 
 defined_text = {
 	name = GetCossackHostCommander
+	random = no
 	text = {
 		trigger = {
 			tag = ZAZ
