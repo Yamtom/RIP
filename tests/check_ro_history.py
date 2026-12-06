@@ -72,6 +72,28 @@ def choose(w, c, event, choice):
     w.execute([(k, v) for k, v in option if k not in ('name', 'ai_chance', 'trigger')], c)
 
 
+recognition_decision = dict(parse(named_block(
+    read('decisions/RIP_ChurchRedesign.txt'), 'rip_church_request_recognition'
+)))['rip_church_request_recognition']
+recognition = dict(recognition_decision)
+assert contains_pair(recognition['effect'], ('id', 'russian_orthodox.2'))
+assert ('factor', '1') in recognition['ai_will_do']
+for religion, autocephalous, eligible in (
+    ('russian_orthodox', False, True),
+    ('orthodox', True, True),
+    ('orthodox', False, False),
+):
+    world, country, _, _, _ = setup(1589, religion)
+    if autocephalous:
+        country['flags']['rip_ro_stage_autocephaly'] = 0
+    assert world.gate(recognition['potential'], country) == eligible
+    if eligible:
+        assert world.gate(recognition['allow'], country)
+        assert available(world, country, 'russian_orthodox.2')
+        country['flags']['rip_church_ro_provisional'] = 0
+        assert not world.gate(recognition['potential'], country)
+
+
 cases = 0
 # Affiliation is independent of diplomatic schism and never converts a capital.
 for year in (1448, 1510, 1589, 1666):

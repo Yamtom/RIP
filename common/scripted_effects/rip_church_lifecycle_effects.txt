@@ -26,6 +26,10 @@ rip_church_v3_initialize_effect = {
  }
  if = { limit = { religion = greek_catholic NOT = { has_country_flag = rip_church_union_founded } } set_country_flag = rip_church_union_founded }
  if = { limit = { OR = { rip_church_is_new_faith = yes rip_church_ro_jurisdiction = yes } } set_country_flag = rip_church_v3_active }
+ if = { limit = { NOT = { has_country_flag = rip_church_compact_flag_backfilled } }
+  set_country_flag = rip_church_compact_flag_backfilled
+  if = { limit = { any_owned_province = { has_province_flag = rip_church_compact } } set_country_flag = rip_church_has_compact_province }
+ }
 }
 rip_church_ro_isolation_effect = {
  remove_country_modifier = rip_church_ro_high
@@ -100,6 +104,8 @@ rip_church_province_change_effect = {
  rip_church_clear_rite_effect = yes
  rip_church_clear_pa_province_effect = yes
  remove_province_modifier = rip_church_gc_roman_resistance
+ remove_province_modifier = rip_church_coercion_resistance
+ if = { limit = { has_province_flag = rip_church_compact } owner = { set_country_flag = rip_church_has_compact_province } }
  owner = { if = { limit = { rip_church_is_new_faith = yes } rip_church_refresh_pa_effect = yes } }
  owner = { if = { limit = { religion = greek_catholic } rip_church_gui_refresh_parishes_effect = yes } }
 }
