@@ -9,8 +9,7 @@
 # common/scripted_effects/00_scripted_effects.txt, which takes $MODIFIER$ and
 # $DURATION$ the same way.
 #
-# Call it as:
-#     rip_estate_mood_effect = { ESTATE = estate_magnates LOYALTY = 15 }
+# Pass the estate ID as ESTATE and the loyalty change as LOYALTY. The helper checks estate access before applying the change.
 
 rip_estate_mood_effect = {
 	if = {

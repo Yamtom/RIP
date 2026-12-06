@@ -156,8 +156,7 @@ on_secondary_religion_change = {
 
 # country. Spawned when Enforcing Rebel Demands through a Support Rebels-war.
 on_enforce_rebel_demands = {
-	# ROOT = The winning country
-	# FROM = The loosing country
+	# Scope: ROOT is the winning country; FROM is the losing country.
 	set_country_flag = helped_rebels_win_war
 }
 
@@ -190,7 +189,7 @@ on_peace_recipient = {
 }
 
 # country
-# root = winning country, from = loser country
+# Scope: ROOT is the war-winning country; FROM is the defeated country.
 on_war_won = {
 	if = {
 		limit = {
@@ -347,7 +346,7 @@ on_war_won = {
 }
 
 # country
-# root = winning country, from = loser country
+# Scope: ROOT is the main war-winning country; FROM is the defeated war leader.
 on_main_war_won = {
 	on_main_war_won_effect = yes
 	events = {
@@ -846,7 +845,7 @@ on_battle_lost_unit = {
 }
 
 # province
-# root = location, from = country doing it
+# ROOT is the province joining the company. Its owner gains mercantilism if the owner has the flag.
 on_added_to_trade_company ={
 	if = { 
 		limit = { 
@@ -858,7 +857,7 @@ on_added_to_trade_company ={
 }
 
 # province
-# root = location, from = country doing it
+# ROOT is the province leaving the company. The owner flag gates both the mercantilism and production losses.
 on_removed_from_company ={
 	if = { 
 		limit = { 
@@ -870,19 +869,19 @@ on_removed_from_company ={
 }
 
 # province
-# root = location, from = country doing it
+# ROOT is the province and FROM is the country forming the trade company. This hook has an empty body.
 on_company_formed ={
 
 }
 
 # province
-# root = location, from = country doing it
+# ROOT is the province and FROM is the country dissolving the trade company. This hook has an empty body.
 on_company_disolved ={
 
 }
 
 # province
-# root = location, from = winner country
+# Scope: ROOT is the battle location province; FROM is the winning country.
 on_battle_lost_province = {
 	if = {
 		limit = {
@@ -1034,7 +1033,7 @@ on_siege_lost_country = {
 }
 
 # province
-# root = location, from = losing country
+# ROOT is the besieged province and FROM is the country that lost the siege.
 on_siege_won_province = {
 	events = {
 		synthetic_dawn.4
@@ -1086,7 +1085,7 @@ on_siege_won_province = {
 }
 
 # province
-# root = location, from = winning country
+# ROOT is the besieged province and FROM is the country that won the siege.
 on_siege_lost_province =  {
 	events = {
 		war_of_the_roses.10		# Lancaster Stronghold
@@ -1097,13 +1096,13 @@ on_siege_lost_province =  {
 }
 
 # province
-# root = location, from = country that abandons colony
+# ROOT is the colony province and FROM is the country abandoning it.
 # Fired right before the colony is abandoned.
 on_abandon_colony = {
 }
 
 # province
-# root = location, from = country that owns it
+# ROOT is the project province and FROM is its owning country.
 # Fired right after the great project is constructed
 on_great_project_constructed = {
 }
@@ -1114,7 +1113,7 @@ on_new_monarch = {
 	on_new_monarch_effect = yes
 	crimean_succession_effect = yes #Scripted effect
 	slesvig_question_effect = yes #Scripted effect
-	# ambrosian_republic_effect = yes
+	# Native note: Milan handles the Ambrosian Republic through its own disaster chain rather than here.
 	succession_culture_religion_effect = yes
 	sheik_ul_islam_effect = yes
 	hab_remove_mission_mods_if_not_emperor_effect = yes
@@ -1507,8 +1506,7 @@ on_successive_emperor = {
 }
 
 # Called whenever a new emperor is elected
-# FROM = Previous Emperor
-# ROOT = New Emperor 
+# ROOT is the newly elected Holy Roman Emperor and FROM is the previous emperor.
 on_emperor_elected = {
 	every_elector = {
 		if = {
@@ -1754,7 +1752,7 @@ on_annexed = {
 }
 
 # When the chinese empire gets dismantled (e.g. when the emperor is annexed)
-# FROM = Emperor, ROOT = Current Nation
+# FROM is the emperor at dismantling and ROOT is the current nation. The hook clears EmperorOfChina.
 on_chinese_empire_dismantled = {
 	clear_global_event_target = EmperorOfChina
 	events = {
@@ -1762,7 +1760,7 @@ on_chinese_empire_dismantled = {
 }
 
 # When a nation gains the Mandate of Heaven (becomes the Emperor of China)
-# FROM = Old Emperor, ROOT = New Emperor
+# ROOT is the new Emperor of China and FROM is the former emperor. The hook records ROOT as EmperorOfChina.
 on_mandate_of_heaven_gained = {
 	save_global_event_target_as = EmperorOfChina
 	if = {
@@ -1861,7 +1859,7 @@ on_mandate_of_heaven_gained = {
 }
 
 # When a nation loses the Mandate of Heaven
-# FROM = New Emperor, ROOT = Old Emperor
+# ROOT is the outgoing Emperor of China and receives the penalties. FROM is the successor.
 on_mandate_of_heaven_lost = {
 	remove_government_reform = celestial_empire
 	set_government_rank = 2
@@ -1955,7 +1953,7 @@ on_embrace_revolution = {
 	}
 }
 
-# THIS = Revolutionary country being beaten, FROM = Country enforcing the peace treaty
+# Scope: THIS is the defeated revolutionary country; FROM is the country enforcing the peace treaty.
 on_dismantle_revolution = {
 	events = {
 		center_of_revolution.1500
@@ -2312,7 +2310,6 @@ on_bi_yearly_pulse_3 = {
 
 	#Fire estate agenda if you have that privilege
 	# NOTE DOING THIS THROUGH RANDOM EVENT NOW WITH estate_privileges_and_agendas_events.4 INSTEAD!
-	#on_bi_yearly_pulse_estate_privileges_effect = yes
 
 	events = {
 		muslim_school_events.20 #Pick School
@@ -2461,13 +2458,12 @@ on_bi_yearly_pulse_4 = {
 		100 = mercs.2
 		100 = mercs.3
 		100 = mercs.4
-		#100 = mercs.7
 		100 = mercs.8
 		100 = mercs.10
 		100 = mercs.11
 
 		# Espionage
-		#100 = espionage_events.1
+		# Native note: espionage_events.1 is omitted from this bi-yearly random pool in EU4 1.37.
 		100 = espionage_events.4
 		100 = espionage_events.8
 		80 = espionage_events.9
@@ -2631,7 +2627,7 @@ on_bi_yearly_pulse_5 = {
 
 # country random events
 on_thri_yearly_pulse = {
-	#events = {
+	# Native note: this pulse keeps no fixed events list active above the random pool.
 	#	flavor_dan.100
 	#}
 	random_events = {
@@ -3844,7 +3840,7 @@ on_five_year_pulse_4 = {
 }
 
 # El Dorado
-# FROM = country doing the exploring, ROOT = province discovered
+# ROOT is the discovered coastal province and FROM is the exploring country.
 on_explore_coast = {
 	random_events = {
 		10 = exploration_events.1
@@ -4408,13 +4404,13 @@ on_province_culture_changed = {
 	on_province_culture_change_effect = yes
 }
 
-# THIS = Province, FROM = Country who Propogated
+# THIS is the province converted by the trade policy and FROM is the country that spread its religion.
 on_convert_by_trade_policy = {
 	on_convert_by_trade_policy_effect = yes
 }
 
 # province
-# FROM = old owner
+# FROM is the former owner of the province whose ownership changed.
 on_province_owner_change = {
 	events = {
 		japan.1			#Fall of the current Shogun
@@ -5140,16 +5136,16 @@ on_explorer_recruited = {
 	}
 }
 
-# THIS = Province, FROM = Country
+# THIS is the recruitment province and FROM is the country raising the regiment.
 on_regiment_recruited = {
 
 }
 
-# THIS = Province, FROM = Country, ROOT = Merc Unit
+# ROOT is the recruited mercenary unit, THIS is its recruitment province, and FROM is the hiring country.
 on_mercenary_recruited = {
 	on_mercenary_recruited_effect = yes
 }
-# THIS = One province in the state
+# THIS is one province in the state receiving a pasha. The hook uses its owner.
 on_add_pasha = {
 	hidden_effect = {
 		owner = {
@@ -5180,7 +5176,7 @@ on_add_pasha = {
 	}
 }
 
-# THIS = One province in the state
+# THIS is one province in the state losing its pasha. The hook uses its owner.
 on_remove_pasha = {
 	hidden_effect = {
 		owner = {
@@ -5202,7 +5198,7 @@ on_remove_pasha = {
 	}
 }
 
-# THIS = Province
+# THIS is the province where Janissaries are raised. This hook has an empty body.
 on_janissaries_raised = {
 }
 
@@ -5362,7 +5358,6 @@ on_culture_demoted = {
 	judaism_on_culture_country_effect = yes
 	imperial_modifiers_on_culture_country_effect = yes
 	on_culture_demoted_effect = yes
-	#on_culture_demoted_effect_remove_all_free_slots = yes
 	
 	GER_on_culture_demoted = yes
 }
@@ -5374,7 +5369,7 @@ on_primary_culture_changed = {
 	imperial_modifiers_on_primary_culture_change_effect = yes
 }
 
-# FROM = Previous Country, ROOT = Province
+# ROOT is the chartered province and FROM is the country that previously held it.
 on_company_chartered = {
 	if = {
 		limit = {
@@ -5394,17 +5389,17 @@ on_company_chartered = {
 	}
 }
 
-# ROOT = Overlord, FROM = Minor
+# ROOT is the overlord and FROM is the country that just became its subject.
 on_dependency_gained = {
 	on_dependency_gained_effect = yes
 }
 
-# ROOT = Overlord, FROM = Minor
+# ROOT is the former overlord and FROM is the country that ceased to be its subject.
 on_dependency_lost = {
 	on_dependency_lost_effect = yes
 }
 
-# ROOT = New vassal, FROM = Overlord
+# ROOT is the newly created vassal and FROM is the overlord creating it.
 on_create_vassal = {
 	on_religion_change_estate_privileges_effect = yes
 	if = {
@@ -5476,7 +5471,7 @@ on_create_vassal = {
 	}
 }
 
-# ROOT = Country establishing it
+# ROOT is the country establishing the holy order in the state.
 # First province in state is set
 on_holy_order_established = {
 	ROOT = {
@@ -5490,7 +5485,7 @@ on_holy_order_established = {
 }
 
 # When a minority is expelled to a colony
-# THIS = Colony, ROOT = Colony, FROM = Home province
+# THIS and ROOT are the destination colony province; FROM is the home province.
 on_minority_expelled = {
 	FROM = {
 		remove_province_modifier = religious_zeal_at_conv
@@ -5501,7 +5496,7 @@ on_minority_expelled = {
 	}
 }
 
-# THIS = Raiding country, FROM = Sea province
+# THIS is the raiding country and FROM is the raided sea province.
 on_raid_coast = {
 	if = {
 		limit = {
@@ -5533,7 +5528,7 @@ on_raid_coast = {
 	}
 }
 
-# ROOT = Tag that captured the flagship, FROM = Tag that lost the flagship
+# ROOT is the country that captured the flagship and FROM is the country that lost it.
 on_flagship_captured = {
 	FROM = {
 		set_country_flag = captured_flagship_country_flag
@@ -5553,7 +5548,7 @@ on_flagship_captured = {
 	}
 }
 
-# ROOT = Tag that destroyed the flagship, FROM = Tag that lost the flagship
+# ROOT is the country that destroyed the flagship and FROM is the country that lost it.
 on_flagship_destroyed = {
 	FROM = {
 		set_country_flag = sunk_flagship_country_flag
@@ -5572,7 +5567,7 @@ on_flagship_destroyed = {
 	}
 }
 
-# this = Released country, FROM = Releasing country
+# THIS is the released country and FROM is the releasing country.
 on_country_released = {
 	if = {
 		limit = {
@@ -5641,7 +5636,7 @@ on_country_released = {
 	}
 }
 
-# ROOT = province, FROM = country
+# ROOT is the province whose trade good changed and FROM is the triggering country.
 on_trade_good_changed = {
 	on_trade_good_changed_estate_privileges_effect = yes
 	on_trade_good_changed_government_effect = yes
@@ -5676,7 +5671,7 @@ on_trade_good_changed = {
 	}
 }
 
-# this = country
+# THIS is the country repaying a loan.
 on_loan_repaid = {
 	on_loan_repaid_estate_privileges_effect = yes
 	if = {
@@ -5689,7 +5684,7 @@ on_loan_repaid = {
 	}
 }
 
-# this = country
+# THIS is the country broken by rebels.
 on_rebels_break_country = {
 	add_country_modifier = {
 		name = just_lost_to_rebels
@@ -5701,7 +5696,7 @@ on_rebels_break_country = {
 	}
 }
 
-# this = country
+# THIS is the country dismissing or replacing its ADM advisor.
 ## Fires when you fire or replace your ADM advisor, in the moment before they are actually removed from their post.
 ## Note: Defining a new advisor here will result in the shortest appointment in history. Use on_post_adm_advisor_fired instead :)
 on_pre_adm_advisor_fired = {
@@ -5714,7 +5709,7 @@ on_pre_adm_advisor_fired = {
 	}
 }
 
-# this = country
+# THIS is the country dismissing or replacing its DIP advisor.
 on_pre_dip_advisor_fired = {
 	if = {
 		limit = {
@@ -5725,7 +5720,7 @@ on_pre_dip_advisor_fired = {
 	}
 }
 
-# this = country
+# THIS is the country dismissing or replacing its MIL advisor.
 on_pre_mil_advisor_fired = {
 	if = {
 		limit = {
@@ -5736,22 +5731,22 @@ on_pre_mil_advisor_fired = {
 	}
 }
 
-# this = country
+# THIS is the country after its ADM advisor leaves office.
 on_post_adm_advisor_fired = {
 	on_advisor_removed_effct = { type = adm }
 }
 
-# this = country
+# THIS is the country after its DIP advisor leaves office.
 on_post_dip_advisor_fired = {
 	on_advisor_removed_effct = { type = dip }
 }
 
-# this = country
+# THIS is the country after its MIL advisor leaves office.
 on_post_mil_advisor_fired = {
 	on_advisor_removed_effct = { type = mil }
 }
 
-# this = new client state, from = parent country
+# The new client state is this; from is its parent country, so FROM-scoped effects target the parent.
 on_create_client_state = {
 	if = { 
 		limit = { 
@@ -5766,7 +5761,7 @@ on_create_client_state = {
 	}
 }
 
-# this = new target, from = previous target (both can be non-existent tag)
+# THIS is the new revolution target and FROM is the previous target (either may not exist).
 on_change_revolution_target = {
 	if = {
 		limit = { has_reform = junior_revolutionary_republic_reform }
@@ -5774,7 +5769,7 @@ on_change_revolution_target = {
 	}
 }
 
-# this = curia controller (enactor of the bull)
+# THIS is the curia controller enacting the golden bull.
 on_golden_bull_enacted = {
 	set_country_flag = enacted_golden_bull
 	if = {
@@ -6234,7 +6229,7 @@ on_new_age = {
 	}
 }
 
-#ROOT = province
+# ROOT is the province whose tax development is being exploited.
 on_adm_exploited = {
 	if = {
 		limit = { owner = { has_government_attribute = may_not_reduce_tax_on_exploitation } }

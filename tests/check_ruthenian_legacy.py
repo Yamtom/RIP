@@ -25,7 +25,7 @@ def source(directory, suffix):
                      for p in (base / directory).glob('*' + suffix))
 
 
-s = read(ROOT / 'missions/Ruthenian_Missions.txt')
+s = read(ROOT / 'tests/dev_tools/archived_missions/Ruthenian_Missions.txt')
 assert all(not line.strip() or line.startswith('#') for line in s.splitlines()), 'donor tree must stay disabled'
 assert '# BEGIN DONOR SOURCE\n' in s, 'missing donor exception marker'
 s = s.split('# BEGIN DONOR SOURCE\n', 1)[1]
@@ -60,10 +60,9 @@ for language in ('english', 'french', 'german', 'spanish'):
 positions = {int(x) for x in re.findall(r'\bposition\s*=\s*(\d+)', s)}
 assert positions == set(range(24, 32))
 for path in (ROOT / 'missions').glob('*.txt'):
-    if path.name != 'Ruthenian_Missions.txt':
-        active = _mask_comments_and_strings(read(path))
-        definitions = set(re.findall(r'(?m)^\s*(\w+)\s*=\s*\{', active))
-        assert not mission_ids.intersection(definitions), (path, mission_ids.intersection(definitions))
+    active = _mask_comments_and_strings(read(path))
+    definitions = set(re.findall(r'(?m)^\s*(\w+)\s*=\s*\{', active))
+    assert not mission_ids.intersection(definitions), (path, mission_ids.intersection(definitions))
 
 gfx = source('interface', '.gfx')
 assert 'name = "DIPLOMACY_eventPicture"' in gfx

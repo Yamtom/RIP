@@ -69,10 +69,10 @@ uzh_sg_sejm_20_effect = {
 	}
 }
 
-# Called from on_war_won (common/on_actions/RIP_UZH_on_actions.txt; root = winner,
-# from = loser): a war won against a foe at least as developed as we are
-# strengthens the Captains' Party by 10 points. The development test keeps the
-# scale from being farmed on weak neighbours. No tooltip: an on_action has no
+# The war victory hook passes the winner as ROOT and the defeated country as FROM.
+# Defeating a country with at least as much development strengthens the Captains' Party by 10 points.
+# The development test prevents repeated gains from victories over weak neighbours.
+# No tooltip: an on_action has no
 # window; the reform and party descriptions say what strengthens each side.
 uzh_sg_war_won_effect = {
 	if = {
