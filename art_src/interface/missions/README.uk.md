@@ -90,7 +90,7 @@ python -B tests/check_clausewitz_braces.py
 
 Мальовані спрайти цієї теки тепер обслуговують більше місій, ніж було намальовано:
 `petro_mohyla` і `mission_ukr_magdeburg_laws` через закоментований
-`Ruthenian_Missions.txt` не використовував жодну активну місію, і перевірка
+`tests/dev_tools/donor_missions/Ruthenian_Missions.txt` не використовував жодну активну місію, і перевірка
 `tools/build_core_ruthenia_icons.py --missions-only --check` через це падала.
 
 Ванільні спрайти місій мають різні імена: частина з префіксом `mission_`

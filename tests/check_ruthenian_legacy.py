@@ -25,7 +25,7 @@ def source(directory, suffix):
                      for p in (base / directory).glob('*' + suffix))
 
 
-s = read(ROOT / 'missions/Ruthenian_Missions.txt')
+s = read(ROOT / 'tests/dev_tools/donor_missions/Ruthenian_Missions.txt')
 assert all(not line.strip() or line.startswith('#') for line in s.splitlines()), 'donor tree must stay disabled'
 assert '# BEGIN DONOR SOURCE\n' in s, 'missing donor exception marker'
 s = s.split('# BEGIN DONOR SOURCE\n', 1)[1]

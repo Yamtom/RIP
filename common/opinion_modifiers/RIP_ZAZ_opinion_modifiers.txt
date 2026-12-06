@@ -113,43 +113,25 @@ zaz_refused_confederation = {
 
 ##########################################################################
 # RESERVE - defined, localised, but no script applies them.
-# Uncomment together with the content that would use them.
+# Define each one (name, opinion, duration) together with the content that would use it.
 ##########################################################################
 
 ### Cossacks in foreign service - needs a mercenary-contract system
 
-#cossack_mercenary_contract = {
-#	opinion = 50
-#	years = 10
-#}
+# Reserve modifier cossack_mercenary_contract: opinion +50, expires after 10 years; held in reserve since no script applies it.
 
-#cossack_military_aid = {
-#	opinion = 80
-#	years = 15
-#}
+# Reserve modifier cossack_military_aid: opinion +80, expires after 15 years; held in reserve since no script applies it.
 
-#cossack_refused_aid = {
-#	opinion = -60
-#	years = 15
-#}
+# Reserve modifier cossack_refused_aid: opinion -60, expires after 15 years; held in reserve since no script applies it.
 
-#fought_alongside_cossacks = {
-#	opinion = 100
-#	years = 20
-#}
+# Reserve modifier fought_alongside_cossacks: opinion +100, expires after 20 years; held in reserve since no script applies it.
 
 
 ### Reserve - no content applies these
 
-#zaz_betrayed_sich = {
-#	opinion = -200
-#	years = 50
-#}
+# Reserve modifier zaz_betrayed_sich: opinion -200, expires after 50 years; held in reserve since no script applies it.
 
-#zaz_protected_orthodox = {
-#	opinion = 100
-#	years = 30
-#}
+# Reserve modifier zaz_protected_orthodox: opinion +100, expires after 30 years; held in reserve since no script applies it.
 
 zaz_respects_rada = { opinion = 10 yearly_decay = 2 }
 zaz_distrusts_rada = { opinion = -10 yearly_decay = 2 }

@@ -640,6 +640,18 @@ def attach(file,host,body):
     if s is None:
         print('SKIP: vanilla '+file+' unavailable; the committed file is left unchanged')
         return
+    if file=='provinceview.gui' and GAME is not None:
+        # Vanilla notes that read as dead script or bare TODOs; say what they mean.
+        # (Skipped without an install: the committed file already carries the result.)
+        placeholder='#Placeholder, real sprite is decided by game (based on button name).'
+        assert s.count(placeholder)==25, 'Re-audit vanilla sprite placeholders'
+        s=s.replace(placeholder,'# The engine picks the real sprite from the button name; this one only stands in for it.')
+        divider='\n#\t\ticonType =\n#\t\t{\n#\t\t\tname ="native_building_divider"\n#\t\t\tspriteType = "GFX_native_building_divider"\n#\t\t\tposition = { x= 10 y = 49 }\n#\t\t}\n'
+        assert s.count(divider)==1, 'Re-audit vanilla retired divider'
+        s=s.replace(divider,'\n')
+        orient='\t\t\t#Orientation = "LOWER_LEFT"\n'
+        assert s.count(orient)==2, 'Re-audit vanilla orientation note'
+        s=s.replace(orient,'')
     if file=='provinceview.gui':
         # State is a documented province-scoped host. Cover the native row only
         # for GC, preserving the engine-managed Orthodox button and callback.

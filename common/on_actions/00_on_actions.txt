@@ -156,8 +156,8 @@ on_secondary_religion_change = {
 
 # country. Spawned when Enforcing Rebel Demands through a Support Rebels-war.
 on_enforce_rebel_demands = {
-	# ROOT = The winning country
-	# FROM = The loosing country
+	# Scope: ROOT is the winning country.
+	# Scope: FROM is the losing country.
 	set_country_flag = helped_rebels_win_war
 }
 
@@ -846,7 +846,7 @@ on_battle_lost_unit = {
 }
 
 # province
-# root = location, from = country doing it
+# Scopes: ROOT is the location; FROM is the country doing it.
 on_added_to_trade_company ={
 	if = { 
 		limit = { 
@@ -858,7 +858,7 @@ on_added_to_trade_company ={
 }
 
 # province
-# root = location, from = country doing it
+# Scopes: ROOT is the location; FROM is the country doing it.
 on_removed_from_company ={
 	if = { 
 		limit = { 
@@ -870,13 +870,13 @@ on_removed_from_company ={
 }
 
 # province
-# root = location, from = country doing it
+# Scopes: ROOT is the location; FROM is the country doing it.
 on_company_formed ={
 
 }
 
 # province
-# root = location, from = country doing it
+# Scopes: ROOT is the location; FROM is the country doing it.
 on_company_disolved ={
 
 }
@@ -2312,7 +2312,6 @@ on_bi_yearly_pulse_3 = {
 
 	#Fire estate agenda if you have that privilege
 	# NOTE DOING THIS THROUGH RANDOM EVENT NOW WITH estate_privileges_and_agendas_events.4 INSTEAD!
-	#on_bi_yearly_pulse_estate_privileges_effect = yes
 
 	events = {
 		muslim_school_events.20 #Pick School
@@ -5490,7 +5489,7 @@ on_holy_order_established = {
 }
 
 # When a minority is expelled to a colony
-# THIS = Colony, ROOT = Colony, FROM = Home province
+# Scopes: THIS and ROOT are the colony; FROM is its home province.
 on_minority_expelled = {
 	FROM = {
 		remove_province_modifier = religious_zeal_at_conv
@@ -5501,7 +5500,7 @@ on_minority_expelled = {
 	}
 }
 
-# THIS = Raiding country, FROM = Sea province
+# Scopes: THIS is the raiding country; FROM is the sea province.
 on_raid_coast = {
 	if = {
 		limit = {
@@ -5533,7 +5532,7 @@ on_raid_coast = {
 	}
 }
 
-# ROOT = Tag that captured the flagship, FROM = Tag that lost the flagship
+# Scopes: ROOT is the tag that captured the flagship; FROM is the tag that lost it.
 on_flagship_captured = {
 	FROM = {
 		set_country_flag = captured_flagship_country_flag
@@ -5553,7 +5552,7 @@ on_flagship_captured = {
 	}
 }
 
-# ROOT = Tag that destroyed the flagship, FROM = Tag that lost the flagship
+# Scopes: ROOT is the tag that destroyed the flagship; FROM is the tag that lost it.
 on_flagship_destroyed = {
 	FROM = {
 		set_country_flag = sunk_flagship_country_flag
@@ -5572,7 +5571,7 @@ on_flagship_destroyed = {
 	}
 }
 
-# this = Released country, FROM = Releasing country
+# Scopes: THIS is the released country; FROM is the releasing country.
 on_country_released = {
 	if = {
 		limit = {
@@ -5641,7 +5640,7 @@ on_country_released = {
 	}
 }
 
-# ROOT = province, FROM = country
+# Scopes: ROOT is the province; FROM is the country.
 on_trade_good_changed = {
 	on_trade_good_changed_estate_privileges_effect = yes
 	on_trade_good_changed_government_effect = yes
@@ -5676,7 +5675,7 @@ on_trade_good_changed = {
 	}
 }
 
-# this = country
+# Scope: THIS is the country the on_action fires for.
 on_loan_repaid = {
 	on_loan_repaid_estate_privileges_effect = yes
 	if = {
@@ -5689,7 +5688,7 @@ on_loan_repaid = {
 	}
 }
 
-# this = country
+# Scope: THIS is the country the on_action fires for.
 on_rebels_break_country = {
 	add_country_modifier = {
 		name = just_lost_to_rebels
@@ -5701,7 +5700,7 @@ on_rebels_break_country = {
 	}
 }
 
-# this = country
+# Scope: THIS is the country the on_action fires for.
 ## Fires when you fire or replace your ADM advisor, in the moment before they are actually removed from their post.
 ## Note: Defining a new advisor here will result in the shortest appointment in history. Use on_post_adm_advisor_fired instead :)
 on_pre_adm_advisor_fired = {
@@ -5714,7 +5713,7 @@ on_pre_adm_advisor_fired = {
 	}
 }
 
-# this = country
+# Scope: THIS is the country the on_action fires for.
 on_pre_dip_advisor_fired = {
 	if = {
 		limit = {
@@ -5725,7 +5724,7 @@ on_pre_dip_advisor_fired = {
 	}
 }
 
-# this = country
+# Scope: THIS is the country the on_action fires for.
 on_pre_mil_advisor_fired = {
 	if = {
 		limit = {
@@ -5736,17 +5735,17 @@ on_pre_mil_advisor_fired = {
 	}
 }
 
-# this = country
+# Scope: THIS is the country the on_action fires for.
 on_post_adm_advisor_fired = {
 	on_advisor_removed_effct = { type = adm }
 }
 
-# this = country
+# Scope: THIS is the country the on_action fires for.
 on_post_dip_advisor_fired = {
 	on_advisor_removed_effct = { type = dip }
 }
 
-# this = country
+# Scope: THIS is the country the on_action fires for.
 on_post_mil_advisor_fired = {
 	on_advisor_removed_effct = { type = mil }
 }
@@ -5992,7 +5991,8 @@ on_estate_removed = {
 	}
 }
 
-##scope = colony province, FROM = owner country or province if there's a minority expulsion source, fires when the colony is created
+# Fires when the colony is created. Scopes: THIS is the colony province; FROM is the owner country,
+# or a province when a minority expulsion is the source.
 on_colony_established = {
 }
 
@@ -6000,7 +6000,8 @@ on_colony_established = {
 on_colonial_nation_established = {
 }
 
-##scope = colony province, FROM = owner country or province if there's a minority expulsion source
+# Scopes: THIS is the colony province; FROM is the owner country,
+# or a province when a minority expulsion is the source.
 on_colonist_boosting_colony = {
 	on_colonist_boosting_colony_effect = yes
 }

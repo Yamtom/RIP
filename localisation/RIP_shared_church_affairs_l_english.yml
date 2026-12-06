@@ -1,8 +1,8 @@
 ﻿l_english:
  # ==========================================================================
  # CHURCH ASPECT DESCRIPTIONS
- # Names live in the older files; these are the descriptions EU4 looks up as
- # desc_<aspect>, which were missing for ten of the twenty-one aspects.
+ # Names live in the older files. EU4 looks each description up under the aspect's own
+ # desc_ key; ten of the twenty-one aspects had none until these were written.
  # ==========================================================================
 
  desc_blessing_of_saints_cyril_and_methodius:0 "The liturgy is read in a tongue the congregation follows without an interpreter, and the clerks who copy it are our own."
@@ -18,7 +18,7 @@
 
  # ============================================================
  # THE ICONOSTASIS - the four-slot icon system
- # decisions/RIP_OrthodoxIcons.txt, common/scripted_effects/rip_ro_icon_effects.txt
+ # Scripted in decisions/RIP_OrthodoxIcons.txt and common/scripted_effects/rip_ro_icon_effects.txt.
  # The lighting decisions reuse the rip_ro_icon_*_title keys already written for
  # them in rip_faith_mechanics_l_english.yml; only the taking-down half is new.
  # ============================================================
@@ -94,8 +94,7 @@
  rip_faith_disaster.8.b:0 "The metropolitanate settles its own houses."
 
  # ============================================================
- # What surviving one leaves behind
- # common/event_modifiers/RIP_faith_modifiers.txt
+ # What surviving one leaves behind: the modifiers defined in common/event_modifiers/RIP_faith_modifiers.txt
  # ============================================================
 
  rip_ro_books_settled:0 "The Books Settled"

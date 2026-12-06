@@ -24,6 +24,24 @@ def outputs(game):
         r'NOT = \{\s*is_rival = FROM\s*is_enemy = FROM\s*\}',
         'NOT = { is_rival = FROM }\\n\\t\\t\\t\\tNOT = { is_enemy = FROM }', text)
     assert count == 1, 'Re-audit native rival/enemy check'
+    # Vanilla ships a commented-out demand_dummy/cancel_dummy template; keep the
+    # override free of dead script and point to a live action instead.
+    start = text.find('# Create new diplomatic actions like this.')
+    end = text.find('\n\n# Sell indulgence', start)
+    assert start >= 0 and end > start, 'Re-audit native diplomatic action template'
+    template = text[start:end].split('\n')
+    assert all(line.startswith('#') for line in template), 'Template now holds live script'
+    assert '#demand_dummy = {' in template and '#cancel_dummy =  {' in template, 'Re-audit native template'
+    text = text[:start] + (
+        '# EU4 1.37.5 ships a commented-out demand_dummy/cancel_dummy template here; RIP drops it.\n'
+        '# For the syntax of a scripted action, see any live action below, such as sell_indulgence.'
+    ) + text[end:]
+    # Terse vanilla notes on icon frames nobody uses; say what they mean.
+    for number, tail in (('4', '.'), ('33', ''), ('43', '')):
+        note = f'	# {number} is currently unused{tail}'
+        assert text.count(note) == 1, 'Re-audit native unused alert_index notes'
+        text = text.replace(
+            note, f'	# alert_index {number} is unused in vanilla EU4 1.37.5: no static action takes that icon frame.')
     yield path, text
 
     path = 'common/on_actions/00_on_actions.txt'
@@ -35,6 +53,47 @@ def outputs(game):
     # Preserve the clean separator at the relocated UZH hook.
     text = text.replace('\n\t\n\tFROM = { country_event = { id = flavor_cri.6 } }',
                         '\n\n\tFROM = { country_event = { id = flavor_cri.6 } }')
+    # The NOTE above this line already says the privilege agenda moved to an event;
+    # drop the commented-out call it used to make.
+    dead = '\t#on_bi_yearly_pulse_estate_privileges_effect = yes\n'
+    assert text.count(dead) == 1, 'Re-audit native estate-privilege pulse note'
+    text = text.replace(dead, '')
+    # Vanilla scope notes written as bare assignments read like dead script; say
+    # in words which scope is which (old line, new line, expected count).
+    scope_notes = (
+        ('# THIS = Colony, ROOT = Colony, FROM = Home province',
+         '# Scopes: THIS and ROOT are the colony; FROM is its home province.', 1),
+        ('# this = country',
+         '# Scope: THIS is the country the on_action fires for.', 8),
+        ("##scope = colony province, FROM = owner country or province if there's a minority expulsion source, fires when the colony is created",
+         '# Fires when the colony is created. Scopes: THIS is the colony province; FROM is the owner country,\n'
+         '# or a province when a minority expulsion is the source.', 1),
+        ("##scope = colony province, FROM = owner country or province if there's a minority expulsion source",
+         '# Scopes: THIS is the colony province; FROM is the owner country,\n'
+         '# or a province when a minority expulsion is the source.', 1),
+        ('# root = location, from = country doing it',
+         '# Scopes: ROOT is the location; FROM is the country doing it.', 4),
+        ('# ROOT = The winning country',
+         '# Scope: ROOT is the winning country.', 1),
+        ('# FROM = The loosing country',
+         '# Scope: FROM is the losing country.', 1),
+        ('# THIS = Raiding country, FROM = Sea province',
+         '# Scopes: THIS is the raiding country; FROM is the sea province.', 1),
+        ('# ROOT = Tag that captured the flagship, FROM = Tag that lost the flagship',
+         '# Scopes: ROOT is the tag that captured the flagship; FROM is the tag that lost it.', 1),
+        ('# ROOT = Tag that destroyed the flagship, FROM = Tag that lost the flagship',
+         '# Scopes: ROOT is the tag that destroyed the flagship; FROM is the tag that lost it.', 1),
+        ('# this = Released country, FROM = Releasing country',
+         '# Scopes: THIS is the released country; FROM is the releasing country.', 1),
+        ('# ROOT = province, FROM = country',
+         '# Scopes: ROOT is the province; FROM is the country.', 1),
+    )
+    for old, new, expected in scope_notes:
+        # Whole-line match, so the longer ##scope line is not caught by the shorter one;
+        # the indent is kept because some notes sit inside an on_action block.
+        pattern = re.compile('^([ \t]*)' + re.escape(old) + '$', re.M)
+        text, count = pattern.subn(lambda m: m.group(1) + new, text)
+        assert count == expected, f'Re-audit native scope note {old!r}: {count}'
     # Native exploit hooks accidentally close the if before its effect.
     pattern = (
         r'(?P<i>[ \t]*)if = \{\s*limit = \{\s*'
