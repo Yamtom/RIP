@@ -65,7 +65,7 @@ SCALAR_EVENTS = (
     (
         "events/RIP_shared_orthodox_RussianOrthodox.txt",
         "russian_orthodox.17",
-        "ORTHODOX_eventPicture",
+        "rip_gfx_event_south_ukraine_zaporozhian_autonomy_charter_art_eventPicture",
     ),
 )
 
