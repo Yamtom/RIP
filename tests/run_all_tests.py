@@ -84,6 +84,8 @@ scripts = [
     "tests/check_glossary.py",
     "tests/check_claim_pacing.py",
     "tests/check_branch_ux_and_deadlocks.py",
+    "tests/check_player_localisation_qa.py",
+    "tests/check_ui_viewport_and_states.py",
     "tests/check_vanilla_mission_sync.py",
     "tests/check_vanilla_overrides_manifest.py",
     "tests/check_ruthenian_mission_series.py",
