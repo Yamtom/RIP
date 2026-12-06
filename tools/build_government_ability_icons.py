@@ -1578,7 +1578,7 @@ def gov_cutout(name: str) -> Image.Image:
 def priv_cutout(name: str) -> Image.Image:
     key = ('priv', name)
     if key not in _PAINTED_CACHE:
-        im = _raw_image(f'gfx/interface/privileges/source/{name}.png')
+        im = _raw_image(f'art_src/interface/privileges/source/{name}.png')
         _PAINTED_CACHE[key] = remove_dark_bg(im, teal=False)
     return _PAINTED_CACHE[key]
 
@@ -1599,7 +1599,7 @@ def church_cutout(name: str) -> Image.Image:
 def disaster_cutout(name: str, tile: int = 0) -> Image.Image:
     key = ('disaster', name, tile)
     if key not in _PAINTED_CACHE:
-        im = _raw_image(f'gfx/interface/disasters/source/{name}.png')
+        im = _raw_image(f'art_src/interface/disasters/source/{name}.png')
         x0 = tile * 724
         cropped = im.crop((x0 + 96, 96, x0 + 628, 628))
         _PAINTED_CACHE[key] = remove_dark_bg(cropped, teal=True)

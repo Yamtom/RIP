@@ -946,7 +946,7 @@ for p in sorted(q for q in (ROOT/'common/event_modifiers').glob('*.txt') if q.na
         DATA.setdefault(key,key.removeprefix('rip_church_').replace('_',' ').title())
         DATA.setdefault('desc_'+key,'Part of the current ecclesiastical settlement. Numerical adjustments follow authority and orientation.')
 def defined(name,rows):
-    result=f'defined_text = {{\n name = {name}\n'
+    result=f'defined_text = {{\n name = {name}\n random = no\n'
     for trigger,key in rows:
         result+=f' text = {{ trigger = {{ {trigger} }} localisation_key = {key} }}\n'
     return result+'}\n'

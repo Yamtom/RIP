@@ -1,0 +1,763 @@
+{
+  "schema_version": 1,
+  "required_fields": [
+    "script",
+    "category",
+    "check_mode",
+    "check_args",
+    "needs_game",
+    "owner_test",
+    "inputs",
+    "outputs",
+    "description"
+  ],
+  "generators": [
+    {
+      "script": "tools/build_border_mechanics_localisation.py",
+      "category": "localisation",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_border_watch.py",
+      "inputs": [
+        "localisation/RIP_shared_frontier_border_watch_l_english.yml"
+      ],
+      "outputs": [
+        "localisation/replace/RIP_shared_frontier_border_watch_l_french.yml",
+        "localisation/replace/RIP_shared_frontier_border_watch_l_german.yml",
+        "localisation/replace/RIP_shared_frontier_border_watch_l_spanish.yml"
+      ],
+      "description": "Mirror English frontier border-watch localisation into French, German, and Spanish replace files."
+    },
+    {
+      "script": "tools/build_captaincy_icons.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_carpathian_captaincy.py",
+      "inputs": [
+        "gfx/interface/great_projects/source/palanok_fortress.png",
+        "gfx/interface/great_projects/source/zaporozhian_sich.png",
+        "gfx/interface/missions/source/uzh_identity_branch_locked_2.png",
+        "gfx/interface/rip_government/source/captaincy_preview.png"
+      ],
+      "outputs": [
+        "gfx/interface/rip_government/captaincy_opryshky.dds",
+        "gfx/interface/rip_government/captaincy_posts.dds",
+        "gfx/interface/rip_government/captaincy_reform.dds",
+        "gfx/interface/rip_government/captaincy_salt.dds",
+        "gfx/interface/rip_government/watch_patrols.dds",
+        "gfx/interface/rip_government/watch_settlers.dds",
+        "gfx/interface/rip_government/watch_towers.dds",
+        "interface/RIP_shared_government_captaincy_icons.gfx"
+      ],
+      "description": "Draw Carpathian Captaincy and Border Watch button/reform icons and their sprite GFX."
+    },
+    {
+      "script": "tools/build_church_gui.py",
+      "category": "church",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_church_gui_routes.py",
+      "inputs": [
+        "common/religions",
+        "decisions/GreekCatholicDecisions.txt"
+      ],
+      "outputs": [
+        "common/custom_gui/RIP_church_controls.txt",
+        "common/custom_gui/RIP_church_gc_features.txt",
+        "common/event_modifiers/RIP_faith_modifiers.txt",
+        "common/scripted_effects/rip_church_gui_generated.txt",
+        "common/scripted_triggers/rip_church_gui_generated.txt",
+        "interface/RIP_shared_church_panels.gfx",
+        "interface/countryreligionview.gui",
+        "interface/provinceview.gui"
+      ],
+      "description": "Generate scripted church panes, province rite controls, custom GUI definitions, and sprite wiring."
+    },
+    {
+      "script": "tools/build_church_localisation.py",
+      "category": "church",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_gc_curia_window.py",
+      "inputs": [
+        "common/event_modifiers/RIP_church_redesign_modifiers.txt",
+        "localisation/RIP_MOS_RUS_realm_l_english.yml"
+      ],
+      "outputs": [
+        "localisation/replace/RIP_MOS_RUS_content_l_english.yml",
+        "localisation/replace/RIP_MOS_RUS_content_l_french.yml",
+        "localisation/replace/RIP_MOS_RUS_content_l_german.yml",
+        "localisation/replace/RIP_MOS_RUS_content_l_spanish.yml",
+        "localisation/replace/RIP_shared_church_redesign_l_english.yml",
+        "localisation/replace/RIP_shared_church_redesign_l_french.yml",
+        "localisation/replace/RIP_shared_church_redesign_l_german.yml",
+        "localisation/replace/RIP_shared_church_redesign_l_spanish.yml"
+      ],
+      "description": "Generate church UI and Greek Catholic/Russian Orthodox localisation and fallback YML files."
+    },
+    {
+      "script": "tools/build_church_support.py",
+      "category": "church",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": null,
+      "inputs": [
+        "tools/data/trade_nodes_1_37.json"
+      ],
+      "outputs": [
+        "common/religious_conversions/00_religious_conversions.txt",
+        "common/scripted_effects/rip_church_nodes_generated.txt",
+        "common/scripted_triggers/rip_church_nodes_generated.txt",
+        "common/scripted_triggers/rip_church_propagation_triggers.txt",
+        "common/scripted_triggers/rip_church_ro_history_triggers.txt",
+        "common/trading_policies/00_trading_policies.txt",
+        "common/trading_policies/RIP_MOS_RUS_trading_policies.txt",
+        "events/RIP_shared_church_ChurchNodes_generated.txt",
+        "localisation/replace/RIP_shared_church_nodes_l_english.yml",
+        "localisation/replace/RIP_shared_church_nodes_l_french.yml",
+        "localisation/replace/RIP_shared_church_nodes_l_german.yml",
+        "localisation/replace/RIP_shared_church_nodes_l_spanish.yml"
+      ],
+      "description": "Generate EU4 1.37-pinned church trade-node gates, conversion rules, trading policies, and events."
+    },
+    {
+      "script": "tools/build_colonial_names.py",
+      "category": "vanilla_override",
+      "check_mode": "cli_check_vanilla",
+      "check_args": [
+        "check",
+        "--source",
+        "<vanilla>"
+      ],
+      "needs_game": true,
+      "owner_test": "tests/check_colonial_names.py",
+      "inputs": [
+        "tools/data/rip_colonial_names.json"
+      ],
+      "outputs": [
+        "common/colonial_regions/00_colonial_regions.txt",
+        "localisation/RIP_shared_ruthenian_colonial_names_l_english.yml"
+      ],
+      "description": "Inject Ruthenian/Eastern Slavic colonial names into vanilla 00_colonial_regions.txt and generate localisation."
+    },
+    {
+      "script": "tools/build_core_ruthenia_icons.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": true,
+      "owner_test": null,
+      "inputs": [
+        "assets/church_banners/ro_banner_mission.png",
+        "art_src/interface/disasters/source/hetman_succession_crisis.png",
+        "gfx/interface/missions/source",
+        "art_src/interface/privileges/source",
+        "gfx/interface/rip_government/source/atlas.png"
+      ],
+      "outputs": [
+        "gfx/interface/government_reform_icons",
+        "gfx/interface/great_projects/great_project_vilnius_palace.dds",
+        "gfx/interface/ideas_EU4",
+        "gfx/interface/missions",
+        "gfx/interface/privileges",
+        "interface/RIP_shared_mission_icons.gfx"
+      ],
+      "description": "Compile Core Ruthenia mission/reform/privilege icons and Vilnius Palace monument picture from art_src masters."
+    },
+    {
+      "script": "tools/build_disaster_art.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": null,
+      "inputs": [
+        "art_src/interface/disasters/source",
+        "common/disasters"
+      ],
+      "outputs": [
+        "gfx/interface/disasters",
+        "interface/RIP_shared_disaster_icons.gfx"
+      ],
+      "description": "Export and verify RIP disaster DDS strips and disaster icon sprite registrations."
+    },
+    {
+      "script": "tools/build_eparchy_timeline.py",
+      "category": "church",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_eparchy_history.py",
+      "inputs": [
+        "tools/data/eparchy_timeline.json"
+      ],
+      "outputs": [
+        "common/scripted_triggers/rip_eparchy_triggers.txt",
+        "events/RIP_shared_greek_catholic_EparchyHistory.txt",
+        "localisation/RIP_shared_church_eparchies_l_english.yml"
+      ],
+      "description": "Generate dated Greek Catholic eparchy history triggers, events, and English localisation from table."
+    },
+    {
+      "script": "tools/build_event_pictures.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_event_pictures.py",
+      "inputs": [
+        "gfx/event_pictures"
+      ],
+      "outputs": [
+        "gfx/event_pictures"
+      ],
+      "description": "Compile original event illustration PNG masters in art_src/event_pictures to 512x132 DXT1 DDS textures."
+    },
+    {
+      "script": "tools/build_faith_reform_icons.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": null,
+      "inputs": [
+        "gfx/interface/rip_church/gc_archbishop_source.png",
+        "gfx/interface/rip_government/source/faith_reform_preview.png"
+      ],
+      "outputs": [
+        "gfx/interface/ideas_EU4/monthly_zaz_cossack_zeal.dds",
+        "gfx/interface/ideas_EU4/zaz_cossack_zeal.dds",
+        "gfx/interface/ideas_EU4/zaz_cossack_zeal_gain_modifier.dds",
+        "gfx/interface/rip_government/plt_guild.dds",
+        "gfx/interface/rip_government/plt_seal.dds",
+        "gfx/interface/rip_government/plt_veto.dds",
+        "gfx/interface/rip_government/zaz_escort.dds",
+        "gfx/interface/rip_government/zaz_faithful.dds",
+        "gfx/interface/rip_government/zaz_monastery.dds",
+        "gfx/interface/rip_government/zaz_zeal.dds",
+        "interface/RIP_shared_church_reform_icons.gfx"
+      ],
+      "description": "Draw Polotsk and Zaporizhia faith mechanic button/modifier icons and register their sprites."
+    },
+    {
+      "script": "tools/build_frontier_design.py",
+      "category": "mechanics",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_frontier_design.py",
+      "inputs": [],
+      "outputs": [
+        "common/on_actions/RIP_frontier_design_on_actions.txt",
+        "common/scripted_effects/rip_frontier_expedition_effects.txt",
+        "common/scripted_effects/rip_frontier_host_effects.txt",
+        "common/scripted_triggers/rip_frontier_expedition_triggers.txt",
+        "common/scripted_triggers/rip_frontier_host_triggers.txt",
+        "localisation/RIP_shared_frontier_settlements_l_english.yml",
+        "localisation/RIP_shared_frontier_settlements_l_french.yml",
+        "localisation/RIP_shared_frontier_settlements_l_german.yml",
+        "localisation/RIP_shared_frontier_settlements_l_spanish.yml"
+      ],
+      "description": "Generate regional-host and bounded-frontier settlement triggers, effects, on-actions, and localisation."
+    },
+    {
+      "script": "tools/build_gc_devotional_icons.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": null,
+      "inputs": [
+        "assets/church_icons/gc_icon_charity_v2.png",
+        "assets/church_icons/gc_icon_learning_v2.png",
+        "assets/church_icons/gc_icon_liturgy_v2.png"
+      ],
+      "outputs": [
+        "gfx/interface/rip_church/gc_icon_charity.dds",
+        "gfx/interface/rip_church/gc_icon_learning.dds",
+        "gfx/interface/rip_church/gc_icon_liturgy.dds"
+      ],
+      "description": "Compile the three Greek Catholic devotional PNG masters into RGBA DDS assets."
+    },
+    {
+      "script": "tools/build_government_ability_icons.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_government_ability_icons.py",
+      "inputs": [
+        "gfx/interface/government_reform_icons/source/cossack_host.png",
+        "gfx/interface/missions/source/chr_identity_branch_locked_1.png",
+        "gfx/interface/missions/source/chr_identity_branch_locked_2.png",
+        "gfx/interface/missions/source/chr_identity_branch_locked_3.png",
+        "gfx/interface/missions/source/magdeburg_charter.png",
+        "gfx/interface/missions/source/uzh_identity_branch_locked_1.png",
+        "gfx/interface/missions/source/uzh_identity_branch_locked_2.png",
+        "gfx/interface/rip_government/source/abilities_preview.png",
+        "gfx/interface/rip_government/source/atlas.png",
+        "gfx/interface/rip_government/source/emblems_extra.png"
+      ],
+      "outputs": [
+        "gfx/interface/rip_government",
+        "interface/RIP_shared_government_ability_icons.gfx"
+      ],
+      "description": "Draw Galician, Volhynian, and regional government ability button icons and sprite definitions."
+    },
+    {
+      "script": "tools/build_government_status_ui.py",
+      "category": "government",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": true,
+      "owner_test": "tests/check_government_status_ui.py",
+      "inputs": [],
+      "outputs": [
+        "common/custom_gui/rip_government_status.txt",
+        "interface/RIP_shared_government_status.gfx",
+        "interface/countrygovernmentview.gui",
+        "localisation/replace/RIP_shared_government_status_l_english.yml",
+        "localisation/replace/RIP_shared_government_status_l_french.yml",
+        "localisation/replace/RIP_shared_government_status_l_german.yml",
+        "localisation/replace/RIP_shared_government_status_l_spanish.yml"
+      ],
+      "description": "Inject read-only RIP government explanation panels into vanilla countrygovernmentview.gui with custom GUI and localisation."
+    },
+    {
+      "script": "tools/build_great_project_art.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": null,
+      "inputs": [
+        "gfx/interface/great_projects/source/palanok_fortress.png",
+        "gfx/interface/great_projects/source/vilnius_palace.png",
+        "gfx/interface/great_projects/source/zaporozhian_sich_reference.png"
+      ],
+      "outputs": [
+        "gfx/interface/great_projects/great_project_palanok_fortress.dds",
+        "gfx/interface/great_projects/great_project_vilnius_palace.dds",
+        "gfx/interface/great_projects/great_project_zaporozhian_sich_reference.dds"
+      ],
+      "description": "Export reviewed monument PNG masters to EU4 great project DDS pictures."
+    },
+    {
+      "script": "tools/build_hetman_authority.py",
+      "category": "government",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_het_authority.py",
+      "inputs": [],
+      "outputs": [
+        "common/event_modifiers/rip_het_authority.txt",
+        "common/government_mechanics/rip_het_authority.txt",
+        "common/government_reforms/RIP_HET_authority_reform.txt",
+        "common/on_actions/RIP_HET_on_actions.txt",
+        "common/scripted_effects/rip_het_authority.txt",
+        "common/scripted_triggers/rip_het_authority.txt",
+        "events/RIP_HET_HetmanAuthority.txt",
+        "interface/RIP_HET_government_authority.gui",
+        "localisation/replace/RIP_HET_government_authority_l_english.yml",
+        "localisation/replace/RIP_HET_government_authority_l_french.yml",
+        "localisation/replace/RIP_HET_government_authority_l_german.yml",
+        "localisation/replace/RIP_HET_government_authority_l_spanish.yml"
+      ],
+      "description": "Generate Hetmanate Hetman Authority mechanic, reform, events, GUI, and localisation."
+    },
+    {
+      "script": "tools/build_kru_rada.py",
+      "category": "government",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_kru_rada.py",
+      "inputs": [
+        "gfx/interface/rip_government"
+      ],
+      "outputs": [
+        "common/government_reforms/RIP_KRU_rada_reforms.txt",
+        "common/scripted_effects/kru_rada_effects.txt",
+        "common/scripted_triggers/kru_rada_triggers.txt",
+        "interface/RIP_KRU_government_rada.gfx",
+        "localisation/replace/RIP_KRU_government_rada_l_english.yml",
+        "localisation/replace/RIP_KRU_government_rada_l_french.yml",
+        "localisation/replace/RIP_KRU_government_rada_l_german.yml",
+        "localisation/replace/RIP_KRU_government_rada_l_spanish.yml"
+      ],
+      "description": "Generate Kyivan Confederation Rada of Three Estates reforms, pair effects/triggers, sprites, and localisation."
+    },
+    {
+      "script": "tools/build_kyiv_idea_overrides.py",
+      "category": "vanilla_override",
+      "check_mode": "cli_check_vanilla",
+      "check_args": [
+        "--check",
+        "<vanilla>"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_idea_sets_once.py",
+      "inputs": [
+        "common/ideas"
+      ],
+      "outputs": [
+        "common/ideas/00_country_ideas.txt",
+        "common/ideas/zz_group_ideas.txt"
+      ],
+      "description": "Strip overridden RIP idea sets from vanilla 00_country_ideas.txt and zz_group_ideas.txt while keeping editable mod files."
+    },
+    {
+      "script": "tools/build_mission_composites.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_mission_icons.py",
+      "inputs": [],
+      "outputs": [
+        "gfx/interface/missions/rip_gfx_mission_confessional_balance_icon.dds",
+        "interface/RIP_shared_mission_icons_composed.gfx"
+      ],
+      "description": "Compose split mission icons from vanilla mission DDS donors and register their sprite GFX."
+    },
+    {
+      "script": "tools/build_parliament_names.py",
+      "category": "government",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_parliament_names.py",
+      "inputs": [
+        "common/country_tags",
+        "common/government_reforms",
+        "tools/data/rip_colonial_names.json"
+      ],
+      "outputs": [
+        "common/custom_gui/rip_parliament_title.txt",
+        "interface/parliament.gui",
+        "localisation/replace/RIP_shared_government_parliament_names_l_english.yml",
+        "localisation/replace/RIP_shared_government_parliament_names_l_french.yml",
+        "localisation/replace/RIP_shared_government_parliament_names_l_german.yml",
+        "localisation/replace/RIP_shared_government_parliament_names_l_spanish.yml"
+      ],
+      "description": "Generate dynamic Ruthenian parliament title custom GUI, vanilla parliament.gui patch, and localisation."
+    },
+    {
+      "script": "tools/build_reform_icons.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_reform_icons.py",
+      "inputs": [
+        "gfx/interface/great_projects/great_project_zaporozhian_sich.dds",
+        "gfx/interface/rip_government"
+      ],
+      "outputs": [
+        "gfx/interface/government_reform_icons"
+      ],
+      "description": "Compose Cossack and Hetmanate government reform DDS icons from vanilla art and Sich donors."
+    },
+    {
+      "script": "tools/build_regional_governments.py",
+      "category": "government",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_regional_governments.py",
+      "inputs": [],
+      "outputs": [
+        "common/event_modifiers/rip_regional_government_modifiers.txt",
+        "common/government_mechanics/rip_regional_governments.txt",
+        "common/on_actions/RIP_shared_regional_government_on_actions.txt",
+        "common/scripted_effects/rip_regional_government_effects.txt",
+        "common/scripted_triggers",
+        "decisions/RIP_RegionalGovernments.txt",
+        "events/RIP_CHR_RegionalGovernments.txt",
+        "events/RIP_ODS_RegionalGovernments.txt",
+        "events/RIP_PDL_RegionalGovernments.txt",
+        "events/RIP_PRL_RegionalGovernments.txt",
+        "events/RIP_UZH_RegionalGovernments.txt",
+        "localisation/RIP_shared_government_orders_l_english.yml",
+        "localisation/RIP_shared_government_orders_l_french.yml",
+        "localisation/RIP_shared_government_orders_l_german.yml",
+        "localisation/RIP_shared_government_orders_l_spanish.yml"
+      ],
+      "description": "Generate native regional ordinance mechanics, decisions, events, modifiers, and localisation."
+    },
+    {
+      "script": "tools/build_release_package.py",
+      "category": "packaging",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_release_package.py",
+      "inputs": [
+        "tools/data/art_provenance_registry.json",
+        "descriptor.mod",
+        "thumbnail.png",
+        "tools/data/art_provenance_registry.json",
+        "tools/data/release_package_policy.json"
+      ],
+      "outputs": [],
+      "description": "Validate allowlisted runtime inventory, stage launcher builds, and pack reproducible ZIP releases."
+    },
+    {
+      "script": "tools/build_religion_icon_strips.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": null,
+      "inputs": [
+        "gfx/interface/religion_icons/source/greek_catholic_v2.png",
+        "gfx/interface/religion_icons/source/old_believers_v2.png",
+        "gfx/interface/religion_icons/source/russian_orthodox_v2.png"
+      ],
+      "outputs": [
+        "gfx/interface/country_icon_religion.dds",
+        "gfx/interface/icon_religion.dds",
+        "gfx/interface/icon_religion_small.dds",
+        "gfx/interface/province_view_religion.dds"
+      ],
+      "description": "Rebuild the four 32-frame EU4 religion DDS strips overriding vanilla strips with custom faiths."
+    },
+    {
+      "script": "tools/build_ro_banner_textures.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": null,
+      "inputs": [
+        "assets/church_banners/ro_banner_building_v2.png",
+        "assets/church_banners/ro_banner_mercy_v2.png",
+        "assets/church_banners/ro_banner_mission_v2.png",
+        "assets/church_banners/ro_banner_war_v2.png"
+      ],
+      "outputs": [
+        "gfx/interface/rip_church/ro_banner_building.dds",
+        "gfx/interface/rip_church/ro_banner_mercy.dds",
+        "gfx/interface/rip_church/ro_banner_mission.dds",
+        "gfx/interface/rip_church/ro_banner_war.dds"
+      ],
+      "description": "Compile the four Russian Orthodox blessing banner PNG masters into 64px DDS textures."
+    },
+    {
+      "script": "tools/build_ro_cycle_arrow.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": null,
+      "inputs": [],
+      "outputs": [
+        "gfx/interface/rip_church/ro_cycle_arrow.dds"
+      ],
+      "description": "Procedurally draw the cycle arrow between blessing tiles in the Muscovite Church window."
+    },
+    {
+      "script": "tools/build_ro_panel_art.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": true,
+      "owner_test": null,
+      "inputs": [],
+      "outputs": [
+        "gfx/interface/rip_ro_native_header.dds"
+      ],
+      "description": "Extract and slice native EU4 religion-panel surface into rip_ro_native_header.dds."
+    },
+    {
+      "script": "tools/build_ro_policy_icon.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": true,
+      "owner_test": null,
+      "inputs": [
+        "gfx/interface/country_icon_religion.dds"
+      ],
+      "outputs": [
+        "gfx/interface/rip_ro_mission_policy.dds"
+      ],
+      "description": "Compose the Russian Orthodox trading policy icon from mod cross and native two-state button frames."
+    },
+    {
+      "script": "tools/build_ro_register_art.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_ro_blessing_window.py",
+      "inputs": [],
+      "outputs": [
+        "gfx/interface/rip_church/ro_holy_tile.dds",
+        "gfx/interface/rip_church/ro_myth_bar.dds",
+        "gfx/interface/rip_church/ro_myth_veil.dds"
+      ],
+      "description": "Procedurally draw the Holy Cities Register capacity bar, myth veil, and tile button textures."
+    },
+    {
+      "script": "tools/build_runtime_scope_fixes.py",
+      "category": "vanilla_override",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": true,
+      "owner_test": null,
+      "inputs": [],
+      "outputs": [
+        "common/new_diplomatic_actions/00_diplomatic_actions.txt",
+        "common/on_actions/00_on_actions.txt"
+      ],
+      "description": "Apply minimal scope/trigger patches onto vanilla 00_diplomatic_actions.txt and 00_on_actions.txt."
+    },
+    {
+      "script": "tools/build_ruthenian_government_ui.py",
+      "category": "government",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_ruthenian_government_ui.py",
+      "inputs": [
+        "gfx/interface/rip_government/source/atlas.png",
+        "gfx/interface/rip_government/source/preview.png"
+      ],
+      "outputs": [
+        "gfx/interface/ideas_EU4",
+        "gfx/interface/rip_government",
+        "interface/RIP_shared_ruthenian_government.gfx",
+        "interface/RIP_shared_ruthenian_powers.gui",
+        "localisation/RIP_shared_government_powers_l_english.yml",
+        "localisation/RIP_shared_government_powers_l_french.yml",
+        "localisation/RIP_shared_government_powers_l_german.yml",
+        "localisation/RIP_shared_government_powers_l_spanish.yml"
+      ],
+      "description": "Build Ruthenian government power/faction/court sprites, native GUI widgets, and localisation."
+    },
+    {
+      "script": "tools/build_ruthenian_legacy_localisation.py",
+      "category": "localisation",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": null,
+      "inputs": [],
+      "outputs": [
+        "localisation/RIP_shared_ruthenian_legacy_missions_l_english.yml",
+        "localisation/RIP_shared_ruthenian_legacy_missions_l_french.yml",
+        "localisation/RIP_shared_ruthenian_legacy_missions_l_german.yml",
+        "localisation/RIP_shared_ruthenian_legacy_missions_l_spanish.yml"
+      ],
+      "description": "Generate English and fallback French/German/Spanish localisation for restored Ruthenian legacy missions."
+    },
+    {
+      "script": "tools/build_thumbnail.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": null,
+      "inputs": [
+        "art_src/thumbnail/cover_master.png"
+      ],
+      "outputs": [
+        "thumbnail.png"
+      ],
+      "description": "Render and verify the 512x512 Steam Workshop thumbnail.png from cover_master.png."
+    },
+    {
+      "script": "tools/build_uzh_states_general_icons.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_uzh_states_general.py",
+      "inputs": [
+        "gfx/interface/great_projects/source/palanok_fortress.png",
+        "gfx/interface/government_reform_icons/rip_gfx_reform_cossack_host_icon.dds"
+      ],
+      "outputs": [
+        "gfx/interface/rip_government/uzh_palanok_captaincy_reform.dds",
+        "gfx/interface/rip_government/uzh_partia_kapitaniv.dds",
+        "gfx/interface/rip_government/uzh_partia_soymu.dds",
+        "interface/RIP_UZH_government_states_general.gfx"
+      ],
+      "description": "Draw Palanok Captaincy States-General scale icons and register their sprite GFX."
+    }
+  ]
+}
