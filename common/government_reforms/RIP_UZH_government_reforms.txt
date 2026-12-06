@@ -31,9 +31,7 @@ uzh_palanok_captaincy_reform = {
 	valid_for_nation_designer = no
 	valid_for_new_country = no
 	lock_level_when_selected = yes
-	# Dynastic fields. Vanilla never combines has_term_election with
-	# queen = yes: every term-election reform sets queen = no and heir = no
-	# (states_general_reform, livonian_naval_monarchy, dutch_theocracy_reform).
+	# Vanilla term elections exclude consorts and heirs, as in states_general_reform.
 	# The only vanilla rulers who are chosen rather than born and still marry
 	# are the soldier kings (commander_king_reform, admiral_king_reform,
 	# livonian_mercenary_monarchy): queen = yes, heir = no, royal_marriage = yes.
@@ -314,7 +312,7 @@ uzh_palatial_uhro_reform = {
 		# government_attributes, confirmed against Hungary's own
 		# apostolic_kingdom / extend_the_unio_trium_nationum_reform /
 		# continue_the_renaissance_reform / cuman_lancers_reform
-		# (common/government_reforms/06_government_reforms_common.txt) and
+		# The shared reform definitions provide the institutional and Cuman precedents, alongside
 		# black_army_reform (01_government_reforms_monarchies.txt) - not
 		# invented names.
 		seizing_land_no_rebels_from_estate_nobles = yes
