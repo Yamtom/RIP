@@ -63,6 +63,7 @@ scripts = [
     "tests/check_estate_layer.py",
     "tests/check_gc_privileges.py",
     "tests/check_event_modifier_layer.py",
+    "tests/check_defined_text_random.py",
     "tests/check_event_reachability.py",
     "tests/check_event_link_audit.py",
     "tests/check_opinion_modifier_layer.py",
@@ -93,8 +94,6 @@ scripts = [
     "tests/check_script_layer.py"
 ]
 
-registered = set(scripts)
-scripts += sorted(path.as_posix() for path in Path('tests').glob('check_*.py') if path.as_posix() not in registered)
 def verdict(returncode, output):
     """A check that said SKIP and exited 0 verified only part of its contract: not a pass."""
     if returncode:
@@ -104,17 +103,20 @@ def verdict(returncode, output):
 
 assert [verdict(0, "ok"), verdict(0, "x\n  SKIP: no game"), verdict(1, "SKIP: no game")] == ["PASS", "SKIP", "FAIL"]
 
+registered = set(scripts)
+scripts += sorted(path.as_posix() for path in Path('tests').glob('check_*.py') if path.as_posix() not in registered)
 
 all_ok = True
 failed = []
+skipped = []
 complete_output = []
 for s in scripts:
-skipped = []
     res = subprocess.run([sys.executable, "-B", s], capture_output=True, text=True, encoding="utf-8", errors="replace",
                          env=dict(os.environ, PYTHONIOENCODING="utf-8"))
-    complete_output.append(f"=== {s} -> Exit code {res.returncode} ===\n{res.stdout}\n{res.stderr}\n")
     state = verdict(res.returncode, res.stdout + "\n" + res.stderr)
-    print(f"=== {s} -> Exit code {res.returncode} {state} ===", flush=True)
+    heading = f"=== {s} -> Exit code {res.returncode} {state} ==="
+    complete_output.append(f"{heading}\n{res.stdout}\n{res.stderr}\n")
+    print(heading, flush=True)
     if res.stdout:
         print(res.stdout.strip()[:400])
     if res.stderr:
@@ -122,12 +124,12 @@ skipped = []
     if state == "FAIL":
         failed.append(s)
         all_ok = False
-
-# Name every red check, so a new failure cannot hide among ones already red
     elif state == "SKIP":
         reason = next(line.strip() for line in (res.stdout + "\n" + res.stderr).splitlines()
                       if line.lstrip().startswith("SKIP"))
         skipped.append(f"{s}: {reason[:160]}")
+
+# Name every red check, so a new failure cannot hide among ones already red
 # (stdout above is cut at 400 characters; --log keeps the full output).
 summary = (f"{len(scripts) - len(failed) - len(skipped)}/{len(scripts)} checks passed, "
            f"{len(skipped)} skipped in whole or in part, {len(failed)} failed")
