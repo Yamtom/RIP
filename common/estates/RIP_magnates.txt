@@ -2,13 +2,8 @@
 # Country access is grouped below: Commonwealth, Halych, Podillia, Volhynia.
 
 estate_magnates = {
-	# Frame index into GFX_estates_icons, which vanilla declares with
-	# noOfFrames = 15 - all fifteen taken. Frame 12 is the janissary, which
-	# is what this said before. Frame 2 is the nobility, and the magnates are
-	# the great nobility, so that is the reuse that reads correctly. A
-	# picture of our own means extending BOTH strips - estates_icons.dds and
-	# estates_icons_colour-stroke.dds - to sixteen frames and redeclaring
-	# both sprites; that is art work, not script.
+	# Magnates share the nobility icon in frame 2. All fifteen vanilla frames are in use.
+	# A separate magnate icon would require a new frame in both estate icon strips.
 	icon = 2
 
 	trigger = {

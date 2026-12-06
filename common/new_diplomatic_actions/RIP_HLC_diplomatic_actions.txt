@@ -96,12 +96,12 @@ hlc_incorporate_appanage = {
 	#  - it has the technology that brings real capacity (adm 12: the second of
 	#    the +100 steps in common/technologies/adm.txt) and uses less than 60%
 	#    of it - governing_capacity_percentage is vanilla's own AI gauge, as in
-	#    common/estate_privileges/0002_rajput_privileges.txt;
+	#    the Rajput privileges that use the same capacity percentage test;
 	#  - the vassal is loyal (liberty desire under 25%, as for vanilla's
 	#    convert_to_core_personal_union);
 	#  - the Austrian bureaucracy is at least ten years old, counted from the
-	#    flag hlc_ordinance_sweep_effect sets (common/scripted_effects/
-	#    rip_hlc_ordinance_effects.txt).
+	#    date recorded by the Halych ordinance effect when the reform is established.
+	#    The dated flag ensures the same waiting period for the AI overlord.
 	ai_will_do = {
 		is_at_war = no
 		adm_tech = 12

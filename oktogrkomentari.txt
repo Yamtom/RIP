@@ -67,7 +67,7 @@
    - П. 6: файли FR/DE/ES діалогів суверенних угод мають по 4 ключі й містять
      перекладений текст, а не англійський. Пункт закрито в тексті;
      відображення в грі не перевірено.
-   - Перевірка кодування: ENCODING PASS, 1116 файлів, 0 порушень.
+   - Команда python -B tests/check_file_encoding.py повернула «ENCODING PASS: 1116 files; 0 violations». Це перевірка байтів файлів; показ діакритики в EU4 потребує окремого перегляду.
 
 Додано: коментарі аудиту, яких не було у файлі (джерело — docs/ARCHITECTURE_UX_ART_REVIEW_20261129.uk.md)
 
@@ -272,60 +272,55 @@ common/colonial_regions/00_colonial_regions.txt:1299 | ознайомчі | 9/4/
 common/colonial_regions/00_colonial_regions.txt:1300 | ознайомчі | 9/4/10 | #Tawantisuyu
 common/colonial_regions/00_colonial_regions.txt:1301 | ознайомчі | 9/4/10 | #Kuntisuyu
 common/colonial_regions/00_colonial_regions.txt:1302 | ознайомчі | 9/4/10 | #Amazon
-common/colonial_regions/00_colonial_regions.txt:1305 | ознайомчі | 9/4/10 | #	# Specific
-common/colonial_regions/00_colonial_regions.txt:1306 | технічні | 4/3/2 | #	names = {
-common/colonial_regions/00_colonial_regions.txt:1307 | технічні | 4/3/2 | #		trigger = {
-common/colonial_regions/00_colonial_regions.txt:1308 | технічні | 4/3/2 | #		}
-common/colonial_regions/00_colonial_regions.txt:1309 | технічні | 4/3/2 | #		name = ""
-common/colonial_regions/00_colonial_regions.txt:1310 | технічні | 4/3/2 | #	}
-common/colonial_regions/00_colonial_regions.txt:1311 | ознайомчі | 9/4/10 | # Generic
-common/colonial_regions/00_colonial_regions.txt:1312 | ознайомчі | 9/4/10 | # RIP CULTURAL NAMES BEGIN
-common/colonial_regions/00_colonial_regions.txt:1347 | ознайомчі | 9/4/10 | # RIP CULTURAL NAMES END
-common/colonial_regions/00_colonial_regions.txt:1357 | ознайомчі | 9/4/10 | # Cajamarca
-common/colonial_regions/00_colonial_regions.txt:1363 | ознайомчі | 9/4/10 | # Lima
-common/colonial_regions/00_colonial_regions.txt:1369 | ознайомчі | 9/4/10 | # Cuzco
-common/colonial_regions/00_colonial_regions.txt:1375 | ознайомчі | 9/4/10 | # La Plata
-common/colonial_regions/00_colonial_regions.txt:1379 | ознайомчі | 9/4/10 | # Random New World
-common/colonial_regions/00_colonial_regions.txt:1403 | ознайомчі | 9/4/10 | #Patagonia
-common/colonial_regions/00_colonial_regions.txt:1404 | ознайомчі | 9/4/10 | #Cuyo
-common/colonial_regions/00_colonial_regions.txt:1405 | ознайомчі | 9/4/10 | #Southern Pampas
-common/colonial_regions/00_colonial_regions.txt:1406 | ознайомчі | 9/4/10 | #Buenos Aires
-common/colonial_regions/00_colonial_regions.txt:1407 | ознайомчі | 9/4/10 | #tucuman
-common/colonial_regions/00_colonial_regions.txt:1408 | ознайомчі | 9/4/10 | #Chaco
-common/colonial_regions/00_colonial_regions.txt:1409 | ознайомчі | 9/4/10 | #Banda Oriental
-common/colonial_regions/00_colonial_regions.txt:1410 | ознайомчі | 9/4/10 | #Chile
-common/colonial_regions/00_colonial_regions.txt:1411 | ознайомчі | 9/4/10 | #Paraguay
-common/colonial_regions/00_colonial_regions.txt:1414 | ознайомчі | 9/4/10 | # Specific
-common/colonial_regions/00_colonial_regions.txt:1415 | ознайомчі | 9/4/10 | # RIP CULTURAL NAMES BEGIN
-common/colonial_regions/00_colonial_regions.txt:1450 | ознайомчі | 9/4/10 | # RIP CULTURAL NAMES END
-common/colonial_regions/00_colonial_regions.txt:1472 | ознайомчі | 9/4/10 | # Generic
-common/colonial_regions/00_colonial_regions.txt:1488 | ознайомчі | 9/6/10 | # Amélioration la Pléiade
-common/colonial_regions/00_colonial_regions.txt:1504 | ознайомчі | 9/4/10 | # Uruguay
-common/colonial_regions/00_colonial_regions.txt:1510 | ознайомчі | 9/4/10 | # Brazil
-common/colonial_regions/00_colonial_regions.txt:1514 | ознайомчі | 9/4/10 | # Random New World
-common/colonial_regions/00_colonial_regions.txt:1538 | ознайомчі | 9/4/10 | #Rio Grande
-common/colonial_regions/00_colonial_regions.txt:1539 | ознайомчі | 9/4/10 | #Minas Gerais
-common/colonial_regions/00_colonial_regions.txt:1540 | ознайомчі | 9/4/10 | #Goias
-common/colonial_regions/00_colonial_regions.txt:1541 | ознайомчі | 9/4/10 | #Mato Grosso
-common/colonial_regions/00_colonial_regions.txt:1542 | ознайомчі | 9/4/10 | #Sao Paolo
-common/colonial_regions/00_colonial_regions.txt:1543 | ознайомчі | 9/6/10 | #Rio De Janeiro
-common/colonial_regions/00_colonial_regions.txt:1544 | ознайомчі | 9/4/10 | #Bahia
-common/colonial_regions/00_colonial_regions.txt:1545 | ознайомчі | 9/4/10 | #Pernambuco
-common/colonial_regions/00_colonial_regions.txt:1546 | ознайомчі | 9/4/10 | #Maranhao
-common/colonial_regions/00_colonial_regions.txt:1547 | ознайомчі | 9/4/10 | #Grao-Para
-common/colonial_regions/00_colonial_regions.txt:1548 | ознайомчі | 9/4/10 | #Guyana
-common/colonial_regions/00_colonial_regions.txt:1551 | ознайомчі | 9/4/10 | # Specific
-common/colonial_regions/00_colonial_regions.txt:1552 | ознайомчі | 9/4/10 | # RIP CULTURAL NAMES BEGIN
-common/colonial_regions/00_colonial_regions.txt:1587 | ознайомчі | 9/4/10 | # RIP CULTURAL NAMES END
-common/colonial_regions/00_colonial_regions.txt:1618 | ознайомчі | 9/4/10 | # Generic
-common/colonial_regions/00_colonial_regions.txt:1627 | ознайомчі | 9/4/10 | # Rio Grande
-common/colonial_regions/00_colonial_regions.txt:1633 | ознайомчі | 9/4/10 | # Bahia
-common/colonial_regions/00_colonial_regions.txt:1640 | ознайомчі | 9/4/10 | # Australia
-common/colonial_regions/00_colonial_regions.txt:1649 | ознайомчі | 9/4/10 | #Mandala Provinces
-common/colonial_regions/00_colonial_regions.txt:1654 | ознайомчі | 9/4/10 | # Specific
-common/colonial_regions/00_colonial_regions.txt:1703 | ознайомчі | 9/4/10 | # Generic
-common/colonial_regions/00_colonial_regions.txt:1715 | ознайомчі | 9/6/10 | # Used for RNW
-common/colonial_regions/00_colonial_regions.txt:1756 | ознайомчі | 9/8/10 | # Used for RNW, added to support bigger tiles
+common/colonial_regions/00_colonial_regions.txt:1305 | технічні | 9/11/10 | # Vanilla Peru goes straight to generic names; RIP adds cultural names here.
+common/colonial_regions/00_colonial_regions.txt:1306 | ознайомчі | 9/4/10 | # Generic
+common/colonial_regions/00_colonial_regions.txt:1307 | ознайомчі | 9/4/10 | # RIP CULTURAL NAMES BEGIN
+common/colonial_regions/00_colonial_regions.txt:1342 | ознайомчі | 9/4/10 | # RIP CULTURAL NAMES END
+common/colonial_regions/00_colonial_regions.txt:1352 | ознайомчі | 9/4/10 | # Cajamarca
+common/colonial_regions/00_colonial_regions.txt:1358 | ознайомчі | 9/4/10 | # Lima
+common/colonial_regions/00_colonial_regions.txt:1364 | ознайомчі | 9/4/10 | # Cuzco
+common/colonial_regions/00_colonial_regions.txt:1370 | ознайомчі | 9/4/10 | # La Plata
+common/colonial_regions/00_colonial_regions.txt:1374 | ознайомчі | 9/4/10 | # Random New World
+common/colonial_regions/00_colonial_regions.txt:1398 | ознайомчі | 9/4/10 | #Patagonia
+common/colonial_regions/00_colonial_regions.txt:1399 | ознайомчі | 9/4/10 | #Cuyo
+common/colonial_regions/00_colonial_regions.txt:1400 | ознайомчі | 9/4/10 | #Southern Pampas
+common/colonial_regions/00_colonial_regions.txt:1401 | ознайомчі | 9/4/10 | #Buenos Aires
+common/colonial_regions/00_colonial_regions.txt:1402 | ознайомчі | 9/4/10 | #tucuman
+common/colonial_regions/00_colonial_regions.txt:1403 | ознайомчі | 9/4/10 | #Chaco
+common/colonial_regions/00_colonial_regions.txt:1404 | ознайомчі | 9/4/10 | #Banda Oriental
+common/colonial_regions/00_colonial_regions.txt:1405 | ознайомчі | 9/4/10 | #Chile
+common/colonial_regions/00_colonial_regions.txt:1406 | ознайомчі | 9/4/10 | #Paraguay
+common/colonial_regions/00_colonial_regions.txt:1409 | ознайомчі | 9/4/10 | # Specific
+common/colonial_regions/00_colonial_regions.txt:1410 | ознайомчі | 9/4/10 | # RIP CULTURAL NAMES BEGIN
+common/colonial_regions/00_colonial_regions.txt:1445 | ознайомчі | 9/4/10 | # RIP CULTURAL NAMES END
+common/colonial_regions/00_colonial_regions.txt:1467 | ознайомчі | 9/4/10 | # Generic
+common/colonial_regions/00_colonial_regions.txt:1483 | ознайомчі | 9/6/10 | # Amélioration la Pléiade
+common/colonial_regions/00_colonial_regions.txt:1499 | ознайомчі | 9/4/10 | # Uruguay
+common/colonial_regions/00_colonial_regions.txt:1505 | ознайомчі | 9/4/10 | # Brazil
+common/colonial_regions/00_colonial_regions.txt:1509 | ознайомчі | 9/4/10 | # Random New World
+common/colonial_regions/00_colonial_regions.txt:1533 | ознайомчі | 9/4/10 | #Rio Grande
+common/colonial_regions/00_colonial_regions.txt:1534 | ознайомчі | 9/4/10 | #Minas Gerais
+common/colonial_regions/00_colonial_regions.txt:1535 | ознайомчі | 9/4/10 | #Goias
+common/colonial_regions/00_colonial_regions.txt:1536 | ознайомчі | 9/4/10 | #Mato Grosso
+common/colonial_regions/00_colonial_regions.txt:1537 | ознайомчі | 9/4/10 | #Sao Paolo
+common/colonial_regions/00_colonial_regions.txt:1538 | ознайомчі | 9/6/10 | #Rio De Janeiro
+common/colonial_regions/00_colonial_regions.txt:1539 | ознайомчі | 9/4/10 | #Bahia
+common/colonial_regions/00_colonial_regions.txt:1540 | ознайомчі | 9/4/10 | #Pernambuco
+common/colonial_regions/00_colonial_regions.txt:1541 | ознайомчі | 9/4/10 | #Maranhao
+common/colonial_regions/00_colonial_regions.txt:1542 | ознайомчі | 9/4/10 | #Grao-Para
+common/colonial_regions/00_colonial_regions.txt:1543 | ознайомчі | 9/4/10 | #Guyana
+common/colonial_regions/00_colonial_regions.txt:1546 | ознайомчі | 9/4/10 | # Specific
+common/colonial_regions/00_colonial_regions.txt:1547 | ознайомчі | 9/4/10 | # RIP CULTURAL NAMES BEGIN
+common/colonial_regions/00_colonial_regions.txt:1582 | ознайомчі | 9/4/10 | # RIP CULTURAL NAMES END
+common/colonial_regions/00_colonial_regions.txt:1613 | ознайомчі | 9/4/10 | # Generic
+common/colonial_regions/00_colonial_regions.txt:1622 | ознайомчі | 9/4/10 | # Rio Grande
+common/colonial_regions/00_colonial_regions.txt:1628 | ознайомчі | 9/4/10 | # Bahia
+common/colonial_regions/00_colonial_regions.txt:1635 | ознайомчі | 9/4/10 | # Australia
+common/colonial_regions/00_colonial_regions.txt:1644 | ознайомчі | 9/4/10 | #Mandala Provinces
+common/colonial_regions/00_colonial_regions.txt:1649 | ознайомчі | 9/4/10 | # Specific
+common/colonial_regions/00_colonial_regions.txt:1698 | ознайомчі | 9/4/10 | # Generic
+common/colonial_regions/00_colonial_regions.txt:1710 | ознайомчі | 9/6/10 | # Used for RNW
+common/colonial_regions/00_colonial_regions.txt:1751 | ознайомчі | 9/8/10 | # Used for RNW, added to support bigger tiles
 common/countries/Kyivan_Confederation.txt:1 | ознайомчі | 9/4/10 | # ECONOMY
 common/countries/RuthenianEmpire.txt:1 | ознайомчі | 9/6/10 | #Country Name: Please see filename.
 common/countries/RuthenianEmpire.txt:2 | технічні | 11/8/10 | # Cosmetic tag for the tsardom that adopts the trident (see decisions/RIP_StateSymbolsDecisions.txt).
@@ -616,13 +611,10 @@ common/disasters/shared_ruthenian_disasters.txt:7 | ознайомчі | 11/6/10
 common/disasters/shared_ruthenian_disasters.txt:8 | технічні | 11/4/10 | # Ordered as vanilla orders a disaster: potential, can_start, can_stop,
 common/disasters/shared_ruthenian_disasters.txt:9 | технічні | 11/4/10 | # progress, can_end, modifier, on_start, on_end, on_monthly.
 common/disasters/shared_ruthenian_disasters.txt:10 | технічні | 9/8/10 | # CHR HET KIE PRL VOL ZAZ. The Ruin, with Crimea, Muscovy, Poland, Russia and the Porte reacting.
-common/disasters/shared_ruthenian_disasters.txt:26 | технічні | 11/6/10 | # Real prototype: dutch_revolt_disaster's NOT has_government_
-common/disasters/shared_ruthenian_disasters.txt:27 | технічні | 4/3/2 | # attribute = no_more_dutch_revolt (common/disasters/dutch_revolt.
-common/disasters/shared_ruthenian_disasters.txt:28 | ознайомчі | 11/6/10 | # txt), set by great_council_of_mechelen_reform. HLC's Austrian
-common/disasters/shared_ruthenian_disasters.txt:29 | ознайомчі | 11/6/10 | # fork sets the Galician equivalent on hlc_crown_authority_reform
-common/disasters/shared_ruthenian_disasters.txt:30 | ознайомчі | 7/4/10 | # (common/government_reforms/RIP_HLC_government_reforms.txt).
-common/disasters/shared_ruthenian_disasters.txt:185 | технічні | 11/8/10 | # CHR HET KIE PRL VOL ZAZ, and POL LIT PLC while they hold cores in ruthenia_region.
-common/disasters/shared_ruthenian_disasters.txt:402 | технічні | 9/6/10 | # KIE and KRU both.
+common/disasters/shared_ruthenian_disasters.txt:26 | дизайнерські | 9/8/10 | # The Galician crown authority reform keeps the Ruin out of the Austrian branch,
+common/disasters/shared_ruthenian_disasters.txt:27 | технічні | 9/8/10 | # following the Great Council of Mechelen's exemption from the Dutch Revolt.
+common/disasters/shared_ruthenian_disasters.txt:182 | технічні | 11/8/10 | # CHR HET KIE PRL VOL ZAZ, and POL LIT PLC while they hold cores in ruthenia_region.
+common/disasters/shared_ruthenian_disasters.txt:399 | технічні | 9/6/10 | # KIE and KRU both.
 common/disasters/uzh_disasters.txt:1 | дизайнерські | 9/8/10 | # UZH / HLC / HUN - whoever holds Zakarpattia (province 1952)
 common/disasters/uzh_disasters.txt:2 | ознайомчі | 11/4/10 | # uzh_opryshky_uprising.
 common/disasters/uzh_disasters.txt:3 | технічні | 11/4/10 | # Ordered as vanilla orders a disaster: potential, can_start, can_stop,
@@ -683,122 +675,92 @@ common/estate_privileges/RIP_orthodox_zeal_privileges.txt:1 | технічні |
 common/estate_privileges/RIP_orthodox_zeal_privileges.txt:2 | технічні | 9/11/10 | # Available to vanilla Orthodoxy too: no exclusive second piety bonus.
 common/estate_privileges/RIP_shared_jewish_privileges.txt:1 | дизайнерські | 9/8/10 | # RIP - Shared Jewish merchant privileges for the Burghers estate.
 common/estates/01_church.txt:4 | дизайнерські | 9/6/10 | # If true, country will get estate
-common/estates/01_church.txt:35 | технічні | 4/3/2 | #NOT = { has_government_attribute = is_merchant_republic }
-common/estates/01_church.txt:36 | технічні | 4/3/2 | #NOT = { has_reform = veche_republic }
-common/estates/01_church.txt:37 | технічні | 4/3/2 | #NOT = { has_reform = trading_city }
-common/estates/01_church.txt:38 | технічні | 4/3/2 | #OR = {
-common/estates/01_church.txt:39 | технічні | 4/3/2 | #	NOT = { has_reform = celestial_empire }
-common/estates/01_church.txt:40 | технічні | 4/3/2 | #	has_dlc = "Mandate of Heaven"
-common/estates/01_church.txt:41 | технічні | 4/3/2 | #}
-common/estates/01_church.txt:44 | ознайомчі | 9/6/10 | # These scale with loyalty & power
-common/estates/01_church.txt:90 | ознайомчі | 9/4/10 | # Influence modifiers
-common/estates/01_church.txt:96 | ознайомчі | 9/4/10 | #Mecca
-common/estates/01_church.txt:215 | ознайомчі | 9/4/10 | #Theravada
-common/estates/01_church.txt:433 | ознайомчі | 9/4/10 | #1.36
-common/estates/01_church.txt:438 | ознайомчі | 9/4/10 | #1.37
-common/estates/01_church.txt:445 | ознайомчі | 9/6/10 | # RIP - shared Eastern-rite privileges
-common/estates/01_church.txt:448 | ознайомчі | 9/6/10 | # RIP - Greek Catholic (Uniate) faith
-common/estates/01_church.txt:457 | ознайомчі | 9/6/10 | # RIP - CHR
-common/estates/01_church.txt:459 | ознайомчі | 9/6/10 | # RIP - HET
+common/estates/01_church.txt:37 | ознайомчі | 9/6/10 | # These scale with loyalty & power
+common/estates/01_church.txt:83 | ознайомчі | 9/4/10 | # Influence modifiers
+common/estates/01_church.txt:89 | ознайомчі | 9/4/10 | #Mecca
+common/estates/01_church.txt:208 | ознайомчі | 9/4/10 | #Theravada
+common/estates/01_church.txt:426 | ознайомчі | 9/4/10 | #1.36
+common/estates/01_church.txt:431 | ознайомчі | 9/4/10 | #1.37
+common/estates/01_church.txt:438 | ознайомчі | 9/6/10 | # RIP - shared Eastern-rite privileges
+common/estates/01_church.txt:441 | ознайомчі | 9/6/10 | # RIP - Greek Catholic (Uniate) faith
+common/estates/01_church.txt:450 | ознайомчі | 9/6/10 | # RIP - CHR
+common/estates/01_church.txt:452 | ознайомчі | 9/6/10 | # RIP - HET
 common/estates/02_nobility.txt:4 | дизайнерські | 9/6/10 | # If true, country will get estate
-common/estates/02_nobility.txt:6 | технічні | 4/3/2 | #NOT = { has_government_attribute = is_merchant_republic }
-common/estates/02_nobility.txt:7 | технічні | 4/3/2 | #NOT = { has_reform = veche_republic }
-common/estates/02_nobility.txt:8 | технічні | 4/3/2 | #NOT = { has_reform = trading_city }
-common/estates/02_nobility.txt:36 | технічні | 4/3/2 | #OR = {
-common/estates/02_nobility.txt:37 | технічні | 4/3/2 | #	NOT = { has_reform = celestial_empire }
-common/estates/02_nobility.txt:38 | технічні | 4/3/2 | #	has_dlc = "Mandate of Heaven"
-common/estates/02_nobility.txt:39 | технічні | 4/3/2 | #}
-common/estates/02_nobility.txt:84 | ознайомчі | 9/4/10 | # Influence modifiers
-common/estates/02_nobility.txt:86 | дизайнерські | 9/8/10 | # Dynamic estate modifiers cannot be resolved in the faction loader.
-common/estates/02_nobility.txt:105 | технічні | 9/6/10 | # Influence modifiers from Events:
-common/estates/02_nobility.txt:140 | ознайомчі | 9/6/10 | # Great Peasants' War Modifiers
-common/estates/02_nobility.txt:214 | ознайомчі | 9/6/10 | #Alternative naming of estates
-common/estates/02_nobility.txt:349 | ознайомчі | 9/6/10 | #Should possibly be more restricted
-common/estates/02_nobility.txt:535 | ознайомчі | 9/6/10 | # RIP - CHR
-common/estates/02_nobility.txt:537 | ознайомчі | 9/6/10 | # RIP - HET
-common/estates/02_nobility.txt:540 | дизайнерські | 9/8/10 | # RIP - HLC (Austrian path; needs the Incorporate the Appanage action)
+common/estates/02_nobility.txt:77 | ознайомчі | 9/4/10 | # Influence modifiers
+common/estates/02_nobility.txt:79 | дизайнерські | 9/8/10 | # Dynamic estate modifiers cannot be resolved in the faction loader.
+common/estates/02_nobility.txt:98 | технічні | 9/6/10 | # Influence modifiers from Events:
+common/estates/02_nobility.txt:133 | ознайомчі | 9/6/10 | # Great Peasants' War Modifiers
+common/estates/02_nobility.txt:207 | ознайомчі | 9/6/10 | #Alternative naming of estates
+common/estates/02_nobility.txt:342 | ознайомчі | 9/6/10 | #Should possibly be more restricted
+common/estates/02_nobility.txt:528 | ознайомчі | 9/6/10 | # RIP - CHR
+common/estates/02_nobility.txt:530 | ознайомчі | 9/6/10 | # RIP - HET
+common/estates/02_nobility.txt:533 | дизайнерські | 9/8/10 | # RIP - HLC (Austrian path; needs the Incorporate the Appanage action)
 common/estates/03_burghers.txt:4 | дизайнерські | 9/6/10 | # If true, country will get estate
-common/estates/03_burghers.txt:24 | технічні | 4/3/2 | #NOT = { has_government_attribute = is_merchant_republic }
-common/estates/03_burghers.txt:25 | технічні | 4/3/2 | #NOT = { has_reform = veche_republic }
-common/estates/03_burghers.txt:26 | технічні | 4/3/2 | #NOT = { has_reform = trading_city }
-common/estates/03_burghers.txt:27 | технічні | 4/3/2 | #OR = {
-common/estates/03_burghers.txt:28 | технічні | 4/3/2 | #	NOT = { has_reform = celestial_empire }
-common/estates/03_burghers.txt:29 | технічні | 4/3/2 | #	has_dlc = "Mandate of Heaven"
-common/estates/03_burghers.txt:30 | технічні | 4/3/2 | #}
-common/estates/03_burghers.txt:33 | ознайомчі | 9/6/10 | # These scale with loyalty & power
-common/estates/03_burghers.txt:85 | ознайомчі | 9/4/10 | # Influence modifiers
-common/estates/03_burghers.txt:111 | ознайомчі | 9/4/10 | #Stockholm
-common/estates/03_burghers.txt:112 | ознайомчі | 9/4/10 | #Skane
-common/estates/03_burghers.txt:113 | ознайомчі | 9/4/10 | #Bergen
-common/estates/03_burghers.txt:114 | ознайомчі | 9/4/10 | #Reval
-common/estates/03_burghers.txt:115 | ознайомчі | 9/4/10 | #Riga
-common/estates/03_burghers.txt:116 | ознайомчі | 9/4/10 | #Konigsberg
-common/estates/03_burghers.txt:117 | ознайомчі | 9/4/10 | #Danzig
-common/estates/03_burghers.txt:118 | ознайомчі | 9/4/10 | #Hamburg
-common/estates/03_burghers.txt:119 | ознайомчі | 9/4/10 | #Lubeck
-common/estates/03_burghers.txt:120 | ознайомчі | 9/4/10 | #Wismar
-common/estates/03_burghers.txt:121 | ознайомчі | 9/4/10 | #Stralsund
-common/estates/03_burghers.txt:122 | ознайомчі | 9/4/10 | #Magdeburg
-common/estates/03_burghers.txt:123 | ознайомчі | 9/4/10 | #Luneburg
-common/estates/03_burghers.txt:124 | ознайомчі | 9/4/10 | #Stade
-common/estates/03_burghers.txt:125 | ознайомчі | 9/4/10 | #Osnabruck
-common/estates/03_burghers.txt:126 | ознайомчі | 9/4/10 | #Brunswick
-common/estates/03_burghers.txt:127 | ознайомчі | 9/4/10 | #Koln
-common/estates/03_burghers.txt:128 | ознайомчі | 9/4/10 | #Munster
-common/estates/03_burghers.txt:129 | ознайомчі | 9/4/10 | #Bruges
-common/estates/03_burghers.txt:130 | ознайомчі | 9/4/10 | #Groningen
-common/estates/03_burghers.txt:131 | ознайомчі | 9/4/10 | #London
-common/estates/03_burghers.txt:132 | ознайомчі | 9/4/10 | #Ipswich
-common/estates/03_burghers.txt:133 | ознайомчі | 9/4/10 | #Pskov
-common/estates/03_burghers.txt:134 | ознайомчі | 9/4/10 | #Polotsk
-common/estates/03_burghers.txt:135 | ознайомчі | 9/4/10 | #Novgorod
-common/estates/03_burghers.txt:136 | ознайомчі | 9/4/10 | # Antwerp
-common/estates/03_burghers.txt:137 | ознайомчі | 9/4/10 | # Dorpat
-common/estates/03_burghers.txt:138 | ознайомчі | 9/4/10 | # Stettin
-common/estates/03_burghers.txt:139 | ознайомчі | 9/4/10 | # Torun
-common/estates/03_burghers.txt:140 | ознайомчі | 9/4/10 | # Bishop's Lynn
-common/estates/03_burghers.txt:141 | ознайомчі | 9/4/10 | # Bremen
-common/estates/03_burghers.txt:142 | ознайомчі | 9/4/10 | # Kaunas
-common/estates/03_burghers.txt:143 | ознайомчі | 9/4/10 | # Greifswald
-common/estates/03_burghers.txt:144 | ознайомчі | 9/4/10 | # Stolp
-common/estates/03_burghers.txt:203 | ознайомчі | 9/4/10 | #Custom Names
-common/estates/03_burghers.txt:244 | технічні | 11/8/10 | #Just like "NOT = { religion_group = Christian }", but at least it doesn't override estate names for new religion groups
-common/estates/03_burghers.txt:245 | ознайомчі | 9/6/10 | #Still needs more diversity
-common/estates/03_burghers.txt:256 | технічні | 9/6/10 | # RIP - Ruthenian and Belarusian estate name
-common/estates/03_burghers.txt:354 | ознайомчі | 9/6/10 | # RIP - CHR
-common/estates/03_burghers.txt:356 | ознайомчі | 9/6/10 | # RIP - HLC
-common/estates/03_burghers.txt:358 | ознайомчі | 9/6/10 | # RIP - HET
-common/estates/03_burghers.txt:360 | ознайомчі | 9/6/10 | # RIP - shared Jewish merchant privileges
+common/estates/03_burghers.txt:26 | ознайомчі | 9/6/10 | # These scale with loyalty & power
+common/estates/03_burghers.txt:78 | ознайомчі | 9/4/10 | # Influence modifiers
+common/estates/03_burghers.txt:104 | ознайомчі | 9/4/10 | #Stockholm
+common/estates/03_burghers.txt:105 | ознайомчі | 9/4/10 | #Skane
+common/estates/03_burghers.txt:106 | ознайомчі | 9/4/10 | #Bergen
+common/estates/03_burghers.txt:107 | ознайомчі | 9/4/10 | #Reval
+common/estates/03_burghers.txt:108 | ознайомчі | 9/4/10 | #Riga
+common/estates/03_burghers.txt:109 | ознайомчі | 9/4/10 | #Konigsberg
+common/estates/03_burghers.txt:110 | ознайомчі | 9/4/10 | #Danzig
+common/estates/03_burghers.txt:111 | ознайомчі | 9/4/10 | #Hamburg
+common/estates/03_burghers.txt:112 | ознайомчі | 9/4/10 | #Lubeck
+common/estates/03_burghers.txt:113 | ознайомчі | 9/4/10 | #Wismar
+common/estates/03_burghers.txt:114 | ознайомчі | 9/4/10 | #Stralsund
+common/estates/03_burghers.txt:115 | ознайомчі | 9/4/10 | #Magdeburg
+common/estates/03_burghers.txt:116 | ознайомчі | 9/4/10 | #Luneburg
+common/estates/03_burghers.txt:117 | ознайомчі | 9/4/10 | #Stade
+common/estates/03_burghers.txt:118 | ознайомчі | 9/4/10 | #Osnabruck
+common/estates/03_burghers.txt:119 | ознайомчі | 9/4/10 | #Brunswick
+common/estates/03_burghers.txt:120 | ознайомчі | 9/4/10 | #Koln
+common/estates/03_burghers.txt:121 | ознайомчі | 9/4/10 | #Munster
+common/estates/03_burghers.txt:122 | ознайомчі | 9/4/10 | #Bruges
+common/estates/03_burghers.txt:123 | ознайомчі | 9/4/10 | #Groningen
+common/estates/03_burghers.txt:124 | ознайомчі | 9/4/10 | #London
+common/estates/03_burghers.txt:125 | ознайомчі | 9/4/10 | #Ipswich
+common/estates/03_burghers.txt:126 | ознайомчі | 9/4/10 | #Pskov
+common/estates/03_burghers.txt:127 | ознайомчі | 9/4/10 | #Polotsk
+common/estates/03_burghers.txt:128 | ознайомчі | 9/4/10 | #Novgorod
+common/estates/03_burghers.txt:129 | ознайомчі | 9/4/10 | # Antwerp
+common/estates/03_burghers.txt:130 | ознайомчі | 9/4/10 | # Dorpat
+common/estates/03_burghers.txt:131 | ознайомчі | 9/4/10 | # Stettin
+common/estates/03_burghers.txt:132 | ознайомчі | 9/4/10 | # Torun
+common/estates/03_burghers.txt:133 | ознайомчі | 9/4/10 | # Bishop's Lynn
+common/estates/03_burghers.txt:134 | ознайомчі | 9/4/10 | # Bremen
+common/estates/03_burghers.txt:135 | ознайомчі | 9/4/10 | # Kaunas
+common/estates/03_burghers.txt:136 | ознайомчі | 9/4/10 | # Greifswald
+common/estates/03_burghers.txt:137 | ознайомчі | 9/4/10 | # Stolp
+common/estates/03_burghers.txt:196 | ознайомчі | 9/4/10 | #Custom Names
+common/estates/03_burghers.txt:237 | технічні | 11/8/10 | #Just like "NOT = { religion_group = Christian }", but at least it doesn't override estate names for new religion groups
+common/estates/03_burghers.txt:238 | ознайомчі | 9/6/10 | #Still needs more diversity
+common/estates/03_burghers.txt:249 | технічні | 9/6/10 | # RIP - Ruthenian and Belarusian estate name
+common/estates/03_burghers.txt:347 | ознайомчі | 9/6/10 | # RIP - CHR
+common/estates/03_burghers.txt:349 | ознайомчі | 9/6/10 | # RIP - HLC
+common/estates/03_burghers.txt:351 | ознайомчі | 9/6/10 | # RIP - HET
+common/estates/03_burghers.txt:353 | ознайомчі | 9/6/10 | # RIP - shared Jewish merchant privileges
 common/estates/04_cossacks.txt:4 | ознайомчі | 9/6/10 | # Used for when declaring independence
 common/estates/04_cossacks.txt:6 | дизайнерські | 9/8/10 | # RIP - independent Cossack estates use the mod's compatible base reform.
 common/estates/04_cossacks.txt:42 | дизайнерські | 9/6/10 | # If true, country will get estate
-common/estates/04_cossacks.txt:66 | технічні | 4/3/2 | #NOT = { has_reform = cossacks_reform }
-common/estates/04_cossacks.txt:76 | технічні | 4/3/2 | #NOT = { has_government_attribute = is_merchant_republic }
-common/estates/04_cossacks.txt:77 | технічні | 4/3/2 | #NOT = { has_reform = trading_city }
-common/estates/04_cossacks.txt:78 | технічні | 4/3/2 | #NOT = { has_reform = veche_republic }
-common/estates/04_cossacks.txt:81 | ознайомчі | 9/6/10 | # These scale with loyalty & power
-common/estates/04_cossacks.txt:99 | ознайомчі | 9/4/10 | # Influence modifiers
-common/estates/04_cossacks.txt:144 | ознайомчі | 9/6/10 | # RIP - CHR
-common/estates/04_cossacks.txt:146 | ознайомчі | 9/6/10 | # RIP - HET
-common/estates/04_cossacks.txt:148 | ознайомчі | 9/6/10 | # RIP - ZAZ
+common/estates/04_cossacks.txt:77 | ознайомчі | 9/6/10 | # These scale with loyalty & power
+common/estates/04_cossacks.txt:95 | ознайомчі | 9/4/10 | # Influence modifiers
+common/estates/04_cossacks.txt:140 | ознайомчі | 9/6/10 | # RIP - CHR
+common/estates/04_cossacks.txt:142 | ознайомчі | 9/6/10 | # RIP - HET
+common/estates/04_cossacks.txt:144 | ознайомчі | 9/6/10 | # RIP - ZAZ
 common/estates/RIP_magnates.txt:1 | дизайнерські | 9/6/10 | # RIP - Shared Magnates estate.
 common/estates/RIP_magnates.txt:2 | технічні | 9/8/10 | # Country access is grouped below: Commonwealth, Halych, Podillia, Volhynia.
-common/estates/RIP_magnates.txt:5 | технічні | 9/11/10 | # Frame index into GFX_estates_icons, which vanilla declares with
-common/estates/RIP_magnates.txt:6 | технічні | 4/3/2 | # noOfFrames = 15 - all fifteen taken. Frame 12 is the janissary, which
-common/estates/RIP_magnates.txt:7 | технічні | 9/8/10 | # is what this said before. Frame 2 is the nobility, and the magnates are
-common/estates/RIP_magnates.txt:8 | технічні | 9/11/10 | # the great nobility, so that is the reuse that reads correctly. A
-common/estates/RIP_magnates.txt:9 | технічні | 11/8/10 | # picture of our own means extending BOTH strips - estates_icons.dds and
-common/estates/RIP_magnates.txt:10 | технічні | 11/6/10 | # estates_icons_colour-stroke.dds - to sixteen frames and redeclaring
-common/estates/RIP_magnates.txt:11 | технічні | 9/8/10 | # both sprites; that is art work, not script.
-common/estates/RIP_magnates.txt:16 | ознайомчі | 9/4/10 | # Commonwealth crowns
-common/estates/RIP_magnates.txt:31 | ознайомчі | 9/4/10 | # Halych
-common/estates/RIP_magnates.txt:35 | ознайомчі | 9/4/10 | # Podillia
-common/estates/RIP_magnates.txt:36 | дизайнерські | 9/8/10 | # The Magnate Compact retains the crown. Its reform ID predates the current design.
-common/estates/RIP_magnates.txt:39 | технічні | 9/8/10 | # Volhynia: the voivode's council, and the sejmik republic in which
-common/estates/RIP_magnates.txt:40 | ознайомчі | 9/6/10 | # the magnate senate elects the voivode
-common/estates/RIP_magnates.txt:49 | технічні | 9/8/10 | # Access outside a monarchy requires one of the listed reforms.
-common/estates/RIP_magnates.txt:59 | технічні | 9/8/10 | # The magnates are worth having and expensive to keep. Angry, they are the
-common/estates/RIP_magnates.txt:60 | технічні | 9/6/10 | # reason a levy does not arrive.
+common/estates/RIP_magnates.txt:5 | технічні | 9/11/10 | # Magnates share the nobility icon in frame 2. All fifteen vanilla frames are in use.
+common/estates/RIP_magnates.txt:6 | технічні | 9/8/10 | # A separate magnate icon would require a new frame in both estate icon strips.
+common/estates/RIP_magnates.txt:11 | ознайомчі | 9/4/10 | # Commonwealth crowns
+common/estates/RIP_magnates.txt:26 | ознайомчі | 9/4/10 | # Halych
+common/estates/RIP_magnates.txt:30 | ознайомчі | 9/4/10 | # Podillia
+common/estates/RIP_magnates.txt:31 | дизайнерські | 9/8/10 | # The Magnate Compact retains the crown. Its reform ID predates the current design.
+common/estates/RIP_magnates.txt:34 | технічні | 9/8/10 | # Volhynia: the voivode's council, and the sejmik republic in which
+common/estates/RIP_magnates.txt:35 | ознайомчі | 9/6/10 | # the magnate senate elects the voivode
+common/estates/RIP_magnates.txt:44 | технічні | 9/8/10 | # Access outside a monarchy requires one of the listed reforms.
+common/estates/RIP_magnates.txt:54 | технічні | 9/8/10 | # The magnates are worth having and expensive to keep. Angry, they are the
+common/estates/RIP_magnates.txt:55 | технічні | 9/6/10 | # reason a levy does not arrive.
 common/estates_preload/RIP_magnates_modifiers.txt:1 | технічні | 9/6/10 | # RIP - Magnates estate modifier registration.
 common/event_modifiers/RIP_BELARUS_modifiers.txt:1 | технічні | 9/6/10 | # Belarusian and Polesian content
 common/event_modifiers/RIP_BELARUS_modifiers.txt:2 | технічні | 9/4/10 | # Split mechanically from RIP_event_modifiers.txt; modifier keys and values are unchanged.
@@ -1046,7 +1008,7 @@ common/event_modifiers/rip_ro_trade_missions.txt:2 | дизайнерські | 
 common/event_modifiers/rip_ruthenian_legacy_modifiers.txt:1 | дизайнерські | 9/8/10 | # Compatibility rewards for the restored Ruthenian mission tree.
 common/event_modifiers/rip_sovereign_accord_modifiers.txt:25 | технічні | 9/8/10 | # Effect-free: its remaining time is the five-year count of an unbroken accord.
 common/event_modifiers/rip_troubles_modifiers.txt:1 | технічні | 9/8/10 | # Modifiers for the Muscovite Troubles as the Ruthenian lands experienced them.
-common/event_modifiers/rip_troubles_modifiers.txt:2 | ознайомчі | 4/4/10 | # See events/TimeOfTroubles.txt.
+common/event_modifiers/rip_troubles_modifiers.txt:2 | технічні | 11/8/10 | # Applied by the Muscovite Troubles event chain in events/RIP_MOS_RUS_TimeOfTroubles.txt.
 common/event_modifiers/rip_troubles_modifiers.txt:4 | технічні | 9/8/10 | # A magnate venture with a claimant at the head of it. Profitable while it
 common/event_modifiers/rip_troubles_modifiers.txt:5 | технічні | 9/8/10 | # lasts, and the neighbour remembers who paid for it.
 common/event_modifiers/rip_troubles_modifiers.txt:13 | технічні | 9/8/10 | # The register hired out eastward: it comes back richer, harder, and used to
@@ -1352,8 +1314,8 @@ common/government_mechanics/rip_institutional_resolutions.txt:2 | технічн
 common/government_mechanics/rip_institutional_resolutions.txt:3 | ознайомчі | 9/8/10 | # ten-year resolution, as buttons in the government window.
 common/government_mechanics/rip_institutional_resolutions.txt:4 | ознайомчі | 8/5/9 | #
 common/government_mechanics/rip_institutional_resolutions.txt:5 | технічні | 9/8/10 | # WHAT THIS REPLACES. The resolutions used to be a decision that opened an
-common/government_mechanics/rip_institutional_resolutions.txt:6 | технічні | 9/8/10 | # event with two options and a cancel button
-common/government_mechanics/rip_institutional_resolutions.txt:7 | ознайомчі | 4/4/10 | # (decisions/RIP_InstitutionalReviews.txt, events/RIP_InstitutionalReviews.txt),
+common/government_mechanics/rip_institutional_resolutions.txt:6 | технічні | 9/8/10 | # event with two options and a cancel button in the former
+common/government_mechanics/rip_institutional_resolutions.txt:7 | технічні | 9/6/10 | # RIP_InstitutionalReviews decision and event files,
 common/government_mechanics/rip_institutional_resolutions.txt:8 | технічні | 9/8/10 | # and the only thing in the government window was a read-only block of text
 common/government_mechanics/rip_institutional_resolutions.txt:9 | технічні | 9/8/10 | # about them. The author found that "completely unclear and inconvenient": the
 common/government_mechanics/rip_institutional_resolutions.txt:10 | технічні | 9/8/10 | # action lay in one window, its explanation in another, the price and the
@@ -1431,8 +1393,8 @@ common/government_mechanics/rip_kyivan_seniorate.txt:40 | технічні | 9/8
 common/government_mechanics/rip_kyivan_seniorate.txt:41 | ознайомчі | 9/6/10 | # same skill that mans it.
 common/government_mechanics/rip_kyivan_seniorate.txt:48 | технічні | 9/8/10 | # The rota: a diplomatic act, moving a prince up the ladder of
 common/government_mechanics/rip_kyivan_seniorate.txt:49 | технічні | 9/8/10 | # thrones, so it leans on DIP rather than MIL or ADM.
-common/government_mechanics/rip_kyivan_seniorate.txt:56 | технічні | 6/8/4 | # Resets on succession on purpose: a new senior prince has not yet
-common/government_mechanics/rip_kyivan_seniorate.txt:57 | технічні | 9/8/10 | # earned the standing to reconfirm anyone, which is exactly the gap
+common/government_mechanics/rip_kyivan_seniorate.txt:56 | технічні | 9/8/10 | # Resets on succession on purpose: a new senior prince has still to
+common/government_mechanics/rip_kyivan_seniorate.txt:57 | технічні | 9/8/10 | # earn the standing to reconfirm anyone, which is exactly the gap
 common/government_mechanics/rip_kyivan_seniorate.txt:58 | ознайомчі | 11/6/10 | # rip_tenure_lapsed (RIP_KIE_on_actions.txt : on_monarch_death) opens
 common/government_mechanics/rip_kyivan_seniorate.txt:59 | ознайомчі | 9/6/10 | # under him that same month.
 common/government_mechanics/rip_kyivan_seniorate.txt:69 | технічні | 9/8/10 | # Call up the senior udils' full retinues for a campaign - more than the
@@ -2103,48 +2065,47 @@ common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:57 | оз�
 common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:58 | технічні | 11/8/10 | # (a princedom, or a senior_udil under the Seniorate). This is the original design
 common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:59 | технічні | 9/8/10 | # of the mod, restored on the author's instruction after the 1512b9da rebalance
 common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:60 | технічні | 9/8/10 | # had taken it out of the Seniorate. Measured in 1.37.5 (2026-11-21, in the game):
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:61 | технічні | 11/8/10 | # both reforms give the country can_form_trade_league and leave
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:62 | технічні | 4/3/2 | # is_merchant_republic = no, and that is enough - a Kyivan Rus country that leads
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:63 | технічні | 9/8/10 | # a Trade League gets the "Create Trading City" button on its provinces, whose
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:64 | технічні | 9/11/10 | # tooltip and confirmation dialog show this very reform. The engine fires neither
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:65 | технічні | 11/8/10 | # on_country_released nor on_create_client_state for the new country, and at the
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:66 | дизайнерські | 9/8/10 | # change of owner of its capital the country holds no reform yet, so the hook
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:67 | технічні | 9/8/10 | # listens for that change and books the event for the next day.
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:68 | ознайомчі | 8/5/9 | #
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:69 | ознайомчі | 11/6/10 | # The second grant site is rip_grant_the_udil in
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:70 | ознайомчі | 11/6/10 | # common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt, which turns
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:71 | технічні | 9/8/10 | # an ordinary vassal into an udil - the subject type from
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:72 | технічні | 11/6/10 | # common/subject_types/RIP_shared_ruthenian_subject_types.txt and this government together.
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:73 | дизайнерські | 11/8/10 | # Once a kyiv_path_* reform replaces kyivan_rus_reform, the first site is gone with it.
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:74 | технічні | 11/6/10 | # common/subject_types/RIP_shared_ruthenian_subject_types.txt and this government
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:75 | ознайомчі | 9/6/10 | # together. That one needs no league.
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:76 | ознайомчі | 8/5/9 | #
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:77 | технічні | 9/8/10 | # The payload used to be the trading city's - trade efficiency, burgher influence,
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:78 | технічні | 9/11/10 | # plutocratic ideas, the free city icon - because that is where it came from. It
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:79 | технічні | 9/8/10 | # is the udil's now. What an udil is for is putting men in the field for the
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:80 | технічні | 9/11/10 | # senior prince, and what holds it is the family, so that is what it pays:
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:81 | технічні | 9/8/10 | # force limit and manpower for the levy, noble influence for the backing, and no
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:82 | технічні | 9/11/10 | # absolutism at all, because a prince holding of a prince has none. The cheaper
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:83 | технічні | 9/11/10 | # development is the one thing kept from the trading-city origin, since a portion
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:84 | технічні | 9/8/10 | # granted to be settled is still a portion granted to be settled.
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:85 | ознайомчі | 8/5/9 | #
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:86 | технічні | 9/11/10 | # All five values sit inside the range vanilla uses for the same modifiers in its
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:87 | технічні | 9/11/10 | # own reforms - force limit 0.15 against a vanilla span of -0.33 to 0.25, manpower
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:88 | технічні | 9/11/10 | # 0.15 at vanilla's median, noble influence 0.1 under vanilla's 0.15 ceiling - and
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:89 | технічні | 9/11/10 | # five modifiers is inside vanilla's own median of three and maximum of eight.
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:114 | технічні | 9/8/10 | # The other way round from the trading city it used to be. A portion held
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:115 | технічні | 9/8/10 | # by a kinsman and kept by his family is the aristocratic case, not the
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:116 | ознайомчі | 9/4/10 | # plutocratic one.
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:301 | технічні | 9/11/10 | # The boyar and princely interests as a real vanilla FACTION contest
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:302 | технічні | 11/8/10 | # (base-game, no DLC gate - the states_general scale used to fake this),
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:303 | ознайомчі | 11/6/10 | # same pattern as common/factions/RIP_kru_factions.txt.
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:304 | ознайомчі | 11/6/10 | # common/factions/RIP_representation_monarchy_factions.txt. No dedicated
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:305 | технічні | 11/6/10 | # button mechanic: kyivan_rus_reform (this reform's own prerequisite)
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:306 | технічні | 11/8/10 | # already carries kyivan_seniority_mechanic's three buttons, and a second
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:307 | технічні | 9/8/10 | # panel on the same country is exactly the stacking to avoid.
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:370 | технічні | 9/8/10 | # Regional municipal charter. The historical institution was not uniquely
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:371 | технічні | 9/8/10 | # Volhynian, so the saved reform ID is retained while access follows culture.
-common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:427 | технічні | 9/8/10 | # Regional cultural flowering; the old vln_ prefix remains for save safety.
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:61 | технічні | 9/8/10 | # Both reforms allow trade leagues without granting merchant republic status.
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:62 | технічні | 9/8/10 | # A league leader sees Create Trading City in its provinces; the tooltip and
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:63 | технічні | 9/11/10 | # confirmation identify this appanage reform. The engine fires neither
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:64 | технічні | 11/8/10 | # on_country_released nor on_create_client_state for the new country, and at the
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:65 | дизайнерські | 9/8/10 | # change of owner of its capital the country holds no reform yet, so the hook
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:66 | технічні | 9/8/10 | # listens for that change and books the event for the next day.
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:67 | ознайомчі | 8/5/9 | #
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:68 | ознайомчі | 11/6/10 | # The second grant site is rip_grant_the_udil in
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:69 | ознайомчі | 11/6/10 | # common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt, which turns
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:70 | технічні | 9/8/10 | # an ordinary vassal into an udil - the subject type from
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:71 | технічні | 11/6/10 | # common/subject_types/RIP_shared_ruthenian_subject_types.txt and this government together.
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:72 | дизайнерські | 11/8/10 | # Once a kyiv_path_* reform replaces kyivan_rus_reform, the first site is gone with it.
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:73 | технічні | 11/6/10 | # common/subject_types/RIP_shared_ruthenian_subject_types.txt and this government
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:74 | ознайомчі | 9/6/10 | # together. That one needs no league.
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:75 | ознайомчі | 8/5/9 | #
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:76 | технічні | 9/8/10 | # The payload used to be the trading city's - trade efficiency, burgher influence,
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:77 | технічні | 9/11/10 | # plutocratic ideas, the free city icon - because that is where it came from. It
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:78 | технічні | 9/8/10 | # is the udil's now. What an udil is for is putting men in the field for the
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:79 | технічні | 9/11/10 | # senior prince, and what holds it is the family, so that is what it pays:
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:80 | технічні | 9/8/10 | # force limit and manpower for the levy, noble influence for the backing, and no
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:81 | технічні | 9/11/10 | # absolutism at all, because a prince holding of a prince has none. The cheaper
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:82 | технічні | 9/11/10 | # development is the one thing kept from the trading-city origin, since a portion
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:83 | технічні | 9/8/10 | # granted to be settled is still a portion granted to be settled.
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:84 | ознайомчі | 8/5/9 | #
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:85 | технічні | 9/11/10 | # All five values sit inside the range vanilla uses for the same modifiers in its
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:86 | технічні | 9/11/10 | # own reforms - force limit 0.15 against a vanilla span of -0.33 to 0.25, manpower
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:87 | технічні | 9/11/10 | # 0.15 at vanilla's median, noble influence 0.1 under vanilla's 0.15 ceiling - and
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:88 | технічні | 9/11/10 | # five modifiers is inside vanilla's own median of three and maximum of eight.
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:113 | технічні | 9/8/10 | # The other way round from the trading city it used to be. A portion held
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:114 | технічні | 9/8/10 | # by a kinsman and kept by his family is the aristocratic case, not the
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:115 | ознайомчі | 9/4/10 | # plutocratic one.
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:300 | технічні | 9/11/10 | # The boyar and princely interests as a real vanilla FACTION contest
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:301 | технічні | 11/8/10 | # (base-game, no DLC gate - the states_general scale used to fake this),
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:302 | ознайомчі | 11/6/10 | # same pattern as common/factions/RIP_kru_factions.txt.
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:303 | ознайомчі | 11/6/10 | # common/factions/RIP_representation_monarchy_factions.txt. No dedicated
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:304 | технічні | 11/6/10 | # button mechanic: kyivan_rus_reform (this reform's own prerequisite)
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:305 | технічні | 11/8/10 | # already carries kyivan_seniority_mechanic's three buttons, and a second
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:306 | технічні | 9/8/10 | # panel on the same country is exactly the stacking to avoid.
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:369 | технічні | 9/8/10 | # Regional municipal charter. The historical institution was not uniquely
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:370 | технічні | 9/8/10 | # Volhynian, so the saved reform ID is retained while access follows culture.
+common/government_reforms/RIP_shared_ruthenian_government_reforms.txt:426 | технічні | 9/8/10 | # Regional cultural flowering; the old vln_ prefix remains for save safety.
 common/governments/00_governments.txt:59 | ознайомчі | 9/4/10 | #Again
 common/governments/00_governments.txt:65 | ознайомчі | 9/4/10 | #1.35
 common/governments/00_governments.txt:110 | ознайомчі | 9/4/10 | #1.36
@@ -2336,21 +2297,18 @@ common/great_projects/RIP_UZH_great_projects.txt:10 | технічні | 9/8/10 
 common/great_projects/RIP_UZH_great_projects.txt:11 | технічні | 9/8/10 | # mountain passes, sheltered Transcarpathian diets, and under the Rakoczi
 common/great_projects/RIP_UZH_great_projects.txt:12 | технічні | 9/8/10 | # princes became the anchor of anti-Habsburg resistance in the Upper Tisza.
 common/great_projects/RIP_UZH_great_projects.txt:13 | ознайомчі | 8/5/9 | #
-common/great_projects/RIP_UZH_great_projects.txt:14 | технічні | 4/3/2 | # start = 1952 is Maramaros, UZH's fixed_capital, not Mukachevo itself - the
-common/great_projects/RIP_UZH_great_projects.txt:15 | технічні | 9/8/10 | # mod has no separate Mukachevo province, so the castle sits in the capital.
-common/great_projects/RIP_UZH_great_projects.txt:16 | дизайнерські | 11/8/10 | # The area payload therefore reaches transylvania_area (157 158 1952 4127).
-common/great_projects/RIP_UZH_great_projects.txt:17 | ознайомчі | 8/5/9 | #
-common/great_projects/RIP_UZH_great_projects.txt:18 | технічні | 4/3/2 | # date = 1400.01.01 is before every bookmark the mod ships, so the castle is
-common/great_projects/RIP_UZH_great_projects.txt:19 | технічні | 11/8/10 | # placed at start and upgraded from tier 0; build_trigger is therefore reached
-common/great_projects/RIP_UZH_great_projects.txt:20 | технічні | 9/8/10 | # only on a rebuild after destruction. It still has to carry the culture gate,
-common/great_projects/RIP_UZH_great_projects.txt:21 | технічні | 9/11/10 | # or an owner could pay 1800 for a castle whose modifiers it can never use.
-common/great_projects/RIP_UZH_great_projects.txt:22 | ознайомчі | 11/11/10 | # Spelled with province_is_or_accepts_culture, the monument idiom in vanilla
-common/great_projects/RIP_UZH_great_projects.txt:23 | ознайомчі | 11/6/10 | # (130 uses); has_owner_accepted_culture has none.
-common/great_projects/RIP_UZH_great_projects.txt:24 | ознайомчі | 8/5/9 | #
-common/great_projects/RIP_UZH_great_projects.txt:25 | технічні | 9/11/10 | # Ladder and payloads stay inside the envelope measured across all 138 vanilla
-common/great_projects/RIP_UZH_great_projects.txt:26 | дизайнерські | 9/8/10 | # monuments: costs 1000 / 2500 / 5000, times 120 / 240 / 480 months, at most
-common/great_projects/RIP_UZH_great_projects.txt:27 | технічні | 9/11/10 | # six country modifiers a tier, no combat pips, prestige never above 1.
-common/great_projects/RIP_UZH_great_projects.txt:30 | ознайомчі | 9/4/10 | # Maramaros
+common/great_projects/RIP_UZH_great_projects.txt:14 | дизайнерські | 9/8/10 | # Mukachevo has no province of its own, so Palanok occupies Maramaros (1952), the UZH capital.
+common/great_projects/RIP_UZH_great_projects.txt:15 | дизайнерські | 11/8/10 | # The area payload therefore reaches transylvania_area (157 158 1952 4127).
+common/great_projects/RIP_UZH_great_projects.txt:16 | ознайомчі | 8/5/9 | #
+common/great_projects/RIP_UZH_great_projects.txt:17 | технічні | 9/8/10 | # Palanok starts at tier zero in every bookmark. Its build trigger applies when rebuilding
+common/great_projects/RIP_UZH_great_projects.txt:18 | технічні | 9/8/10 | # after destruction, so the culture check prevents spending 1800 ducats on an unusable castle.
+common/great_projects/RIP_UZH_great_projects.txt:19 | ознайомчі | 11/11/10 | # Spelled with province_is_or_accepts_culture, the monument idiom in vanilla
+common/great_projects/RIP_UZH_great_projects.txt:20 | ознайомчі | 11/6/10 | # (130 uses); has_owner_accepted_culture has none.
+common/great_projects/RIP_UZH_great_projects.txt:21 | ознайомчі | 8/5/9 | #
+common/great_projects/RIP_UZH_great_projects.txt:22 | технічні | 9/11/10 | # Ladder and payloads stay inside the envelope measured across all 138 vanilla
+common/great_projects/RIP_UZH_great_projects.txt:23 | дизайнерські | 9/8/10 | # monuments: costs 1000 / 2500 / 5000, times 120 / 240 / 480 months, at most
+common/great_projects/RIP_UZH_great_projects.txt:24 | технічні | 9/11/10 | # six country modifiers a tier, no combat pips, prestige never above 1.
+common/great_projects/RIP_UZH_great_projects.txt:27 | ознайомчі | 9/4/10 | # Maramaros
 common/great_projects/RIP_ZAZ_great_projects.txt:1 | ознайомчі | 8/5/9 | # =============================================================================
 common/great_projects/RIP_ZAZ_great_projects.txt:2 | ознайомчі | 9/4/10 | # RIP_ZAZ_great_projects
 common/great_projects/RIP_ZAZ_great_projects.txt:3 | технічні | 11/8/10 | # ZAZ / HET / RUS - the Zaporozhian Host. One monument: zaporozhian_sich.
@@ -2441,163 +2399,114 @@ common/ideas/00_country_ideas.txt:140 | ознайомчі | 9/4/10 | # agincour
 common/ideas/00_country_ideas.txt:141 | ознайомчі | 9/6/10 | # magna carta, parliament
 common/ideas/00_country_ideas.txt:151 | ознайомчі | 9/4/10 | #will be added at load.
 common/ideas/00_country_ideas.txt:193 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:207 | технічні | 4/3/2 | #british_merchant_navy = {
-common/ideas/00_country_ideas.txt:208 | технічні | 4/3/2 | #	global_tariffs = 0.15
-common/ideas/00_country_ideas.txt:209 | технічні | 4/3/2 | #}
-common/ideas/00_country_ideas.txt:239 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:283 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:326 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:332 | ознайомчі | 9/4/10 | #For completion's sake
-common/ideas/00_country_ideas.txt:370 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:658 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:696 | ознайомчі | 9/4/10 | #For completion's sake
-common/ideas/00_country_ideas.txt:703 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:746 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:791 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:837 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:879 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:927 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:970 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1011 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1052 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1091 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1101 | ознайомчі | 9/4/10 | #For completion's sake
-common/ideas/00_country_ideas.txt:1136 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1176 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1219 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1251 | ознайомчі | 9/4/10 | #For completion's sake
-common/ideas/00_country_ideas.txt:1262 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1301 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1340 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1384 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1434 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1481 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:236 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:280 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:323 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:329 | ознайомчі | 9/4/10 | #For completion's sake
+common/ideas/00_country_ideas.txt:367 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:655 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:693 | ознайомчі | 9/4/10 | #For completion's sake
+common/ideas/00_country_ideas.txt:700 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:743 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:788 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:834 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:876 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:924 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:967 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1008 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1049 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1088 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1098 | ознайомчі | 9/4/10 | #For completion's sake
+common/ideas/00_country_ideas.txt:1133 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1173 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1216 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1248 | ознайомчі | 9/4/10 | #For completion's sake
+common/ideas/00_country_ideas.txt:1259 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1298 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1337 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1381 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1431 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1478 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1481 | ознайомчі | 9/4/10 | #Present in the previous VEN_ideas ideaset
 common/ideas/00_country_ideas.txt:1484 | ознайомчі | 9/4/10 | #Present in the previous VEN_ideas ideaset
 common/ideas/00_country_ideas.txt:1487 | ознайомчі | 9/4/10 | #Present in the previous VEN_ideas ideaset
-common/ideas/00_country_ideas.txt:1490 | ознайомчі | 9/4/10 | #Present in the previous VEN_ideas ideaset
+common/ideas/00_country_ideas.txt:1494 | ознайомчі | 9/4/10 | #Present in the previous VEN_ideas ideaset
 common/ideas/00_country_ideas.txt:1497 | ознайомчі | 9/4/10 | #Present in the previous VEN_ideas ideaset
-common/ideas/00_country_ideas.txt:1500 | ознайомчі | 9/4/10 | #Present in the previous VEN_ideas ideaset
-common/ideas/00_country_ideas.txt:1521 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1527 | ознайомчі | 9/4/10 | #Present in the previous VEN_ideas ideaset
-common/ideas/00_country_ideas.txt:1563 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1604 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1645 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1685 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1727 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1769 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1809 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1852 | ознайомчі | 9/6/10 | #Same for all of them
-common/ideas/00_country_ideas.txt:1858 | ознайомчі | 9/6/10 | #Same for all of them
-common/ideas/00_country_ideas.txt:1866 | ознайомчі | 9/6/10 | #Same for all of them
-common/ideas/00_country_ideas.txt:1872 | ознайомчі | 9/6/10 | #Same for all of them
-common/ideas/00_country_ideas.txt:1938 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1981 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:2077 | ознайомчі | 9/6/10 | #same as in PER_ideas
-common/ideas/00_country_ideas.txt:2078 | технічні | 4/3/2 | #caravan_power = 0.2
-common/ideas/00_country_ideas.txt:2103 | технічні | 9/8/10 | #Before you change any of the ideas here, make sure ERANA_ideas are adjusted too, or else they will have empty ideas.
-common/ideas/00_country_ideas.txt:2128 | технічні | 4/3/2 | #ERANA_ideas = {
-common/ideas/00_country_ideas.txt:2129 | технічні | 4/3/2 | #	start = {
-common/ideas/00_country_ideas.txt:2130 | технічні | 4/3/2 | #		core_creation = -0.25
-common/ideas/00_country_ideas.txt:2131 | технічні | 4/3/2 | #		cavalry_power = 0.20
-common/ideas/00_country_ideas.txt:2132 | технічні | 4/3/2 | #	}
-common/ideas/00_country_ideas.txt:2133 | ознайомчі | 8/5/9 | #
-common/ideas/00_country_ideas.txt:2134 | технічні | 4/3/2 | #	bonus = {
-common/ideas/00_country_ideas.txt:2135 | технічні | 4/3/2 | #		technology_cost = -0.05
-common/ideas/00_country_ideas.txt:2136 | технічні | 4/3/2 | #	}
-common/ideas/00_country_ideas.txt:2137 | ознайомчі | 8/5/9 | #
-common/ideas/00_country_ideas.txt:2138 | технічні | 4/3/2 | #	trigger = {
-common/ideas/00_country_ideas.txt:2139 | технічні | 4/3/2 | #		tag = MUG
-common/ideas/00_country_ideas.txt:2140 | технічні | 4/3/2 | #		NOT = { has_country_flag = per_blend_with_mug_ideas_flag }
-common/ideas/00_country_ideas.txt:2141 | технічні | 4/3/2 | #	}
-common/ideas/00_country_ideas.txt:2142 | технічні | 4/3/2 | #	free = yes
-common/ideas/00_country_ideas.txt:2143 | технічні | 9/6/10 | #	#Modifiers are defined in PER_ideas and ERANA_ideas
-common/ideas/00_country_ideas.txt:2144 | технічні | 4/3/2 | #	mansabdari_system = {
-common/ideas/00_country_ideas.txt:2145 | технічні | 4/3/2 | #	}
-common/ideas/00_country_ideas.txt:2146 | технічні | 4/3/2 | #	persian_rug_production = {
-common/ideas/00_country_ideas.txt:2147 | технічні | 4/3/2 | #	}
-common/ideas/00_country_ideas.txt:2148 | технічні | 4/3/2 | #	mughal_ibadat_khana = {
-common/ideas/00_country_ideas.txt:2149 | технічні | 4/3/2 | #	}
-common/ideas/00_country_ideas.txt:2150 | технічні | 4/3/2 | #	an_indian_padshah = {
-common/ideas/00_country_ideas.txt:2151 | технічні | 4/3/2 | #	}
-common/ideas/00_country_ideas.txt:2152 | технічні | 4/3/2 | #	promotion_of_irrigation = {
-common/ideas/00_country_ideas.txt:2153 | технічні | 4/3/2 | #	}
-common/ideas/00_country_ideas.txt:2154 | технічні | 4/3/2 | #	encouraged_art = {
-common/ideas/00_country_ideas.txt:2155 | технічні | 4/3/2 | #	}
-common/ideas/00_country_ideas.txt:2156 | технічні | 4/3/2 | #	fatawa_e_alamgiri = {
-common/ideas/00_country_ideas.txt:2157 | технічні | 4/3/2 | #	}
-common/ideas/00_country_ideas.txt:2158 | технічні | 4/3/2 | #}
-common/ideas/00_country_ideas.txt:2188 | ознайомчі | 9/4/10 | #For completion's sake
-common/ideas/00_country_ideas.txt:2317 | ознайомчі | 9/4/10 | #For completion's sake
-common/ideas/00_country_ideas.txt:2491 | дизайнерські | 11/8/10 | #Mission reward to double mam_monopoly_ports // see mam_establish_merchant_escorts
-common/ideas/00_country_ideas.txt:2575 | технічні | 9/8/10 | #University of Naples, Angevine Heritage, Academies, centre of Neapolitan renaissance.
-common/ideas/00_country_ideas.txt:2576 | технічні | 9/8/10 | #One of the main trade port of the mediterrenean for much of the timeframe
-common/ideas/00_country_ideas.txt:2596 | ознайомчі | 9/6/10 | #Often among the largest cities of Europe
-common/ideas/00_country_ideas.txt:2611 | ознайомчі | 9/4/10 | #For completion's sake
-common/ideas/00_country_ideas.txt:2807 | ознайомчі | 11/6/10 | #Replaces byz_admin_power for Purple Phoenix events
-common/ideas/00_country_ideas.txt:2986 | технічні | 4/3/2 | #hanguel_alphabet = {
-common/ideas/00_country_ideas.txt:2987 | технічні | 4/3/2 | #	technology_cost = -0.1
-common/ideas/00_country_ideas.txt:2988 | технічні | 4/3/2 | #}
-common/ideas/00_country_ideas.txt:2989 | технічні | 4/3/2 | #grand_code = {
-common/ideas/00_country_ideas.txt:2990 | технічні | 4/3/2 | #	stability_cost_modifier = -0.10
-common/ideas/00_country_ideas.txt:2991 | технічні | 4/3/2 | #}
-common/ideas/00_country_ideas.txt:2992 | технічні | 4/3/2 | #hopae_system = {
-common/ideas/00_country_ideas.txt:2993 | технічні | 4/3/2 | #	global_manpower_modifier = 0.10
-common/ideas/00_country_ideas.txt:2994 | технічні | 4/3/2 | #}
-common/ideas/00_country_ideas.txt:2995 | технічні | 4/3/2 | #kor_economy_reform = {
-common/ideas/00_country_ideas.txt:2996 | технічні | 4/3/2 | #	global_tax_modifier = 0.10
-common/ideas/00_country_ideas.txt:2997 | технічні | 4/3/2 | #}
-common/ideas/00_country_ideas.txt:3024 | ознайомчі | 9/4/10 | #For completion's sake
-common/ideas/00_country_ideas.txt:3068 | ознайомчі | 9/4/10 | #For completion's sake
-common/ideas/00_country_ideas.txt:3285 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3324 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3369 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3414 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3459 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3499 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3507 | ознайомчі | 9/6/10 | #defined in SAR_ideas
-common/ideas/00_country_ideas.txt:3508 | технічні | 4/3/2 | #		ae_impact = -0.1
-common/ideas/00_country_ideas.txt:3540 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3548 | технічні | 9/6/10 | #effect in SAV_ideas
-common/ideas/00_country_ideas.txt:3549 | технічні | 4/3/2 | #		papal_influence = 1
-common/ideas/00_country_ideas.txt:3550 | технічні | 4/3/2 | #		prestige = 0.5
-common/ideas/00_country_ideas.txt:3582 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3623 | ознайомчі | 9/4/10 | #Marathas
-common/ideas/00_country_ideas.txt:3624 | ознайомчі | 9/4/10 | #Baroda
-common/ideas/00_country_ideas.txt:3628 | ознайомчі | 9/6/10 | #Sindhias of Gwalior
-common/ideas/00_country_ideas.txt:3790 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3870 | ознайомчі | 9/4/10 | #Gajapati
-common/ideas/00_country_ideas.txt:3900 | ознайомчі | 9/6/10 | #melting pot of religions
-common/ideas/00_country_ideas.txt:3951 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:4018 | ознайомчі | 9/4/10 | #Ahomization
-common/ideas/00_country_ideas.txt:4072 | ознайомчі | 9/4/10 | #Florence
-common/ideas/00_country_ideas.txt:4160 | ознайомчі | 9/6/10 | #will be triggered at load
-common/ideas/00_country_ideas.txt:4201 | ознайомчі | 9/4/10 | #will be added at load
-common/ideas/00_country_ideas.txt:4284 | ознайомчі | 9/4/10 | #will be added at load
-common/ideas/00_country_ideas.txt:4366 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:4405 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:4449 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:4490 | ознайомчі | 9/4/10 | # will be added at load
-common/ideas/00_country_ideas.txt:4528 | ознайомчі | 9/4/10 | # will be added at load
-common/ideas/00_country_ideas.txt:4570 | ознайомчі | 9/4/10 | # will be added at load
-common/ideas/00_country_ideas.txt:4611 | ознайомчі | 9/4/10 | # will be added at load
-common/ideas/00_country_ideas.txt:4654 | ознайомчі | 9/4/10 | # will be added at load
-common/ideas/00_country_ideas.txt:4697 | ознайомчі | 9/4/10 | # will be added at load
-common/ideas/00_country_ideas.txt:4736 | ознайомчі | 9/4/10 | # will be added at load
-common/ideas/00_country_ideas.txt:4776 | ознайомчі | 9/4/10 | # will be added at load
-common/ideas/00_country_ideas.txt:4814 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:4853 | ознайомчі | 9/4/10 | #will be added at load
-common/ideas/00_country_ideas.txt:4896 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:5109 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:5231 | ознайомчі | 9/6/10 | #wibe added at load.
-common/ideas/00_country_ideas.txt:5276 | ознайомчі | 9/6/10 | #wibe added at load.
-common/ideas/00_country_ideas.txt:5366 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:5448 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:5488 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:5527 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:5820 | технічні | 9/6/10 | #reused from Bosnia
-common/ideas/00_country_ideas.txt:5843 | ознайомчі | 9/4/10 | #will be added at load
-common/ideas/00_country_ideas.txt:5886 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:5930 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1518 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1524 | ознайомчі | 9/4/10 | #Present in the previous VEN_ideas ideaset
+common/ideas/00_country_ideas.txt:1560 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1601 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1642 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1682 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1724 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1766 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1806 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1849 | ознайомчі | 9/6/10 | #Same for all of them
+common/ideas/00_country_ideas.txt:1855 | ознайомчі | 9/6/10 | #Same for all of them
+common/ideas/00_country_ideas.txt:1863 | ознайомчі | 9/6/10 | #Same for all of them
+common/ideas/00_country_ideas.txt:1869 | ознайомчі | 9/6/10 | #Same for all of them
+common/ideas/00_country_ideas.txt:1935 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1978 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:2074 | ознайомчі | 9/6/10 | #same as in PER_ideas
+common/ideas/00_country_ideas.txt:2099 | технічні | 9/8/10 | #Before you change any of the ideas here, make sure ERANA_ideas are adjusted too, or else they will have empty ideas.
+common/ideas/00_country_ideas.txt:2153 | ознайомчі | 9/4/10 | #For completion's sake
+common/ideas/00_country_ideas.txt:2282 | ознайомчі | 9/4/10 | #For completion's sake
+common/ideas/00_country_ideas.txt:2456 | дизайнерські | 11/8/10 | #Mission reward to double mam_monopoly_ports // see mam_establish_merchant_escorts
+common/ideas/00_country_ideas.txt:2540 | технічні | 9/8/10 | #University of Naples, Angevine Heritage, Academies, centre of Neapolitan renaissance.
+common/ideas/00_country_ideas.txt:2541 | технічні | 9/8/10 | #One of the main trade port of the mediterrenean for much of the timeframe
+common/ideas/00_country_ideas.txt:2561 | ознайомчі | 9/6/10 | #Often among the largest cities of Europe
+common/ideas/00_country_ideas.txt:2576 | ознайомчі | 9/4/10 | #For completion's sake
+common/ideas/00_country_ideas.txt:2772 | ознайомчі | 11/6/10 | #Replaces byz_admin_power for Purple Phoenix events
+common/ideas/00_country_ideas.txt:2977 | ознайомчі | 9/4/10 | #For completion's sake
+common/ideas/00_country_ideas.txt:3021 | ознайомчі | 9/4/10 | #For completion's sake
+common/ideas/00_country_ideas.txt:3238 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3277 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3322 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3367 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3412 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3452 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3460 | ознайомчі | 9/6/10 | #defined in SAR_ideas
+common/ideas/00_country_ideas.txt:3492 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3500 | технічні | 9/6/10 | #effect in SAV_ideas
+common/ideas/00_country_ideas.txt:3532 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3573 | ознайомчі | 9/4/10 | #Marathas
+common/ideas/00_country_ideas.txt:3574 | ознайомчі | 9/4/10 | #Baroda
+common/ideas/00_country_ideas.txt:3578 | ознайомчі | 9/6/10 | #Sindhias of Gwalior
+common/ideas/00_country_ideas.txt:3740 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3820 | ознайомчі | 9/4/10 | #Gajapati
+common/ideas/00_country_ideas.txt:3850 | ознайомчі | 9/6/10 | #melting pot of religions
+common/ideas/00_country_ideas.txt:3901 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3968 | ознайомчі | 9/4/10 | #Ahomization
+common/ideas/00_country_ideas.txt:4022 | ознайомчі | 9/4/10 | #Florence
+common/ideas/00_country_ideas.txt:4110 | ознайомчі | 9/6/10 | #will be triggered at load
+common/ideas/00_country_ideas.txt:4151 | ознайомчі | 9/4/10 | #will be added at load
+common/ideas/00_country_ideas.txt:4234 | ознайомчі | 9/4/10 | #will be added at load
+common/ideas/00_country_ideas.txt:4316 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:4355 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:4399 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:4440 | ознайомчі | 9/4/10 | # will be added at load
+common/ideas/00_country_ideas.txt:4478 | ознайомчі | 9/4/10 | # will be added at load
+common/ideas/00_country_ideas.txt:4520 | ознайомчі | 9/4/10 | # will be added at load
+common/ideas/00_country_ideas.txt:4561 | ознайомчі | 9/4/10 | # will be added at load
+common/ideas/00_country_ideas.txt:4604 | ознайомчі | 9/4/10 | # will be added at load
+common/ideas/00_country_ideas.txt:4647 | ознайомчі | 9/4/10 | # will be added at load
+common/ideas/00_country_ideas.txt:4686 | ознайомчі | 9/4/10 | # will be added at load
+common/ideas/00_country_ideas.txt:4726 | ознайомчі | 9/4/10 | # will be added at load
+common/ideas/00_country_ideas.txt:4764 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:4803 | ознайомчі | 9/4/10 | #will be added at load
+common/ideas/00_country_ideas.txt:4846 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:5059 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:5181 | ознайомчі | 9/6/10 | #wibe added at load.
+common/ideas/00_country_ideas.txt:5226 | ознайомчі | 9/6/10 | #wibe added at load.
+common/ideas/00_country_ideas.txt:5316 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:5398 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:5438 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:5477 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:5770 | технічні | 9/6/10 | #reused from Bosnia
+common/ideas/00_country_ideas.txt:5793 | ознайомчі | 9/4/10 | #will be added at load
+common/ideas/00_country_ideas.txt:5836 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:5880 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:5933 | ознайомчі | 9/4/10 | #will be added at load.
 common/ideas/00_country_ideas.txt:5983 | ознайомчі | 9/4/10 | #will be added at load.
 common/ideas/00_country_ideas.txt:6033 | ознайомчі | 9/4/10 | #will be added at load.
 common/ideas/00_country_ideas.txt:6080 | ознайомчі | 9/4/10 | #will be added at load.
@@ -3096,12 +3005,12 @@ common/new_diplomatic_actions/RIP_HLC_diplomatic_actions.txt:95 | ознайом
 common/new_diplomatic_actions/RIP_HLC_diplomatic_actions.txt:96 | технічні | 9/8/10 | #  - it has the technology that brings real capacity (adm 12: the second of
 common/new_diplomatic_actions/RIP_HLC_diplomatic_actions.txt:97 | технічні | 4/8/10 | #    the +100 steps in common/technologies/adm.txt) and uses less than 60%
 common/new_diplomatic_actions/RIP_HLC_diplomatic_actions.txt:98 | дизайнерські | 11/11/10 | #    of it - governing_capacity_percentage is vanilla's own AI gauge, as in
-common/new_diplomatic_actions/RIP_HLC_diplomatic_actions.txt:99 | ознайомчі | 4/4/10 | #    common/estate_privileges/0002_rajput_privileges.txt;
+common/new_diplomatic_actions/RIP_HLC_diplomatic_actions.txt:99 | технічні | 9/8/10 | #    the Rajput privileges that use the same capacity percentage test;
 common/new_diplomatic_actions/RIP_HLC_diplomatic_actions.txt:100 | технічні | 9/11/10 | #  - the vassal is loyal (liberty desire under 25%, as for vanilla's
 common/new_diplomatic_actions/RIP_HLC_diplomatic_actions.txt:101 | ознайомчі | 11/4/10 | #    convert_to_core_personal_union);
 common/new_diplomatic_actions/RIP_HLC_diplomatic_actions.txt:102 | технічні | 9/8/10 | #  - the Austrian bureaucracy is at least ten years old, counted from the
-common/new_diplomatic_actions/RIP_HLC_diplomatic_actions.txt:103 | технічні | 7/6/10 | #    flag hlc_ordinance_sweep_effect sets (common/scripted_effects/
-common/new_diplomatic_actions/RIP_HLC_diplomatic_actions.txt:104 | ознайомчі | 4/4/10 | #    rip_hlc_ordinance_effects.txt).
+common/new_diplomatic_actions/RIP_HLC_diplomatic_actions.txt:103 | технічні | 9/8/10 | #    date recorded by the Halych ordinance effect when the reform is established.
+common/new_diplomatic_actions/RIP_HLC_diplomatic_actions.txt:104 | технічні | 9/8/10 | #    The dated flag ensures the same waiting period for the AI overlord.
 common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt:1 | технічні | 9/6/10 | # The princedom, from the overlord's side.
 common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt:2 | ознайомчі | 8/5/9 | #
 common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt:3 | технічні | 9/8/10 | # Neither of these is gated on a tag. They belong to whoever holds the reforms
@@ -3155,8 +3064,8 @@ common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt:177 | техніч�
 common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt:178 | технічні | 9/8/10 | # other kinsman watched him do it. So this is cheap in coin and expensive in
 common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt:179 | технічні | 9/8/10 | # everything else - the ex-udil gets a claim on you, every other princedom hears
 common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt:180 | технічні | 9/8/10 | # about it, and the nobility that witnessed the grant remembers the revocation.
-common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt:218 | технічні | 11/6/10 | # principality_appanage carries allow_normal_conversion = no and
-common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt:219 | технічні | 4/3/2 | # locked_government_type = yes, so an ex-udil left holding it could
+common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt:218 | технічні | 11/6/10 | # principality_appanage carries allow_normal_conversion = no and also
+common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt:219 | технічні | 11/8/10 | # sets locked_government_type = yes, so an ex-udil left holding it could
 common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt:220 | технічні | 9/11/10 | # never change government again. The hand that gave it takes it back.
 common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt:236 | технічні | 9/8/10 | # Taking the portion back is what the action is for. Without this the
 common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt:237 | технічні | 9/11/10 | # princedom stood exactly as it had - unannexable, never above a duchy,
@@ -3217,8 +3126,8 @@ common/new_diplomatic_actions/RIP_ZAZ_diplomatic_actions.txt:5 | технічн�
 common/new_diplomatic_actions/RIP_ZAZ_diplomatic_actions.txt:6 | дизайнерські | 9/8/10 | # Kurukove 1625, Pereiaslav 1630, Boryspil 1638 - was negotiated, broken and
 common/new_diplomatic_actions/RIP_ZAZ_diplomatic_actions.txt:7 | ознайомчі | 9/4/10 | # negotiated again.
 common/new_diplomatic_actions/RIP_ZAZ_diplomatic_actions.txt:8 | ознайомчі | 8/5/9 | #
-common/new_diplomatic_actions/RIP_ZAZ_diplomatic_actions.txt:9 | дизайнерські | 11/6/10 | # It was a decision in decisions/ZaporizhiaDecisions.txt with
-common/new_diplomatic_actions/RIP_ZAZ_diplomatic_actions.txt:10 | технічні | 4/3/2 | # potential = { always = no }, which is to say it was written and switched off.
+common/new_diplomatic_actions/RIP_ZAZ_diplomatic_actions.txt:9 | дизайнерські | 11/6/10 | # It was previously a decision in decisions/ZaporizhiaDecisions.txt
+common/new_diplomatic_actions/RIP_ZAZ_diplomatic_actions.txt:10 | технічні | 9/8/10 | # with potential = { always = no }, which is to say it was written and switched off.
 common/new_diplomatic_actions/RIP_ZAZ_diplomatic_actions.txt:11 | дизайнерські | 9/8/10 | # A decision is the wrong shape for it: the register is a thing two courts agree,
 common/new_diplomatic_actions/RIP_ZAZ_diplomatic_actions.txt:12 | технічні | 9/8/10 | # so it is two diplomatic actions, one from each side of the table.
 common/new_diplomatic_actions/RIP_ZAZ_diplomatic_actions.txt:14 | ознайомчі | 8/5/9 | # --- The Crown asks for more men.
@@ -3729,7 +3638,7 @@ common/on_actions/RIP_KIE_on_actions.txt:53 | технічні | 9/8/10 | # day,
 common/on_actions/RIP_KIE_on_actions.txt:54 | технічні | 11/8/10 | # versions of this hook, written on on_country_released and
 common/on_actions/RIP_KIE_on_actions.txt:55 | ознайомчі | 11/9/10 | # on_create_client_state, never ran.
 common/on_actions/RIP_KIE_on_actions.txt:56 | ознайомчі | 8/5/9 | #
-common/on_actions/RIP_KIE_on_actions.txt:57 | технічні | 4/3/2 | # this = province, FROM = old owner (vanilla 00_on_actions.txt). Only a Kyivan
+common/on_actions/RIP_KIE_on_actions.txt:57 | технічні | 9/8/10 | # The current scope is the province and FROM is its former owner. Only a Kyivan
 common/on_actions/RIP_KIE_on_actions.txt:58 | дизайнерські | 9/8/10 | # realm that leads a Trade League can have founded one, so a province lost by
 common/on_actions/RIP_KIE_on_actions.txt:59 | технічні | 9/8/10 | # anyone else costs one failed limit here and nothing more.
 common/on_actions/RIP_KRU_on_actions.txt:1 | ознайомчі | 9/6/10 | # RIP - KRU.
@@ -3752,7 +3661,7 @@ common/on_actions/RIP_religion_greek_catholic_on_actions.txt:30 | технічн
 common/on_actions/RIP_religion_greek_catholic_on_actions.txt:31 | ознайомчі | 9/9/10 | # Retire the duplicate free development-budget conversion engine.
 common/on_actions/RIP_religion_greek_catholic_on_actions.txt:38 | ознайомчі | 9/4/10 | # WHO OBJECTS.
 common/on_actions/RIP_religion_greek_catholic_on_actions.txt:39 | технічні | 9/8/10 | # The stauropegial brotherhoods of Lviv and Vilnius, and the parishes the
-common/on_actions/RIP_religion_greek_catholic_on_actions.txt:40 | технічні | 6/8/4 | # union has taken but not yet digested. Hardest while the wave is on its
+common/on_actions/RIP_religion_greek_catholic_on_actions.txt:40 | технічні | 9/8/10 | # union has recently converted. The backlash is strongest during the wave's
 common/on_actions/RIP_religion_greek_catholic_on_actions.txt:41 | технічні | 9/8/10 | # first step, quietest once it has settled to a quarter. See
 common/on_actions/RIP_religion_greek_catholic_on_actions.txt:42 | ознайомчі | 7/4/10 | # common/scripted_effects/rip_faith_zeal_effects.txt.
 common/on_actions/RIP_religion_old_believer_on_actions.txt:1 | ознайомчі | 9/6/10 | # RIP - religion old believer.
@@ -9782,8 +9691,8 @@ common/scripted_effects/rip_church_pa_effects.txt:2 | технічні | 9/8/10 
 common/scripted_effects/rip_church_propagation_effects.txt:1 | технічні | 9/8/10 | # Country scope. Geographic connectivity expands only through controlled core parishes.
 common/scripted_effects/rip_church_ro_effects.txt:1 | технічні | 9/8/10 | # Country scope. Fervor is a single scripted fuel, not native Reformed powers.
 common/scripted_effects/rip_church_ro_effects.txt:2 | дизайнерські | 9/8/10 | # The cycle: Fervor founds mission nodes, nodes pay Fervor, Fervor keeps policies running.
-common/scripted_effects/rip_church_ro_effects.txt:3 | технічні | 4/3/2 | #   income  = authority band (2 / 3 / 4 / 5) + 3 for every funded mission node
-common/scripted_effects/rip_church_ro_effects.txt:4 | технічні | 4/3/2 | #   upkeep  = 3 for every active policy; a policy costs 10 to switch on, a node 10 to found
+common/scripted_effects/rip_church_ro_effects.txt:3 | технічні | 9/8/10 | # Monthly income starts at 2, 3, 4, or 5 by authority band and rises by 3 per funded mission node.
+common/scripted_effects/rip_church_ro_effects.txt:4 | технічні | 9/8/10 | # Each active policy consumes 3 Fervor per month. Activating a policy or founding a node costs 10 Fervor.
 common/scripted_effects/rip_church_ro_effects.txt:5 | дизайнерські | 9/8/10 | # The first node pays for its required Mission policy. Below 30% authority, a policy
 common/scripted_effects/rip_church_ro_effects.txt:6 | технічні | 9/8/10 | # without a node drains 1/month. At 65% authority two nodes can sustain three policies;
 common/scripted_effects/rip_church_ro_effects.txt:7 | технічні | 9/8/10 | # all four still drain the pool. Node capacity does not depend on communion status.
@@ -9869,33 +9778,32 @@ common/scripted_effects/rip_estate_effects.txt:8 | ознайомчі | 11/4/10 
 common/scripted_effects/rip_estate_effects.txt:9 | технічні | 4/6/10 | # common/scripted_effects/00_scripted_effects.txt, which takes $MODIFIER$ and
 common/scripted_effects/rip_estate_effects.txt:10 | ознайомчі | 9/6/10 | # $DURATION$ the same way.
 common/scripted_effects/rip_estate_effects.txt:11 | ознайомчі | 8/5/9 | #
-common/scripted_effects/rip_estate_effects.txt:12 | ознайомчі | 9/6/10 | # Call it as:
-common/scripted_effects/rip_estate_effects.txt:13 | технічні | 4/3/2 | #     rip_estate_mood_effect = { ESTATE = estate_magnates LOYALTY = 15 }
-common/scripted_effects/rip_estate_effects.txt:25 | технічні | 11/6/10 | # Fired from on_province_culture_converted
-common/scripted_effects/rip_estate_effects.txt:26 | ознайомчі | 11/6/10 | # (common/on_actions/RIP_HLC_on_actions.txt) while the Chancery's
-common/scripted_effects/rip_estate_effects.txt:27 | ознайомчі | 9/6/10 | # Settlement Ordinance is active
-common/scripted_effects/rip_estate_effects.txt:28 | ознайомчі | 7/6/10 | # (common/government_mechanics/rip_hlc_austrian_reorganization.txt). Runs in
-common/scripted_effects/rip_estate_effects.txt:29 | технічні | 9/11/10 | # province scope (ROOT is the converted province; vanilla's own handlers of the
-common/scripted_effects/rip_estate_effects.txt:30 | технічні | 9/8/10 | # same hook switch to `owner` the same way) and reaches the country through
-common/scripted_effects/rip_estate_effects.txt:31 | технічні | 9/8/10 | # `owner`. The modifier it reads is added only by that mechanic's own interaction,
-common/scripted_effects/rip_estate_effects.txt:32 | ознайомчі | 9/6/10 | # so no country-tag guard is needed here.
-common/scripted_effects/rip_estate_effects.txt:33 | ознайомчі | 8/5/9 | #
-common/scripted_effects/rip_estate_effects.txt:34 | дизайнерські | 9/8/10 | # The hook fires only for a MANUAL conversion, the player's or the AI's use of
-common/scripted_effects/rip_estate_effects.txt:35 | технічні | 9/11/10 | # the province culture button: vanilla marks it "province, manually conversion",
-common/scripted_effects/rip_estate_effects.txt:36 | технічні | 11/8/10 | # and conversions made by effects fire on_province_culture_changed instead.
-common/scripted_effects/rip_estate_effects.txt:37 | ознайомчі | 8/5/9 | #
-common/scripted_effects/rip_estate_effects.txt:38 | дизайнерські | 9/8/10 | # Resettled land goes to the nobility, so the nobles are the only estate that
-common/scripted_effects/rip_estate_effects.txt:39 | технічні | 9/11/10 | # is steadied, by 2 loyalty. It is bounded twice, so that assimilating province
-common/scripted_effects/rip_estate_effects.txt:40 | технічні | 9/11/10 | # after province can never become a source of general approval:
-common/scripted_effects/rip_estate_effects.txt:41 | технічні | 9/11/10 | #  - never above 60% loyalty (the nobles are already content);
-common/scripted_effects/rip_estate_effects.txt:42 | технічні | 9/8/10 | #  - at most once a year - a hidden country modifier is the timer, the way
-common/scripted_effects/rip_estate_effects.txt:43 | ознайомчі | 7/9/10 | #    vanilla times wotr_one_year_timer (events/disaster_ENG_WarOfTheRoses.txt):
-common/scripted_effects/rip_estate_effects.txt:44 | технічні | 9/8/10 | #    an empty event modifier added with hidden = yes and a duration, tested by
-common/scripted_effects/rip_estate_effects.txt:45 | ознайомчі | 11/4/10 | #    has_country_modifier.
-common/scripted_effects/rip_estate_effects.txt:46 | технічні | 9/8/10 | # The timer is only added together with the loyalty, and the limit requires the
-common/scripted_effects/rip_estate_effects.txt:47 | технічні | 9/11/10 | # modifier to be absent, so a running timer is never added a second time.
-common/scripted_effects/rip_estate_effects.txt:76 | технічні | 9/11/10 | # Vanilla's generic agenda completion dispatches to this estate-specific hook.
-common/scripted_effects/rip_estate_effects.txt:77 | технічні | 9/8/10 | # Magnates follow the noble-class agenda behavior; loyalty is awarded by the agenda.
+common/scripted_effects/rip_estate_effects.txt:12 | дизайнерські | 9/8/10 | # Pass the estate ID as ESTATE and the loyalty change as LOYALTY. The helper checks estate access before applying the change.
+common/scripted_effects/rip_estate_effects.txt:24 | технічні | 11/6/10 | # Fired from on_province_culture_converted
+common/scripted_effects/rip_estate_effects.txt:25 | ознайомчі | 11/6/10 | # (common/on_actions/RIP_HLC_on_actions.txt) while the Chancery's
+common/scripted_effects/rip_estate_effects.txt:26 | ознайомчі | 9/6/10 | # Settlement Ordinance is active
+common/scripted_effects/rip_estate_effects.txt:27 | ознайомчі | 7/6/10 | # (common/government_mechanics/rip_hlc_austrian_reorganization.txt). Runs in
+common/scripted_effects/rip_estate_effects.txt:28 | технічні | 9/11/10 | # province scope (ROOT is the converted province; vanilla's own handlers of the
+common/scripted_effects/rip_estate_effects.txt:29 | технічні | 9/8/10 | # same hook switch to `owner` the same way) and reaches the country through
+common/scripted_effects/rip_estate_effects.txt:30 | технічні | 9/8/10 | # `owner`. The modifier it reads is added only by that mechanic's own interaction,
+common/scripted_effects/rip_estate_effects.txt:31 | ознайомчі | 9/6/10 | # so no country-tag guard is needed here.
+common/scripted_effects/rip_estate_effects.txt:32 | ознайомчі | 8/5/9 | #
+common/scripted_effects/rip_estate_effects.txt:33 | дизайнерські | 9/8/10 | # The hook fires only for a MANUAL conversion, the player's or the AI's use of
+common/scripted_effects/rip_estate_effects.txt:34 | технічні | 9/11/10 | # the province culture button: vanilla marks it "province, manually conversion",
+common/scripted_effects/rip_estate_effects.txt:35 | технічні | 11/8/10 | # and conversions made by effects fire on_province_culture_changed instead.
+common/scripted_effects/rip_estate_effects.txt:36 | ознайомчі | 8/5/9 | #
+common/scripted_effects/rip_estate_effects.txt:37 | дизайнерські | 9/8/10 | # Resettled land goes to the nobility, so the nobles are the only estate that
+common/scripted_effects/rip_estate_effects.txt:38 | технічні | 9/11/10 | # is steadied, by 2 loyalty. It is bounded twice, so that assimilating province
+common/scripted_effects/rip_estate_effects.txt:39 | технічні | 9/11/10 | # after province can never become a source of general approval:
+common/scripted_effects/rip_estate_effects.txt:40 | технічні | 9/11/10 | #  - never above 60% loyalty (the nobles are already content);
+common/scripted_effects/rip_estate_effects.txt:41 | технічні | 9/8/10 | #  - at most once a year - a hidden country modifier is the timer, the way
+common/scripted_effects/rip_estate_effects.txt:42 | ознайомчі | 7/9/10 | #    vanilla times wotr_one_year_timer (events/disaster_ENG_WarOfTheRoses.txt):
+common/scripted_effects/rip_estate_effects.txt:43 | технічні | 9/8/10 | #    an empty event modifier added with hidden = yes and a duration, tested by
+common/scripted_effects/rip_estate_effects.txt:44 | ознайомчі | 11/4/10 | #    has_country_modifier.
+common/scripted_effects/rip_estate_effects.txt:45 | технічні | 9/8/10 | # The timer is only added together with the loyalty, and the limit requires the
+common/scripted_effects/rip_estate_effects.txt:46 | технічні | 9/11/10 | # modifier to be absent, so a running timer is never added a second time.
+common/scripted_effects/rip_estate_effects.txt:75 | технічні | 9/11/10 | # Vanilla's generic agenda completion dispatches to this estate-specific hook.
+common/scripted_effects/rip_estate_effects.txt:76 | технічні | 9/8/10 | # Magnates follow the noble-class agenda behavior; loyalty is awarded by the agenda.
 common/scripted_effects/rip_faith_effects.txt:1 | технічні | 9/8/5 | # Live faith effects; retired free trade and parish conversion engines removed.
 common/scripted_effects/rip_faith_history_cleanup_effects.txt:1 | технічні | 9/8/10 | # Country history follows its confession. Local property and payment timers
 common/scripted_effects/rip_faith_history_cleanup_effects.txt:2 | технічні | 9/8/10 | # are deliberately excluded; ownership of a book does not depend on its donor.
@@ -9961,13 +9869,14 @@ common/scripted_effects/rip_faith_zeal_effects.txt:141 | ознайомчі | 8/
 common/scripted_effects/rip_faith_zeal_effects.txt:142 | технічні | 9/8/10 | # The Uniate half of the same problem, and it had a name: the stauropegial
 common/scripted_effects/rip_faith_zeal_effects.txt:143 | технічні | 9/8/10 | # brotherhoods of Lviv and Vilnius, lay confraternities that answered to
 common/scripted_effects/rip_faith_zeal_effects.txt:144 | технічні | 9/8/10 | # Constantinople directly and spent two centuries refusing to answer to
-common/scripted_effects/rip_faith_zeal_effects.txt:145 | технічні | 9/8/10 | # anybody in communion with Rome. They are the Orthodox parishes the union
-common/scripted_effects/rip_faith_zeal_effects.txt:146 | технічні | 6/8/4 | # has not taken, and the ones it has just taken and not yet digested.
-common/scripted_effects/rip_faith_zeal_effects.txt:147 | ознайомчі | 8/5/9 | #
-common/scripted_effects/rip_faith_zeal_effects.txt:148 | технічні | 9/8/10 | # No Old Believers here. That quarrel is about Muscovite service books and
-common/scripted_effects/rip_faith_zeal_effects.txt:149 | технічні | 9/11/10 | # has nothing to do with a church that never adopted them.
-common/scripted_effects/rip_faith_zeal_effects.txt:150 | ознайомчі | 8/5/9 | # ==========================================================================
-common/scripted_effects/rip_faith_zeal_effects.txt:159 | технічні | 9/8/10 | # a parish taken within the last ten years, still arguing
+common/scripted_effects/rip_faith_zeal_effects.txt:145 | ознайомчі | 9/6/10 | # anybody in communion with Rome.
+common/scripted_effects/rip_faith_zeal_effects.txt:146 | технічні | 9/8/10 | # The rising can start in Orthodox cities or cities with a new Greek Catholic diocese.
+common/scripted_effects/rip_faith_zeal_effects.txt:147 | технічні | 9/8/10 | # Formal recognition of the local rite shields a province from this rising.
+common/scripted_effects/rip_faith_zeal_effects.txt:148 | ознайомчі | 8/5/9 | #
+common/scripted_effects/rip_faith_zeal_effects.txt:149 | технічні | 9/8/10 | # No Old Believers here. That quarrel is about Muscovite service books and
+common/scripted_effects/rip_faith_zeal_effects.txt:150 | технічні | 9/11/10 | # has nothing to do with a church that never adopted them.
+common/scripted_effects/rip_faith_zeal_effects.txt:151 | ознайомчі | 8/5/9 | # ==========================================================================
+common/scripted_effects/rip_faith_zeal_effects.txt:160 | технічні | 9/8/10 | # a parish taken within the last ten years, still arguing
 common/scripted_effects/rip_frontier_expedition_effects.txt:1 | технічні | 7/6/10 | # Generated by tools/build_frontier_design.py; edit the generator.
 common/scripted_effects/rip_frontier_host_effects.txt:1 | технічні | 7/6/10 | # Generated by tools/build_frontier_design.py; edit the generator.
 common/scripted_effects/rip_government_review_effects.txt:1 | технічні | 9/8/10 | # Country-scope effects of the institutional resolutions. The six resolutions
@@ -10260,10 +10169,10 @@ common/scripted_effects/uzh_states_general_effects.txt:15 | технічні | 9
 common/scripted_effects/uzh_states_general_effects.txt:16 | дизайнерські | 11/8/10 | # The custom_tooltip line is what the player reads; the move itself is hidden so
 common/scripted_effects/uzh_states_general_effects.txt:17 | технічні | 9/11/10 | # the engine does not print a second, vanilla-worded line beside it.
 common/scripted_effects/uzh_states_general_effects.txt:18 | технічні | 9/8/10 | # The number in each name is the move on the -100..+100 scale of the bar.
-common/scripted_effects/uzh_states_general_effects.txt:72 | технічні | 11/6/10 | # Called from on_war_won (common/on_actions/RIP_UZH_on_actions.txt; root = winner,
-common/scripted_effects/uzh_states_general_effects.txt:73 | технічні | 4/3/2 | # from = loser): a war won against a foe at least as developed as we are
-common/scripted_effects/uzh_states_general_effects.txt:74 | технічні | 9/8/10 | # strengthens the Captains' Party by 10 points. The development test keeps the
-common/scripted_effects/uzh_states_general_effects.txt:75 | технічні | 11/8/10 | # scale from being farmed on weak neighbours. No tooltip: an on_action has no
+common/scripted_effects/uzh_states_general_effects.txt:72 | технічні | 9/8/10 | # The war victory hook passes the winner as ROOT and the defeated country as FROM.
+common/scripted_effects/uzh_states_general_effects.txt:73 | технічні | 9/8/10 | # Defeating a country with at least as much development strengthens the Captains' Party by 10 points.
+common/scripted_effects/uzh_states_general_effects.txt:74 | технічні | 9/8/10 | # The development test prevents repeated gains from victories over weak neighbours.
+common/scripted_effects/uzh_states_general_effects.txt:75 | технічні | 11/6/10 | # No tooltip: an on_action has no
 common/scripted_effects/uzh_states_general_effects.txt:76 | технічні | 9/8/10 | # window; the reform and party descriptions say what strengthens each side.
 common/scripted_effects/vln_government_effects.txt:1 | ознайомчі | 8/5/9 | # =========================================================================
 common/scripted_effects/vln_government_effects.txt:2 | технічні | 9/6/10 | # SCRIPTED EFFECTS: Volhynian Magnate Principality Government Mechanics
@@ -10282,12 +10191,11 @@ common/scripted_effects/zaz_crossroads_effects.txt:6 | технічні | 9/8/10
 common/scripted_effects/zaz_crossroads_effects.txt:7 | ознайомчі | 4/6/10 | # events/ZaporizhianCrossroadsHistory.txt). Four country variables -
 common/scripted_effects/zaz_crossroads_effects.txt:8 | ознайомчі | 11/6/10 | # zaz_lean_cantons, zaz_lean_host_state, zaz_lean_sacred_order,
 common/scripted_effects/zaz_crossroads_effects.txt:9 | технічні | 11/8/10 | # zaz_lean_sacred_horde - track which argument is winning; nothing on screen
-common/scripted_effects/zaz_crossroads_effects.txt:10 | технічні | 11/8/10 | # shows the number. Same $PARAM$ idiom as rip_estate_mood_effect in
-common/scripted_effects/zaz_crossroads_effects.txt:11 | ознайомчі | 4/4/10 | # rip_estate_effects.txt.
-common/scripted_effects/zaz_crossroads_effects.txt:17 | технічні | 11/8/10 | # Fires once, the moment any one lean reaches 100 (check_variable is a
-common/scripted_effects/zaz_crossroads_effects.txt:18 | технічні | 7/8/10 | # threshold test, not equality - see common/disasters/kru_disasters.txt for
-common/scripted_effects/zaz_crossroads_effects.txt:19 | технічні | 9/8/10 | # the same idiom). Priority order below only matters on the rare pulse that
-common/scripted_effects/zaz_crossroads_effects.txt:20 | технічні | 9/8/10 | # pushes two leans past the line in the same effect.
+common/scripted_effects/zaz_crossroads_effects.txt:10 | технічні | 9/8/10 | # shows the number. Callers pass the variable name as PATH and the increment as AMOUNT.
+common/scripted_effects/zaz_crossroads_effects.txt:16 | технічні | 11/8/10 | # Fires once, the moment any one lean reaches 100 (check_variable is a
+common/scripted_effects/zaz_crossroads_effects.txt:17 | технічні | 7/8/10 | # threshold test, not equality - see common/disasters/kru_disasters.txt for
+common/scripted_effects/zaz_crossroads_effects.txt:18 | технічні | 9/8/10 | # the same idiom). Priority order below only matters on the rare pulse that
+common/scripted_effects/zaz_crossroads_effects.txt:19 | технічні | 9/8/10 | # pushes two leans past the line in the same effect.
 common/scripted_effects/zaz_effects.txt:1 | ознайомчі | 8/5/9 | # =========================================================================
 common/scripted_effects/zaz_effects.txt:2 | технічні | 9/6/10 | # SCRIPTED EFFECTS: Zaporozhian Sich Core Mechanics
 common/scripted_effects/zaz_effects.txt:3 | технічні | 9/6/10 | # Country Scope: ZAZ (Zaporozhian Host / Cossacks)
@@ -10444,15 +10352,13 @@ common/scripted_triggers/hlc_path_state_triggers.txt:64 | ознайомчі | 9
 common/scripted_triggers/hlc_path_state_triggers.txt:69 | ознайомчі | 11/4/10 | # Gates hlc_incorporate_appanage
 common/scripted_triggers/hlc_path_state_triggers.txt:70 | ознайомчі | 11/6/10 | # (common/new_diplomatic_actions/RIP_HLC_diplomatic_actions.txt), set by
 common/scripted_triggers/hlc_path_state_triggers.txt:71 | ознайомчі | 11/4/10 | # hlc_austrian_bureaucracy_reform
-common/scripted_triggers/hlc_path_state_triggers.txt:72 | ознайомчі | 7/4/10 | # (common/government_reforms/RIP_HLC_government_reforms.txt). Real
-common/scripted_triggers/hlc_path_state_triggers.txt:73 | ознайомчі | 11/4/10 | # prototype: can_have_incorporated_vassals
-common/scripted_triggers/hlc_path_state_triggers.txt:74 | ознайомчі | 4/4/10 | # (common/scripted_triggers/00_scripted_triggers.txt).
-common/scripted_triggers/hlc_path_state_triggers.txt:95 | технічні | 9/8/10 | # The rip_vol_origin_* names are retained for existing saves. They now mark
-common/scripted_triggers/hlc_path_state_triggers.txt:96 | технічні | 9/8/10 | # lineage through both supported Ruthenian formables: VOL and UKR.
-common/scripted_triggers/hlc_path_state_triggers.txt:128 | ознайомчі | 9/8/10 | # Series potential for the Galician heritage missions (Volhynia_Heritage_Missions.txt).
-common/scripted_triggers/hlc_path_state_triggers.txt:129 | технічні | 9/8/10 | # Every Halych-Volhynia sees them whatever its origin: its Red Ruthenian march is
-common/scripted_triggers/hlc_path_state_triggers.txt:130 | технічні | 9/8/10 | # the same frontier, and a Volhynian origin has no Galician synod or statutes of
-common/scripted_triggers/hlc_path_state_triggers.txt:131 | технічні | 11/8/10 | # its own to carry over. Origins keep them through west_ukraine_hlc_legacy_missions.
+common/scripted_triggers/hlc_path_state_triggers.txt:72 | технічні | 7/9/10 | # (common/government_reforms/RIP_HLC_government_reforms.txt). The trigger follows vanilla's incorporated-vassal gate.
+common/scripted_triggers/hlc_path_state_triggers.txt:93 | технічні | 9/8/10 | # The rip_vol_origin_* names are retained for existing saves. They now mark
+common/scripted_triggers/hlc_path_state_triggers.txt:94 | технічні | 9/8/10 | # lineage through both supported Ruthenian formables: VOL and UKR.
+common/scripted_triggers/hlc_path_state_triggers.txt:126 | ознайомчі | 9/8/10 | # Series potential for the Galician heritage missions (Volhynia_Heritage_Missions.txt).
+common/scripted_triggers/hlc_path_state_triggers.txt:127 | технічні | 9/8/10 | # Every Halych-Volhynia sees them whatever its origin: its Red Ruthenian march is
+common/scripted_triggers/hlc_path_state_triggers.txt:128 | технічні | 9/8/10 | # the same frontier, and a Volhynian origin has no Galician synod or statutes of
+common/scripted_triggers/hlc_path_state_triggers.txt:129 | технічні | 11/8/10 | # its own to carry over. Origins keep them through west_ukraine_hlc_legacy_missions.
 common/scripted_triggers/kru_rada_triggers.txt:1 | технічні | 7/8/10 | # Generated by tools/build_kru_rada.py - edit the tables there, not this file.
 common/scripted_triggers/kru_rada_triggers.txt:2 | дизайнерські | 7/8/10 | # The Rada of Three Estates (see common/government_reforms/RIP_KRU_rada_reforms.txt): who holds the reform, who is ahead of whom by
 common/scripted_triggers/kru_rada_triggers.txt:3 | технічні | 9/8/10 | # influence, which pair (second, dominant) the Rada is in, and how firm the leader's grip is.
@@ -10707,7 +10613,7 @@ common/scripted_triggers/rip_government_review_triggers.txt:41 | технічн�
 common/scripted_triggers/rip_government_review_triggers.txt:42 | технічні | 9/8/10 | # losing or replacing a reform removes the modifier but cannot shorten the
 common/scripted_triggers/rip_government_review_triggers.txt:43 | технічні | 11/8/10 | # term. had_country_flag is true once the flag is at least that many days old.
 common/scripted_triggers/rip_hierarchy_standing_triggers.txt:1 | ознайомчі | 8/5/9 | # =============================================================================
-common/scripted_triggers/rip_hierarchy_standing_triggers.txt:2 | ознайомчі | 4/4/10 | # rip_hierarchy_standing_triggers
+common/scripted_triggers/rip_hierarchy_standing_triggers.txt:2 | технічні | 9/8/10 | # Scripted triggers for Greek Catholic and Catholic eparchy standing
 common/scripted_triggers/rip_hierarchy_standing_triggers.txt:3 | технічні | 9/8/10 | # One standing gate for the eparchy decisions that used to ask a Greek Catholic
 common/scripted_triggers/rip_hierarchy_standing_triggers.txt:4 | ознайомчі | 9/6/10 | # country for papal influence.
 common/scripted_triggers/rip_hierarchy_standing_triggers.txt:5 | ознайомчі | 8/5/9 | #
@@ -10753,8 +10659,8 @@ common/scripted_triggers/rip_hlc_ordinance_triggers.txt:15 | ознайомчі 
 common/scripted_triggers/rip_hlc_ordinance_triggers.txt:16 | технічні | 9/8/10 | # no flag any more: a flag could outlive its modifier, a modifier cannot.
 common/scripted_triggers/rip_hlc_ordinance_triggers.txt:17 | ознайомчі | 8/5/9 | # =============================================================================
 common/scripted_triggers/rip_hlc_ordinance_triggers.txt:19 | технічні | 11/8/10 | # True while fewer than three ordinances are in force. calc_true_if with plain
-common/scripted_triggers/rip_hlc_ordinance_triggers.txt:20 | ознайомчі | 11/11/10 | # triggers is vanilla's own counting form (num_of_ruler_traits in
-common/scripted_triggers/rip_hlc_ordinance_triggers.txt:21 | ознайомчі | 4/4/10 | # common/scripted_triggers/00_scripted_triggers.txt).
+common/scripted_triggers/rip_hlc_ordinance_triggers.txt:20 | технічні | 11/11/10 | # triggers is vanilla's own counting form (see num_of_ruler_traits in
+common/scripted_triggers/rip_hlc_ordinance_triggers.txt:21 | технічні | 9/9/10 | # vanilla scripted triggers file 00_scripted_triggers.txt).
 common/scripted_triggers/rip_hlc_ordinance_triggers.txt:36 | технічні | 9/8/10 | # Several owned cities hold a culture that is neither the primary nor an
 common/scripted_triggers/rip_hlc_ordinance_triggers.txt:37 | технічні | 11/8/10 | # accepted one: the settlement ordinance has work to do. has_owner_culture and
 common/scripted_triggers/rip_hlc_ordinance_triggers.txt:38 | технічні | 11/8/10 | # has_owner_accepted_culture are province triggers, used the same way inside
@@ -10925,7 +10831,7 @@ common/scripted_triggers/rus_russian_orthodox_triggers.txt:90 | технічні
 common/scripted_triggers/rus_russian_orthodox_triggers.txt:91 | технічні | 9/8/10 | # decision and its effect so an unavailable claim cannot consume its price.
 common/scripted_triggers/rus_russian_orthodox_triggers.txt:93 | технічні | 9/8/10 | # The owner scope below requires an existing owner.
 common/scripted_triggers/uzh_eparchy_triggers.txt:1 | ознайомчі | 8/5/9 | # =============================================================================
-common/scripted_triggers/uzh_eparchy_triggers.txt:2 | ознайомчі | 4/4/10 | # uzh_eparchy_triggers
+common/scripted_triggers/uzh_eparchy_triggers.txt:2 | технічні | 9/6/10 | # Scripted triggers for the Zakarpattia eparchy path
 common/scripted_triggers/uzh_eparchy_triggers.txt:3 | технічні | 11/8/10 | # Gates decisions/UzhEparchyPath.txt and the theocracy reform it grants,
 common/scripted_triggers/uzh_eparchy_triggers.txt:4 | ознайомчі | 11/4/10 | # uzh_mukachevo_eparchy_reform
 common/scripted_triggers/uzh_eparchy_triggers.txt:5 | ознайомчі | 7/4/10 | # (common/government_reforms/RIP_UZH_government_reforms.txt).
@@ -11070,16 +10976,6 @@ common/trading_policies/00_trading_policies.txt:4 | технічні | 9/8/10 | 
 common/trading_policies/00_trading_policies.txt:78 | технічні | 9/8/10 | # Also applied versus countries with the node as their home node
 common/trading_policies/00_trading_policies.txt:103 | технічні | 9/8/10 | # Also applied versus countries with the node as their home node
 common/trading_policies/00_trading_policies.txt:273 | технічні | 9/8/10 | # Only one country can select this in a certain node.
-common/trading_policies/00_trading_policies.txt:308 | технічні | 4/3/2 | #OR = {
-common/trading_policies/00_trading_policies.txt:309 | технічні | 4/3/2 | #	has_country_flag = can_use_propagate_religion
-common/trading_policies/00_trading_policies.txt:310 | технічні | 4/3/2 | #	has_government_attribute = can_propogate_religion
-common/trading_policies/00_trading_policies.txt:311 | технічні | 4/3/2 | #}
-common/trading_policies/00_trading_policies.txt:316 | технічні | 4/3/2 | #has_government_attribute = can_spread_the_reformation
-common/trading_policies/00_trading_policies.txt:505 | технічні | 4/3/2 | #OR = {
-common/trading_policies/00_trading_policies.txt:506 | технічні | 4/3/2 | #	has_country_flag = can_use_propagate_religion
-common/trading_policies/00_trading_policies.txt:507 | технічні | 4/3/2 | #	has_government_attribute = can_propogate_religion
-common/trading_policies/00_trading_policies.txt:508 | технічні | 4/3/2 | #}
-common/trading_policies/00_trading_policies.txt:513 | технічні | 4/3/2 | #has_government_attribute = can_spread_the_reformation
 common/trading_policies/RIP_MOS_RUS_trading_policies.txt:1 | технічні | 9/8/10 | # RIP - MOS / RUS church family and countries sharing its jurisdiction.
 common/trading_policies/RIP_MOS_RUS_trading_policies.txt:2 | технічні | 11/6/10 | # Eligibility: russian_orthodox, or orthodox with rip_ro_stage_autocephaly.
 common/trading_policies/RIP_MOS_RUS_trading_policies.txt:3 | технічні | 7/8/10 | # Generated by tools/build_church_support.py; edit the source gates there.
@@ -11242,9 +11138,8 @@ decisions/CossackHostDecisions.txt:160 | дизайнерські | 9/11/10 | # 
 decisions/DniesterEstuaryDecisions.txt:50 | технічні | 9/6/10 | # Budjak: Akkerman and Kilia
 decisions/DniesterEstuaryDecisions.txt:51 | ознайомчі | 9/4/10 | # Moldavia region
 decisions/DniesterEstuaryDecisions.txt:73 | ознайомчі | 9/4/10 | # Budjak: Akkerman
-decisions/Estates.txt:358 | технічні | 4/3/2 | #custom_tooltip = gain_dhimmi_estate_tt
-decisions/Estates.txt:381 | ознайомчі | 9/6/10 | ###China 1.35 Decisions###
-decisions/Estates.txt:495 | ознайомчі | 9/4/10 | #1.36
+decisions/Estates.txt:380 | ознайомчі | 9/6/10 | ###China 1.35 Decisions###
+decisions/Estates.txt:494 | ознайомчі | 9/4/10 | #1.36
 decisions/GreekCatholicDecisions.txt:6 | дизайнерські | 9/8/10 | # The Union of Brest was an ORTHODOX hierarchy accepting Rome while keeping
 decisions/GreekCatholicDecisions.txt:7 | технічні | 9/8/10 | # the Byzantine rite. A Latin-rite country has no rite to keep and no reason
 decisions/GreekCatholicDecisions.txt:8 | технічні | 9/8/10 | # to take an eastern one, and none ever did - Rome's interest in the union
@@ -11588,17 +11483,6 @@ events/RIP_CHR_CHR_Pantheon_Events.txt:17 | дизайнерські | 9/8/10 | 
 events/RIP_CHR_CHR_Pantheon_Events.txt:18 | дизайнерські | 9/8/10 | # (Samoylovych, d. 1690, waits for Doroshenko's place to be filled).
 events/RIP_CHR_Chernihiv.txt:14 | дизайнерські | 11/8/10 | # One mid-Ruina setback per disaster; chr_flavor.3 checks that the
 events/RIP_CHR_Chernihiv.txt:15 | дизайнерські | 9/6/10 | # disaster is still running when it fires.
-events/RIP_CHR_Chernihiv.txt:221 | технічні | 4/3/2 | # trigger = {
-events/RIP_CHR_Chernihiv.txt:222 | технічні | 4/3/2 | # 	OR = {
-events/RIP_CHR_Chernihiv.txt:223 | технічні | 4/3/2 | # 		NOT = {
-events/RIP_CHR_Chernihiv.txt:224 | технічні | 4/3/2 | # 			exists = event_target:chr_border_compact_partner
-events/RIP_CHR_Chernihiv.txt:225 | технічні | 4/3/2 | # 		}
-events/RIP_CHR_Chernihiv.txt:226 | технічні | 4/3/2 | # 		is_at_war = yes
-events/RIP_CHR_Chernihiv.txt:227 | технічні | 4/3/2 | # 		event_target:chr_border_compact_partner = {
-events/RIP_CHR_Chernihiv.txt:228 | технічні | 4/3/2 | # 			war_with = ROOT
-events/RIP_CHR_Chernihiv.txt:229 | технічні | 4/3/2 | # 		}
-events/RIP_CHR_Chernihiv.txt:230 | технічні | 4/3/2 | # 	}
-events/RIP_CHR_Chernihiv.txt:231 | технічні | 4/3/2 | # }
 events/RIP_CHR_ChernihivHistorical.txt:1 | ознайомчі | 8/5/9 | # ========================================================================
 events/RIP_CHR_ChernihivHistorical.txt:2 | дизайнерські | 9/8/10 | # Historical processes of the Siverian land, in the order they happened.
 events/RIP_CHR_ChernihivHistorical.txt:3 | дизайнерські | 9/8/10 | # Authenticity: A - documented, with the choices left open.
@@ -11781,7 +11665,7 @@ events/RIP_HET_HetmanateOrthodoxCrusade.txt:181 | ознайомчі | 9/6/10 | 
 events/RIP_HET_HetmanateOrthodoxCrusade.txt:203 | ознайомчі | 9/6/10 | # We fight alone
 events/RIP_HET_HetmanateOrthodoxCrusade.txt:238 | ознайомчі | 9/6/10 | # The yoke is broken!
 events/RIP_HET_HetmanateOrthodoxCrusade.txt:296 | ознайомчі | 9/6/10 | # Lead the faithful
-events/RIP_HET_HetmanateOrthodoxCrusade.txt:318 | технічні | 6/4/4 | # Not yet
+events/RIP_HET_HetmanateOrthodoxCrusade.txt:318 | технічні | 9/8/10 | # Deferring the crusade grants five prestige and leaves the leadership decision open.
 events/RIP_HET_HetmanateRegimentalGovernance.txt:2 | ознайомчі | 8/5/9 | # =============================================================================
 events/RIP_HET_HetmanateRegimentalGovernance.txt:3 | дизайнерські | 11/8/10 | # het_regiment_governance - Territorial Administration of the Hetmanate Regiments
 events/RIP_HET_HetmanateRegimentalGovernance.txt:4 | ознайомчі | 8/5/9 | #
@@ -11904,8 +11788,8 @@ events/RIP_KIE_KyivChoices.txt:178 | дизайнерські | 9/6/10 | # The h
 events/RIP_KIE_KyivChoices.txt:197 | дизайнерські | 9/8/10 | # Keep silent for now; the decision stays available.
 events/RIP_KIE_KyivShogunate.txt:2 | технічні | 11/8/10 | # Every option below used to create subject_type = princedom, though this
 events/RIP_KIE_KyivShogunate.txt:3 | технічні | 11/8/10 | # event only ever fires under kyivan_shogunate_reform (see the trigger). That
-events/RIP_KIE_KyivShogunate.txt:4 | дизайнерські | 11/8/10 | # left kyivan_seniorate_mechanic's three interactions - all gated on
-events/RIP_KIE_KyivShogunate.txt:5 | технічні | 4/3/2 | # any_subject_country = { is_subject_of_type = senior_udil } - with nothing to
+events/RIP_KIE_KyivShogunate.txt:4 | дизайнерські | 11/6/10 | # left kyivan_seniorate_mechanic's three interactions - all gated
+events/RIP_KIE_KyivShogunate.txt:5 | дизайнерські | 11/8/10 | # on any_subject_country = { is_subject_of_type = senior_udil } - with nothing to
 events/RIP_KIE_KyivShogunate.txt:6 | дизайнерські | 9/8/10 | # act on except whatever a player separately granted by hand through
 events/RIP_KIE_KyivShogunate.txt:7 | дизайнерські | 11/6/10 | # rip_grant_the_udil. Now senior_udil throughout, matching that diplomatic
 events/RIP_KIE_KyivShogunate.txt:8 | технічні | 11/6/10 | # action's own branch and decisions/KyivTriggers.txt : kyiv_establish_princedoms.
@@ -12929,7 +12813,7 @@ events/RIP_shared_greek_catholic_UniateCrownUnion.txt:24 | технічні | 11
 events/RIP_shared_greek_catholic_UniateCrownUnion.txt:25 | технічні | 11/8/10 | #   union_of_brest_happened. Those flags belong to the bishops' union and
 events/RIP_shared_greek_catholic_UniateCrownUnion.txt:26 | технічні | 9/8/10 | #   gate its flavour. A church taken by the palace has not been to Brest and
 events/RIP_shared_greek_catholic_UniateCrownUnion.txt:27 | технічні | 9/8/10 | #   should not inherit Brest's story; what it inherits is everything gated on
-events/RIP_shared_greek_catholic_UniateCrownUnion.txt:28 | технічні | 4/3/2 | #   religion = greek_catholic, which is most of the later chain anyway.
+events/RIP_shared_greek_catholic_UniateCrownUnion.txt:28 | дизайнерські | 9/8/10 | #   Greek Catholic religion, which grants access to the shared confessional content.
 events/RIP_shared_greek_catholic_UniateCrownUnion.txt:29 | ознайомчі | 8/5/9 | #
 events/RIP_shared_greek_catholic_UniateCrownUnion.txt:30 | дизайнерські | 9/8/10 | #   The cost is the clergy estate, the parishes, and one twenty-year country
 events/RIP_shared_greek_catholic_UniateCrownUnion.txt:31 | технічні | 11/8/10 | #   modifier, rip_ucr_church_of_the_palace, that says out loud who the
@@ -13493,7 +13377,7 @@ history/advisors/PolandRussia.txt:561 | дизайнерські | 9/8/10 | #Kon
 history/advisors/PolandRussia.txt:562 | ознайомчі | 9/4/10 | #Volhynia
 history/advisors/PolandRussia.txt:568 | ознайомчі | 9/4/10 | #30 years old
 history/advisors/PolandRussia.txt:574 | ознайомчі | 9/6/10 | #Polish Protestant evangelical reformer
-history/advisors/PolandRussia.txt:575 | технічні | 4/3/2 | #Mazovia <- don't know better location.
+history/advisors/PolandRussia.txt:575 | дизайнерські | 9/8/10 | # The mod places Jan Laski in Mazovia for his return to Poland.
 history/advisors/PolandRussia.txt:580 | дизайнерські | 9/6/10 | #~57 years old. Recalled back to Poland.
 history/advisors/PolandRussia.txt:586 | технічні | 9/6/10 | #Italian physician and polemic
 history/advisors/PolandRussia.txt:587 | ознайомчі | 9/4/10 | #Mazovia
@@ -13843,7 +13727,7 @@ history/countries/RYA - Ryazan.txt:7 | ознайомчі | 9/4/10 | # Ryazan
 history/countries/RYA - Ryazan.txt:8 | технічні | 9/4/10 | # Cannot move capital away from this province & no power cost to move to it
 history/countries/SMO - Smolensk.txt:7 | ознайомчі | 9/4/10 | # Smolensk
 history/countries/SMO - Smolensk.txt:8 | технічні | 9/4/10 | # Cannot move capital away from this province & no power cost to move to it
-history/countries/SMY - Sumy Regiment.txt:7 | ознайомчі | 6/6/4 | # Sumy (Voronezh placeholder)
+history/countries/SMY - Sumy Regiment.txt:7 | дизайнерські | 9/11/10 | # The mod maps the Sumy Regiment's capital to the vanilla province of Voronezh.
 history/countries/SRK - Siryi Klyn.txt:7 | дизайнерські | 9/11/10 | # Turkestan (dead tag until released, never owned before then)
 history/countries/TRV - Turov.txt:8 | ознайомчі | 9/4/10 | # Turov
 history/countries/UKR - Ukraine.txt:1 | дизайнерські | 9/11/10 | # RIP Ruthenia/Ukraine: vanilla 1.37.5 fallback for the formable tag.
@@ -14875,23 +14759,23 @@ interface/RIP_shared_great_project_icons.gfx:19 | ознайомчі | 8/5/9 | #
 interface/RIP_shared_ruthenian_legacy_missions.gfx:1 | технічні | 9/11/5 | # Existing EU4 artwork reused for the two legacy sprite names.
 interface/countrygovernmentview.gui:3 | технічні | 9/8/10 | #x is minimum resolution height for this country view to increase to large size
 interface/countrygovernmentview.gui:4 | технічні | 9/8/10 | #y is the size increase for lists and distance to move for buttons at the bottom of the country view
-interface/countrygovernmentview.gui:21 | технічні | 4/3/2 | #position = { x=0 y=140 }
+interface/countrygovernmentview.gui:21 | технічні | 9/8/10 | # The government window uses its animated show and hide positions below.
 interface/countrygovernmentview.gui:78 | ознайомчі | 8/5/9 | ### ------- Government -------
 interface/countrygovernmentview.gui:342 | ознайомчі | 8/5/9 | ######################################################################################################
 interface/countrygovernmentview.gui:346 | технічні | 11/8/10 | #do not set position here, set it above in specific_governments_list_position
 interface/countrygovernmentview.gui:351 | ознайомчі | 8/5/9 | ### -----------
 interface/countrygovernmentview.gui:376 | ознайомчі | 9/4/10 | #		iconType =
-interface/countrygovernmentview.gui:377 | технічні | 4/3/2 | #		{
-interface/countrygovernmentview.gui:378 | технічні | 4/3/2 | #			name ="accepted_culture"
-interface/countrygovernmentview.gui:379 | технічні | 4/3/2 | #			spriteType = "GFX_icon_accepted_culture"
-interface/countrygovernmentview.gui:380 | технічні | 4/3/2 | #			position = { x = 15 y = 350 }
-interface/countrygovernmentview.gui:381 | технічні | 4/3/2 | #			Orientation = "UPPER_LEFT"
-interface/countrygovernmentview.gui:382 | технічні | 4/3/2 | #			frame = 1
-interface/countrygovernmentview.gui:383 | технічні | 4/3/2 | #		}
-interface/countrygovernmentview.gui:446 | технічні | 4/3/2 | #borderSize = {x = 10 y = 10}
-interface/countrygovernmentview.gui:506 | технічні | 4/3/2 | #borderSize = {x = 10 y = 10}
-interface/countrygovernmentview.gui:580 | технічні | 4/3/2 | #borderSize = {x = 10 y = 10}
-interface/countrygovernmentview.gui:654 | технічні | 4/3/2 | #borderSize = {x = 10 y = 10}
+interface/countrygovernmentview.gui:377 | технічні | 9/8/10 | # The donor example describes an additional accepted culture icon.
+interface/countrygovernmentview.gui:378 | технічні | 9/8/10 | # The proposed icon would use the accepted culture widget name.
+interface/countrygovernmentview.gui:379 | технічні | 9/8/10 | # The proposed icon would reuse the accepted culture sprite.
+interface/countrygovernmentview.gui:380 | технічні | 9/8/10 | # The proposed icon position is fifteen pixels right and three hundred fifty pixels down.
+interface/countrygovernmentview.gui:381 | технічні | 9/8/10 | # The proposed icon would anchor to the upper left corner.
+interface/countrygovernmentview.gui:382 | технічні | 9/8/10 | # The proposed icon would display the first sprite frame.
+interface/countrygovernmentview.gui:383 | технічні | 9/8/10 | # These icon settings are documentation and create no visible widget.
+interface/countrygovernmentview.gui:446 | технічні | 9/8/10 | # The donor list example suggests a ten pixel border on each axis.
+interface/countrygovernmentview.gui:506 | технічні | 9/8/10 | # The donor list example suggests a ten pixel border on each axis.
+interface/countrygovernmentview.gui:580 | технічні | 9/8/10 | # The donor list example suggests a ten pixel border on each axis.
+interface/countrygovernmentview.gui:654 | технічні | 9/8/10 | # The donor list example suggests a ten pixel border on each axis.
 interface/countrygovernmentview.gui:673 | ознайомчі | 8/5/9 | ### -----------
 interface/countrygovernmentview.gui:689 | технічні | 11/8/5 | # more modifier boxes can be added/removed, they need to be named modifiers_box_x in order and there needs to be at least one!
 interface/countrygovernmentview.gui:736 | ознайомчі | 8/5/9 | ### -----------
@@ -14902,7 +14786,7 @@ interface/countrygovernmentview.gui:1068 | ознайомчі | 8/5/9 | ## --- T
 interface/countrygovernmentview.gui:1080 | ознайомчі | 9/6/10 | #list of interactions
 interface/countrygovernmentview.gui:1093 | ознайомчі | 9/6/10 | #button for government interactions
 interface/countrygovernmentview.gui:1103 | ознайомчі | 9/4/10 | ### interaction button
-interface/countrygovernmentview.gui:1106 | технічні | 6/8/4 | #placeholder so we don't get an assert - you have to set something - but this will be overridden by the interaction's icon
+interface/countrygovernmentview.gui:1106 | технічні | 9/8/10 | # A fallback sprite prevents an empty-icon assertion; the interaction's icon replaces it.
 interface/countrygovernmentview.gui:1117 | технічні | 9/8/10 | #bar and frame for the power type associated with this interaction (if it's unique to the interaction - if not, these will be hidden)
 interface/countrygovernmentview.gui:1134 | технічні | 9/8/10 | #button for government powers that aren't singly linked to interactions
 interface/countrygovernmentview.gui:1145 | технічні | 9/6/10 | #bar and frame
@@ -14925,77 +14809,52 @@ interface/countryreligionview.gui:655 | технічні | 9/8/10 | # RIP resour
 interface/countryreligionview.gui:681 | ознайомчі | 9/6/10 | ############## SHINTO ISOLATIONISM ######
 interface/countryreligionview.gui:795 | ознайомчі | 9/6/10 | ############## CONFUCIANISM HARMONY ##############
 interface/countryreligionview.gui:957 | ознайомчі | 9/6/10 | ############## COPTIC HOLY SITES	######
-interface/countryreligionview.gui:990 | технічні | 4/3/2 | #				scale = 0.75
-interface/countryreligionview.gui:1011 | технічні | 4/3/2 | #				scale = 0.75
-interface/countryreligionview.gui:1032 | технічні | 4/3/2 | #				scale = 0.75
-interface/countryreligionview.gui:1053 | технічні | 4/3/2 | #				scale = 0.75
-interface/countryreligionview.gui:1074 | технічні | 4/3/2 | #				scale = 0.75
-interface/countryreligionview.gui:1091 | ознайомчі | 9/4/10 | ################# MUSLIM PIETY
-interface/countryreligionview.gui:1186 | ознайомчі | 9/4/10 | ################# BUDDHIST KARMA
-interface/countryreligionview.gui:1276 | ознайомчі | 9/4/10 | ################# personal deity
-interface/countryreligionview.gui:1343 | ознайомчі | 9/4/10 | ################# Fetishist cults
-interface/countryreligionview.gui:1410 | ознайомчі | 9/4/10 | ################# Sikh Gurus
-interface/countryreligionview.gui:1521 | ознайомчі | 9/6/10 | ############## TOTEMISM ANCESTORS ##############
-interface/countryreligionview.gui:1577 | ознайомчі | 9/6/10 | ###Religion specific datafield
-interface/countryreligionview.gui:1709 | ознайомчі | 9/6/10 | ###Religion specific datafield
-interface/countryreligionview.gui:1848 | технічні | 9/8/10 | # Used when religion cant unlock aspects, only one-time fire them
-interface/countryreligionview.gui:1870 | ознайомчі | 9/4/10 | #	iconType =
-interface/countryreligionview.gui:1871 | технічні | 4/3/2 | #	{
-interface/countryreligionview.gui:1872 | технічні | 4/3/2 | #		name ="protestant_aspects_frame_bg"
-interface/countryreligionview.gui:1873 | технічні | 4/3/2 | #		spriteType = "GFX_country_religion_view_protestant_bg"
-interface/countryreligionview.gui:1874 | технічні | 4/3/2 | #		position = { x= 3 y = -44 }
-interface/countryreligionview.gui:1875 | технічні | 4/3/2 | #	}
-interface/countryreligionview.gui:1906 | ознайомчі | 9/4/10 | # iconType =
-interface/countryreligionview.gui:1907 | технічні | 4/3/2 | # {
-interface/countryreligionview.gui:1908 | технічні | 4/3/2 | # 	name = "fervor_bg"
-interface/countryreligionview.gui:1909 | технічні | 4/3/2 | # 	spriteType = "GFX_country_religion_view_fervor_bg"
-interface/countryreligionview.gui:1910 | технічні | 4/3/2 | # 	position = { x = 6 y = -63 }
-interface/countryreligionview.gui:1911 | технічні | 4/3/2 | # 	Orientation = "UPPER_LEFT"
-interface/countryreligionview.gui:1912 | технічні | 4/3/2 | # }
-interface/countryreligionview.gui:1998 | ознайомчі | 9/4/10 | ###Religious unity
-interface/countryreligionview.gui:2023 | ознайомчі | 9/4/10 | ###Missionary Strength
-interface/countryreligionview.gui:2099 | технічні | 4/3/2 | #			buttonText = "TIME"
-interface/countryreligionview.gui:2100 | технічні | 4/3/2 | #			buttonFont = "vic_18"
-interface/countryreligionview.gui:2105 | технічні | 9/6/10 | # Needs location linking and button linking
-interface/countryreligionview.gui:2299 | ознайомчі | 9/6/10 | ###Defender of the Faith
-interface/countryreligionview.gui:2353 | технічні | 4/3/2 | #		scale = 0.75
-interface/countryreligionview.gui:2365 | технічні | 4/3/2 | #		scale = 0.75
-interface/countryreligionview.gui:2368 | ознайомчі | 9/6/10 | # Needs txt linking
-interface/countryreligionview.gui:2452 | ознайомчі | 9/4/10 | ################# deity SELECTION
-interface/countryreligionview.gui:2468 | технічні | 4/3/2 | #position = { x= -39 y = -310 }
-interface/countryreligionview.gui:2493 | технічні | 9/4/10 | ################# icon SELECTION
-interface/countryreligionview.gui:2509 | технічні | 4/3/2 | #position = { x= -39 y = -310 }
-interface/countryreligionview.gui:2534 | ознайомчі | 9/4/10 | ################# scholar SELECTION
-interface/countryreligionview.gui:2550 | технічні | 4/3/2 | #position = { x= -39 y = -310 }
-interface/countryreligionview.gui:2575 | ознайомчі | 9/4/10 | ################# Cult SELECTION
-interface/countryreligionview.gui:2615 | ознайомчі | 9/6/10 | ################# Church aspect SELECTION for Protestant
-interface/countryreligionview.gui:2669 | технічні | 9/8/10 | # RIP church custom controls, descendants of the supported host.
-interface/countryreligionview.gui:3040 | ознайомчі | 9/4/10 | ################# personal deity
-interface/countryreligionview.gui:3093 | технічні | 9/4/10 | ################# icon orthodoxy
-interface/countryreligionview.gui:3145 | ознайомчі | 9/4/10 | ################# religious school
-interface/countryreligionview.gui:3163 | ознайомчі | 11/6/10 | # Delete school_relation Please
-interface/countryreligionview.gui:3217 | ознайомчі | 9/4/10 | ################# Cult item
-interface/countryreligionview.gui:3282 | ознайомчі | 8/5/9 | ################################################################################################
-interface/countryreligionview.gui:3283 | ознайомчі | 8/5/9 | ### --- Unlocked church aspect item
-interface/countryreligionview.gui:3304 | ознайомчі | 8/5/9 | ################################################################################################
-interface/countryreligionview.gui:3305 | ознайомчі | 9/6/10 | ################# Church aspect item (for selection) For Protestants
-interface/countryreligionview.gui:3357 | ознайомчі | 8/5/9 | ################################################################################################
-interface/countryreligionview.gui:3358 | ознайомчі | 9/6/10 | ################# Church aspect item (for selection) For Protestants
-interface/countryreligionview.gui:3410 | ознайомчі | 8/5/9 | ################################################################################################
-interface/countryreligionview.gui:3411 | ознайомчі | 9/6/10 | ################# Church aspect item (for selection) For Jewish
-interface/countryreligionview.gui:3462 | ознайомчі | 8/5/9 | ################################################################################################
-interface/countryreligionview.gui:3463 | ознайомчі | 9/6/10 | ################# Church aspect item (for selection) For Anglican
-interface/countryreligionview.gui:3515 | ознайомчі | 8/5/9 | ################################################################################################
-interface/countryreligionview.gui:3516 | ознайомчі | 8/5/9 | ### --- Cardinal item
-interface/countryreligionview.gui:3537 | ознайомчі | 8/5/9 | ################################################################################################
-interface/countryreligionview.gui:3538 | ознайомчі | 8/5/9 | ### --- Blessing item
-interface/countryreligionview.gui:3578 | ознайомчі | 9/6/10 | ############## CONFUCIANISM RELIGION SELECT ##############
-interface/countryreligionview.gui:3610 | ознайомчі | 9/8/10 | #{ x = 115 y = 5 }
-interface/countryreligionview.gui:3617 | ознайомчі | 9/6/10 | ############## CONFUCIANISM HARMONIZED RELIGIONS ##############
-interface/countryreligionview.gui:3633 | технічні | 4/3/2 | #alwaystransparent = yes
-interface/countryreligionview.gui:3634 | технічні | 4/3/2 | #scale = 0.5
-interface/countryreligionview.gui:3638 | ознайомчі | 9/6/10 | ############## SIKHISM GURU TEACHINGS ##############
-interface/countryreligionview.gui:3753 | ознайомчі | 9/6/10 | ############## TOTEMISM ANCESTORS ##############
+interface/countryreligionview.gui:1086 | ознайомчі | 9/4/10 | ################# MUSLIM PIETY
+interface/countryreligionview.gui:1181 | ознайомчі | 9/4/10 | ################# BUDDHIST KARMA
+interface/countryreligionview.gui:1271 | ознайомчі | 9/4/10 | ################# personal deity
+interface/countryreligionview.gui:1338 | ознайомчі | 9/4/10 | ################# Fetishist cults
+interface/countryreligionview.gui:1405 | ознайомчі | 9/4/10 | ################# Sikh Gurus
+interface/countryreligionview.gui:1516 | ознайомчі | 9/6/10 | ############## TOTEMISM ANCESTORS ##############
+interface/countryreligionview.gui:1572 | ознайомчі | 9/6/10 | ###Religion specific datafield
+interface/countryreligionview.gui:1704 | ознайомчі | 9/6/10 | ###Religion specific datafield
+interface/countryreligionview.gui:1843 | технічні | 9/8/10 | # Used when religion cant unlock aspects, only one-time fire them
+interface/countryreligionview.gui:1980 | ознайомчі | 9/4/10 | ###Religious unity
+interface/countryreligionview.gui:2005 | ознайомчі | 9/4/10 | ###Missionary Strength
+interface/countryreligionview.gui:2085 | технічні | 9/6/10 | # Needs location linking and button linking
+interface/countryreligionview.gui:2279 | ознайомчі | 9/6/10 | ###Defender of the Faith
+interface/countryreligionview.gui:2346 | ознайомчі | 9/6/10 | # Needs txt linking
+interface/countryreligionview.gui:2430 | ознайомчі | 9/4/10 | ################# deity SELECTION
+interface/countryreligionview.gui:2470 | технічні | 9/4/10 | ################# icon SELECTION
+interface/countryreligionview.gui:2510 | ознайомчі | 9/4/10 | ################# scholar SELECTION
+interface/countryreligionview.gui:2550 | ознайомчі | 9/4/10 | ################# Cult SELECTION
+interface/countryreligionview.gui:2590 | ознайомчі | 9/6/10 | ################# Church aspect SELECTION for Protestant
+interface/countryreligionview.gui:2644 | технічні | 9/8/10 | # RIP church custom controls, descendants of the supported host.
+interface/countryreligionview.gui:3015 | ознайомчі | 9/4/10 | ################# personal deity
+interface/countryreligionview.gui:3068 | технічні | 9/4/10 | ################# icon orthodoxy
+interface/countryreligionview.gui:3120 | ознайомчі | 9/4/10 | ################# religious school
+interface/countryreligionview.gui:3138 | ознайомчі | 11/6/10 | # Delete school_relation Please
+interface/countryreligionview.gui:3192 | ознайомчі | 9/4/10 | ################# Cult item
+interface/countryreligionview.gui:3257 | ознайомчі | 8/5/9 | ################################################################################################
+interface/countryreligionview.gui:3258 | ознайомчі | 8/5/9 | ### --- Unlocked church aspect item
+interface/countryreligionview.gui:3279 | ознайомчі | 8/5/9 | ################################################################################################
+interface/countryreligionview.gui:3280 | ознайомчі | 9/6/10 | ################# Church aspect item (for selection) For Protestants
+interface/countryreligionview.gui:3332 | ознайомчі | 8/5/9 | ################################################################################################
+interface/countryreligionview.gui:3333 | ознайомчі | 9/6/10 | ################# Church aspect item (for selection) For Protestants
+interface/countryreligionview.gui:3385 | ознайомчі | 8/5/9 | ################################################################################################
+interface/countryreligionview.gui:3386 | ознайомчі | 9/6/10 | ################# Church aspect item (for selection) For Jewish
+interface/countryreligionview.gui:3437 | ознайомчі | 8/5/9 | ################################################################################################
+interface/countryreligionview.gui:3438 | ознайомчі | 9/6/10 | ################# Church aspect item (for selection) For Anglican
+interface/countryreligionview.gui:3490 | ознайомчі | 8/5/9 | ################################################################################################
+interface/countryreligionview.gui:3491 | ознайомчі | 8/5/9 | ### --- Cardinal item
+interface/countryreligionview.gui:3512 | ознайомчі | 8/5/9 | ################################################################################################
+interface/countryreligionview.gui:3513 | ознайомчі | 8/5/9 | ### --- Blessing item
+interface/countryreligionview.gui:3553 | ознайомчі | 9/6/10 | ############## CONFUCIANISM RELIGION SELECT ##############
+interface/countryreligionview.gui:3585 | ознайомчі | 9/8/10 | #{ x = 115 y = 5 }
+interface/countryreligionview.gui:3592 | ознайомчі | 9/6/10 | ############## CONFUCIANISM HARMONIZED RELIGIONS ##############
+interface/countryreligionview.gui:3608 | технічні | 4/3/2 | #alwaystransparent = yes
+interface/countryreligionview.gui:3609 | технічні | 4/3/2 | #scale = 0.5
+interface/countryreligionview.gui:3613 | ознайомчі | 9/6/10 | ############## SIKHISM GURU TEACHINGS ##############
+interface/countryreligionview.gui:3728 | ознайомчі | 9/6/10 | ############## TOTEMISM ANCESTORS ##############
 interface/parliament.gui:53 | технічні | 11/8/10 | #####	present_debate_slot should only be visible when there is an active debate.
 interface/parliament.gui:60 | технічні | 11/8/10 | #####	previous_debate_slot should only be visible when there is a previous debate.
 interface/provinceview.gui:3 | ознайомчі | 9/4/10 | #Janissaries

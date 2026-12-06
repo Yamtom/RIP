@@ -62,6 +62,52 @@ def build(vanilla, filename, groups):
     except UnicodeDecodeError:
         source = raw.decode("cp1252")
     source = source.replace("\r\n", "\n")
+    if filename == "00_country_ideas.txt":
+        # Drop only inactive donor examples. An active line stops the block match.
+        source = re.sub(r"(?m)^\t#british_merchant_navy = \{\n(?:\t#[^\n]*\n)*?\t#\}\n", "", source)
+        source = source.replace("\t\t#caravan_power = 0.2\n", "")
+        source = re.sub(r"(?m)^#ERANA_ideas = \{\n(?:#[^\n]*\n)*?^#\}\n", "", source)
+        source = re.sub(
+            r"(?m)^\t#hanguel_alphabet = \{\n(?:\t#[^\n]*\n)*?\t#kor_economy_reform = \{\n(?:\t#[^\n]*\n)*?\t#\}\n",
+            "",
+            source,
+        )
+        source = source.replace(
+            "\tSAR_and_COR = { #defined in SAR_ideas\n#\t\tae_impact = -0.1\n\t}\n",
+            "\tSAR_and_COR = { #defined in SAR_ideas\n\t}\n",
+        )
+        source = source.replace(
+            "\tthe_shroud_of_turin = { #effect in SAV_ideas\n#\t\tpapal_influence = 1\n#\t\tprestige = 0.5\n\t}\n",
+            "\tthe_shroud_of_turin = { #effect in SAV_ideas\n\t}\n",
+        )
+        source = source.replace(
+            "\tans_restore_the_burgraviate = {\n\t\t# ae_impact = -0.1\n\t}\n",
+            "\tans_restore_the_burgraviate = {\n\t}\n",
+        )
+        source = source.replace(
+            "\tans_franconian_reformers = {\n\t\t# religious_unity = 0.1\n\t\t# church_power_modifier = 0.1\n\t}\n",
+            "\tans_franconian_reformers = {\n\t}\n",
+        )
+        source = source.replace(
+            "\t\t#state_maintenance_modifier = -0.15 #in HAN_ideas\n",
+            "\t\t# Modifier inherited from HAN_ideas: grants state_maintenance_modifier of -0.15.\n",
+        )
+        source = source.replace(
+            "\t\t#diplomatic_reputation = 1 #in BRU_ideas\n",
+            "\t\t# Modifier inherited from BRU_ideas: grants diplomatic_reputation of 1.\n",
+        )
+        source = source.replace(
+            "\t\t#land_attrition = -0.20 (effect taken in OIR_ideas)\n",
+            "\t\t# Modifier inherited from OIR_ideas: grants land_attrition of -0.20.\n",
+        )
+        source = source.replace(
+            "\t\t#global_manpower_modifier = 0.25 (effect taken in OIR idea)\n",
+            "\t\t# OIR provides the 25% manpower bonus; this idea entry has no separate effect.\n",
+        )
+        source = source.replace(
+            "        #cavalry_power = 0.15 same as Epirus\n",
+            "        # This 15% cavalry bonus mirrors Epirus's idea but is not active in this entry.\n",
+        )
     for group in groups:
         # Vanilla closes these top-level groups at column zero.
         pattern = rf"^{group}\s*=\s*\{{[^\n]*\n.*?^\}}[ \t]*$"

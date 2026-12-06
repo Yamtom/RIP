@@ -58,10 +58,9 @@ ruthenian_principality_reform = {
 # (a princedom, or a senior_udil under the Seniorate). This is the original design
 # of the mod, restored on the author's instruction after the 1512b9da rebalance
 # had taken it out of the Seniorate. Measured in 1.37.5 (2026-11-21, in the game):
-# both reforms give the country can_form_trade_league and leave
-# is_merchant_republic = no, and that is enough - a Kyivan Rus country that leads
-# a Trade League gets the "Create Trading City" button on its provinces, whose
-# tooltip and confirmation dialog show this very reform. The engine fires neither
+# Both reforms allow trade leagues without granting merchant republic status.
+# A league leader sees Create Trading City in its provinces; the tooltip and
+# confirmation identify this appanage reform. The engine fires neither
 # on_country_released nor on_create_client_state for the new country, and at the
 # change of owner of its capital the country holds no reform yet, so the hook
 # listens for that change and books the event for the next day.

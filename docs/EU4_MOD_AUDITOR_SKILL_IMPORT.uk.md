@@ -26,7 +26,10 @@ events, missions, decisions, CB, claims, scope, province IDs, localisation,
 Скопіюйте всю папку `eu4-mod-auditor` у користувацький каталог skills:
 
 ```powershell
-$source = "D:\Users\Yamtom\Documents\Paradox Interactive\Europa Universalis IV\mod\RIP\.agents\skills\eu4-mod-auditor"
+$repoRoot = git rev-parse --show-toplevel
+if ($LASTEXITCODE -ne 0) { throw "Запустіть команду з каталогу репозиторію RIP" }
+$source = Join-Path $repoRoot ".agents/skills/eu4-mod-auditor"
+if (-not (Test-Path -LiteralPath (Join-Path $source "SKILL.md"))) { throw "SKILL.md відсутній" }
 $targetRoot = Join-Path $HOME ".agents\skills"
 New-Item -ItemType Directory -Force -Path $targetRoot
 Copy-Item -Recurse -Force -LiteralPath $source -Destination $targetRoot

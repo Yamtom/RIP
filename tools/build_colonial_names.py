@@ -22,6 +22,10 @@ LOC = 'localisation/RIP_shared_ruthenian_colonial_names_l_english.yml'
 MANIFEST = 'docs/data/colonial_names_source.json'
 BEGIN = '\t# RIP CULTURAL NAMES BEGIN\n'
 END = '\t# RIP CULTURAL NAMES END\n'
+# Peru's donor contains an empty, commented-out names block. Keep its exact
+# spelling here so the provenance check can still reconstruct the donor bytes.
+PERU_TEMPLATE = '#\t# Specific\n#\tnames = {\n#\t\ttrigger = {\n#\t\t}\n#\t\tname = ""\n#\t}\n'
+PERU_NOTE = '\t# Vanilla Peru goes straight to generic names; RIP adds cultural names here.\n'
 REGIONS = {'colonial_alaska', 'colonial_canada', 'colonial_eastern_america',
            'colonial_louisiana', 'colonial_california', 'colonial_mexico',
            'colonial_the_carribean', 'colonial_colombia', 'colonial_peru',
@@ -57,8 +61,10 @@ def name_insert(region, data, newline='\n'):
 
 
 def strip_insertions(text):
-    return re.sub(r'\t# RIP CULTURAL NAMES BEGIN\r?\n.*?\t# RIP CULTURAL NAMES END\r?\n',
+    text = re.sub(r'\t# RIP CULTURAL NAMES BEGIN\r?\n.*?\t# RIP CULTURAL NAMES END\r?\n',
                   '', text, flags=re.S)
+    newline = '\r\n' if '\r\n' in text else '\n'
+    return text.replace(PERU_NOTE.replace('\n', newline), PERU_TEMPLATE.replace('\n', newline))
 
 
 def render(base, data):
@@ -76,13 +82,17 @@ def render(base, data):
         opening = text.index('{', matches[0].start())
         closing = matching_brace(text, opening)
         body = text[opening + 1:closing]
+        template = PERU_TEMPLATE.replace('\n', newline)
+        if region == 'colonial_peru' and template in body:
+            start = opening + 1 + body.index(template)
+            edits.append((start, len(template), PERU_NOTE.replace('\n', newline)))
         # Insert just before the first native names block; leave every old choice.
         first = re.search(r'(?m)^\t(?=names\s*=\s*\{)', body)
         if not first or 'COLONIAL_REGION_New_Root_GetName' not in body:
             raise ValueError(f'Missing expected native names/fallback in {region}')
-        edits.append((opening + 1 + first.start(), name_insert(region, data, newline)))
-    for offset, addition in sorted(edits, reverse=True):
-        text = text[:offset] + addition + text[offset:]
+        edits.append((opening + 1 + first.start(), 0, name_insert(region, data, newline)))
+    for offset, replaced, addition in sorted(edits, reverse=True):
+        text = text[:offset] + addition + text[offset + replaced:]
     if strip_insertions(text) != original:
         raise AssertionError('Native colonial data changed outside insertions')
     return text.encode('utf-8')
