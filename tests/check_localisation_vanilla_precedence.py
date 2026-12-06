@@ -31,14 +31,14 @@ def catalogue(base, language):
     return found
 
 
-def losing(mod, vanilla):
+def losing(mod, vanilla, require_replace=False):
     out = []
     for key, (name, replace, value) in mod.items():
         if replace or key not in vanilla:
             continue
         their_name, their_replace, their_value = vanilla[key]
-        if value != their_value and (their_replace or name < their_name):
-            out.append(f"{key}: {name} loses to vanilla {their_name}")
+        if value != their_value and (require_replace or their_replace or name < their_name):
+            out.append(f"{key}: move {name}'s override of vanilla {their_name} to replace/")
     return out
 
 
@@ -56,7 +56,8 @@ def main() -> int:
         print("SKIP: precedence against vanilla needs an EU4 installation")
     else:
         for language, mod in mods.items():
-            failures += [f"{language}: {line}" for line in losing(mod, catalogue(game / "localisation", language))]
+            failures += [f"{language}: {line}" for line in losing(
+                mod, catalogue(game / "localisation", language), require_replace=language == "english")]
 
     for failure in failures:
         print(f"FAIL: {failure}")

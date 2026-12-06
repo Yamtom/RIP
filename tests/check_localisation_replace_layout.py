@@ -84,8 +84,8 @@ def test_catalogue() -> None:
     name_pattern = re.compile(rf"RIP_(?:{owner_names})_[a-z][a-z0-9_]*_l_({'|'.join(layout.LANGUAGES)})\.yml")
     # These entries also occur in the installed vanilla catalogue. Retain their load order.
     priority_files = {
-        "000_RIP_shared_ruthenian_restoration_l_english.yml": {"restored_ruthenia"},
-        "zzz_RIP_shared_ruthenian_overrides_l_english.yml": {
+        "RIP_shared_ruthenian_restoration_l_english.yml": {"restored_ruthenia"},
+        "RIP_shared_ruthenian_overrides_l_english.yml": {
             "conquest_of_constantinople", "grand_duchy_reform_desc", "POSADNIK",
             "GRAND_POSADNIK", "POSADNITSA", "GRAND_POSADNITSA", "zasechnaya_cherta",
         },
@@ -95,8 +95,7 @@ def test_catalogue() -> None:
         assert path.parent in (root, root / "replace"), path
         name = path.name
         if name in priority_files:
-            assert path.parent == root, path
-            name = name.split("_", 1)[1]
+            assert path.parent == root / "replace", path
         match = name_pattern.fullmatch(name)
         assert match, path
         lang = match[1]
