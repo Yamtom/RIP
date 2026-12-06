@@ -14,16 +14,49 @@ assert b"\n" not in raw.replace(b"\r\n", b"")
 text = raw.decode("utf-8-sig")
 dialogs = dict(re.findall(r'^\s*(rip_sign_\w+_accord_dialog):0 "([^"\r\n]*)"', text, re.M))
 assert len(dialogs) == 3
-for lang in ("french", "german", "spanish"):
+LANG_ANCHORS = {
+    "french": {
+        "shared": ("ducats", "confiance mutuelle", "opinion", "indépendants", "Le refus ne nous coûte rien", "cinq ans", "1825 jours", "[This.GetName]"),
+        "hadiach": ("200 ducats", "75", "Union des Trois Nations"),
+        "kyiv": ("150 ducats", "75", "Volhynie", "Ligue de Défense"),
+        "dniester": ("300 ducats", "75", "Boudjak", "ports du Dniestr"),
+    },
+    "german": {
+        "shared": ("Dukaten", "gegenseitiges Vertrauen", "Meinung", "unabhängig", "Eine Ablehnung kostet uns nichts", "fünf Jahren", "1825 Tage", "[This.GetName]"),
+        "hadiach": ("200 Dukaten", "75", "Dreinationenunion"),
+        "kyiv": ("150 Dukaten", "75", "Wolhynien", "Verteidigungsbundes"),
+        "dniester": ("300 Dukaten", "75", "Budschak", "Dnisterhäfen"),
+    },
+    "spanish": {
+        "shared": ("ducados", "confianza mutua", "opinión", "independientes", "El rechazo no nos cuesta nada", "cinco años", "1825 días", "[This.GetName]"),
+        "hadiach": ("200 ducados", "75", "Unión de las Tres Naciones"),
+        "kyiv": ("150 ducados", "75", "Volinia", "Liga de Defensa"),
+        "dniester": ("300 ducados", "75", "Budjak", "puertos del Dniéster"),
+    },
+}
+
+for lang, anchors in LANG_ANCHORS.items():
     fallback = ROOT / f"localisation/replace/RIP_shared_ruthenian_sovereign_dialogs_l_{lang}.yml"
     fallback_raw = fallback.read_bytes()
-    assert fallback_raw.startswith(b"\xef\xbb\xbf" + f"l_{lang}:\r\n".encode())
-    assert b"\n" not in fallback_raw.replace(b"\r\n", b"")
+    assert fallback_raw.startswith(b"\xef\xbb\xbf" + f"l_{lang}:\r\n".encode()), lang
+    assert b"\n" not in fallback_raw.replace(b"\r\n", b""), lang
+    decoded = fallback_raw.decode("utf-8-sig")
     fallback_dialogs = dict(re.findall(
         r'^\s*(rip_sign_\w+_accord_dialog):0 "([^"\r\n]*)"',
-        fallback_raw.decode("utf-8-sig"), re.M,
+        decoded, re.M,
     ))
-    assert fallback_dialogs == dialogs, lang
+    assert set(fallback_dialogs) == set(dialogs), lang
+    for route in ("hadiach", "kyiv", "dniester"):
+        key = f"rip_sign_{route}_accord_dialog"
+        text_val = fallback_dialogs[key]
+        assert text_val != dialogs[key], (lang, key, "untranslated")
+        text_val.encode("cp1252")
+        assert len(re.findall(r"§[^!]", text_val)) == text_val.count("§!"), (lang, key, "unbalanced §")
+        assert "!" not in re.sub(r"§!", "", text_val), (lang, key, "raw bang")
+        for num in ("5", "15", "75", "1825"):
+            assert re.search(rf"(?<!\d){num}(?!\d)", text_val), (lang, key, num)
+        for phrase in anchors["shared"] + anchors[route]:
+            assert phrase in text_val, (lang, key, phrase)
 
 actions = read("common/new_diplomatic_actions/RIP_sovereign_accords.txt")
 triggers = read("common/scripted_triggers/rip_sovereign_accord_triggers.txt")
