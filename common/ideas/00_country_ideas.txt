@@ -204,6 +204,9 @@ GBR_ideas = {
 		global_unrest = -1
 		num_of_parliament_issues = 1
 	}
+	#british_merchant_navy = {
+	#	global_tariffs = 0.15
+	#}
 	gbr_the_royal_society = {
 		technology_cost = -0.05
 	}
@@ -2072,6 +2075,7 @@ ERANSHAHR_ideas = {
 	}
 	improved_silk_road = {
 		#same as in PER_ideas
+		#caravan_power = 0.2
 	}
 	ers_rebuild_the_caspian_gates = {
 		defensiveness = 0.2
@@ -2121,6 +2125,37 @@ MUG_ideas = {
 	}
 }
 
+#ERANA_ideas = {
+#	start = {
+#		core_creation = -0.25
+#		cavalry_power = 0.20
+#	}
+#
+#	bonus = {
+#		technology_cost = -0.05
+#	}
+#
+#	trigger = {
+#		tag = MUG
+#		NOT = { has_country_flag = per_blend_with_mug_ideas_flag }
+#	}
+#	free = yes
+#	#Modifiers are defined in PER_ideas and ERANA_ideas
+#	mansabdari_system = {
+#	}
+#	persian_rug_production = {
+#	}
+#	mughal_ibadat_khana = {
+#	}
+#	an_indian_padshah = {
+#	}
+#	promotion_of_irrigation = {
+#	}
+#	encouraged_art = {
+#	}
+#	fatawa_e_alamgiri = {
+#	}
+#}
 
 TIM_ideas = {
 	start = {
@@ -2948,6 +2983,18 @@ KOR_ideas = {
 		idea_cost = -0.1
 	}
 
+	#hanguel_alphabet = {
+	#	technology_cost = -0.1
+	#}
+	#grand_code = {
+	#	stability_cost_modifier = -0.10
+	#}
+	#hopae_system = {
+	#	global_manpower_modifier = 0.10
+	#}
+	#kor_economy_reform = {
+	#	global_tax_modifier = 0.10
+	#}
 
 }
 
@@ -3458,6 +3505,7 @@ COR_ideas = {
 		naval_morale = 0.15
 	}
 	SAR_and_COR = { #defined in SAR_ideas
+#		ae_impact = -0.1
 	}
 	COR_league = {
 		mercenary_manpower = 0.25
@@ -3498,6 +3546,8 @@ SPI_ideas = {
 		defensiveness = 0.25
 	}
 	the_shroud_of_turin = { #effect in SAV_ideas
+#		papal_influence = 1
+#		prestige = 0.5
 	}
 	spi_royal_sardinian_army = {
 		discipline = 0.05
@@ -5790,7 +5840,7 @@ MOL_ideas = {
 	trigger = {
 		tag = MOL
 	}
-	free = yes
+	free = yes		#will be added at load
 
 	first_dismounting = {
 		prestige = 1
@@ -10365,11 +10415,14 @@ BYT_ideas = {
 		diplomatic_reputation = 1
 	}
 	ans_restore_the_burgraviate = {
+		# ae_impact = -0.1
 	}
 	ans_plassenburg = {
 		garrison_size = 0.2
 	}
 	ans_franconian_reformers = {
+		# religious_unity = 0.1
+		# church_power_modifier = 0.1
 	}
 	byt_ordre_de_la_sincerite = {
 		army_tradition = 0.5
@@ -15759,7 +15812,7 @@ SOO_ideas = {
 	trigger = {
 		tag = SOO
 	}
-	free = yes
+	free = yes		#will be added at load.
 
 	soo_wakan = {
 		global_own_trade_power = 0.25
@@ -15809,7 +15862,7 @@ OIR_ideas = {
 		leader_land_manuever = 1
 		cavalry_cost = -0.1
 	}
-	life_of_steppe_warrior = {
+	life_of_steppe_warrior = { #also used in Horde ideas, KHA_ideas
 		land_attrition = -0.20
 	}
 	the_four_oirats = {
@@ -15829,7 +15882,7 @@ OIR_ideas = {
 		discipline = 0.05
 		manpower_recovery_speed = 0.15
 	}
-	glory_of_conquest = {
+	glory_of_conquest = { #also used in Horde ideas, KHA_ideas and CHG_ideas
 		global_manpower_modifier = 0.25
 	}
 }
@@ -15857,6 +15910,7 @@ KHA_ideas = {
 		ae_impact = -0.15
 	}
 	life_of_steppe_warrior = {
+		# Shared idea: its effect (land_attrition -0.20) is defined in OIR_ideas.
 	}
 	northern_yuan = {
 		core_creation = -0.25
@@ -15903,7 +15957,7 @@ CHG_ideas = {
 	CHG_chagatai_literature = {
 		prestige = 1
 	}
-	tradition_of_conquest = {
+	tradition_of_conquest = { #also used in horde_ideas
 		core_creation = -0.25
 	}
 	CHG_constant_scheming = {
@@ -16982,7 +17036,7 @@ MSA_ideas = {
 		tag = MSA
 	}
 	free = yes
-	settle_the_islands = {
+	settle_the_islands = { # same as malay ideas
 		global_colonial_growth = 20
 	}
 	msa_advanced_galley_warfare = {
@@ -17276,7 +17330,7 @@ CRB_ideas = {
 	}
 }
 
-tongan_ideas = {
+tongan_ideas = { #Credit to James Beaumont
 	start = {
 		liberty_desire_from_subject_development = -0.25
 		diplomatic_reputation = 2
