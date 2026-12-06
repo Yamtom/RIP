@@ -36,7 +36,7 @@ guiTypes = {
 		### interaction button
 		guiButtonType = {
 			name = "government_interaction_button"
-			quadTextureSprite = "GFX_russian_ability_ADM" #placeholder so we don't get an assert - you have to set something - but this will be overridden by the interaction's icon
+			quadTextureSprite = "GFX_russian_ability_ADM" # Default fallback sprite required so the engine does not assert; overridden at runtime by the interaction icon.
 			position = { x = 33 y = 4 }
 			tooltip = ""
 			tooltipText = ""
