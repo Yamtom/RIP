@@ -1,0 +1,52 @@
+namespace = rip_intro
+
+country_event = {
+	id = rip_intro.1
+	title = rip_intro.1.t
+	desc = rip_intro.1.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		NOT = { has_country_flag = rip_intro_seen }
+		OR = {
+			tag = BLR
+			tag = CHR
+			tag = HET
+			tag = HLC
+			tag = IZM
+			tag = KHK
+			tag = KIE
+			tag = KRU
+			tag = KUY
+			tag = MSK
+			tag = MSL
+			tag = ODS
+			tag = OKH
+			tag = PDL
+			tag = PLT
+			tag = PRL
+			tag = RPS
+			tag = RUT
+			tag = SMY
+			tag = SRK
+			tag = TRV
+			tag = UKR
+			tag = UZH
+			tag = VLN
+			tag = VOL
+			tag = VTB
+			tag = ZAZ
+			tag = ZLK
+		}
+	}
+
+	immediate = {
+		set_country_flag = rip_intro_seen
+	}
+
+	option = {
+		name = rip_intro.1.a
+	}
+}
