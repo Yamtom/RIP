@@ -1,7 +1,7 @@
 """Build 32-frame EU4 religion strips and standalone DDS reference exports.
 
 Frames 1-29 preserve installed vanilla pixels byte for byte. Frames 30-32
-use transparent PNG masters from gfx/interface/religion_icons/source.
+use transparent PNG masters from art_src/interface/religion_icons/source.
 Four BGRA strips serve five sprites at native 64px and 32px sizes.
 Masters are fitted with premultiplied-alpha resampling and transparent margins.
 Requires Pillow and installed EU4; --check verifies reproducibility.
@@ -48,7 +48,7 @@ def artwork_frame(number: int, size: int) -> list[bytes]:
     """Export transparent masters at native UI size using premultiplied alpha."""
     from PIL import Image
     faith = next(name for name, frame in STANDALONE_FRAMES.items() if frame == number)
-    path = ROOT / f'gfx/interface/religion_icons/source/{faith}_v2.png'
+    path = ROOT / f'art_src/interface/religion_icons/source/{faith}_v2.png'
     with Image.open(path) as source:
         image = source.convert('RGBA')
     alpha = image.getchannel('A')
@@ -233,7 +233,7 @@ def main() -> int:
     if icon_strip.exists():
         strip = Strip.read(icon_strip)
         for faith, number in STANDALONE_FRAMES.items():
-            target = ROOT / f'gfx/interface/religion_icons/{faith}.dds'
+            target = ROOT / f'art_src/interface/religion_icons/{faith}.dds'
             expected = standalone(strip, number)
             if not target.exists() or target.read_bytes() != expected:
                 stale.append(target.relative_to(ROOT).as_posix())

@@ -340,7 +340,7 @@ def frame_reform(picture):
 
 def scene_reform_sprite():
     layer = kit.painted_backdrop(
-        'gfx/interface/great_projects/source/palanok_fortress.png',
+        'art_src/interface/great_projects/source/palanok_fortress.png',
         focus=(0.50, 0.46), zoom=1.08, contrast=1.08,
     )
     picture = layer.resize((51, 51), Image.LANCZOS)

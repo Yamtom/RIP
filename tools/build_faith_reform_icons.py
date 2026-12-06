@@ -47,7 +47,7 @@ def ground(layer, top, stops):
 def hierarch_cutout() -> Image.Image:
     key = ('hierarch', 'gc_archbishop')
     if key not in G._PAINTED_CACHE:
-        im = G._raw_image('gfx/interface/rip_church/gc_archbishop_source.png')
+        im = G._raw_image('art_src/interface/rip_church/gc_archbishop_source.png')
         right_half = im.crop((im.width // 2, 0, im.width, im.height))
         bbox = right_half.getbbox()
         G._PAINTED_CACHE[key] = right_half.crop(bbox) if bbox else right_half
@@ -189,9 +189,9 @@ def write_all():
         path = ROOT / texture_path(key)
         G.save_dds_atomic(render(key), path)
     (ROOT / GFX_FILE).write_bytes(gfx_text().encode('ascii'))
-    sheet = ROOT / TEXTURE_DIR / 'source' / 'faith_reform_preview.png'
+    sheet = ROOT / 'art_src/interface/rip_government/source/faith_reform_preview.png'
     sheet.parent.mkdir(parents=True, exist_ok=True)
-    preview_sheet(list(SCENES), 4).save(sheet)
+    G.save_dds_atomic(preview_sheet(list(SCENES), 4), sheet, fmt='PNG')
     print(f'wrote {len(SCENES)} sprites, {GFX_FILE} and {sheet.relative_to(ROOT).as_posix()}')
 
 

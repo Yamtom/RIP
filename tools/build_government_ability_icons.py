@@ -1555,7 +1555,7 @@ def remove_dark_bg(image: Image.Image, teal: bool = False) -> Image.Image:
 def atlas_cutout(gx: int, gy: int) -> Image.Image:
     key = ('atlas', gx, gy)
     if key not in _PAINTED_CACHE:
-        atlas = _raw_image('gfx/interface/rip_government/source/atlas.png')
+        atlas = _raw_image('art_src/interface/rip_government/source/atlas.png')
         tile = atlas.crop((
             round(gx * atlas.width / 4),
             round(_ATLAS_ROWS[gy] * atlas.height),
@@ -1569,7 +1569,7 @@ def atlas_cutout(gx: int, gy: int) -> Image.Image:
 def gov_cutout(name: str) -> Image.Image:
     key = ('gov', name)
     if key not in _PAINTED_CACHE:
-        im = _raw_image(f'gfx/interface/rip_government/source/{name}.png')
+        im = _raw_image(f'art_src/interface/rip_government/source/{name}.png')
         bbox = im.getbbox()
         _PAINTED_CACHE[key] = im.crop(bbox) if bbox else im
     return _PAINTED_CACHE[key]
@@ -1586,7 +1586,7 @@ def priv_cutout(name: str) -> Image.Image:
 def church_cutout(name: str) -> Image.Image:
     key = ('church', name)
     if key not in _PAINTED_CACHE:
-        im = _raw_image(f'assets/church_icons/{name}.png')
+        im = _raw_image(f'art_src/church_icons/{name}.png')
         if im.getpixel((0, 0))[3] > 200:
             im = remove_dark_bg(im, teal=False)
         else:
@@ -1609,7 +1609,7 @@ def disaster_cutout(name: str, tile: int = 0) -> Image.Image:
 def banner_cutout(name: str) -> Image.Image:
     key = ('banner', name)
     if key not in _PAINTED_CACHE:
-        im = _raw_image(f'assets/church_banners/{name}.png')
+        im = _raw_image(f'art_src/church_banners/{name}.png')
         bbox = im.getbbox()
         _PAINTED_CACHE[key] = im.crop(bbox) if bbox else im
     return _PAINTED_CACHE[key]
@@ -1618,7 +1618,7 @@ def banner_cutout(name: str) -> Image.Image:
 def religion_cutout(name: str) -> Image.Image:
     key = ('religion', name)
     if key not in _PAINTED_CACHE:
-        im = _raw_image(f'gfx/interface/religion_icons/source/{name}.png')
+        im = _raw_image(f'art_src/interface/religion_icons/source/{name}.png')
         bbox = im.getbbox()
         _PAINTED_CACHE[key] = im.crop(bbox) if bbox else im
     return _PAINTED_CACHE[key]
@@ -1627,7 +1627,7 @@ def religion_cutout(name: str) -> Image.Image:
 def extra_cutout(col: int, row: int) -> Image.Image:
     key = ('extra', col, row)
     if key not in _PAINTED_CACHE:
-        im = _raw_image('gfx/interface/rip_government/source/emblems_extra.png')
+        im = _raw_image('art_src/interface/rip_government/source/emblems_extra.png')
         cw, ch = im.width // 2, im.height // 2
         pad_x, pad_y = int(cw * 0.04), int(ch * 0.04)
         cropped = im.crop((col * cw + pad_x, row * ch + pad_y, (col + 1) * cw - pad_x, (row + 1) * ch - pad_y))
@@ -1904,7 +1904,7 @@ def scene_toleration():
 def scene_frontier():
     """The Frontier Guard Ordinance: pure painted Carpathian mountain pass and frontier post."""
     return painted_backdrop(
-        'gfx/interface/missions/source/uzh_identity_branch_locked_2.png',
+        'art_src/interface/missions/source/uzh_identity_branch_locked_2.png',
         focus=(0.50, 0.45), zoom=1.18, tint_rgb=(1.00, 0.98, 1.04), brightness=0.92, contrast=1.08,
     )
 
@@ -1944,7 +1944,7 @@ def ledger_book(cx, cy, w, h, seed=3):
 def scene_resolution_municipal_charters():
     """Confirm the Municipal Charters: pure oil painting of burghers presenting the Magdeburg charter."""
     return painted_backdrop(
-        'gfx/interface/missions/source/magdeburg_charter.png',
+        'art_src/interface/missions/source/magdeburg_charter.png',
         focus=(0.50, 0.44), zoom=1.22, tint_rgb=(0.96, 1.02, 1.00), brightness=0.92, contrast=1.08,
     )
 
@@ -1988,7 +1988,7 @@ def scene_resolution_register_muster():
 def scene_resolution_register_settlement():
     """Settle the Service Obligations: pure oil painting of the mounted registered Cossack on the steppe."""
     return painted_backdrop(
-        'gfx/interface/government_reform_icons/source/cossack_host.png',
+        'art_src/interface/government_reform_icons/source/cossack_host.png',
         focus=(0.50, 0.42), zoom=1.18, tint_rgb=(1.04, 0.98, 0.92), brightness=0.92, contrast=1.08,
     )
 
@@ -2056,7 +2056,7 @@ def scene_rg_chr_bell():
 def scene_rg_chr_staple():
     """Grant the Desna Staple Right (Chernihiv-Siversk): pure painted Desna river charter and seal."""
     return painted_backdrop(
-        'gfx/interface/missions/source/chr_identity_branch_locked_1.png',
+        'art_src/interface/missions/source/chr_identity_branch_locked_1.png',
         focus=(0.50, 0.50), zoom=1.18, tint_rgb=(0.98, 1.02, 1.02), brightness=0.92, contrast=1.08,
     )
 
@@ -2064,7 +2064,7 @@ def scene_rg_chr_staple():
 def scene_rg_chr_militia():
     """Muster the Guild Militia (Chernihiv-Siversk): pure painted crossed pikes before the timber palisade."""
     return painted_backdrop(
-        'gfx/interface/missions/source/chr_identity_branch_locked_2.png',
+        'art_src/interface/missions/source/chr_identity_branch_locked_2.png',
         focus=(0.50, 0.48), zoom=1.18, tint_rgb=(1.04, 0.98, 0.92), brightness=0.92, contrast=1.08,
     )
 
@@ -2081,7 +2081,7 @@ def scene_rg_uzh_salt():
 def scene_rg_uzh_guides():
     """Contract the Highland Guides (Transcarpathia): pure painted Carpathian pine forest and mountain trail stele."""
     return painted_backdrop(
-        'gfx/interface/missions/source/uzh_identity_branch_locked_1.png',
+        'art_src/interface/missions/source/uzh_identity_branch_locked_1.png',
         focus=(0.50, 0.48), zoom=1.18, tint_rgb=(0.96, 1.04, 0.98), brightness=0.92, contrast=1.08,
     )
 
@@ -2116,7 +2116,7 @@ def scene_rg_pdl_charter():
 def scene_rg_pdl_mobile():
     """Muster the Mobile Defense (Podillia): pure painted crimson cavalry pennants and lances."""
     return painted_backdrop(
-        'gfx/interface/missions/source/chr_identity_branch_locked_3.png',
+        'art_src/interface/missions/source/chr_identity_branch_locked_3.png',
         focus=(0.48, 0.48), zoom=1.18, tint_rgb=(1.06, 0.96, 0.92), brightness=0.92, contrast=1.08,
     )
 
@@ -2295,7 +2295,7 @@ def write_all():
         path = ROOT / texture_path(key)
         save_dds_atomic(render(key), path)
     (ROOT / GFX_FILE).write_bytes(gfx_text().encode('ascii'))
-    sheet = ROOT / TEXTURE_DIR / 'source' / 'abilities_preview.png'
+    sheet = ROOT / 'art_src/interface/rip_government/source/abilities_preview.png'
     save_dds_atomic(preview_sheet(list(SCENES), 4), sheet, fmt='PNG')
     print(f'wrote {len(SCENES)} sprites, {GFX_FILE} and {sheet.relative_to(ROOT).as_posix()}')
 

@@ -190,7 +190,7 @@ def timber(mask, seed, planks=True):
 def scene_posts():
     """Man the Border Posts: pure painted Palanok fortress commanding the Carpathian pass."""
     return kit.painted_backdrop(
-        'gfx/interface/great_projects/source/palanok_fortress.png',
+        'art_src/interface/great_projects/source/palanok_fortress.png',
         focus=(0.45, 0.45), zoom=1.22, tint_rgb=(0.98, 1.02, 0.96), brightness=0.92, contrast=1.08,
     )
 
@@ -216,7 +216,7 @@ def scene_opryshky():
 def scene_towers():
     """Post the Watchtowers: pure painted timber watchtower and palisade of the Sich on the steppe line."""
     return kit.painted_backdrop(
-        'gfx/interface/great_projects/source/zaporozhian_sich.png',
+        'art_src/interface/great_projects/source/zaporozhian_sich.png',
         focus=(0.74, 0.44), zoom=1.35, tint_rgb=(0.98, 1.00, 1.04), brightness=0.92, contrast=1.08,
     )
 
@@ -242,7 +242,7 @@ def scene_settlers():
 def scene_reform():
     """The reform card: painted Carpathian pass with timber watchtower and waymarker shield."""
     return kit.painted_backdrop(
-        'gfx/interface/missions/source/uzh_identity_branch_locked_2.png',
+        'art_src/interface/missions/source/uzh_identity_branch_locked_2.png',
         focus=(0.50, 0.46), zoom=1.08, contrast=1.08,
     )
 
@@ -311,7 +311,7 @@ def write_all():
         path = ROOT / texture_path(key)
         kit.save_dds_atomic(render(key), path)
     (ROOT / GFX_FILE).write_bytes(gfx_text().encode('ascii'))
-    sheet = ROOT / TEXTURE_DIR / 'source' / 'captaincy_preview.png'
+    sheet = ROOT / 'art_src/interface/rip_government/source/captaincy_preview.png'
     sheet.parent.mkdir(parents=True, exist_ok=True)
     preview_sheet(KEYS, 4).save(sheet)
     print(f'wrote {len(KEYS)} sprites, {GFX_FILE} and {sheet.relative_to(ROOT).as_posix()}')

@@ -1,7 +1,7 @@
 """Build mission icons that are put together from existing vanilla pictures.
 
 The painted mission icons of this mod (tools/build_core_ruthenia_icons.py, masters in
-gfx/interface/missions/source/) start from a painted master. Some missions need a picture that no
+art_src/interface/missions/source/) start from a painted master. Some missions need a picture that no
 master and no single vanilla icon provides, but that two vanilla icons say together. Those are built
 here, pixel for pixel from the installed game, and registered in their own file,
 interface/RIP_shared_mission_icons_composed.gfx, so the painted generator's registration check is untouched.

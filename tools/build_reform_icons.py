@@ -101,7 +101,7 @@ ICONS = (
          True, (205, 75, 545, 415), "the circle round the rada table: the quill, the paper, the oath"),
     Icon("het_starshyna_oligarchy", "gfx/dlc_pictures/dlc046_the_cossacks_banner.dds",
          True, (398, 52, 538, 192), "a grey-capped elder beside a crested officer: the senior ranks"),
-    Icon("zaz_last_sich", "gfx/interface/great_projects/great_project_zaporozhian_sich.dds",
+    Icon("zaz_last_sich", "art_src/interface/great_projects/great_project_zaporozhian_sich.dds",
          False, (176, 31, 290, 145), "the log watchtower and palisade of the Sich, below the monument plaque",
          md5="1d0ee7952fbdf6137b5beda7ca10f013"),
     # Ruthenian reforms that drew a Japanese shogun, a British monarch, a revolutionary fist, a tribal

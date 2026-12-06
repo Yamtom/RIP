@@ -18,6 +18,7 @@ from build_release_package import (  # noqa: E402
     build_package,
     collect_inventory,
     load_policy,
+    stage_release,
     verify_package,
 )
 
@@ -76,8 +77,17 @@ def test_inventory_and_exclusions_unreferenced() -> None:
         assert not any(p == forbidden or p.startswith(forbidden + "/") for p in paths), forbidden
     assert not any(p.lower().endswith(".bak") for p in paths)
     assert not any("/Alt/" in p or "/alt2/" in p for p in paths), "Reform icon Alt/alt2 variants leaked into runtime"
-    alt_excluded = [p for p in excluded if p.startswith("gfx/interface/government_reform_icons/") and ("/Alt/" in p or "/alt2/" in p)]
-    assert len(alt_excluded) == 12, f"Expected 12 excluded reform icon variants, got {len(alt_excluded)}"
+    assert not any(p.startswith(".claude/worktrees/") for p in paths), "Local worktrees leaked into the release"
+    assert not (ROOT / "assets").exists(), "assets/ must be consolidated into art_src/"
+    assert not list((ROOT / "gfx").rglob("*.png")), "Master PNGs must live in art_src/, not gfx/"
+    assert not list((ROOT / "gfx").rglob("*.md")), "Documentation .md files must live outside gfx/"
+    assert not list((ROOT / "gfx").rglob("*.json")), "Metadata .json files must live outside gfx/"
+    bad_dirs = [
+        p.relative_to(ROOT).as_posix()
+        for p in (ROOT / "gfx").rglob("*")
+        if p.is_dir() and p.name in ("source", "Alt", "alt2")
+    ]
+    assert not bad_dirs, f"Non-runtime art directories remain in gfx/: {bad_dirs}"
 
     # Confirm no excluded non-runtime file under allowlisted dirs is referenced by runtime scripts.
     excluded_basenames_or_paths = {p: Path(p).name for p in excluded}
@@ -107,15 +117,17 @@ def test_reproducible_build_and_verify() -> None:
         assert m1["graphics_inventory"] == m2["graphics_inventory"]
         gfx_inv = m1["graphics_inventory"]
         assert gfx_inv["missing_sprite_references"] == []
+        assert gfx_inv["unreferenced_packaged_textures"] == [], gfx_inv["unreferenced_packaged_textures"]
         reserved_paths = {item["path"] for item in gfx_inv["reserved_engine_resources"]}
         assert any(p.startswith("gfx/flags/") and p.endswith(".tga") for p in reserved_paths)
         assert any(p.startswith("gfx/interface/ideas_EU4/") and p.endswith(".dds") for p in reserved_paths)
         src_art = gfx_inv["source_art_inventory"]
-        assert src_art["assets_file_count"] > 0
+        assert src_art["art_src_file_count"] >= 100
+        assert src_art["art_manifest_path"] == "art_src/art_manifest.json"
         assert src_art["provenance_entry_count"] == len(registry["entries"])
         if vanilla_root() is not None:
             assert len(gfx_inv["vanilla_donors"]) > 0
-            assert len(gfx_inv["vanilla_gfx_overrides"]) == 10
+            assert len(gfx_inv["vanilla_gfx_overrides"]) == 8
         verify_package(dir1 / "RIP_test.manifest.json", dir1 / "RIP_test.zip", root=ROOT, check_workspace=True, policy=policy)
 
 
@@ -193,14 +205,76 @@ def test_negative_tamper_and_forbidden_inputs() -> None:
         assert any("descriptor.mod" in e for e in errs_desc), errs_desc
 
 
+def test_stage_release(expected_count: int) -> None:
+    policy = load_policy()
+    with tempfile.TemporaryDirectory() as tmp:
+        stage_dir = Path(tmp) / "RIP_staged"
+        summary = stage_release(ROOT, stage_dir, policy=policy)
+        assert summary["file_count"] == expected_count
+        staged_files = [p for p in stage_dir.rglob("*") if p.is_file()]
+        assert len(staged_files) == expected_count
+        for forbidden in (".claude", "diagnostics", "tests", "tools", "docs", "direct_validation.py", "art_src", "assets"):
+            assert not (stage_dir / forbidden).exists(), forbidden
+        desc_matches = [p for p in staged_files if p.name == "descriptor.mod"]
+        assert desc_matches == [stage_dir / "descriptor.mod"], desc_matches
+        raw_desc = (stage_dir / "descriptor.mod").read_bytes()
+        assert not raw_desc.startswith(b"\xef\xbb\xbf"), "staged descriptor.mod must not have a UTF-8 BOM"
+        desc_text = raw_desc.decode("utf-8")
+        assert f'path="{stage_dir.resolve().as_posix()}"' in desc_text
+        assert 'remote_file_id="2563577714"' in desc_text
+
+
+def test_art_manifest() -> None:
+    manifest_path = ROOT / "art_src/art_manifest.json"
+    assert manifest_path.is_file(), f"Missing {manifest_path}"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    required_fields = [
+        "master_path",
+        "category",
+        "outputs",
+        "prompt",
+        "style_block",
+        "model",
+        "date",
+        "reference_license",
+    ]
+    assert manifest["required_fields"] == required_fields, manifest["required_fields"]
+    entries = manifest["entries"]
+    seen: set[str] = set()
+    for entry in entries:
+        for field in required_fields:
+            assert field in entry, f"Missing {field} in {entry}"
+            if field == "outputs":
+                assert isinstance(entry["outputs"], list), entry
+                for out in entry["outputs"]:
+                    assert (ROOT / out).is_file(), f"Missing output {out} for {entry['master_path']}"
+            else:
+                assert isinstance(entry[field], str) and entry[field].strip(), f"Empty {field} in {entry}"
+        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", entry["date"]), entry
+        master_path = entry["master_path"]
+        assert master_path not in seen, f"Duplicate art_manifest master: {master_path}"
+        seen.add(master_path)
+        assert (ROOT / master_path).is_file(), f"Missing master_path: {master_path}"
+
+    expected_masters = {
+        p.relative_to(ROOT).as_posix()
+        for p in (ROOT / "art_src").rglob("*.png")
+    }
+    assert seen == expected_masters, (
+        f"art_manifest.json mismatch: missing={sorted(expected_masters - seen)}, extra={sorted(seen - expected_masters)}"
+    )
+
+
 def main() -> None:
     test_policy_matches_observer()
     test_art_provenance_registry()
+    test_art_manifest()
     included = test_inventory_and_exclusions_unreferenced()
     test_reproducible_build_and_verify()
     test_negative_tamper_and_forbidden_inputs()
+    test_stage_release(len(included))
     print(f"RELEASE PACKAGE TEST PASS: {len(included)} allowlisted runtime files; "
-          f"graphics_inventory, art provenance, reproducible ZIP, and tamper rejections verified.")
+          f"graphics_inventory, art provenance, reproducible ZIP, staging dir, and tamper rejections verified.")
 
 
 if __name__ == "__main__":

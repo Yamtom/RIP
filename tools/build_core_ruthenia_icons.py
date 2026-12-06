@@ -1,6 +1,6 @@
 """Build and verify Core Ruthenia reform icons, Jewish privilege icons, and the Vilnius Palace monument picture.
 
-Uses existing checked-in source artwork (gfx/interface/rip_government/source/atlas.png and source/*.png),
+Uses existing checked-in source artwork (art_src/interface/rip_government/source/atlas.png and source/*.png),
 vanilla donor elements where available, and the procedural toolkit to replace raw vanilla placeholders
 and the low-detail Vilnius Palace placeholder while enforcing EU4 DDS/alpha contracts.
 
@@ -186,7 +186,7 @@ MAGNATE_MODIFIER_FILES = (
 # Religion reference exports are maintained by build_religion_icon_strips.py.
 OBSOLETE_RELIGION_ICONS = ()
 
-ATLAS = Image.open(ROOT / 'gfx/interface/rip_government/source/atlas.png').convert('RGBA')
+ATLAS = Image.open(ROOT / 'art_src/interface/rip_government/source/atlas.png').convert('RGBA')
 ROWS = (0, 0.25, 0.5, 0.732, 1.0)
 
 
@@ -201,7 +201,7 @@ def atlas_emblem(gx: int, gy: int, pad_ratio: float = 0.05) -> Image.Image:
 
 
 def source_emblem(name: str) -> Image.Image:
-    return Image.open(ROOT / f'gfx/interface/rip_government/source/{name}.png').convert('RGBA')
+    return Image.open(ROOT / f'art_src/interface/rip_government/source/{name}.png').convert('RGBA')
 
 
 def build_reform_icons() -> dict[str, Image.Image]:
@@ -313,7 +313,7 @@ def build_mission_icons() -> dict[str, Image.Image]:
     icons: dict[str, Image.Image] = {}
 
     def make_painted_mission_icon(src_stem: str) -> Image.Image:
-        src = Image.open(ROOT / f'gfx/interface/missions/source/{src_stem}.png').convert('RGB')
+        src = Image.open(ROOT / f'art_src/interface/missions/source/{src_stem}.png').convert('RGB')
         w, h = src.size
         target_w = int(round(h * 59 / 63))
         if target_w <= w:
@@ -570,7 +570,7 @@ def het_authority_emblem() -> Image.Image:
 
 def zaz_cossack_zeal_emblem() -> Image.Image:
     """Composite crossed swords and crimson shield with the radiant 3D golden Orthodox three-bar cross."""
-    banner = Image.open(ROOT / 'assets/church_banners/ro_banner_mission.png').convert('RGBA')
+    banner = Image.open(ROOT / 'art_src/church_banners/ro_banner_mission.png').convert('RGBA')
     crop = banner.crop((370, 240, 885, 885))
     arr = np.asarray(crop, dtype=np.float32)
     r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
@@ -750,7 +750,7 @@ def check_mission_icons(problems: list[str]) -> None:
     from clausewitz_testlib import keyed_blocks
 
     missing_sources = [stem for _, stem in MISSION_ART
-                       if not (ROOT / f'gfx/interface/missions/source/{stem}.png').is_file()]
+                       if not (ROOT / f'art_src/interface/missions/source/{stem}.png').is_file()]
     if missing_sources:
         problems.extend(f'Missing mission source: {stem}.png' for stem in missing_sources)
         return

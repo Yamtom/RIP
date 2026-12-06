@@ -60,7 +60,7 @@ BUTTON_THEMES = {
     'kyiv_rota': 'seniorate',
     'kyiv_grants': 'seniorate',
 }
-atlas = Image.open(ROOT/'gfx/interface/rip_government/source/atlas.png').convert('RGBA')
+atlas = Image.open(ROOT/'art_src/interface/rip_government/source/atlas.png').convert('RGBA')
 ROWS = (0, .25, .5, .732, 1)
 sprites = []
 preview = Image.new('RGB', (640, 360), '#16292b')
@@ -269,7 +269,7 @@ for i, (name, x, y) in enumerate(ICONS):
     tile = atlas.crop((round(x*atlas.width/4), round(ROWS[y]*atlas.height),
                        round((x+1)*atlas.width/4), round(ROWS[y+1]*atlas.height)))
     if name in ART:
-        tile = Image.open(ROOT/f'gfx/interface/rip_government/source/{ART[name]}.png').convert('RGBA')
+        tile = Image.open(ROOT/f'art_src/interface/rip_government/source/{ART[name]}.png').convert('RGBA')
     else:
         tile = remove_atlas_background(tile)
     unframed_tiles[name] = tile
@@ -349,7 +349,7 @@ for fname, ficon in build_faction_influence_icons().items():
         save_dds(ficon, fpath)
 emit('interface/RIP_shared_ruthenian_government.gfx','spriteTypes = {\n'+'\n'.join(sprites)+'\n}\n')
 if not ARGS.check:
-    save_dds(preview, ROOT/'gfx/interface/rip_government/source/preview.png', fmt='PNG')
+    save_dds(preview, ROOT/'art_src/interface/rip_government/source/preview.png', fmt='PNG')
 
 OBSOLETE_ASSETS = [
     'gfx/interface/rip_government/gathering.dds',
