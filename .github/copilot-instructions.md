@@ -57,3 +57,27 @@
 - Never circumvent permission denials.
 - If genuinely blocked, report the blocker once and stop.
 - Optimize for completed work, not tool calls or reasoning.
+
+## Workspace boundaries
+
+- Operate only within the explicitly assigned worktree.
+- Determine the repository root using git rev-parse.
+- Do not recursively inspect other agent worktrees.
+- Exclude nested worktrees from project-wide analysis.
+- Treat the current Git state as authoritative.
+- Do not assume historical blockers remain technically valid.
+- Respect current tool permissions and explicit denials.
+- Report an unchanged blocker once, then stop.
+
+## Token efficiency
+
+- Batch related searches into a single operation.
+- Reuse previously obtained tool results.
+- Do not inspect unchanged state repeatedly.
+- Prefer relative paths within the workspace.
+- Check whether requested changes already exist before
+  performing extensive analysis.
+- If the requested outcome already exists, perform minimal
+  relevant validation and finish.
+- Run only tests relevant to the actual changes.
+- Avoid redundant Git fetch, status and log operations.
