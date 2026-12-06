@@ -2,14 +2,14 @@
 Згенеровано: tools/export_mod_comments.py (не правити вручну розділ Б)
 Коментар = усе після # у файлах common, decisions, events, history, interface, gfx, localisation, missions, customizable_localization, sound (у .yml — лише рядки, що починаються з #).
 Оцінки 1–12: В = відповідність, Д = доречність, Р = стан реалізації. Евристичні.
-Усього коментарів: 15774
+Усього коментарів: 15749
 
 ПІДСУМОК ЗА КАТЕГОРІЯМИ (кількість · середні В/Д/Р)
   ознайомчі       7462 · 9.3 / 5.0 / 9.9
-  технічні        6705 · 8.9 / 7.3 / 9.6
+  технічні        6680 · 8.9 / 7.3 / 9.6
   дизайнерські    1607 · 9.1 / 7.4 / 10.0
 ПІДСУМОК ЗА ТЕКАМИ
-  common                       11013 · 9.2 / 6.3 / 9.8
+  common                       10988 · 9.2 / 6.3 / 9.8
   events                        1749 · 8.9 / 6.4 / 9.8
   history                       1499 · 9.0 / 5.3 / 10.0
   decisions                      387 · 8.9 / 6.1 / 9.9
@@ -3259,451 +3259,426 @@ common/on_actions/00_on_actions.txt:181 | ознайомчі | 9/4/10 | # countr
 common/on_actions/00_on_actions.txt:184 | ознайомчі | 9/4/10 | # Evacuation Day
 common/on_actions/00_on_actions.txt:188 | ознайомчі | 9/4/10 | # country
 common/on_actions/00_on_actions.txt:192 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:193 | технічні | 4/3/2 | # root = winning country, from = loser country
-common/on_actions/00_on_actions.txt:349 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:350 | технічні | 4/3/2 | # root = winning country, from = loser country
-common/on_actions/00_on_actions.txt:359 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:360 | технічні | 4/3/2 | # root = winning country, from = loser country
-common/on_actions/00_on_actions.txt:385 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:386 | технічні | 4/3/2 | # root = loser country, from = winner country
-common/on_actions/00_on_actions.txt:457 | ознайомчі | 9/6/10 | #Defeat of the Ottomans
-common/on_actions/00_on_actions.txt:473 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:474 | технічні | 4/3/2 | # root = winning country, from = loser country
-common/on_actions/00_on_actions.txt:478 | технічні | 9/6/10 | #Hungary Achievement -> this triggers first
-common/on_actions/00_on_actions.txt:502 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:503 | технічні | 4/3/2 | # root = loser country, from = winner country
-common/on_actions/00_on_actions.txt:506 | технічні | 9/6/10 | #Scripted effect for fetishist cult mechanics.
-common/on_actions/00_on_actions.txt:509 | ознайомчі | 9/6/10 | #Historical Friendship Broken
-common/on_actions/00_on_actions.txt:525 | ознайомчі | 9/4/10 | # province
-common/on_actions/00_on_actions.txt:526 | технічні | 4/3/2 | # root = location, from = loser country
-common/on_actions/00_on_actions.txt:571 | ознайомчі | 9/6/10 | # WotR - Rebel Leaders Captured
-common/on_actions/00_on_actions.txt:575 | технічні | 9/6/10 | #Unit Scope OnAction for Battle Won
-common/on_actions/00_on_actions.txt:580 | технічні | 9/6/10 | #Scopes to Unit Owner from Unit Scope
-common/on_actions/00_on_actions.txt:581 | технічні | 9/6/10 | #Unit Scope Trigger
-common/on_actions/00_on_actions.txt:826 | технічні | 9/6/10 | # #Unit Scope OnAction for Battle Lost
-common/on_actions/00_on_actions.txt:848 | ознайомчі | 9/4/10 | # province
-common/on_actions/00_on_actions.txt:849 | технічні | 9/8/10 | # Scopes: ROOT is the location; FROM is the country doing it.
-common/on_actions/00_on_actions.txt:860 | ознайомчі | 9/4/10 | # province
-common/on_actions/00_on_actions.txt:861 | технічні | 9/8/10 | # Scopes: ROOT is the location; FROM is the country doing it.
-common/on_actions/00_on_actions.txt:872 | ознайомчі | 9/4/10 | # province
-common/on_actions/00_on_actions.txt:873 | технічні | 9/8/10 | # Scopes: ROOT is the location; FROM is the country doing it.
-common/on_actions/00_on_actions.txt:878 | ознайомчі | 9/4/10 | # province
-common/on_actions/00_on_actions.txt:879 | технічні | 9/8/10 | # Scopes: ROOT is the location; FROM is the country doing it.
-common/on_actions/00_on_actions.txt:884 | ознайомчі | 9/4/10 | # province
-common/on_actions/00_on_actions.txt:885 | технічні | 4/3/2 | # root = location, from = winner country
-common/on_actions/00_on_actions.txt:900 | ознайомчі | 9/6/10 | # Capital Battle in Religious War
-common/on_actions/00_on_actions.txt:904 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:905 | технічні | 4/3/2 | # root = winning country, from = location
-common/on_actions/00_on_actions.txt:956 | ознайомчі | 9/6/10 | # Ask Emperor for Saxon Electorate
-common/on_actions/00_on_actions.txt:1003 | ознайомчі | 9/6/10 | #Collapse of the Mamluks
-common/on_actions/00_on_actions.txt:1007 | ознайомчі | 9/6/10 | # Fall of Prague in Religious War
-common/on_actions/00_on_actions.txt:1008 | ознайомчі | 9/6/10 | # Oirats capture Beijing
-common/on_actions/00_on_actions.txt:1009 | ознайомчі | 9/4/10 | # Emerald Buddha
-common/on_actions/00_on_actions.txt:1010 | технічні | 9/6/10 | # Djenne surrenders to Songhai Trigger
-common/on_actions/00_on_actions.txt:1011 | ознайомчі | 9/6/10 | # Payback for the Hussite Wars
-common/on_actions/00_on_actions.txt:1012 | ознайомчі | 9/4/10 | # Tripitaka Koreana
-common/on_actions/00_on_actions.txt:1013 | ознайомчі | 9/6/10 | # Fall of Vienna
-common/on_actions/00_on_actions.txt:1016 | ознайомчі | 9/4/10 | #City Sacked
-common/on_actions/00_on_actions.txt:1021 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:1022 | технічні | 4/3/2 | # root = losing country, from = location
-common/on_actions/00_on_actions.txt:1036 | ознайомчі | 9/4/10 | # province
-common/on_actions/00_on_actions.txt:1037 | технічні | 4/3/2 | # root = location, from = losing country
-common/on_actions/00_on_actions.txt:1088 | ознайомчі | 9/4/10 | # province
-common/on_actions/00_on_actions.txt:1089 | технічні | 4/3/2 | # root = location, from = winning country
-common/on_actions/00_on_actions.txt:1092 | ознайомчі | 9/4/10 | # Lancaster Stronghold
-common/on_actions/00_on_actions.txt:1093 | ознайомчі | 9/4/10 | # York Stronghold
-common/on_actions/00_on_actions.txt:1094 | ознайомчі | 9/6/10 | #Ravening Religious Fanatics
-common/on_actions/00_on_actions.txt:1095 | ознайомчі | 11/4/10 | #french_wars_of_religion.9
-common/on_actions/00_on_actions.txt:1099 | ознайомчі | 9/4/10 | # province
-common/on_actions/00_on_actions.txt:1100 | технічні | 4/3/2 | # root = location, from = country that abandons colony
-common/on_actions/00_on_actions.txt:1101 | ознайомчі | 9/6/10 | # Fired right before the colony is abandoned.
-common/on_actions/00_on_actions.txt:1105 | ознайомчі | 9/4/10 | # province
-common/on_actions/00_on_actions.txt:1106 | технічні | 4/3/2 | # root = location, from = country that owns it
-common/on_actions/00_on_actions.txt:1107 | ознайомчі | 9/8/10 | # Fired right after the great project is constructed
-common/on_actions/00_on_actions.txt:1111 | технічні | 11/8/10 | # OBS: Consider that the following on_actions can be called for Personal Union juniors as well.
-common/on_actions/00_on_actions.txt:1112 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:1115 | технічні | 9/4/10 | #Scripted effect
-common/on_actions/00_on_actions.txt:1116 | технічні | 9/4/10 | #Scripted effect
-common/on_actions/00_on_actions.txt:1117 | технічні | 4/3/2 | # ambrosian_republic_effect = yes
-common/on_actions/00_on_actions.txt:1141 | ознайомчі | 9/4/10 | # Harsh anti-tribals.
-common/on_actions/00_on_actions.txt:1142 | технічні | 9/6/10 | # Remove some event modifiers
-common/on_actions/00_on_actions.txt:1143 | ознайомчі | 9/6/10 | # Winter King in Prague
-common/on_actions/00_on_actions.txt:1144 | ознайомчі | 9/4/10 | # Bavarian Archbishop
-common/on_actions/00_on_actions.txt:1145 | ознайомчі | 9/6/10 | # WotR - House of Lancaster wins
-common/on_actions/00_on_actions.txt:1146 | ознайомчі | 9/6/10 | # WotR - House of York wins
-common/on_actions/00_on_actions.txt:1147 | ознайомчі | 9/8/10 | # WotR - Another dynasty has seized the throne
-common/on_actions/00_on_actions.txt:1148 | дизайнерські | 9/4/10 | # Janissary Reward
-common/on_actions/00_on_actions.txt:1149 | ознайомчі | 9/4/10 | # Hamvira Victorious
-common/on_actions/00_on_actions.txt:1150 | ознайомчі | 9/6/10 | # The two branches of the Sayfawa dynasty
-common/on_actions/00_on_actions.txt:1151 | ознайомчі | 9/4/10 | # Sayfawa pretenders
-common/on_actions/00_on_actions.txt:1152 | технічні | 9/8/10 | # Coup of Coup of Suleiman and Muhammad al-Mazlum.
-common/on_actions/00_on_actions.txt:1153 | ознайомчі | 9/4/10 | # BYZ pretenders
-common/on_actions/00_on_actions.txt:1154 | ознайомчі | 9/6/10 | # The Pacta Conventa
-common/on_actions/00_on_actions.txt:1155 | ознайомчі | 9/6/10 | # Catholic Leaning Monarch
-common/on_actions/00_on_actions.txt:1156 | ознайомчі | 9/6/10 | # Keep the Khojas in Power?
-common/on_actions/00_on_actions.txt:1157 | ознайомчі | 9/4/10 | # Savonarola Dies
-common/on_actions/00_on_actions.txt:1158 | ознайомчі | 9/6/10 | # Succession of Albrecht Achilles
-common/on_actions/00_on_actions.txt:1159 | технічні | 11/6/10 | # Dispositio Achillea (can also trigger from flavor_brapru.22)
-common/on_actions/00_on_actions.txt:1160 | ознайомчі | 9/6/10 | # Proclamation in Hamar
-common/on_actions/00_on_actions.txt:1161 | ознайомчі | 9/6/10 | # Picking new Capital for China
-common/on_actions/00_on_actions.txt:1162 | ознайомчі | 9/6/10 | #Resistance to Sinicization
-common/on_actions/00_on_actions.txt:1163 | ознайомчі | 9/4/10 | #Heretic Kings
-common/on_actions/00_on_actions.txt:1164 | ознайомчі | 9/6/10 | #Maintaining the Black Army
-common/on_actions/00_on_actions.txt:1165 | ознайомчі | 9/6/10 | #Death of Shah Rukh
-common/on_actions/00_on_actions.txt:1166 | ознайомчі | 9/6/10 | #No Religious School
-common/on_actions/00_on_actions.txt:1167 | ознайомчі | 9/4/10 | #Shiba Yoshikado
-common/on_actions/00_on_actions.txt:1168 | ознайомчі | 9/4/10 | # Fran�ois Villon
-common/on_actions/00_on_actions.txt:1169 | ознайомчі | 9/6/10 | # Education Focus of the new Ruler
-common/on_actions/00_on_actions.txt:1170 | ознайомчі | 9/6/10 | # Peter the Great
-common/on_actions/00_on_actions.txt:1171 | ознайомчі | 9/4/10 | # Streltsy Payment
-common/on_actions/00_on_actions.txt:1172 | ознайомчі | 9/6/10 | # Religious Stance of the King
-common/on_actions/00_on_actions.txt:1173 | ознайомчі | 9/6/10 | # Demetrios claims the throne
-common/on_actions/00_on_actions.txt:1177 | ознайомчі | 9/4/10 | # Bavarian Archbishop
-common/on_actions/00_on_actions.txt:1178 | ознайомчі | 9/4/10 | # Hansa: Tagfahrt
-common/on_actions/00_on_actions.txt:1179 | ознайомчі | 9/6/10 | # Birth of a Panaca
-common/on_actions/00_on_actions.txt:1182 | ознайомчі | 9/6/10 | #Failed Policy of Fratricide
-common/on_actions/00_on_actions.txt:1206 | ознайомчі | 9/4/10 | #fijian marriage
-common/on_actions/00_on_actions.txt:1210 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:1217 | технічні | 9/11/10 | # Vlad the Impaler. So that he doesn't try to usurp his father.
-common/on_actions/00_on_actions.txt:1218 | технічні | 9/6/10 | # Navarra succession event
-common/on_actions/00_on_actions.txt:1219 | ознайомчі | 9/6/10 | # Treaty of Leipzig
-common/on_actions/00_on_actions.txt:1220 | ознайомчі | 9/4/10 | # Borgia Pope
-common/on_actions/00_on_actions.txt:1221 | ознайомчі | 9/6/10 | # death of borgia pope
-common/on_actions/00_on_actions.txt:1222 | ознайомчі | 9/4/10 | # Medici Pope
-common/on_actions/00_on_actions.txt:1223 | ознайомчі | 9/6/10 | # death of the Medici Pope
-common/on_actions/00_on_actions.txt:1224 | ознайомчі | 9/4/10 | # Majapahit pretenders
-common/on_actions/00_on_actions.txt:1225 | ознайомчі | 9/4/10 | # Mali pretenders
-common/on_actions/00_on_actions.txt:1226 | ознайомчі | 9/6/10 | # Pilgrimage ends prematurely
-common/on_actions/00_on_actions.txt:1227 | ознайомчі | 9/6/10 | # Election of a new Ruler
-common/on_actions/00_on_actions.txt:1228 | ознайомчі | 9/6/10 | # Mummification of the Dead
-common/on_actions/00_on_actions.txt:1232 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:1236 | ознайомчі | 9/6/10 | #Also set in history.
-common/on_actions/00_on_actions.txt:1246 | ознайомчі | 9/6/10 | #Death of Haji Giray
-common/on_actions/00_on_actions.txt:1250 | ознайомчі | 9/6/10 | #Also set in history.
-common/on_actions/00_on_actions.txt:1263 | ознайомчі | 9/4/10 | # harsh anti-tribals.
-common/on_actions/00_on_actions.txt:1264 | ознайомчі | 9/6/10 | #Death of Shah Rukh
-common/on_actions/00_on_actions.txt:1265 | ознайомчі | 9/4/10 | #Shiba Yoshikado
-common/on_actions/00_on_actions.txt:1269 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:1273 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:1276 | технічні | 9/4/10 | # Election event
-common/on_actions/00_on_actions.txt:1277 | ознайомчі | 9/4/10 | # Dutch Republic
-common/on_actions/00_on_actions.txt:1278 | ознайомчі | 9/4/10 | # Lottery election
-common/on_actions/00_on_actions.txt:1283 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:1297 | технічні | 9/4/10 | # Election event
-common/on_actions/00_on_actions.txt:1298 | ознайомчі | 9/4/10 | # Dutch Republic
-common/on_actions/00_on_actions.txt:1299 | ознайомчі | 9/4/10 | # Lottery election
-common/on_actions/00_on_actions.txt:1300 | технічні | 9/6/10 | #Savonarola Leaves This World
-common/on_actions/00_on_actions.txt:1315 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:1318 | ознайомчі | 9/6/10 | # Choose new ruler
-common/on_actions/00_on_actions.txt:1322 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:1330 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:1334 | технічні | 9/6/10 | # country (country annexing, root = target)
-common/on_actions/00_on_actions.txt:1356 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:1363 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:1447 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:1469 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:1472 | ознайомчі | 9/6/10 | # Pretenders rise up
-common/on_actions/00_on_actions.txt:1476 | ознайомчі | 9/6/10 | # country : no heir in theocracy
-common/on_actions/00_on_actions.txt:1484 | технічні | 9/6/10 | # Emperor from same dynasty
-common/on_actions/00_on_actions.txt:1509 | ознайомчі | 9/6/10 | # Called whenever a new emperor is elected
-common/on_actions/00_on_actions.txt:1510 | технічні | 4/3/2 | # FROM = Previous Emperor
-common/on_actions/00_on_actions.txt:1511 | технічні | 4/3/2 | # ROOT = New Emperor
-common/on_actions/00_on_actions.txt:1577 | ознайомчі | 9/6/10 | # HRE Prince released by the emperor
-common/on_actions/00_on_actions.txt:1583 | ознайомчі | 9/6/10 | # HRE Prince converts to non-Emperor religion
-common/on_actions/00_on_actions.txt:1589 | ознайомчі | 9/6/10 | # HRE Prince converts to Emperor religion
-common/on_actions/00_on_actions.txt:1595 | ознайомчі | 9/6/10 | # Emperor wins HRE defensive war
-common/on_actions/00_on_actions.txt:1601 | ознайомчі | 9/6/10 | # HRE member annexed by non-HRE country
-common/on_actions/00_on_actions.txt:1607 | технічні | 9/6/10 | # HRE member released from non-HRE vassalage
-common/on_actions/00_on_actions.txt:1613 | технічні | 9/8/10 | # HRE member transferred from non-HRE vassalage to Emperor
-common/on_actions/00_on_actions.txt:1619 | технічні | 9/8/10 | # Emperor coming to the defense of a HRE member
-common/on_actions/00_on_actions.txt:1625 | технічні | 9/8/10 | # Emperor NOT coming to the defense of a HRE member
-common/on_actions/00_on_actions.txt:1632 | технічні | 9/8/10 | # HRE Member takes a HRE province from an outs100e country in a peace (province scope)
-common/on_actions/00_on_actions.txt:1658 | ознайомчі | 9/6/10 | # When a non-native changes government type
-common/on_actions/00_on_actions.txt:1663 | технічні | 9/8/10 | # When a native changes government after filling all their advancement groups.
-common/on_actions/00_on_actions.txt:1667 | ознайомчі | 9/6/10 | # Nation is integrated after being in union
-common/on_actions/00_on_actions.txt:1689 | ознайомчі | 9/4/10 | # Nation annexed.
-common/on_actions/00_on_actions.txt:1690 | технічні | 9/6/10 | # FROM is the nation being annexed
-common/on_actions/00_on_actions.txt:1693 | ознайомчі | 9/4/10 | # Empire dismantled
-common/on_actions/00_on_actions.txt:1756 | технічні | 9/8/10 | # When the chinese empire gets dismantled (e.g. when the emperor is annexed)
-common/on_actions/00_on_actions.txt:1757 | технічні | 4/3/2 | # FROM = Emperor, ROOT = Current Nation
-common/on_actions/00_on_actions.txt:1764 | технічні | 9/8/10 | # When a nation gains the Mandate of Heaven (becomes the Emperor of China)
-common/on_actions/00_on_actions.txt:1765 | технічні | 4/3/2 | # FROM = Old Emperor, ROOT = New Emperor
-common/on_actions/00_on_actions.txt:1849 | ознайомчі | 9/6/10 | #Reforming the Bureaucracy
-common/on_actions/00_on_actions.txt:1854 | ознайомчі | 9/6/10 | #Records of the last Empire
-common/on_actions/00_on_actions.txt:1863 | ознайомчі | 9/8/10 | # When a nation loses the Mandate of Heaven
-common/on_actions/00_on_actions.txt:1864 | технічні | 4/3/2 | # FROM = New Emperor, ROOT = Old Emperor
-common/on_actions/00_on_actions.txt:1870 | ознайомчі | 9/4/10 | # 20 years
-common/on_actions/00_on_actions.txt:1923 | ознайомчі | 9/4/10 | #Swap Ideas
-common/on_actions/00_on_actions.txt:1958 | технічні | 4/3/2 | # THIS = Revolutionary country being beaten, FROM = Country enforcing the peace treaty
-common/on_actions/00_on_actions.txt:1979 | ознайомчі | 9/4/10 | # province
-common/on_actions/00_on_actions.txt:1984 | ознайомчі | 9/4/10 | # province
-common/on_actions/00_on_actions.txt:1989 | ознайомчі | 9/4/10 | # province
-common/on_actions/00_on_actions.txt:2007 | ознайомчі | 9/4/10 | #Decadence specific
-common/on_actions/00_on_actions.txt:2045 | ознайомчі | 9/6/10 | # country random events
-common/on_actions/00_on_actions.txt:2050 | ознайомчі | 9/6/10 | #Yearly Tatar Yoke Tribute
-common/on_actions/00_on_actions.txt:2069 | технічні | 9/6/10 | #Culture and Religion Events
-common/on_actions/00_on_actions.txt:2093 | ознайомчі | 9/4/10 | # Old Centralisation/Decentralisation
-common/on_actions/00_on_actions.txt:2096 | ознайомчі | 9/4/10 | # Mercantilism
-common/on_actions/00_on_actions.txt:2102 | ознайомчі | 9/4/10 | # Trade Specific
-common/on_actions/00_on_actions.txt:2117 | ознайомчі | 9/4/10 | # Tradegoods events
-common/on_actions/00_on_actions.txt:2135 | ознайомчі | 9/6/10 | # Refoms, when having parliaments.
-common/on_actions/00_on_actions.txt:2159 | ознайомчі | 9/4/10 | # Sailor events
-common/on_actions/00_on_actions.txt:2166 | ознайомчі | 9/4/10 | # Corruption Events
-common/on_actions/00_on_actions.txt:2174 | ознайомчі | 9/4/10 | # Institution Events
-common/on_actions/00_on_actions.txt:2175 | ознайомчі | 9/6/10 | #Feudalism Spread Events:
-common/on_actions/00_on_actions.txt:2180 | ознайомчі | 9/6/10 | #Global Trade Spread Events:
-common/on_actions/00_on_actions.txt:2184 | ознайомчі | 9/6/10 | #Enlightenment Spread Events:
-common/on_actions/00_on_actions.txt:2190 | ознайомчі | 9/4/10 | #Personality Events
-common/on_actions/00_on_actions.txt:2191 | ознайомчі | 9/4/10 | #Just Dilema
-common/on_actions/00_on_actions.txt:2192 | ознайомчі | 9/6/10 | #A righteous King
-common/on_actions/00_on_actions.txt:2193 | ознайомчі | 9/6/10 | #A Righteous Republican Ruler
-common/on_actions/00_on_actions.txt:2241 | ознайомчі | 9/6/10 | # Trade League Events
-common/on_actions/00_on_actions.txt:2255 | ознайомчі | 9/4/10 | #Industrial Revolution
-common/on_actions/00_on_actions.txt:2274 | ознайомчі | 9/4/10 | #Confucian Events
-common/on_actions/00_on_actions.txt:2278 | технічні | 9/6/10 | # Orthodox Icon Events
-common/on_actions/00_on_actions.txt:2285 | дизайнерські | 9/4/10 | #was 1250
-common/on_actions/00_on_actions.txt:2313 | дизайнерські | 9/8/10 | #Fire estate agenda if you have that privilege
-common/on_actions/00_on_actions.txt:2314 | технічні | 11/8/10 | # NOTE DOING THIS THROUGH RANDOM EVENT NOW WITH estate_privileges_and_agendas_events.4 INSTEAD!
-common/on_actions/00_on_actions.txt:2317 | ознайомчі | 9/4/10 | #Pick School
-common/on_actions/00_on_actions.txt:2318 | ознайомчі | 9/4/10 | #Art finished!
-common/on_actions/00_on_actions.txt:2326 | ознайомчі | 9/6/10 | #blood is thicker than water
-common/on_actions/00_on_actions.txt:2332 | технічні | 11/6/10 | #all these were shifted from on_bi_yearly_pulse_1
-common/on_actions/00_on_actions.txt:2333 | ознайомчі | 9/4/10 | #randomevents
-common/on_actions/00_on_actions.txt:2396 | ознайомчі | 9/4/10 | # Innovativeness
-common/on_actions/00_on_actions.txt:2413 | ознайомчі | 9/6/10 | # Trade Company Investments
-common/on_actions/00_on_actions.txt:2425 | ознайомчі | 9/6/10 | # Catholic Order Events
-common/on_actions/00_on_actions.txt:2436 | ознайомчі | 9/6/10 | # Minority Expulsion Events
-common/on_actions/00_on_actions.txt:2443 | ознайомчі | 9/6/10 | # Papal Tithe Events
-common/on_actions/00_on_actions.txt:2452 | ознайомчі | 9/6/10 | # Defender of the Faith
-common/on_actions/00_on_actions.txt:2458 | ознайомчі | 9/4/10 | # Mercenaries
-common/on_actions/00_on_actions.txt:2463 | технічні | 4/3/2 | #100 = mercs.7
-common/on_actions/00_on_actions.txt:2468 | ознайомчі | 9/4/10 | # Espionage
-common/on_actions/00_on_actions.txt:2469 | технічні | 4/3/2 | #100 = espionage_events.1
-common/on_actions/00_on_actions.txt:2474 | ознайомчі | 9/6/10 | #Reign of Terror
-common/on_actions/00_on_actions.txt:2478 | ознайомчі | 9/4/10 | # Papacy events
-common/on_actions/00_on_actions.txt:2481 | ознайомчі | 9/4/10 | # Professionalism
-common/on_actions/00_on_actions.txt:2493 | технічні | 9/6/10 | # Agenda from the Estates
-common/on_actions/00_on_actions.txt:2502 | технічні | 11/6/10 | #all these were shifted from on_bi_yearly_pulse_1
-common/on_actions/00_on_actions.txt:2503 | ознайомчі | 9/4/10 | # Anglican Events
-common/on_actions/00_on_actions.txt:2519 | ознайомчі | 9/4/10 | # Hussite Events
-common/on_actions/00_on_actions.txt:2529 | ознайомчі | 9/4/10 | #Mamluk Events
-common/on_actions/00_on_actions.txt:2542 | ознайомчі | 9/6/10 | #Colonization of Siberia
-common/on_actions/00_on_actions.txt:2549 | ознайомчі | 9/4/10 | #Russian Principalities
-common/on_actions/00_on_actions.txt:2562 | ознайомчі | 9/4/10 | #Tsardoms
-common/on_actions/00_on_actions.txt:2576 | ознайомчі | 9/4/10 | #Streltsy Events
-common/on_actions/00_on_actions.txt:2583 | ознайомчі | 9/4/10 | #Orthodox Metropolitans
-common/on_actions/00_on_actions.txt:2590 | ознайомчі | 9/4/10 | # Catholic  Events
-common/on_actions/00_on_actions.txt:2599 | ознайомчі | 9/4/10 | # Japanese Daimyos
-common/on_actions/00_on_actions.txt:2615 | ознайомчі | 9/4/10 | # China
-common/on_actions/00_on_actions.txt:2631 | ознайомчі | 9/6/10 | # country random events
-common/on_actions/00_on_actions.txt:2633 | технічні | 4/3/2 | #events = {
-common/on_actions/00_on_actions.txt:2634 | ознайомчі | 11/4/10 | #	flavor_dan.100
-common/on_actions/00_on_actions.txt:2635 | технічні | 4/3/2 | #}
-common/on_actions/00_on_actions.txt:2637 | ознайомчі | 9/4/10 | # Republics
-common/on_actions/00_on_actions.txt:2679 | ознайомчі | 9/4/10 | # Theocracies
-common/on_actions/00_on_actions.txt:2733 | технічні | 9/8/10 | #Center of Revolution - post-spawn (higher weighting than others as they are only relevant briefly)
-common/on_actions/00_on_actions.txt:2741 | ознайомчі | 9/6/10 | #Center of Revolution - pre-spawn
-common/on_actions/00_on_actions.txt:2753 | технічні | 9/6/10 | # Random to increase or decrease patriarch authority.
-common/on_actions/00_on_actions.txt:2760 | ознайомчі | 9/6/10 | # Muslim Piety Events
-common/on_actions/00_on_actions.txt:2784 | ознайомчі | 9/4/10 | # Subject Interactions
-common/on_actions/00_on_actions.txt:2842 | ознайомчі | 9/6/10 | #Low Mandate Events
-common/on_actions/00_on_actions.txt:2853 | технічні | 4/3/2 | #10 = china_events.55 (triggers via neighbors)
-common/on_actions/00_on_actions.txt:2864 | ознайомчі | 9/4/10 | # Colonial Nations
-common/on_actions/00_on_actions.txt:2917 | ознайомчі | 9/4/10 | # Dutch Republic
-common/on_actions/00_on_actions.txt:2944 | ознайомчі | 9/4/10 | # Republic Factions
-common/on_actions/00_on_actions.txt:2963 | ознайомчі | 9/6/10 | # Revolutionary Republic Factions
-common/on_actions/00_on_actions.txt:2976 | ознайомчі | 9/4/10 | # Revolutionary Empires
-common/on_actions/00_on_actions.txt:2980 | ознайомчі | 9/4/10 | # Pirate Factions
-common/on_actions/00_on_actions.txt:2992 | ознайомчі | 9/4/10 | # Republican Dictatorship
-common/on_actions/00_on_actions.txt:3002 | ознайомчі | 9/4/10 | # Elective Monarchy
-common/on_actions/00_on_actions.txt:3017 | ознайомчі | 9/4/10 | # Free Cities
-common/on_actions/00_on_actions.txt:3025 | ознайомчі | 9/4/10 | #Tribal Federations
-common/on_actions/00_on_actions.txt:3036 | ознайомчі | 9/6/10 | #Empire of China
-common/on_actions/00_on_actions.txt:3079 | ознайомчі | 9/6/10 | # Galapagos Island Tortoises
-common/on_actions/00_on_actions.txt:3083 | ознайомчі | 9/4/10 | #Totemism Events
-common/on_actions/00_on_actions.txt:3096 | ознайомчі | 9/4/10 | #Volcano Events
-common/on_actions/00_on_actions.txt:3105 | ознайомчі | 9/6/10 | # English Reformation events
-common/on_actions/00_on_actions.txt:3137 | ознайомчі | 9/4/10 | # randomevents.txt
-common/on_actions/00_on_actions.txt:3222 | технічні | 4/3/2 | #100 = random_event.1
-common/on_actions/00_on_actions.txt:3247 | ознайомчі | 9/6/10 | # Aristocracy 		13  (8g 5b)
-common/on_actions/00_on_actions.txt:3263 | ознайомчі | 9/6/10 | # Plutocracy 		19 (12g 7b)
-common/on_actions/00_on_actions.txt:3284 | ознайомчі | 9/6/10 | # Innovativenes		11 (7g 4b)
-common/on_actions/00_on_actions.txt:3297 | ознайомчі | 9/6/10 | # Religious		18 (11g 7b)
-common/on_actions/00_on_actions.txt:3318 | ознайомчі | 9/6/10 | # Spy			9 (6g 3b)
-common/on_actions/00_on_actions.txt:3330 | ознайомчі | 9/6/10 | # Diplomatic		9 (6g 3b)
-common/on_actions/00_on_actions.txt:3342 | ознайомчі | 9/6/10 | # Offensive 		14 (9g 5b)
-common/on_actions/00_on_actions.txt:3359 | ознайомчі | 9/6/10 | # Defensive		11 (5g 6b)
-common/on_actions/00_on_actions.txt:3378 | ознайомчі | 9/6/10 | # Trade			6 (7g 4b)
-common/on_actions/00_on_actions.txt:3391 | ознайомчі | 9/6/10 | # Maritime			22 (14g 8b)
-common/on_actions/00_on_actions.txt:3415 | ознайомчі | 9/6/10 | # Economic		11 (7g 4b)
-common/on_actions/00_on_actions.txt:3428 | ознайомчі | 9/6/10 | # Exploration		11 (7g 4b)
-common/on_actions/00_on_actions.txt:3441 | ознайомчі | 9/6/10 | # Quality		11 (7g 4b)
-common/on_actions/00_on_actions.txt:3454 | ознайомчі | 9/6/10 | # Quantity		11 (7g 4b)
-common/on_actions/00_on_actions.txt:3468 | ознайомчі | 9/6/10 | # Expansion		11 (7g 4b)
-common/on_actions/00_on_actions.txt:3481 | ознайомчі | 9/6/10 | # Administrative	8 (5g 3b)
-common/on_actions/00_on_actions.txt:3491 | ознайомчі | 9/6/10 | # Naval		11 (7g 4b)
-common/on_actions/00_on_actions.txt:3504 | ознайомчі | 9/6/10 | # Influence		11 (7g 4b)
-common/on_actions/00_on_actions.txt:3517 | ознайомчі | 9/6/10 | # Humanist		11 (7g 4b)
-common/on_actions/00_on_actions.txt:3530 | ознайомчі | 9/6/10 | # Horde Ideas		10 (8g 2b)
-common/on_actions/00_on_actions.txt:3542 | ознайомчі | 9/6/10 | #Theocracy Ideas		11 (9g 2b)
-common/on_actions/00_on_actions.txt:3555 | ознайомчі | 9/6/10 | # Indigenous		10 (6g 4b)
-common/on_actions/00_on_actions.txt:3567 | ознайомчі | 9/6/10 | # Infrastructure		10 (5g 5b)
-common/on_actions/00_on_actions.txt:3579 | ознайомчі | 9/6/10 | #Court Events			8 (6g 2b)
-common/on_actions/00_on_actions.txt:3589 | ознайомчі | 9/6/10 | #Mercenary Ideas		9 (6g 3b)
-common/on_actions/00_on_actions.txt:3604 | технічні | 9/8/10 | #Clearing of Seven Cities Hunt when goal is no longer possible
-common/on_actions/00_on_actions.txt:3609 | ознайомчі | 9/4/10 | # Estates pulse
-common/on_actions/00_on_actions.txt:3612 | ознайомчі | 9/4/10 | # Burghers
-common/on_actions/00_on_actions.txt:3622 | ознайомчі | 9/4/10 | #Demands
-common/on_actions/00_on_actions.txt:3623 | ознайомчі | 9/4/10 | #Bonus
-common/on_actions/00_on_actions.txt:3626 | ознайомчі | 9/4/10 | #Demands
-common/on_actions/00_on_actions.txt:3627 | ознайомчі | 9/4/10 | #Disloyal
-common/on_actions/00_on_actions.txt:3628 | ознайомчі | 9/4/10 | # Nobles
-common/on_actions/00_on_actions.txt:3629 | ознайомчі | 9/4/10 | #Demands
-common/on_actions/00_on_actions.txt:3633 | ознайомчі | 9/4/10 | #Demands
-common/on_actions/00_on_actions.txt:3636 | ознайомчі | 9/4/10 | #Disloyal
-common/on_actions/00_on_actions.txt:3637 | ознайомчі | 9/4/10 | #Disloyal
-common/on_actions/00_on_actions.txt:3639 | ознайомчі | 9/4/10 | #Bonus
-common/on_actions/00_on_actions.txt:3640 | ознайомчі | 9/4/10 | # Clergy
-common/on_actions/00_on_actions.txt:3642 | ознайомчі | 9/4/10 | #Regional Variations:
-common/on_actions/00_on_actions.txt:3651 | ознайомчі | 9/4/10 | #Disloyal
-common/on_actions/00_on_actions.txt:3652 | ознайомчі | 9/4/10 | #Demands
-common/on_actions/00_on_actions.txt:3653 | ознайомчі | 9/4/10 | #Bonus
-common/on_actions/00_on_actions.txt:3657 | ознайомчі | 9/4/10 | # Dhimmi
-common/on_actions/00_on_actions.txt:3659 | ознайомчі | 9/4/10 | #Demands
-common/on_actions/00_on_actions.txt:3664 | ознайомчі | 9/4/10 | #Disloyal
-common/on_actions/00_on_actions.txt:3666 | ознайомчі | 9/4/10 | # Cossacks
-common/on_actions/00_on_actions.txt:3668 | технічні | 4/3/2 | #100 = cossack_estate_events.2 (triggers in neighbor country)
-common/on_actions/00_on_actions.txt:3675 | ознайомчі | 9/4/10 | #Disloyal
+common/on_actions/00_on_actions.txt:348 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:357 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:382 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:453 | ознайомчі | 9/6/10 | #Defeat of the Ottomans
+common/on_actions/00_on_actions.txt:469 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:473 | технічні | 9/6/10 | #Hungary Achievement -> this triggers first
+common/on_actions/00_on_actions.txt:497 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:500 | технічні | 9/6/10 | #Scripted effect for fetishist cult mechanics.
+common/on_actions/00_on_actions.txt:503 | ознайомчі | 9/6/10 | #Historical Friendship Broken
+common/on_actions/00_on_actions.txt:519 | ознайомчі | 9/4/10 | # province
+common/on_actions/00_on_actions.txt:564 | ознайомчі | 9/6/10 | # WotR - Rebel Leaders Captured
+common/on_actions/00_on_actions.txt:568 | технічні | 9/6/10 | #Unit Scope OnAction for Battle Won
+common/on_actions/00_on_actions.txt:573 | технічні | 9/6/10 | #Scopes to Unit Owner from Unit Scope
+common/on_actions/00_on_actions.txt:574 | технічні | 9/6/10 | #Unit Scope Trigger
+common/on_actions/00_on_actions.txt:819 | технічні | 9/6/10 | # #Unit Scope OnAction for Battle Lost
+common/on_actions/00_on_actions.txt:841 | ознайомчі | 9/4/10 | # province
+common/on_actions/00_on_actions.txt:842 | технічні | 9/8/10 | # Scopes: ROOT is the location; FROM is the country doing it.
+common/on_actions/00_on_actions.txt:853 | ознайомчі | 9/4/10 | # province
+common/on_actions/00_on_actions.txt:854 | технічні | 9/8/10 | # Scopes: ROOT is the location; FROM is the country doing it.
+common/on_actions/00_on_actions.txt:865 | ознайомчі | 9/4/10 | # province
+common/on_actions/00_on_actions.txt:866 | технічні | 9/8/10 | # Scopes: ROOT is the location; FROM is the country doing it.
+common/on_actions/00_on_actions.txt:871 | ознайомчі | 9/4/10 | # province
+common/on_actions/00_on_actions.txt:872 | технічні | 9/8/10 | # Scopes: ROOT is the location; FROM is the country doing it.
+common/on_actions/00_on_actions.txt:877 | ознайомчі | 9/4/10 | # province
+common/on_actions/00_on_actions.txt:878 | технічні | 4/3/2 | # root = location, from = winner country
+common/on_actions/00_on_actions.txt:893 | ознайомчі | 9/6/10 | # Capital Battle in Religious War
+common/on_actions/00_on_actions.txt:897 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:948 | ознайомчі | 9/6/10 | # Ask Emperor for Saxon Electorate
+common/on_actions/00_on_actions.txt:995 | ознайомчі | 9/6/10 | #Collapse of the Mamluks
+common/on_actions/00_on_actions.txt:999 | ознайомчі | 9/6/10 | # Fall of Prague in Religious War
+common/on_actions/00_on_actions.txt:1000 | ознайомчі | 9/6/10 | # Oirats capture Beijing
+common/on_actions/00_on_actions.txt:1001 | ознайомчі | 9/4/10 | # Emerald Buddha
+common/on_actions/00_on_actions.txt:1002 | технічні | 9/6/10 | # Djenne surrenders to Songhai Trigger
+common/on_actions/00_on_actions.txt:1003 | ознайомчі | 9/6/10 | # Payback for the Hussite Wars
+common/on_actions/00_on_actions.txt:1004 | ознайомчі | 9/4/10 | # Tripitaka Koreana
+common/on_actions/00_on_actions.txt:1005 | ознайомчі | 9/6/10 | # Fall of Vienna
+common/on_actions/00_on_actions.txt:1008 | ознайомчі | 9/4/10 | #City Sacked
+common/on_actions/00_on_actions.txt:1013 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:1027 | ознайомчі | 9/4/10 | # province
+common/on_actions/00_on_actions.txt:1028 | технічні | 4/3/2 | # root = location, from = losing country
+common/on_actions/00_on_actions.txt:1079 | ознайомчі | 9/4/10 | # province
+common/on_actions/00_on_actions.txt:1080 | технічні | 4/3/2 | # root = location, from = winning country
+common/on_actions/00_on_actions.txt:1083 | ознайомчі | 9/4/10 | # Lancaster Stronghold
+common/on_actions/00_on_actions.txt:1084 | ознайомчі | 9/4/10 | # York Stronghold
+common/on_actions/00_on_actions.txt:1085 | ознайомчі | 9/6/10 | #Ravening Religious Fanatics
+common/on_actions/00_on_actions.txt:1086 | ознайомчі | 11/4/10 | #french_wars_of_religion.9
+common/on_actions/00_on_actions.txt:1090 | ознайомчі | 9/4/10 | # province
+common/on_actions/00_on_actions.txt:1091 | технічні | 4/3/2 | # root = location, from = country that abandons colony
+common/on_actions/00_on_actions.txt:1092 | ознайомчі | 9/6/10 | # Fired right before the colony is abandoned.
+common/on_actions/00_on_actions.txt:1096 | ознайомчі | 9/4/10 | # province
+common/on_actions/00_on_actions.txt:1097 | технічні | 4/3/2 | # root = location, from = country that owns it
+common/on_actions/00_on_actions.txt:1098 | ознайомчі | 9/8/10 | # Fired right after the great project is constructed
+common/on_actions/00_on_actions.txt:1102 | технічні | 11/8/10 | # OBS: Consider that the following on_actions can be called for Personal Union juniors as well.
+common/on_actions/00_on_actions.txt:1103 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:1106 | технічні | 9/4/10 | #Scripted effect
+common/on_actions/00_on_actions.txt:1107 | технічні | 9/4/10 | #Scripted effect
+common/on_actions/00_on_actions.txt:1108 | технічні | 4/3/2 | # ambrosian_republic_effect = yes
+common/on_actions/00_on_actions.txt:1132 | ознайомчі | 9/4/10 | # Harsh anti-tribals.
+common/on_actions/00_on_actions.txt:1133 | технічні | 9/6/10 | # Remove some event modifiers
+common/on_actions/00_on_actions.txt:1134 | ознайомчі | 9/6/10 | # Winter King in Prague
+common/on_actions/00_on_actions.txt:1135 | ознайомчі | 9/4/10 | # Bavarian Archbishop
+common/on_actions/00_on_actions.txt:1136 | ознайомчі | 9/6/10 | # WotR - House of Lancaster wins
+common/on_actions/00_on_actions.txt:1137 | ознайомчі | 9/6/10 | # WotR - House of York wins
+common/on_actions/00_on_actions.txt:1138 | ознайомчі | 9/8/10 | # WotR - Another dynasty has seized the throne
+common/on_actions/00_on_actions.txt:1139 | дизайнерські | 9/4/10 | # Janissary Reward
+common/on_actions/00_on_actions.txt:1140 | ознайомчі | 9/4/10 | # Hamvira Victorious
+common/on_actions/00_on_actions.txt:1141 | ознайомчі | 9/6/10 | # The two branches of the Sayfawa dynasty
+common/on_actions/00_on_actions.txt:1142 | ознайомчі | 9/4/10 | # Sayfawa pretenders
+common/on_actions/00_on_actions.txt:1143 | технічні | 9/8/10 | # Coup of Coup of Suleiman and Muhammad al-Mazlum.
+common/on_actions/00_on_actions.txt:1144 | ознайомчі | 9/4/10 | # BYZ pretenders
+common/on_actions/00_on_actions.txt:1145 | ознайомчі | 9/6/10 | # The Pacta Conventa
+common/on_actions/00_on_actions.txt:1146 | ознайомчі | 9/6/10 | # Catholic Leaning Monarch
+common/on_actions/00_on_actions.txt:1147 | ознайомчі | 9/6/10 | # Keep the Khojas in Power?
+common/on_actions/00_on_actions.txt:1148 | ознайомчі | 9/4/10 | # Savonarola Dies
+common/on_actions/00_on_actions.txt:1149 | ознайомчі | 9/6/10 | # Succession of Albrecht Achilles
+common/on_actions/00_on_actions.txt:1150 | технічні | 11/6/10 | # Dispositio Achillea (can also trigger from flavor_brapru.22)
+common/on_actions/00_on_actions.txt:1151 | ознайомчі | 9/6/10 | # Proclamation in Hamar
+common/on_actions/00_on_actions.txt:1152 | ознайомчі | 9/6/10 | # Picking new Capital for China
+common/on_actions/00_on_actions.txt:1153 | ознайомчі | 9/6/10 | #Resistance to Sinicization
+common/on_actions/00_on_actions.txt:1154 | ознайомчі | 9/4/10 | #Heretic Kings
+common/on_actions/00_on_actions.txt:1155 | ознайомчі | 9/6/10 | #Maintaining the Black Army
+common/on_actions/00_on_actions.txt:1156 | ознайомчі | 9/6/10 | #Death of Shah Rukh
+common/on_actions/00_on_actions.txt:1157 | ознайомчі | 9/6/10 | #No Religious School
+common/on_actions/00_on_actions.txt:1158 | ознайомчі | 9/4/10 | #Shiba Yoshikado
+common/on_actions/00_on_actions.txt:1159 | ознайомчі | 9/4/10 | # Fran�ois Villon
+common/on_actions/00_on_actions.txt:1160 | ознайомчі | 9/6/10 | # Education Focus of the new Ruler
+common/on_actions/00_on_actions.txt:1161 | ознайомчі | 9/6/10 | # Peter the Great
+common/on_actions/00_on_actions.txt:1162 | ознайомчі | 9/4/10 | # Streltsy Payment
+common/on_actions/00_on_actions.txt:1163 | ознайомчі | 9/6/10 | # Religious Stance of the King
+common/on_actions/00_on_actions.txt:1164 | ознайомчі | 9/6/10 | # Demetrios claims the throne
+common/on_actions/00_on_actions.txt:1168 | ознайомчі | 9/4/10 | # Bavarian Archbishop
+common/on_actions/00_on_actions.txt:1169 | ознайомчі | 9/4/10 | # Hansa: Tagfahrt
+common/on_actions/00_on_actions.txt:1170 | ознайомчі | 9/6/10 | # Birth of a Panaca
+common/on_actions/00_on_actions.txt:1173 | ознайомчі | 9/6/10 | #Failed Policy of Fratricide
+common/on_actions/00_on_actions.txt:1197 | ознайомчі | 9/4/10 | #fijian marriage
+common/on_actions/00_on_actions.txt:1201 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:1208 | технічні | 9/11/10 | # Vlad the Impaler. So that he doesn't try to usurp his father.
+common/on_actions/00_on_actions.txt:1209 | технічні | 9/6/10 | # Navarra succession event
+common/on_actions/00_on_actions.txt:1210 | ознайомчі | 9/6/10 | # Treaty of Leipzig
+common/on_actions/00_on_actions.txt:1211 | ознайомчі | 9/4/10 | # Borgia Pope
+common/on_actions/00_on_actions.txt:1212 | ознайомчі | 9/6/10 | # death of borgia pope
+common/on_actions/00_on_actions.txt:1213 | ознайомчі | 9/4/10 | # Medici Pope
+common/on_actions/00_on_actions.txt:1214 | ознайомчі | 9/6/10 | # death of the Medici Pope
+common/on_actions/00_on_actions.txt:1215 | ознайомчі | 9/4/10 | # Majapahit pretenders
+common/on_actions/00_on_actions.txt:1216 | ознайомчі | 9/4/10 | # Mali pretenders
+common/on_actions/00_on_actions.txt:1217 | ознайомчі | 9/6/10 | # Pilgrimage ends prematurely
+common/on_actions/00_on_actions.txt:1218 | ознайомчі | 9/6/10 | # Election of a new Ruler
+common/on_actions/00_on_actions.txt:1219 | ознайомчі | 9/6/10 | # Mummification of the Dead
+common/on_actions/00_on_actions.txt:1223 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:1227 | ознайомчі | 9/6/10 | #Also set in history.
+common/on_actions/00_on_actions.txt:1237 | ознайомчі | 9/6/10 | #Death of Haji Giray
+common/on_actions/00_on_actions.txt:1241 | ознайомчі | 9/6/10 | #Also set in history.
+common/on_actions/00_on_actions.txt:1254 | ознайомчі | 9/4/10 | # harsh anti-tribals.
+common/on_actions/00_on_actions.txt:1255 | ознайомчі | 9/6/10 | #Death of Shah Rukh
+common/on_actions/00_on_actions.txt:1256 | ознайомчі | 9/4/10 | #Shiba Yoshikado
+common/on_actions/00_on_actions.txt:1260 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:1264 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:1267 | технічні | 9/4/10 | # Election event
+common/on_actions/00_on_actions.txt:1268 | ознайомчі | 9/4/10 | # Dutch Republic
+common/on_actions/00_on_actions.txt:1269 | ознайомчі | 9/4/10 | # Lottery election
+common/on_actions/00_on_actions.txt:1274 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:1288 | технічні | 9/4/10 | # Election event
+common/on_actions/00_on_actions.txt:1289 | ознайомчі | 9/4/10 | # Dutch Republic
+common/on_actions/00_on_actions.txt:1290 | ознайомчі | 9/4/10 | # Lottery election
+common/on_actions/00_on_actions.txt:1291 | технічні | 9/6/10 | #Savonarola Leaves This World
+common/on_actions/00_on_actions.txt:1306 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:1309 | ознайомчі | 9/6/10 | # Choose new ruler
+common/on_actions/00_on_actions.txt:1313 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:1321 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:1325 | технічні | 9/6/10 | # country (country annexing, root = target)
+common/on_actions/00_on_actions.txt:1347 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:1354 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:1438 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:1460 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:1463 | ознайомчі | 9/6/10 | # Pretenders rise up
+common/on_actions/00_on_actions.txt:1467 | ознайомчі | 9/6/10 | # country : no heir in theocracy
+common/on_actions/00_on_actions.txt:1475 | технічні | 9/6/10 | # Emperor from same dynasty
+common/on_actions/00_on_actions.txt:1500 | ознайомчі | 9/6/10 | # Called whenever a new emperor is elected
+common/on_actions/00_on_actions.txt:1501 | технічні | 4/3/2 | # FROM = Previous Emperor
+common/on_actions/00_on_actions.txt:1502 | технічні | 4/3/2 | # ROOT = New Emperor
+common/on_actions/00_on_actions.txt:1568 | ознайомчі | 9/6/10 | # HRE Prince released by the emperor
+common/on_actions/00_on_actions.txt:1574 | ознайомчі | 9/6/10 | # HRE Prince converts to non-Emperor religion
+common/on_actions/00_on_actions.txt:1580 | ознайомчі | 9/6/10 | # HRE Prince converts to Emperor religion
+common/on_actions/00_on_actions.txt:1586 | ознайомчі | 9/6/10 | # Emperor wins HRE defensive war
+common/on_actions/00_on_actions.txt:1592 | ознайомчі | 9/6/10 | # HRE member annexed by non-HRE country
+common/on_actions/00_on_actions.txt:1598 | технічні | 9/6/10 | # HRE member released from non-HRE vassalage
+common/on_actions/00_on_actions.txt:1604 | технічні | 9/8/10 | # HRE member transferred from non-HRE vassalage to Emperor
+common/on_actions/00_on_actions.txt:1610 | технічні | 9/8/10 | # Emperor coming to the defense of a HRE member
+common/on_actions/00_on_actions.txt:1616 | технічні | 9/8/10 | # Emperor NOT coming to the defense of a HRE member
+common/on_actions/00_on_actions.txt:1623 | технічні | 9/8/10 | # HRE Member takes a HRE province from an outs100e country in a peace (province scope)
+common/on_actions/00_on_actions.txt:1649 | ознайомчі | 9/6/10 | # When a non-native changes government type
+common/on_actions/00_on_actions.txt:1654 | технічні | 9/8/10 | # When a native changes government after filling all their advancement groups.
+common/on_actions/00_on_actions.txt:1658 | ознайомчі | 9/6/10 | # Nation is integrated after being in union
+common/on_actions/00_on_actions.txt:1680 | ознайомчі | 9/4/10 | # Nation annexed.
+common/on_actions/00_on_actions.txt:1681 | технічні | 9/6/10 | # FROM is the nation being annexed
+common/on_actions/00_on_actions.txt:1684 | ознайомчі | 9/4/10 | # Empire dismantled
+common/on_actions/00_on_actions.txt:1747 | технічні | 9/8/10 | # When the chinese empire gets dismantled (e.g. when the emperor is annexed)
+common/on_actions/00_on_actions.txt:1748 | технічні | 4/3/2 | # FROM = Emperor, ROOT = Current Nation
+common/on_actions/00_on_actions.txt:1755 | технічні | 9/8/10 | # When a nation gains the Mandate of Heaven (becomes the Emperor of China)
+common/on_actions/00_on_actions.txt:1756 | технічні | 4/3/2 | # FROM = Old Emperor, ROOT = New Emperor
+common/on_actions/00_on_actions.txt:1840 | ознайомчі | 9/6/10 | #Reforming the Bureaucracy
+common/on_actions/00_on_actions.txt:1845 | ознайомчі | 9/6/10 | #Records of the last Empire
+common/on_actions/00_on_actions.txt:1854 | ознайомчі | 9/8/10 | # When a nation loses the Mandate of Heaven
+common/on_actions/00_on_actions.txt:1855 | технічні | 4/3/2 | # FROM = New Emperor, ROOT = Old Emperor
+common/on_actions/00_on_actions.txt:1861 | ознайомчі | 9/4/10 | # 20 years
+common/on_actions/00_on_actions.txt:1914 | ознайомчі | 9/4/10 | #Swap Ideas
+common/on_actions/00_on_actions.txt:1949 | технічні | 4/3/2 | # THIS = Revolutionary country being beaten, FROM = Country enforcing the peace treaty
+common/on_actions/00_on_actions.txt:1970 | ознайомчі | 9/4/10 | # province
+common/on_actions/00_on_actions.txt:1975 | ознайомчі | 9/4/10 | # province
+common/on_actions/00_on_actions.txt:1980 | ознайомчі | 9/4/10 | # province
+common/on_actions/00_on_actions.txt:1998 | ознайомчі | 9/4/10 | #Decadence specific
+common/on_actions/00_on_actions.txt:2036 | ознайомчі | 9/6/10 | # country random events
+common/on_actions/00_on_actions.txt:2041 | ознайомчі | 9/6/10 | #Yearly Tatar Yoke Tribute
+common/on_actions/00_on_actions.txt:2060 | технічні | 9/6/10 | #Culture and Religion Events
+common/on_actions/00_on_actions.txt:2084 | ознайомчі | 9/4/10 | # Old Centralisation/Decentralisation
+common/on_actions/00_on_actions.txt:2087 | ознайомчі | 9/4/10 | # Mercantilism
+common/on_actions/00_on_actions.txt:2093 | ознайомчі | 9/4/10 | # Trade Specific
+common/on_actions/00_on_actions.txt:2108 | ознайомчі | 9/4/10 | # Tradegoods events
+common/on_actions/00_on_actions.txt:2126 | ознайомчі | 9/6/10 | # Refoms, when having parliaments.
+common/on_actions/00_on_actions.txt:2150 | ознайомчі | 9/4/10 | # Sailor events
+common/on_actions/00_on_actions.txt:2157 | ознайомчі | 9/4/10 | # Corruption Events
+common/on_actions/00_on_actions.txt:2165 | ознайомчі | 9/4/10 | # Institution Events
+common/on_actions/00_on_actions.txt:2166 | ознайомчі | 9/6/10 | #Feudalism Spread Events:
+common/on_actions/00_on_actions.txt:2171 | ознайомчі | 9/6/10 | #Global Trade Spread Events:
+common/on_actions/00_on_actions.txt:2175 | ознайомчі | 9/6/10 | #Enlightenment Spread Events:
+common/on_actions/00_on_actions.txt:2181 | ознайомчі | 9/4/10 | #Personality Events
+common/on_actions/00_on_actions.txt:2182 | ознайомчі | 9/4/10 | #Just Dilema
+common/on_actions/00_on_actions.txt:2183 | ознайомчі | 9/6/10 | #A righteous King
+common/on_actions/00_on_actions.txt:2184 | ознайомчі | 9/6/10 | #A Righteous Republican Ruler
+common/on_actions/00_on_actions.txt:2232 | ознайомчі | 9/6/10 | # Trade League Events
+common/on_actions/00_on_actions.txt:2246 | ознайомчі | 9/4/10 | #Industrial Revolution
+common/on_actions/00_on_actions.txt:2265 | ознайомчі | 9/4/10 | #Confucian Events
+common/on_actions/00_on_actions.txt:2269 | технічні | 9/6/10 | # Orthodox Icon Events
+common/on_actions/00_on_actions.txt:2276 | дизайнерські | 9/4/10 | #was 1250
+common/on_actions/00_on_actions.txt:2304 | дизайнерські | 9/8/10 | #Fire estate agenda if you have that privilege
+common/on_actions/00_on_actions.txt:2305 | технічні | 11/8/10 | # NOTE DOING THIS THROUGH RANDOM EVENT NOW WITH estate_privileges_and_agendas_events.4 INSTEAD!
+common/on_actions/00_on_actions.txt:2308 | ознайомчі | 9/4/10 | #Pick School
+common/on_actions/00_on_actions.txt:2309 | ознайомчі | 9/4/10 | #Art finished!
+common/on_actions/00_on_actions.txt:2317 | ознайомчі | 9/6/10 | #blood is thicker than water
+common/on_actions/00_on_actions.txt:2323 | технічні | 11/6/10 | #all these were shifted from on_bi_yearly_pulse_1
+common/on_actions/00_on_actions.txt:2324 | ознайомчі | 9/4/10 | #randomevents
+common/on_actions/00_on_actions.txt:2387 | ознайомчі | 9/4/10 | # Innovativeness
+common/on_actions/00_on_actions.txt:2404 | ознайомчі | 9/6/10 | # Trade Company Investments
+common/on_actions/00_on_actions.txt:2416 | ознайомчі | 9/6/10 | # Catholic Order Events
+common/on_actions/00_on_actions.txt:2427 | ознайомчі | 9/6/10 | # Minority Expulsion Events
+common/on_actions/00_on_actions.txt:2434 | ознайомчі | 9/6/10 | # Papal Tithe Events
+common/on_actions/00_on_actions.txt:2443 | ознайомчі | 9/6/10 | # Defender of the Faith
+common/on_actions/00_on_actions.txt:2449 | ознайомчі | 9/4/10 | # Mercenaries
+common/on_actions/00_on_actions.txt:2454 | технічні | 4/3/2 | #100 = mercs.7
+common/on_actions/00_on_actions.txt:2459 | ознайомчі | 9/4/10 | # Espionage
+common/on_actions/00_on_actions.txt:2460 | технічні | 4/3/2 | #100 = espionage_events.1
+common/on_actions/00_on_actions.txt:2465 | ознайомчі | 9/6/10 | #Reign of Terror
+common/on_actions/00_on_actions.txt:2469 | ознайомчі | 9/4/10 | # Papacy events
+common/on_actions/00_on_actions.txt:2472 | ознайомчі | 9/4/10 | # Professionalism
+common/on_actions/00_on_actions.txt:2484 | технічні | 9/6/10 | # Agenda from the Estates
+common/on_actions/00_on_actions.txt:2493 | технічні | 11/6/10 | #all these were shifted from on_bi_yearly_pulse_1
+common/on_actions/00_on_actions.txt:2494 | ознайомчі | 9/4/10 | # Anglican Events
+common/on_actions/00_on_actions.txt:2510 | ознайомчі | 9/4/10 | # Hussite Events
+common/on_actions/00_on_actions.txt:2520 | ознайомчі | 9/4/10 | #Mamluk Events
+common/on_actions/00_on_actions.txt:2533 | ознайомчі | 9/6/10 | #Colonization of Siberia
+common/on_actions/00_on_actions.txt:2540 | ознайомчі | 9/4/10 | #Russian Principalities
+common/on_actions/00_on_actions.txt:2553 | ознайомчі | 9/4/10 | #Tsardoms
+common/on_actions/00_on_actions.txt:2567 | ознайомчі | 9/4/10 | #Streltsy Events
+common/on_actions/00_on_actions.txt:2574 | ознайомчі | 9/4/10 | #Orthodox Metropolitans
+common/on_actions/00_on_actions.txt:2581 | ознайомчі | 9/4/10 | # Catholic  Events
+common/on_actions/00_on_actions.txt:2590 | ознайомчі | 9/4/10 | # Japanese Daimyos
+common/on_actions/00_on_actions.txt:2606 | ознайомчі | 9/4/10 | # China
+common/on_actions/00_on_actions.txt:2622 | ознайомчі | 9/6/10 | # country random events
+common/on_actions/00_on_actions.txt:2624 | технічні | 4/3/2 | #events = {
+common/on_actions/00_on_actions.txt:2625 | ознайомчі | 11/4/10 | #	flavor_dan.100
+common/on_actions/00_on_actions.txt:2627 | ознайомчі | 9/4/10 | # Republics
+common/on_actions/00_on_actions.txt:2669 | ознайомчі | 9/4/10 | # Theocracies
+common/on_actions/00_on_actions.txt:2723 | технічні | 9/8/10 | #Center of Revolution - post-spawn (higher weighting than others as they are only relevant briefly)
+common/on_actions/00_on_actions.txt:2731 | ознайомчі | 9/6/10 | #Center of Revolution - pre-spawn
+common/on_actions/00_on_actions.txt:2743 | технічні | 9/6/10 | # Random to increase or decrease patriarch authority.
+common/on_actions/00_on_actions.txt:2750 | ознайомчі | 9/6/10 | # Muslim Piety Events
+common/on_actions/00_on_actions.txt:2774 | ознайомчі | 9/4/10 | # Subject Interactions
+common/on_actions/00_on_actions.txt:2832 | ознайомчі | 9/6/10 | #Low Mandate Events
+common/on_actions/00_on_actions.txt:2853 | ознайомчі | 9/4/10 | # Colonial Nations
+common/on_actions/00_on_actions.txt:2906 | ознайомчі | 9/4/10 | # Dutch Republic
+common/on_actions/00_on_actions.txt:2933 | ознайомчі | 9/4/10 | # Republic Factions
+common/on_actions/00_on_actions.txt:2952 | ознайомчі | 9/6/10 | # Revolutionary Republic Factions
+common/on_actions/00_on_actions.txt:2965 | ознайомчі | 9/4/10 | # Revolutionary Empires
+common/on_actions/00_on_actions.txt:2969 | ознайомчі | 9/4/10 | # Pirate Factions
+common/on_actions/00_on_actions.txt:2981 | ознайомчі | 9/4/10 | # Republican Dictatorship
+common/on_actions/00_on_actions.txt:2991 | ознайомчі | 9/4/10 | # Elective Monarchy
+common/on_actions/00_on_actions.txt:3006 | ознайомчі | 9/4/10 | # Free Cities
+common/on_actions/00_on_actions.txt:3014 | ознайомчі | 9/4/10 | #Tribal Federations
+common/on_actions/00_on_actions.txt:3025 | ознайомчі | 9/6/10 | #Empire of China
+common/on_actions/00_on_actions.txt:3068 | ознайомчі | 9/6/10 | # Galapagos Island Tortoises
+common/on_actions/00_on_actions.txt:3072 | ознайомчі | 9/4/10 | #Totemism Events
+common/on_actions/00_on_actions.txt:3085 | ознайомчі | 9/4/10 | #Volcano Events
+common/on_actions/00_on_actions.txt:3094 | ознайомчі | 9/6/10 | # English Reformation events
+common/on_actions/00_on_actions.txt:3126 | ознайомчі | 9/4/10 | # randomevents.txt
+common/on_actions/00_on_actions.txt:3235 | ознайомчі | 9/6/10 | # Aristocracy 		13  (8g 5b)
+common/on_actions/00_on_actions.txt:3251 | ознайомчі | 9/6/10 | # Plutocracy 		19 (12g 7b)
+common/on_actions/00_on_actions.txt:3272 | ознайомчі | 9/6/10 | # Innovativenes		11 (7g 4b)
+common/on_actions/00_on_actions.txt:3285 | ознайомчі | 9/6/10 | # Religious		18 (11g 7b)
+common/on_actions/00_on_actions.txt:3306 | ознайомчі | 9/6/10 | # Spy			9 (6g 3b)
+common/on_actions/00_on_actions.txt:3318 | ознайомчі | 9/6/10 | # Diplomatic		9 (6g 3b)
+common/on_actions/00_on_actions.txt:3330 | ознайомчі | 9/6/10 | # Offensive 		14 (9g 5b)
+common/on_actions/00_on_actions.txt:3347 | ознайомчі | 9/6/10 | # Defensive		11 (5g 6b)
+common/on_actions/00_on_actions.txt:3366 | ознайомчі | 9/6/10 | # Trade			6 (7g 4b)
+common/on_actions/00_on_actions.txt:3379 | ознайомчі | 9/6/10 | # Maritime			22 (14g 8b)
+common/on_actions/00_on_actions.txt:3403 | ознайомчі | 9/6/10 | # Economic		11 (7g 4b)
+common/on_actions/00_on_actions.txt:3416 | ознайомчі | 9/6/10 | # Exploration		11 (7g 4b)
+common/on_actions/00_on_actions.txt:3429 | ознайомчі | 9/6/10 | # Quality		11 (7g 4b)
+common/on_actions/00_on_actions.txt:3442 | ознайомчі | 9/6/10 | # Quantity		11 (7g 4b)
+common/on_actions/00_on_actions.txt:3456 | ознайомчі | 9/6/10 | # Expansion		11 (7g 4b)
+common/on_actions/00_on_actions.txt:3469 | ознайомчі | 9/6/10 | # Administrative	8 (5g 3b)
+common/on_actions/00_on_actions.txt:3479 | ознайомчі | 9/6/10 | # Naval		11 (7g 4b)
+common/on_actions/00_on_actions.txt:3492 | ознайомчі | 9/6/10 | # Influence		11 (7g 4b)
+common/on_actions/00_on_actions.txt:3505 | ознайомчі | 9/6/10 | # Humanist		11 (7g 4b)
+common/on_actions/00_on_actions.txt:3518 | ознайомчі | 9/6/10 | # Horde Ideas		10 (8g 2b)
+common/on_actions/00_on_actions.txt:3530 | ознайомчі | 9/6/10 | #Theocracy Ideas		11 (9g 2b)
+common/on_actions/00_on_actions.txt:3543 | ознайомчі | 9/6/10 | # Indigenous		10 (6g 4b)
+common/on_actions/00_on_actions.txt:3555 | ознайомчі | 9/6/10 | # Infrastructure		10 (5g 5b)
+common/on_actions/00_on_actions.txt:3567 | ознайомчі | 9/6/10 | #Court Events			8 (6g 2b)
+common/on_actions/00_on_actions.txt:3577 | ознайомчі | 9/6/10 | #Mercenary Ideas		9 (6g 3b)
+common/on_actions/00_on_actions.txt:3592 | технічні | 9/8/10 | #Clearing of Seven Cities Hunt when goal is no longer possible
+common/on_actions/00_on_actions.txt:3597 | ознайомчі | 9/4/10 | # Estates pulse
+common/on_actions/00_on_actions.txt:3600 | ознайомчі | 9/4/10 | # Burghers
+common/on_actions/00_on_actions.txt:3610 | ознайомчі | 9/4/10 | #Demands
+common/on_actions/00_on_actions.txt:3611 | ознайомчі | 9/4/10 | #Bonus
+common/on_actions/00_on_actions.txt:3614 | ознайомчі | 9/4/10 | #Demands
+common/on_actions/00_on_actions.txt:3615 | ознайомчі | 9/4/10 | #Disloyal
+common/on_actions/00_on_actions.txt:3616 | ознайомчі | 9/4/10 | # Nobles
+common/on_actions/00_on_actions.txt:3617 | ознайомчі | 9/4/10 | #Demands
+common/on_actions/00_on_actions.txt:3621 | ознайомчі | 9/4/10 | #Demands
+common/on_actions/00_on_actions.txt:3624 | ознайомчі | 9/4/10 | #Disloyal
+common/on_actions/00_on_actions.txt:3625 | ознайомчі | 9/4/10 | #Disloyal
+common/on_actions/00_on_actions.txt:3627 | ознайомчі | 9/4/10 | #Bonus
+common/on_actions/00_on_actions.txt:3628 | ознайомчі | 9/4/10 | # Clergy
+common/on_actions/00_on_actions.txt:3630 | ознайомчі | 9/4/10 | #Regional Variations:
+common/on_actions/00_on_actions.txt:3639 | ознайомчі | 9/4/10 | #Disloyal
+common/on_actions/00_on_actions.txt:3640 | ознайомчі | 9/4/10 | #Demands
+common/on_actions/00_on_actions.txt:3641 | ознайомчі | 9/4/10 | #Bonus
+common/on_actions/00_on_actions.txt:3645 | ознайомчі | 9/4/10 | # Dhimmi
+common/on_actions/00_on_actions.txt:3647 | ознайомчі | 9/4/10 | #Demands
+common/on_actions/00_on_actions.txt:3652 | ознайомчі | 9/4/10 | #Disloyal
+common/on_actions/00_on_actions.txt:3654 | ознайомчі | 9/4/10 | # Cossacks
+common/on_actions/00_on_actions.txt:3662 | ознайомчі | 9/4/10 | #Disloyal
+common/on_actions/00_on_actions.txt:3664 | ознайомчі | 9/4/10 | #Demands
+common/on_actions/00_on_actions.txt:3665 | ознайомчі | 9/4/10 | # Tribes
+common/on_actions/00_on_actions.txt:3675 | ознайомчі | 9/4/10 | #Demands
+common/on_actions/00_on_actions.txt:3676 | ознайомчі | 9/4/10 | #Demands
 common/on_actions/00_on_actions.txt:3677 | ознайомчі | 9/4/10 | #Demands
-common/on_actions/00_on_actions.txt:3678 | ознайомчі | 9/4/10 | # Tribes
-common/on_actions/00_on_actions.txt:3688 | ознайомчі | 9/4/10 | #Demands
-common/on_actions/00_on_actions.txt:3689 | ознайомчі | 9/4/10 | #Demands
-common/on_actions/00_on_actions.txt:3690 | ознайомчі | 9/4/10 | #Demands
-common/on_actions/00_on_actions.txt:3691 | ознайомчі | 9/4/10 | #Demands
-common/on_actions/00_on_actions.txt:3692 | ознайомчі | 9/4/10 | # Marathas
-common/on_actions/00_on_actions.txt:3698 | ознайомчі | 9/4/10 | # Demands
-common/on_actions/00_on_actions.txt:3702 | ознайомчі | 9/4/10 | # Disloyal
-common/on_actions/00_on_actions.txt:3703 | ознайомчі | 9/4/10 | # Brahmins
-common/on_actions/00_on_actions.txt:3704 | ознайомчі | 9/4/10 | # demands
-common/on_actions/00_on_actions.txt:3708 | ознайомчі | 9/4/10 | # disloyal
-common/on_actions/00_on_actions.txt:3714 | ознайомчі | 9/4/10 | # Jains
-common/on_actions/00_on_actions.txt:3721 | ознайомчі | 9/4/10 | # Disloyal
-common/on_actions/00_on_actions.txt:3723 | ознайомчі | 9/4/10 | # Demands
-common/on_actions/00_on_actions.txt:3725 | ознайомчі | 9/4/10 | # Vaishyas
-common/on_actions/00_on_actions.txt:3736 | ознайомчі | 9/4/10 | # Rajputs
-common/on_actions/00_on_actions.txt:3747 | ознайомчі | 9/4/10 | # Janissaries
-common/on_actions/00_on_actions.txt:3755 | ознайомчі | 9/4/10 | # Disloyal
-common/on_actions/00_on_actions.txt:3756 | ознайомчі | 9/4/10 | # Demands
-common/on_actions/00_on_actions.txt:3761 | ознайомчі | 9/4/10 | # Random
-common/on_actions/00_on_actions.txt:3785 | технічні | 4/3/2 | #100 = propagate_religion_events.11 #Province event
-common/on_actions/00_on_actions.txt:3791 | технічні | 11/8/10 | #fail-safe for flavor_pap.7, making religious leagues happen at some point if there is no PAP
-common/on_actions/00_on_actions.txt:3799 | технічні | 9/8/10 | #fail-safe if for whatever reason these flags stay after being used in events
-common/on_actions/00_on_actions.txt:3827 | ознайомчі | 9/6/10 | #Clearing of Jewish events flags
-common/on_actions/00_on_actions.txt:3845 | ознайомчі | 9/4/10 | # El Dorado
-common/on_actions/00_on_actions.txt:3846 | технічні | 4/3/2 | # FROM = country doing the exploring, ROOT = province discovered
-common/on_actions/00_on_actions.txt:3958 | ознайомчі | 9/6/10 | #First Circumnavigation Europe
-common/on_actions/00_on_actions.txt:3974 | технічні | 9/8/10 | #AI can't handle the rebels atm or perform a gradual revoke, sorry
-common/on_actions/00_on_actions.txt:3977 | ознайомчі | 9/4/10 | #15 years
-common/on_actions/00_on_actions.txt:3984 | ознайомчі | 9/4/10 | #15 years
-common/on_actions/00_on_actions.txt:4257 | ознайомчі | 9/6/10 | #removing tomb if incompatible cult is picked
-common/on_actions/00_on_actions.txt:4258 | ознайомчі | 9/6/10 | #rebuilding tomb if lost
-common/on_actions/00_on_actions.txt:4269 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:4279 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:4283 | ознайомчі | 9/4/10 | # province
-common/on_actions/00_on_actions.txt:4393 | ознайомчі | 9/6/10 | # province, manually conversion
-common/on_actions/00_on_actions.txt:4402 | ознайомчі | 9/6/10 | # province, general conversion through effects
-common/on_actions/00_on_actions.txt:4410 | технічні | 4/3/2 | # THIS = Province, FROM = Country who Propogated
-common/on_actions/00_on_actions.txt:4415 | ознайомчі | 9/4/10 | # province
-common/on_actions/00_on_actions.txt:4416 | технічні | 4/3/2 | # FROM = old owner
-common/on_actions/00_on_actions.txt:4419 | ознайомчі | 9/6/10 | #Fall of the current Shogun
-common/on_actions/00_on_actions.txt:4420 | ознайомчі | 9/6/10 | #Victory over the Knights
-common/on_actions/00_on_actions.txt:4871 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:4876 | ознайомчі | 9/4/10 | #province
-common/on_actions/00_on_actions.txt:4881 | ознайомчі | 9/4/10 | #province
-common/on_actions/00_on_actions.txt:4886 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:4891 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:4897 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:4947 | ознайомчі | 9/4/10 | #Theravada
-common/on_actions/00_on_actions.txt:4969 | ознайомчі | 9/4/10 | # province
-common/on_actions/00_on_actions.txt:5023 | технічні | 9/6/10 | # country. from = overlord
-common/on_actions/00_on_actions.txt:5068 | технічні | 9/6/10 | # country. from = overlord
-common/on_actions/00_on_actions.txt:5072 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:5091 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:5102 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:5125 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:5129 | ознайомчі | 9/4/10 | # country
-common/on_actions/00_on_actions.txt:5142 | технічні | 4/3/2 | # THIS = Province, FROM = Country
-common/on_actions/00_on_actions.txt:5147 | технічні | 4/3/2 | # THIS = Province, FROM = Country, ROOT = Merc Unit
-common/on_actions/00_on_actions.txt:5151 | технічні | 4/3/2 | # THIS = One province in the state
-common/on_actions/00_on_actions.txt:5182 | технічні | 4/3/2 | # THIS = One province in the state
-common/on_actions/00_on_actions.txt:5204 | технічні | 4/3/2 | # THIS = Province
-common/on_actions/00_on_actions.txt:5364 | технічні | 4/3/2 | #on_culture_demoted_effect_remove_all_free_slots = yes
-common/on_actions/00_on_actions.txt:5376 | технічні | 4/3/2 | # FROM = Previous Country, ROOT = Province
-common/on_actions/00_on_actions.txt:5396 | технічні | 4/3/2 | # ROOT = Overlord, FROM = Minor
-common/on_actions/00_on_actions.txt:5401 | технічні | 4/3/2 | # ROOT = Overlord, FROM = Minor
-common/on_actions/00_on_actions.txt:5406 | технічні | 4/3/2 | # ROOT = New vassal, FROM = Overlord
-common/on_actions/00_on_actions.txt:5478 | технічні | 4/3/2 | # ROOT = Country establishing it
-common/on_actions/00_on_actions.txt:5479 | ознайомчі | 9/6/10 | # First province in state is set
-common/on_actions/00_on_actions.txt:5491 | ознайомчі | 9/8/10 | # When a minority is expelled to a colony
-common/on_actions/00_on_actions.txt:5492 | технічні | 9/8/10 | # Scopes: THIS and ROOT are the colony; FROM is its home province.
-common/on_actions/00_on_actions.txt:5503 | технічні | 9/8/10 | # Scopes: THIS is the raiding country; FROM is the sea province.
-common/on_actions/00_on_actions.txt:5535 | технічні | 9/8/10 | # Scopes: ROOT is the tag that captured the flagship; FROM is the tag that lost it.
-common/on_actions/00_on_actions.txt:5555 | технічні | 9/8/10 | # Scopes: ROOT is the tag that destroyed the flagship; FROM is the tag that lost it.
-common/on_actions/00_on_actions.txt:5574 | технічні | 9/8/10 | # Scopes: THIS is the released country; FROM is the releasing country.
-common/on_actions/00_on_actions.txt:5643 | технічні | 9/8/10 | # Scopes: ROOT is the province; FROM is the country.
-common/on_actions/00_on_actions.txt:5678 | технічні | 11/4/10 | # Scope: THIS is the country the on_action fires for.
-common/on_actions/00_on_actions.txt:5691 | технічні | 11/4/10 | # Scope: THIS is the country the on_action fires for.
-common/on_actions/00_on_actions.txt:5699 | ознайомчі | 9/6/10 | #No more Zoroastrian
-common/on_actions/00_on_actions.txt:5703 | технічні | 11/4/10 | # Scope: THIS is the country the on_action fires for.
-common/on_actions/00_on_actions.txt:5704 | технічні | 9/8/5 | ## Fires when you fire or replace your ADM advisor, in the moment before they are actually removed from their post.
-common/on_actions/00_on_actions.txt:5705 | технічні | 11/8/10 | ## Note: Defining a new advisor here will result in the shortest appointment in history. Use on_post_adm_advisor_fired instead :)
-common/on_actions/00_on_actions.txt:5716 | технічні | 11/4/10 | # Scope: THIS is the country the on_action fires for.
-common/on_actions/00_on_actions.txt:5727 | технічні | 11/4/10 | # Scope: THIS is the country the on_action fires for.
-common/on_actions/00_on_actions.txt:5738 | технічні | 11/4/10 | # Scope: THIS is the country the on_action fires for.
-common/on_actions/00_on_actions.txt:5743 | технічні | 11/4/10 | # Scope: THIS is the country the on_action fires for.
-common/on_actions/00_on_actions.txt:5748 | технічні | 11/4/10 | # Scope: THIS is the country the on_action fires for.
-common/on_actions/00_on_actions.txt:5753 | технічні | 4/3/2 | # this = new client state, from = parent country
-common/on_actions/00_on_actions.txt:5768 | технічні | 4/3/2 | # this = new target, from = previous target (both can be non-existent tag)
-common/on_actions/00_on_actions.txt:5776 | технічні | 4/3/2 | # this = curia controller (enactor of the bull)
-common/on_actions/00_on_actions.txt:5795 | технічні | 9/8/10 | # province:  spawned whenever a new owner takes over the province
-common/on_actions/00_on_actions.txt:5796 | технічні | 4/3/2 | # FROM = The previous owner.
-common/on_actions/00_on_actions.txt:5829 | ознайомчі | 9/8/10 | # New strongest member becomes the new federation leader
-common/on_actions/00_on_actions.txt:5834 | технічні | 4/3/2 | #FROM = country pillaged, ROOT = country doing the pillaging
-common/on_actions/00_on_actions.txt:5839 | технічні | 4/3/2 | #FROM = country dev was transferred from, ROOT = country doing the transferring. It is triggered by normal concentrate too though FROM isn't set in that case
-common/on_actions/00_on_actions.txt:5842 | технічні | 4/3/2 | #FROM = overlord, ROOT - colony
-common/on_actions/00_on_actions.txt:5994 | технічні | 9/8/10 | # Fires when the colony is created. Scopes: THIS is the colony province; FROM is the owner country,
-common/on_actions/00_on_actions.txt:5995 | технічні | 9/8/10 | # or a province when a minority expulsion is the source.
-common/on_actions/00_on_actions.txt:5999 | технічні | 4/3/2 | #scope = new country, FROM = parent country
-common/on_actions/00_on_actions.txt:6003 | технічні | 9/8/10 | # Scopes: THIS is the colony province; FROM is the owner country,
-common/on_actions/00_on_actions.txt:6004 | технічні | 9/8/10 | # or a province when a minority expulsion is the source.
-common/on_actions/00_on_actions.txt:6009 | технічні | 4/3/2 | #ROOT = converted country, FROM = country which force converts ROOT, on_action gets called on Force religion peace and Enforce Religion subject interaction
-common/on_actions/00_on_actions.txt:6026 | технічні | 4/3/2 | #ROOT = new capital province, FROM = old capital
-common/on_actions/00_on_actions.txt:6031 | технічні | 4/3/2 | #ROOT = province that was expanded in, FROM = country that did it
-common/on_actions/00_on_actions.txt:6096 | технічні | 4/3/2 | #ROOT = province that was centralized in
-common/on_actions/00_on_actions.txt:6138 | технічні | 4/3/2 | #ROOT = country
-common/on_actions/00_on_actions.txt:6146 | технічні | 4/3/2 | #ROOT = country
-common/on_actions/00_on_actions.txt:6166 | дизайнерські | 9/6/10 | #Update the Russian mission tree
-common/on_actions/00_on_actions.txt:6167 | ознайомчі | 9/6/10 | #Assign Religious Chaos to England
-common/on_actions/00_on_actions.txt:6238 | технічні | 4/3/2 | #ROOT = province
-common/on_actions/00_on_actions.txt:6380 | технічні | 9/6/10 | #ROOT - Province
-common/on_actions/00_on_actions.txt:6384 | технічні | 9/6/10 | #ROOT - Country
-common/on_actions/00_on_actions.txt:6388 | технічні | 11/6/10 | #ROOT - Country, executed after on_advisor_hired!
-common/on_actions/00_on_actions.txt:6392 | технічні | 11/6/10 | #ROOT - Country, executed after on_advisor_hired!
-common/on_actions/00_on_actions.txt:6401 | технічні | 11/6/10 | #ROOT - Country, executed after on_advisor_hired!
-common/on_actions/00_on_actions.txt:6405 | технічні | 9/8/10 | #ROOT - Province, #FROM - Country that gets the core
-common/on_actions/00_on_actions.txt:6437 | технічні | 9/6/10 | #ROOT - Country
-common/on_actions/00_on_actions.txt:6448 | технічні | 11/6/10 | #ROOT - Country, executed after on_tech_taken!
-common/on_actions/00_on_actions.txt:6462 | технічні | 11/6/10 | #ROOT - Country, executed after on_tech_taken!
-common/on_actions/00_on_actions.txt:6476 | технічні | 11/6/10 | #ROOT - Country, executed after on_tech_taken!
-common/on_actions/00_on_actions.txt:6490 | технічні | 9/8/10 | #ROOT - barraging country, FROM - barraged province
-common/on_actions/00_on_actions.txt:6494 | технічні | 9/8/10 | #ROOT - barraging country, FROM - barraged province
-common/on_actions/00_on_actions.txt:6498 | технічні | 9/8/10 | #ROOT - scorching country, FROM - scorched province
-common/on_actions/00_on_actions.txt:6502 | технічні | 9/6/10 | #ROOT - Winer FROM - Loser
-common/on_actions/00_on_actions.txt:6506 | технічні | 9/8/10 | #ROOT - Original alliance creator, FROM - Alliance accepter
-common/on_actions/00_on_actions.txt:6530 | технічні | 9/8/10 | #ROOT - Original marriage creator, FROM - Marriage accepter
-common/on_actions/00_on_actions.txt:6533 | технічні | 9/8/10 | #ROOT - Alliance sender, FROM - Alliance accepter
-common/on_actions/00_on_actions.txt:6537 | технічні | 9/8/10 | #ROOT - Marraige sender, FROM - marriage accepter
-common/on_actions/00_on_actions.txt:6550 | технічні | 9/8/10 | #ROOT - winner, FROM - loser, on stackwipe
+common/on_actions/00_on_actions.txt:3678 | ознайомчі | 9/4/10 | #Demands
+common/on_actions/00_on_actions.txt:3679 | ознайомчі | 9/4/10 | # Marathas
+common/on_actions/00_on_actions.txt:3685 | ознайомчі | 9/4/10 | # Demands
+common/on_actions/00_on_actions.txt:3689 | ознайомчі | 9/4/10 | # Disloyal
+common/on_actions/00_on_actions.txt:3690 | ознайомчі | 9/4/10 | # Brahmins
+common/on_actions/00_on_actions.txt:3691 | ознайомчі | 9/4/10 | # demands
+common/on_actions/00_on_actions.txt:3695 | ознайомчі | 9/4/10 | # disloyal
+common/on_actions/00_on_actions.txt:3701 | ознайомчі | 9/4/10 | # Jains
+common/on_actions/00_on_actions.txt:3708 | ознайомчі | 9/4/10 | # Disloyal
+common/on_actions/00_on_actions.txt:3710 | ознайомчі | 9/4/10 | # Demands
+common/on_actions/00_on_actions.txt:3712 | ознайомчі | 9/4/10 | # Vaishyas
+common/on_actions/00_on_actions.txt:3723 | ознайомчі | 9/4/10 | # Rajputs
+common/on_actions/00_on_actions.txt:3734 | ознайомчі | 9/4/10 | # Janissaries
+common/on_actions/00_on_actions.txt:3742 | ознайомчі | 9/4/10 | # Disloyal
+common/on_actions/00_on_actions.txt:3743 | ознайомчі | 9/4/10 | # Demands
+common/on_actions/00_on_actions.txt:3748 | ознайомчі | 9/4/10 | # Random
+common/on_actions/00_on_actions.txt:3777 | технічні | 11/8/10 | #fail-safe for flavor_pap.7, making religious leagues happen at some point if there is no PAP
+common/on_actions/00_on_actions.txt:3785 | технічні | 9/8/10 | #fail-safe if for whatever reason these flags stay after being used in events
+common/on_actions/00_on_actions.txt:3813 | ознайомчі | 9/6/10 | #Clearing of Jewish events flags
+common/on_actions/00_on_actions.txt:3831 | ознайомчі | 9/4/10 | # El Dorado
+common/on_actions/00_on_actions.txt:3832 | технічні | 4/3/2 | # FROM = country doing the exploring, ROOT = province discovered
+common/on_actions/00_on_actions.txt:3944 | ознайомчі | 9/6/10 | #First Circumnavigation Europe
+common/on_actions/00_on_actions.txt:3960 | технічні | 9/8/10 | #AI can't handle the rebels atm or perform a gradual revoke, sorry
+common/on_actions/00_on_actions.txt:3963 | ознайомчі | 9/4/10 | #15 years
+common/on_actions/00_on_actions.txt:3970 | ознайомчі | 9/4/10 | #15 years
+common/on_actions/00_on_actions.txt:4243 | ознайомчі | 9/6/10 | #removing tomb if incompatible cult is picked
+common/on_actions/00_on_actions.txt:4244 | ознайомчі | 9/6/10 | #rebuilding tomb if lost
+common/on_actions/00_on_actions.txt:4255 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:4265 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:4269 | ознайомчі | 9/4/10 | # province
+common/on_actions/00_on_actions.txt:4379 | ознайомчі | 9/6/10 | # province, manually conversion
+common/on_actions/00_on_actions.txt:4388 | ознайомчі | 9/6/10 | # province, general conversion through effects
+common/on_actions/00_on_actions.txt:4396 | технічні | 4/3/2 | # THIS = Province, FROM = Country who Propogated
+common/on_actions/00_on_actions.txt:4401 | ознайомчі | 9/4/10 | # province
+common/on_actions/00_on_actions.txt:4402 | технічні | 4/3/2 | # FROM = old owner
+common/on_actions/00_on_actions.txt:4405 | ознайомчі | 9/6/10 | #Fall of the current Shogun
+common/on_actions/00_on_actions.txt:4406 | ознайомчі | 9/6/10 | #Victory over the Knights
+common/on_actions/00_on_actions.txt:4857 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:4862 | ознайомчі | 9/4/10 | #province
+common/on_actions/00_on_actions.txt:4867 | ознайомчі | 9/4/10 | #province
+common/on_actions/00_on_actions.txt:4872 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:4877 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:4883 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:4933 | ознайомчі | 9/4/10 | #Theravada
+common/on_actions/00_on_actions.txt:4955 | ознайомчі | 9/4/10 | # province
+common/on_actions/00_on_actions.txt:5009 | технічні | 9/6/10 | # country. from = overlord
+common/on_actions/00_on_actions.txt:5054 | технічні | 9/6/10 | # country. from = overlord
+common/on_actions/00_on_actions.txt:5058 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:5077 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:5088 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:5111 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:5115 | ознайомчі | 9/4/10 | # country
+common/on_actions/00_on_actions.txt:5128 | технічні | 4/3/2 | # THIS = Province, FROM = Country
+common/on_actions/00_on_actions.txt:5133 | технічні | 4/3/2 | # THIS = Province, FROM = Country, ROOT = Merc Unit
+common/on_actions/00_on_actions.txt:5137 | технічні | 4/3/2 | # THIS = One province in the state
+common/on_actions/00_on_actions.txt:5168 | технічні | 4/3/2 | # THIS = One province in the state
+common/on_actions/00_on_actions.txt:5190 | технічні | 4/3/2 | # THIS = Province
+common/on_actions/00_on_actions.txt:5350 | технічні | 4/3/2 | #on_culture_demoted_effect_remove_all_free_slots = yes
+common/on_actions/00_on_actions.txt:5362 | технічні | 4/3/2 | # FROM = Previous Country, ROOT = Province
+common/on_actions/00_on_actions.txt:5382 | технічні | 4/3/2 | # ROOT = Overlord, FROM = Minor
+common/on_actions/00_on_actions.txt:5387 | технічні | 4/3/2 | # ROOT = Overlord, FROM = Minor
+common/on_actions/00_on_actions.txt:5392 | технічні | 4/3/2 | # ROOT = New vassal, FROM = Overlord
+common/on_actions/00_on_actions.txt:5464 | технічні | 4/3/2 | # ROOT = Country establishing it
+common/on_actions/00_on_actions.txt:5465 | ознайомчі | 9/6/10 | # First province in state is set
+common/on_actions/00_on_actions.txt:5477 | ознайомчі | 9/8/10 | # When a minority is expelled to a colony
+common/on_actions/00_on_actions.txt:5478 | технічні | 9/8/10 | # Scopes: THIS and ROOT are the colony; FROM is its home province.
+common/on_actions/00_on_actions.txt:5489 | технічні | 9/8/10 | # Scopes: THIS is the raiding country; FROM is the sea province.
+common/on_actions/00_on_actions.txt:5521 | технічні | 9/8/10 | # Scopes: ROOT is the tag that captured the flagship; FROM is the tag that lost it.
+common/on_actions/00_on_actions.txt:5541 | технічні | 9/8/10 | # Scopes: ROOT is the tag that destroyed the flagship; FROM is the tag that lost it.
+common/on_actions/00_on_actions.txt:5560 | технічні | 9/8/10 | # Scopes: THIS is the released country; FROM is the releasing country.
+common/on_actions/00_on_actions.txt:5629 | технічні | 9/8/10 | # Scopes: ROOT is the province; FROM is the country.
+common/on_actions/00_on_actions.txt:5664 | технічні | 11/4/10 | # Scope: THIS is the country the on_action fires for.
+common/on_actions/00_on_actions.txt:5677 | технічні | 11/4/10 | # Scope: THIS is the country the on_action fires for.
+common/on_actions/00_on_actions.txt:5685 | ознайомчі | 9/6/10 | #No more Zoroastrian
+common/on_actions/00_on_actions.txt:5689 | технічні | 11/4/10 | # Scope: THIS is the country the on_action fires for.
+common/on_actions/00_on_actions.txt:5690 | технічні | 9/8/5 | ## Fires when you fire or replace your ADM advisor, in the moment before they are actually removed from their post.
+common/on_actions/00_on_actions.txt:5691 | технічні | 11/8/10 | ## Note: Defining a new advisor here will result in the shortest appointment in history. Use on_post_adm_advisor_fired instead :)
+common/on_actions/00_on_actions.txt:5702 | технічні | 11/4/10 | # Scope: THIS is the country the on_action fires for.
+common/on_actions/00_on_actions.txt:5713 | технічні | 11/4/10 | # Scope: THIS is the country the on_action fires for.
+common/on_actions/00_on_actions.txt:5724 | технічні | 11/4/10 | # Scope: THIS is the country the on_action fires for.
+common/on_actions/00_on_actions.txt:5729 | технічні | 11/4/10 | # Scope: THIS is the country the on_action fires for.
+common/on_actions/00_on_actions.txt:5734 | технічні | 11/4/10 | # Scope: THIS is the country the on_action fires for.
+common/on_actions/00_on_actions.txt:5739 | технічні | 4/3/2 | # this = new client state, from = parent country
+common/on_actions/00_on_actions.txt:5754 | технічні | 4/3/2 | # this = new target, from = previous target (both can be non-existent tag)
+common/on_actions/00_on_actions.txt:5762 | технічні | 4/3/2 | # this = curia controller (enactor of the bull)
+common/on_actions/00_on_actions.txt:5781 | технічні | 9/8/10 | # province:  spawned whenever a new owner takes over the province
+common/on_actions/00_on_actions.txt:5814 | ознайомчі | 9/8/10 | # New strongest member becomes the new federation leader
+common/on_actions/00_on_actions.txt:5976 | технічні | 9/8/10 | # Fires when the colony is created. Scopes: THIS is the colony province; FROM is the owner country,
+common/on_actions/00_on_actions.txt:5977 | технічні | 9/8/10 | # or a province when a minority expulsion is the source.
+common/on_actions/00_on_actions.txt:5984 | технічні | 9/8/10 | # Scopes: THIS is the colony province; FROM is the owner country,
+common/on_actions/00_on_actions.txt:5985 | технічні | 9/8/10 | # or a province when a minority expulsion is the source.
+common/on_actions/00_on_actions.txt:6141 | дизайнерські | 9/6/10 | #Update the Russian mission tree
+common/on_actions/00_on_actions.txt:6142 | ознайомчі | 9/6/10 | #Assign Religious Chaos to England
+common/on_actions/00_on_actions.txt:6213 | технічні | 4/3/2 | #ROOT = province
+common/on_actions/00_on_actions.txt:6355 | технічні | 9/6/10 | #ROOT - Province
+common/on_actions/00_on_actions.txt:6359 | технічні | 9/6/10 | #ROOT - Country
+common/on_actions/00_on_actions.txt:6363 | технічні | 11/6/10 | #ROOT - Country, executed after on_advisor_hired!
+common/on_actions/00_on_actions.txt:6367 | технічні | 11/6/10 | #ROOT - Country, executed after on_advisor_hired!
+common/on_actions/00_on_actions.txt:6376 | технічні | 11/6/10 | #ROOT - Country, executed after on_advisor_hired!
+common/on_actions/00_on_actions.txt:6380 | технічні | 9/8/10 | #ROOT - Province, #FROM - Country that gets the core
+common/on_actions/00_on_actions.txt:6412 | технічні | 9/6/10 | #ROOT - Country
+common/on_actions/00_on_actions.txt:6423 | технічні | 11/6/10 | #ROOT - Country, executed after on_tech_taken!
+common/on_actions/00_on_actions.txt:6437 | технічні | 11/6/10 | #ROOT - Country, executed after on_tech_taken!
+common/on_actions/00_on_actions.txt:6451 | технічні | 11/6/10 | #ROOT - Country, executed after on_tech_taken!
+common/on_actions/00_on_actions.txt:6465 | технічні | 9/8/10 | #ROOT - barraging country, FROM - barraged province
+common/on_actions/00_on_actions.txt:6469 | технічні | 9/8/10 | #ROOT - barraging country, FROM - barraged province
+common/on_actions/00_on_actions.txt:6473 | технічні | 9/8/10 | #ROOT - scorching country, FROM - scorched province
+common/on_actions/00_on_actions.txt:6477 | технічні | 9/6/10 | #ROOT - Winer FROM - Loser
+common/on_actions/00_on_actions.txt:6481 | технічні | 9/8/10 | #ROOT - Original alliance creator, FROM - Alliance accepter
+common/on_actions/00_on_actions.txt:6505 | технічні | 9/8/10 | #ROOT - Original marriage creator, FROM - Marriage accepter
+common/on_actions/00_on_actions.txt:6508 | технічні | 9/8/10 | #ROOT - Alliance sender, FROM - Alliance accepter
+common/on_actions/00_on_actions.txt:6512 | технічні | 9/8/10 | #ROOT - Marraige sender, FROM - marriage accepter
+common/on_actions/00_on_actions.txt:6525 | технічні | 9/8/10 | #ROOT - winner, FROM - loser, on stackwipe
 common/on_actions/RIP_CHR_on_actions.txt:1 | ознайомчі | 9/6/10 | # RIP - CHR.
 common/on_actions/RIP_CHR_on_actions.txt:2 | ознайомчі | 9/6/10 | # CHR - Chernihiv.
 common/on_actions/RIP_Dniester_on_actions.txt:1 | технічні | 9/8/10 | # Loss, occupation, subject release and recovery are reconciled within a month.

@@ -94,6 +94,34 @@ def outputs(game):
         pattern = re.compile('^([ \t]*)' + re.escape(old) + '$', re.M)
         text, count = pattern.subn(lambda m: m.group(1) + new, text)
         assert count == expected, f'Re-audit native scope note {old!r}: {count}'
+    # Bare scope and weight notes that only restate the neighbouring code (and the
+    # tail of a commented-out block) carry no information; drop the whole line.
+    drop_notes = (
+        ('# root = winning country, from = loser country', 4),
+        ('# root = loser country, from = winner country', 2),
+        ('# root = location, from = loser country', 1),
+        ('# root = winning country, from = location', 1),
+        ('# root = losing country, from = location', 1),
+        ('#}', 1),
+        ('#10 = china_events.55 (triggers via neighbors)', 1),
+        ('#100 = random_event.1', 1),
+        ('#100 = cossack_estate_events.2 (triggers in neighbor country)', 1),
+        ('#100 = propagate_religion_events.11 #Province event', 1),
+        ('# FROM = The previous owner.', 1),
+        ('#FROM = country pillaged, ROOT = country doing the pillaging', 1),
+        ("#FROM = country dev was transferred from, ROOT = country doing the transferring. It is triggered by normal concentrate too though FROM isn't set in that case", 1),
+        ('#FROM = overlord, ROOT - colony', 1),
+        ('#scope = new country, FROM = parent country', 1),
+        ('#ROOT = converted country, FROM = country which force converts ROOT, on_action gets called on Force religion peace and Enforce Religion subject interaction', 1),
+        ('#ROOT = new capital province, FROM = old capital', 1),
+        ('#ROOT = province that was expanded in, FROM = country that did it', 1),
+        ('#ROOT = province that was centralized in', 1),
+        ('#ROOT = country', 2),
+    )
+    for note, expected in drop_notes:
+        pattern = re.compile('^[ \t]*' + re.escape(note) + '[ \t]*\n', re.M)
+        text, count = pattern.subn('', text)
+        assert count == expected, f'Re-audit dropped native note {note!r}: {count}'
     # Native exploit hooks accidentally close the if before its effect.
     pattern = (
         r'(?P<i>[ \t]*)if = \{\s*limit = \{\s*'
