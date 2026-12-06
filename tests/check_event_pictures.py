@@ -11,6 +11,10 @@ from clausewitz_testlib import ROOT, keyed_blocks, read, vanilla_root
 
 
 SPRITE_TEXTURES = {
+    "rip_gfx_event_kish_fire_art_eventPicture":
+        "gfx/event_pictures/event_pictures_rip/rip_gfx_event_kish_fire_art_eventPicture.dds",
+    "rip_gfx_event_khmelnytsky_muster_art_eventPicture":
+        "gfx/event_pictures/event_pictures_rip/rip_gfx_event_khmelnytsky_muster_art_eventPicture.dds",
     "rip_gfx_event_south_ukraine_zaporozhian_autonomy_charter_eventPicture":
         "gfx/event_pictures/event_pictures_rip/rip_gfx_event_south_ukraine_zaporozhian_autonomy_charter_eventPicture.dds",
     "rip_gfx_event_south_ukraine_zaporozhian_autonomy_charter_art_eventPicture":
@@ -26,6 +30,8 @@ SPRITE_TEXTURES = {
 }
 
 SCALAR_EVENTS = (
+    ("events/RIP_ZAZ_ZaporizhianCrossroadsHistory.txt", "zaz_crossroads.1", "rip_gfx_event_kish_fire_art_eventPicture"),
+    ("events/RIP_shared_cossack_KhmelnytskyUprisings.txt", "khmelnytsky_events.1", "rip_gfx_event_khmelnytsky_muster_art_eventPicture"),
     (
         "events/RIP_shared_steppe_SouthUkraineHistorical.txt",
         "south_ukraine_history.7",
@@ -120,14 +126,22 @@ def check_sprite_textures(failures: list[str]) -> None:
             failures.append(f"expected a 512x132 DDS: {path}")
         elif relative.endswith("_art_eventPicture.dds"):
             if (
-                len(data) != 128 + 512 * 132 * 4
-                or data[84:88] != b"\0\0\0\0"
-                or struct.unpack_from("<I", data, 88)[0] != 32
-                or struct.unpack_from("<I", data, 104)[0] != 0xFF000000
+                len(data) != 128 + (512 // 4) * (132 // 4) * 8
+                or data[84:88] != b"DXT1"
+                or (struct.unpack_from("<I", data, 80)[0] & 0x4) == 0
             ):
-                failures.append(f"expected a complete 32-bit legacy DDS: {path}")
-            elif any(alpha != 255 for alpha in data[131::4]):
-                failures.append(f"event picture must be opaque: {path}")
+                failures.append(f"expected a 512x132 DXT1 DDS: {path}")
+                continue
+            try:
+                from PIL import Image
+            except ImportError:
+                continue
+            with Image.open(path) as img:
+                hsv = img.convert("RGB").convert("HSV")
+                s_band = hsv.getchannel("S").tobytes()
+                mean_sat = sum(s_band) / (255.0 * len(s_band))
+                if mean_sat > 0.45:
+                    failures.append(f"{relative}: mean saturation {mean_sat:.3f} exceeds engraving target <= 0.45")
 
 
 def check_all_bindings(failures: list[str]) -> None:

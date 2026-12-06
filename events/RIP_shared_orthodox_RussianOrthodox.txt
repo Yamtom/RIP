@@ -620,7 +620,14 @@ country_event = {
 	id = russian_orthodox.9
 	title = russian_orthodox.9.t
 	desc = russian_orthodox.9.d
-	picture = COURT_eventPicture
+	picture = {
+		trigger = { has_dlc = "Third Rome" }
+		picture = ORTHODOX_ICON_FLAG_eventPicture
+	}
+	picture = {
+		trigger = { NOT = { has_dlc = "Third Rome" } }
+		picture = ORTHODOX_eventPicture
+	}
 	fire_only_once = yes
 	trigger = {
 		rip_church_ro_jurisdiction = yes
@@ -729,7 +736,14 @@ country_event = {
 	id = russian_orthodox.11
 	title = russian_orthodox.11.t
 	desc = russian_orthodox.11.d
-	picture = COURT_eventPicture
+	picture = {
+		trigger = { has_dlc = "Third Rome" }
+		picture = ORTHODOX_ICON_FLAG_eventPicture
+	}
+	picture = {
+		trigger = { NOT = { has_dlc = "Third Rome" } }
+		picture = ORTHODOX_eventPicture
+	}
 	fire_only_once = yes
 	trigger = {
 		rip_church_ro_jurisdiction = yes

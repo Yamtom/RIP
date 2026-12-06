@@ -102,7 +102,14 @@ country_event = {
 	id = het_regiment_governance.2
 	title = het_regiment_governance.2.t
 	desc = het_regiment_governance.2.d
-	picture = COURT_eventPicture
+	picture = {
+		trigger = { has_dlc = "The Cossacks" }
+		picture = COSSACK_ESTATE_eventPicture
+	}
+	picture = {
+		trigger = { NOT = { has_dlc = "The Cossacks" } }
+		picture = COURT_eventPicture
+	}
 	is_triggered_only = yes
 	immediate = {
 		if = {
@@ -228,7 +235,14 @@ country_event = {
 	id = het_regiment_governance.3
 	title = het_regiment_governance.3.t
 	desc = het_regiment_governance.3.d
-	picture = COURT_eventPicture
+	picture = {
+		trigger = { has_dlc = "The Cossacks" }
+		picture = COSSACK_ESTATE_eventPicture
+	}
+	picture = {
+		trigger = { NOT = { has_dlc = "The Cossacks" } }
+		picture = COURT_eventPicture
+	}
 	is_triggered_only = yes
 	immediate = {
 		if = {
@@ -484,7 +498,14 @@ country_event = {
 	id = het_regiment_governance.5
 	title = het_regiment_governance.5.t
 	desc = het_regiment_governance.5.d
-	picture = COURT_eventPicture
+	picture = {
+		trigger = { has_dlc = "The Cossacks" }
+		picture = COSSACK_ESTATE_eventPicture
+	}
+	picture = {
+		trigger = { NOT = { has_dlc = "The Cossacks" } }
+		picture = COURT_eventPicture
+	}
 	is_triggered_only = yes
 	immediate = {
 		random_owned_province = {

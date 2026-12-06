@@ -70,7 +70,14 @@ country_event = {
 	id = het_succession.2
 	title = "het_succession.2.t"
 	desc = "het_succession.2.d"
-	picture = COURT_eventPicture
+	picture = {
+		trigger = { has_dlc = "The Cossacks" }
+		picture = COSSACK_ESTATE_eventPicture
+	}
+	picture = {
+		trigger = { NOT = { has_dlc = "The Cossacks" } }
+		picture = COURT_eventPicture
+	}
 	is_triggered_only = yes
 	immediate = {
 		clr_country_flag = hetman_succession_active
