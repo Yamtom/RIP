@@ -275,16 +275,16 @@ def strip_privilege_background(image: Image.Image) -> Image.Image:
 def build_privilege_icons() -> dict[str, Image.Image]:
     icons: dict[str, Image.Image] = {}
     for dds_name, src_stem in PRIVILEGE_SOURCES:
-        source = ROOT / f'gfx/interface/privileges/source/{src_stem}.png'
+        source = ROOT / f'art_src/interface/privileges/source/{src_stem}.png'
         src = Image.open(source).convert('RGBA')
-        cleaned = strip_privilege_background(src)
+        cleaned = src if src.getchannel("A").getextrema()[0] == 0 else strip_privilege_background(src)
         bbox = cleaned.getbbox()
         if not bbox:
             raise ValueError(f'No visible foreground in {source}')
         cropped = cleaned.crop(bbox)
         cw, ch = cropped.size
-        # Vanilla 64px privilege textures typically center a roughly 30-35px motif.
-        box_size = 30
+        # Leave space for the shadow; the solid motif should span 45–48 pixels.
+        box_size = 47
         scale = min(box_size / cw, box_size / ch)
         nw, nh = max(1, int(round(cw * scale))), max(1, int(round(ch * scale)))
         obj = resize_clean(cropped, (nw, nh))
@@ -564,7 +564,7 @@ def build_faction_influence_icons() -> dict[str, Image.Image]:
 
 def het_authority_emblem() -> Image.Image:
     """Single symmetrical painted crossed gold Hetman bulava & silver Starshyna mace bound with crimson ribbon."""
-    disaster = Image.open(ROOT / 'gfx/interface/disasters/source/hetman_succession_crisis.png').convert('RGBA')
+    disaster = Image.open(ROOT / 'art_src/interface/disasters/source/hetman_succession_crisis.png').convert('RGBA')
     return remove_atlas_background(disaster.crop((96, 96, 628, 628)), pad_ratio=0.06)
 
 
@@ -729,6 +729,9 @@ def check_privilege_icons(problems: list[str]) -> None:
         if have.size != (64, 64):
             problems.append(f'{name}: expected 64x64, got {have.size}')
             continue
+        solid = have.getchannel('A').point(lambda alpha: 255 if alpha >= 128 else 0).getbbox()
+        if not solid or not 45 <= max(solid[2] - solid[0], solid[3] - solid[1]) <= 48:
+            problems.append(f'{name}: foreground must span 70–75% of the 64px frame')
         diff = ImageChops.difference(have, want)
         if any(diff.getchannel(band).point(threshold).getbbox() for band in 'RGBA'):
             problems.append(f'{name}: differs from generator')
