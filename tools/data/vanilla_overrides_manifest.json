@@ -1,0 +1,1238 @@
+{
+  "schema_version": 1,
+  "vanilla_version": "1.37.5",
+  "required_fields": [
+    "path",
+    "category",
+    "vanilla_sha256",
+    "mod_sha256",
+    "reason",
+    "sync_check"
+  ],
+  "overrides": [
+    {
+      "path": "common/bookmarks/rise_of_the_ottomans.txt",
+      "category": "common",
+      "vanilla_sha256": "a39e0eb676a3651efd8d0be86d3b0f2fdf5e10a6c0f53d8085b2464808302653",
+      "mod_sha256": "1cfb2d07f7dc02c993b35e14888a09e3ba172d3c39d496a32a8332c5d838429f",
+      "reason": "Removes `default = yes` from vanilla 1444 bookmark so RIP bookmark (`00_RIP.txt`) is preselected at start; rest is vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "common/colonial_regions/00_colonial_regions.txt",
+      "category": "common",
+      "vanilla_sha256": "b1f47511b19948f7ac5f48b8a90c3be3e43c36eb1e600284db906e02056ab7d2",
+      "mod_sha256": "96c6d24d7283296a2c43ea1d000f28954ecda577fc066b8816e324ef3a9c556c",
+      "reason": "Injects Ruthenian and Eastern Slavic colonial region naming tables alongside vanilla entries (managed by build_colonial_names.py).",
+      "sync_check": "tests/check_colonial_names.py"
+    },
+    {
+      "path": "common/countries/Chernigov.txt",
+      "category": "common",
+      "vanilla_sha256": "af1c615ea4e599cc552ba606ba5a1d1168f87fb9548ac56a730d36cdecdd0383",
+      "mod_sha256": "421b5a2399ba32937264861c9fd74c38bf26da5d4ada40c2f04230871d27352c",
+      "reason": "Customizes Chernigov country color, Ruthenian monarch/leader/ship names, and AI idea priorities.",
+      "sync_check": null
+    },
+    {
+      "path": "common/countries/Kiev.txt",
+      "category": "common",
+      "vanilla_sha256": "30d02b0cbf6228ec391193fe0c01df6e9f7e3ad019ca617dcbcbe97110f840dc",
+      "mod_sha256": "584bfad79334b6dfe0e4ceac8dc575d43b1c4e48ad09ee14244788fced3647d4",
+      "reason": "Customizes Kyiv country color, revolutionary colors, Ruthenian monarch/leader/army names, and AI ideas.",
+      "sync_check": null
+    },
+    {
+      "path": "common/countries/Polotsk.txt",
+      "category": "common",
+      "vanilla_sha256": "03ebfb6e8c02a7dd97c910aa92f9bb37495d01fd6872b772008167049752d620",
+      "mod_sha256": "f6feaf69e445537f1b40bd7df360f6d294b91bca37d202a41c0d8f63f5b659d6",
+      "reason": "Customizes Polotsk color, revolutionary colors, monarch/leader names, and AI idea priorities.",
+      "sync_check": null
+    },
+    {
+      "path": "common/countries/Ukraine.txt",
+      "category": "common",
+      "vanilla_sha256": "a3e98f77bcb7acbf20880d8bb09b22f5f3655e6940c73ac267ab720c4758c044",
+      "mod_sha256": "becf33e287f5ed63defa8141703172d65e5aca4ec43539b7e34b3990f2b4bf51",
+      "reason": "Updates Ruthenia/Ukraine monarch names to Ukrainian forms while preserving base country metadata.",
+      "sync_check": null
+    },
+    {
+      "path": "common/countries/Volyn.txt",
+      "category": "common",
+      "vanilla_sha256": "9a505c21a673cdbba26a023ada0939523b785e9a00c5cac160f43aa735324969",
+      "mod_sha256": "74950099d6dbcb9f081b92d6f63827764692529375a63bda9195f873a925440f",
+      "reason": "Customizes Volhynia country color, monarch/leader/army/ship names, and AI idea priorities.",
+      "sync_check": null
+    },
+    {
+      "path": "common/countries/Zaporozhie.txt",
+      "category": "common",
+      "vanilla_sha256": "a0b1f7830dd9e59f4b674d71cd0e5a5eca71d28fd1466e81ee91930ca59a4519",
+      "mod_sha256": "4e8eab1ca3b466cd6a9304c0288a3c0b22e772b562d6cc083eac4bd04fcffce0",
+      "reason": "Customizes Zaporizhia colors, Hetman/Kosh name lists, units, and AI idea priorities.",
+      "sync_check": null
+    },
+    {
+      "path": "common/cultures/00_cultures.txt",
+      "category": "common",
+      "vanilla_sha256": "9192d84d620c2ab696d95f5d4f57c386f789814e2b3c7be0963a8425a738ffa0",
+      "mod_sha256": "22375d2bc9964ce0f833e0545fdf02bcf2de103829ee34b30251c7efe73a9730",
+      "reason": "Defines West/South/Eastern Slavic and Ruthenian subcultures (including `west_ruthenian`), dynasties, and culture name tables.",
+      "sync_check": null
+    },
+    {
+      "path": "common/estates/01_church.txt",
+      "category": "common",
+      "vanilla_sha256": "cca37f3f5b30595cc2a2db9fb833a53f1f4551c188eb6341cd0c2fb54c6bf42b",
+      "mod_sha256": "ee0525cd2c2460c2d1353f55a58b659cbb00e93fa87eacf4a3e13ec954090c58",
+      "reason": "Adds Eastern-rite / `west_ruthenian` triggers and RIP privilege assignments to the Clergy estate.",
+      "sync_check": null
+    },
+    {
+      "path": "common/estates/02_nobility.txt",
+      "category": "common",
+      "vanilla_sha256": "78beb182b60985a46e99f8bff84a46ccce274cc3944031c7366fe9a71428d9be",
+      "mod_sha256": "0c0e3d8f6a44bcdbb80ea979e9f58b525820a7c0cf7049a39acf6969f4d8808a",
+      "reason": "Adds Kyivan Boyary/Knyazi faction influence modifier integration to the Nobility estate.",
+      "sync_check": null
+    },
+    {
+      "path": "common/estates/03_burghers.txt",
+      "category": "common",
+      "vanilla_sha256": "2dd634cef4522ee8e43e6e34005779b90a806735a6c88b11831bcc30f7034dcd",
+      "mod_sha256": "e282811642b1784b015e83c4eff39df8ec3778553d933c65f98b6a20e7f7a7d9",
+      "reason": "Extends Burgers estate province/privilege handling for RIP Ruthenian tags and charters.",
+      "sync_check": null
+    },
+    {
+      "path": "common/estates/04_cossacks.txt",
+      "category": "common",
+      "vanilla_sha256": "af1f8d7126cd32c0fee944c6016c375264f905e4cb5bcbfc01a6b6674736907a",
+      "mod_sha256": "0f24b80f1661633629cca578f1b15a11fe7b0c284c4366e920f0c9a9c239b09d",
+      "reason": "Wires Cossacks estate base reform fallback (`rip_cossacks_reform`) and `west_ruthenian` support.",
+      "sync_check": null
+    },
+    {
+      "path": "common/governments/00_governments.txt",
+      "category": "common",
+      "vanilla_sha256": "5c4c5734555739151c0e881cfc0ea4f6b24765def9e8181332a7ab07454f964d",
+      "mod_sha256": "3b5c01844de47d2aced05307a553da45d7918f5bb4d380108ccafa8749304db3",
+      "reason": "Registers RIP custom legacy/government reform tiers and categories inside vanilla government definitions.",
+      "sync_check": null
+    },
+    {
+      "path": "common/ideas/00_country_ideas.txt",
+      "category": "common",
+      "vanilla_sha256": "31e61848278c9756803124a95a5dc83257c198642607a2b27875fff9009fc6d3",
+      "mod_sha256": "fc66d3b4be409390e8c50a2a029c44835aea5aff8c4e6250afcddaffa458c695",
+      "reason": "Strips vanilla KIE/CHR/ZAZ idea blocks overridden by RIP's dedicated mod idea files (generated by build_kyiv_idea_overrides.py).",
+      "sync_check": "tools/build_kyiv_idea_overrides.py"
+    },
+    {
+      "path": "common/ideas/zz_group_ideas.txt",
+      "category": "common",
+      "vanilla_sha256": "bdd4efed4bd3ee82e140610d31da6ca4e5552bed75cbcce8fa4bbe1801fb598c",
+      "mod_sha256": "ca9ea0da9dbcedb87ba0b79925f537c81e7e06c0d87378f71a8b9d40662c4d8a",
+      "reason": "Strips vanilla ruthenian_ideas and cossack_ideas overridden by RIP group idea files (generated by build_kyiv_idea_overrides.py).",
+      "sync_check": "tools/build_kyiv_idea_overrides.py"
+    },
+    {
+      "path": "common/new_diplomatic_actions/00_diplomatic_actions.txt",
+      "category": "common",
+      "vanilla_sha256": "69757c4ec1ae1604882d1ed1f90cde2370550e4d533f9f8173ff09cebf6e5bc9",
+      "mod_sha256": "ec410deef09e021d91b2b6501d02cb9a33a0a67ac209628e60476d76b69cf53c",
+      "reason": "Applies minimal RIP scope/trigger fixes (`trigger_value:num_of_loans`, `FROM` scopes) on vanilla diplomatic actions.",
+      "sync_check": "tools/build_runtime_scope_fixes.py"
+    },
+    {
+      "path": "common/on_actions/00_on_actions.txt",
+      "category": "common",
+      "vanilla_sha256": "5427e045160382e366b10d4721119dcb0b10adb7e380d7ab67a0a8f8ba3dfbc8",
+      "mod_sha256": "923e0a0d86bdcfa29e93937e8730212c7de627db4adc43b6123af61cf16c7f0c",
+      "reason": "Applies RIP defensive guard fixes (e.g. `vegvar_system` / neighbor checks) inside vanilla on_actions.",
+      "sync_check": "tools/build_runtime_scope_fixes.py"
+    },
+    {
+      "path": "common/religious_conversions/00_religious_conversions.txt",
+      "category": "common",
+      "vanilla_sha256": "9eb2db07be6448561ff8292d78b7d75024fb7c1478c354b0012008e32b6426ae",
+      "mod_sha256": "39c4ba54292ba998577b8432ee3b0d7948ce1d44461e6df956ab9119a90c2684",
+      "reason": "Adds Greek Catholic / Orthodox / Old Believers missionary conversion weighting alongside vanilla rules (generated by build_church_support.py).",
+      "sync_check": "tools/build_church_support.py"
+    },
+    {
+      "path": "common/scripted_effects/01_scripted_effects_for_on_actions.txt",
+      "category": "common",
+      "vanilla_sha256": "893b5bb4a7949ccc90e9c9f54a4ecd599dbd6489c866dd05970db1566b5cbc94",
+      "mod_sha256": "683683cbec4545f9d569e86c4d2aab28584def1ff65b96fb04db9ad580df94c9",
+      "reason": "Hooks RIP dynamic province/estate/country updates into vanilla on_action scripted effects.",
+      "sync_check": null
+    },
+    {
+      "path": "common/scripted_effects/03_scripted_effects_for_mission_rewards.txt",
+      "category": "common",
+      "vanilla_sha256": "a8bf055a924dae7cf726ab6819d60f080611a9d912abb672c017f6dc16d5ab8b",
+      "mod_sha256": "8b14c3689c2acaace2ef642aade6a5d76dc5271e6976ee7a4544545d071cd02a",
+      "reason": "Extends shared mission-reward scripted effects for Ruthenian and regional country integration.",
+      "sync_check": null
+    },
+    {
+      "path": "common/trading_policies/00_trading_policies.txt",
+      "category": "common",
+      "vanilla_sha256": "240538d77d0b41782357801128ff369ef21e2b169dc3d49dc6cfb1ad54f5ef84",
+      "mod_sha256": "cd73b4fcb23aa71312c855d2c327cabf152465f3d4a2313265fe78e2cda62e19",
+      "reason": "Adds Greek Catholic and Russian Orthodox propagate/node trading policies while keeping `maximize_profit` first (generated by build_church_support.py).",
+      "sync_check": "tools/build_church_support.py"
+    },
+    {
+      "path": "decisions/Estates.txt",
+      "category": "decisions",
+      "vanilla_sha256": "cae19e2a862d55c8d865bb2834532a3a3686ebdab362cb018eaa4f34e7f519ca",
+      "mod_sha256": "fd1609fa5fd393c54f4d599e1c68882f0dbe7e43eadf59067c09d835752fbf5b",
+      "reason": "Excludes `is_cossack_polity` / `rip_cossacks_reform` from vanilla Cossack estate transition conflicts.",
+      "sync_check": null
+    },
+    {
+      "path": "decisions/RussianNation.txt",
+      "category": "decisions",
+      "vanilla_sha256": "8241726e1ad20dfadd167547443ffd1941f06859ac126797b8101480aabc9308",
+      "mod_sha256": "c1e3a2b77462df15e9075d3de9a93bb83a718e8f07f365d01f3d200460822eb2",
+      "reason": "Adjusts Russian formation decision claims/conditions to respect RIP Ruthenian tags and lineage.",
+      "sync_check": null
+    },
+    {
+      "path": "decisions/RuthenianNation.txt",
+      "category": "decisions",
+      "vanilla_sha256": "8911c8e053edb3bb8e147eafda1981a5014ed4f103a370c76d0b5a9977a58ed3",
+      "mod_sha256": "dd29ff7eed3159fe4ccc7639d5b9627f617b628f00644222abb98851604f2464",
+      "reason": "Replaces vanilla Ruthenia formation requirements, ranks, capital/missions, and conditional reforms for RIP tags.",
+      "sync_check": null
+    },
+    {
+      "path": "gfx/flags/CHR.tga",
+      "category": "gfx",
+      "vanilla_sha256": "17d25f8f2dc994601d739da13c477936dce7ddea7b2a740e77a5f45431fdf43e",
+      "mod_sha256": "c18ecf46762e554d2e1795efc4a5253f6a0ce749181b81e0ca93fde37428e464",
+      "reason": "Custom RIP Chernihiv coat of arms flag TGA overriding vanilla placeholder.",
+      "sync_check": null
+    },
+    {
+      "path": "gfx/flags/KIE.tga",
+      "category": "gfx",
+      "vanilla_sha256": "6440e086564c601a7a3d9f6751306df8d5a474ffba1b490a310c43453f9e550d",
+      "mod_sha256": "83932de0cdfd91a81e2854be9ebdf7263f84a8c889452f4458ddd82d1ead7dd2",
+      "reason": "Custom RIP Kyiv coat of arms flag TGA overriding vanilla.",
+      "sync_check": null
+    },
+    {
+      "path": "gfx/flags/VOL.tga",
+      "category": "gfx",
+      "vanilla_sha256": "9caca47f6a23a51b88c1f58060f7e335fc89508d279997e28fd217e06d203058",
+      "mod_sha256": "27ebe6f2ead181463aedef9e836b500ea07917c98aaa596192010846fcfe7cf4",
+      "reason": "Custom RIP Volhynia coat of arms flag TGA overriding vanilla.",
+      "sync_check": null
+    },
+    {
+      "path": "gfx/flags/ZAZ.tga",
+      "category": "gfx",
+      "vanilla_sha256": "60bc124c1a27f985379f27d693fb6b460850813afe7274c457b4a4ad5d3248a6",
+      "mod_sha256": "c729156ed00f15a041f7d148e1a5f97d845aa2d78c83c1cbede60cb2b382a803",
+      "reason": "Custom RIP Zaporizhia Cossack flag TGA overriding vanilla.",
+      "sync_check": null
+    },
+    {
+      "path": "gfx/interface/country_icon_religion.dds",
+      "category": "gfx",
+      "vanilla_sha256": "1d8952f4e7979c6ad19b964823696edba5ac0c1a7d223210fb49c6a4ce7a5be9",
+      "mod_sha256": "7973853dc628d226728605dc03bf8a32385050d6625e701d68d65d77971a31d7",
+      "reason": "Rebuilt 32-frame country religion DDS strip adding Greek Catholic, Old Believers, and Russian Orthodox icons.",
+      "sync_check": "tools/build_religion_icon_strips.py"
+    },
+    {
+      "path": "gfx/interface/icon_religion.dds",
+      "category": "gfx",
+      "vanilla_sha256": "d9497a5995187bad5ef39d953b4771eecd88e1699cc0ee91c032ff2162772b70",
+      "mod_sha256": "44160829425b95cc794296107ec1abd062650f338c63041dd0f18fe14945adc3",
+      "reason": "Rebuilt 32-frame 64px religion DDS strip adding Greek Catholic, Old Believers, and Russian Orthodox icons.",
+      "sync_check": "tools/build_religion_icon_strips.py"
+    },
+    {
+      "path": "gfx/interface/icon_religion_small.dds",
+      "category": "gfx",
+      "vanilla_sha256": "fa1c7d812424430240a6d3c90b8cf9f7a1a43ff7c350d19ed0d6a3895918d4ff",
+      "mod_sha256": "1284415e750cd2ea4235a7458c1c9ff4502e6934a2e7fb88eed219e91f47b469",
+      "reason": "Rebuilt 32-frame 32px small religion DDS strip matching `icon_religion.dds`.",
+      "sync_check": "tools/build_religion_icon_strips.py"
+    },
+    {
+      "path": "gfx/interface/province_view_religion.dds",
+      "category": "gfx",
+      "vanilla_sha256": "52954419a46bfd250a8bda6dda389494c1947b2a8bdf188da89b64976e22e772",
+      "mod_sha256": "1a7f112ec235658b48dab00ff549b7a27e29efd56274d7772a40c3bfad94a87a",
+      "reason": "Rebuilt 32-frame province-view religion DDS strip adding RIP faiths.",
+      "sync_check": "tools/build_religion_icon_strips.py"
+    },
+    {
+      "path": "history/advisors/PolandRussia.txt",
+      "category": "history",
+      "vanilla_sha256": "377db0051bc12b37a0a3c06af0651559e492ac005cd25a2f924c94027b7c1053",
+      "mod_sha256": "b037637a76c609ba0d8f5a6844e06262cd63f58e1da5a5bcf4e770efb6b25873",
+      "reason": "Adds RIP historical Polish-Lithuanian and Ruthenian advisors (dates, locations, types, skills) to the regional advisor pool.",
+      "sync_check": null
+    },
+    {
+      "path": "history/countries/CHR - Chernigov.txt",
+      "category": "history",
+      "vanilla_sha256": "24c7846bef0694146f3e04a3e9f46fabb68933c0f5b6c2813090c978627e0cec",
+      "mod_sha256": "ee0965ea1c8119e31d7c203e6c02f1627710211386429502835861c77a1952d3",
+      "reason": "Configures Chernigov starting government (`siversk_veche_reform`), primary culture, religion, and 1444 setup.",
+      "sync_check": null
+    },
+    {
+      "path": "history/countries/KIE - Kiev.txt",
+      "category": "history",
+      "vanilla_sha256": "4a82835d99110572464106a0209d0e705783e3f35d62b186a3d1635db37729c5",
+      "mod_sha256": "f082849ac2331993db569e5827f0ea487e632ceefdc0e5545e7368eb6b2bc48b",
+      "reason": "Configures Kyiv 1444 starting government (`ruthenian_principality_reform`), rank 2, dynasty, and realm setup.",
+      "sync_check": null
+    },
+    {
+      "path": "history/countries/NOV - Novgorod.txt",
+      "category": "history",
+      "vanilla_sha256": "9abb05e903add7f1d4182de0549780abfa11f2218de2cf69e359180396b42e5b",
+      "mod_sha256": "813e49674bdd1dda393da364420cb30b78d3734d65147bd605636f78c574dfa8",
+      "reason": "Updates Novgorod starting history setup for Russian Orthodox / regional historical continuity.",
+      "sync_check": null
+    },
+    {
+      "path": "history/countries/OKA - Oka.txt",
+      "category": "history",
+      "vanilla_sha256": "3f7a0e4e2626ee8fb540506208b9f20d753298be160865e389b392a3057df888",
+      "mod_sha256": "0b46b60a167f9dc16dcd408270662d2de695345912c244ded86eeea8a2641611",
+      "reason": "Aligns Oka principalities primary culture with Ruthenian (`ruthenian`) in 1444 setup.",
+      "sync_check": null
+    },
+    {
+      "path": "history/countries/PLT - Polotsk.txt",
+      "category": "history",
+      "vanilla_sha256": "5049804eeac11379f72f1e8f2a43c29477a314f428d76bfdbe7aeb6b5b6c3ede",
+      "mod_sha256": "b228dfe5a1c452c30c20928e40cd82abeb6bd6a9f19e25f40e2ff6048d8b6dec",
+      "reason": "Design-comment-only override of vanilla 1.37.5 fallback (documentation header added; gameplay data identical).",
+      "sync_check": null
+    },
+    {
+      "path": "history/countries/RYA - Ryazan.txt",
+      "category": "history",
+      "vanilla_sha256": "9261155f2191a723f4935e1761da47465360866f4d0aeab77dbf06e428cf58b9",
+      "mod_sha256": "c0c8273487dfce1f988aa94d074d51cf6d914b8f6ae1875b5f90bd4d8696532e",
+      "reason": "Line-ending-only (CRLF vs LF) copy of vanilla 1.37.5; semantically identical — candidate to drop.",
+      "sync_check": null
+    },
+    {
+      "path": "history/countries/SMO - Smolensk.txt",
+      "category": "history",
+      "vanilla_sha256": "16199b9a6df19d70b0aa490d7a77dc8731b79ec8a51f14f96473cd62957ea1fc",
+      "mod_sha256": "406aa2437b23ea0b7e6f6a178162d0f751b3744256063dc4544111865b713f94",
+      "reason": "Aligns Smolensk primary culture to `byelorussian` in 1444 setup.",
+      "sync_check": null
+    },
+    {
+      "path": "history/countries/UKR - Ukraine.txt",
+      "category": "history",
+      "vanilla_sha256": "210c3f27a932cbf80a21ca02e9e147822c90ff0e801f0a65fe95e638f84d09ee",
+      "mod_sha256": "f5215448051f92377960f8e48b13e5fe07e4bef6f9c0226998e53913dedcf11e",
+      "reason": "Design-comment-only override of vanilla 1.37.5 fallback (documentation header added; gameplay data identical).",
+      "sync_check": null
+    },
+    {
+      "path": "history/countries/VOL - Volyn.txt",
+      "category": "history",
+      "vanilla_sha256": "207887a26f78135485bcc8e77ed9be57510a251ee541cd2d42cd77572f9e1532",
+      "mod_sha256": "ace99ae99346f3506fa73ca12cd4ff88532bd83fb1ca184ad35aa629d2eeba65",
+      "reason": "Updates Volhynia rank, religion, capital/culture, and starting history metadata.",
+      "sync_check": null
+    },
+    {
+      "path": "history/countries/ZAZ - Zaporozhie.txt",
+      "category": "history",
+      "vanilla_sha256": "644700595c8d47147fa281817a9ee081a907b474f61612fb190a58c5baa2d33b",
+      "mod_sha256": "8ae7d648707bb4fcd81dfd741c17993f437d98e172e0b51cea5a53f2774f3d31",
+      "reason": "Updates Zaporizhia Cossack government (`rip_cossacks_reform`), hetman rulers, and 15th-18th century timeline.",
+      "sync_check": null
+    },
+    {
+      "path": "history/diplomacy/Baltic_alliances.txt",
+      "category": "history",
+      "vanilla_sha256": "0f0f1ea8339cf0d3c3c07f90cc9ddec661b42bb48a441ffc77a881da0a6061bf",
+      "mod_sha256": "9a40d8ee27120622abd6e2c22128dab2b775d6c86011290cd44751aca8375736",
+      "reason": "Removes overlapping ZAZ diplomatic records relocated to `ZaporizhiaHetmanate.txt` while preserving all other vanilla alliances.",
+      "sync_check": null
+    },
+    {
+      "path": "history/diplomacy/Russian_alliances.txt",
+      "category": "history",
+      "vanilla_sha256": "2c29c816b6e4d87d898a182f4b5aa7b6ec73b7ff5d3cb5786a0e94481dfd115a",
+      "mod_sha256": "a586fca7660d17b2f534bdf52dc24e5f46035a774407171edae50808e4fec974",
+      "reason": "Adjusts East Slavic vassal/alliance dates to align with RIP Chernigov/Kyiv/Russian history setup.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/153 - Pest.txt",
+      "category": "history",
+      "vanilla_sha256": "6abba11a4e7e1f9f5264ca5df53b8094a974e4f6edacf49df1f1f06080db5ed6",
+      "mod_sha256": "13658b35b19b2475ff043c18f508c8fb5aa9f4454c0d59986f8632fe252db23e",
+      "reason": "Updates province development relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/162 - Zemplen.txt",
+      "category": "history",
+      "vanilla_sha256": "65a122e28bc26b7f206f2b47ca8591ac6594b6516573a9838a01590ac0fbe76f",
+      "mod_sha256": "7c33cf064ca594a87484eaa706d5afdad24bbb0a1ecc7f2e18b70d5b1d0ea360",
+      "reason": "Updates province development, ownership/cores, buildings/holdings relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/1756 - Budjak.txt",
+      "category": "history",
+      "vanilla_sha256": "d3fef70ae7b9142dad1bed58ce4fe509bdb1a03d35418cfd35db082ef7b6cc11",
+      "mod_sha256": "147ce2cdfa4a05e8ed061dbac54f6c04331f95f348066d04fe069045e29dc98c",
+      "reason": "Updates province development, ownership/cores, capital naming, buildings/holdings relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/1936 - Kovno.txt",
+      "category": "history",
+      "vanilla_sha256": "ffba6b241952368b191798dfa5548e9570d901a0ef4b9ce22a4691fcf1a4705c",
+      "mod_sha256": "0e910590545378461d94ff11e4694de2d2d6c34053185fb3945f70e130f407a6",
+      "reason": "Updates province development relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/1937 - Grodno.txt",
+      "category": "history",
+      "vanilla_sha256": "e5a6f5dcfcdc4cd050ad2b964f5cfaeeeb03f0c7a1b636fabc97c6aeacfe7cef",
+      "mod_sha256": "cb2d76177bd19abe047df05bfb36f0d87cc978f75cd90b52c66f95392ad29e76",
+      "reason": "Updates province development, ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/1940 - Belz.txt",
+      "category": "history",
+      "vanilla_sha256": "9869d67ed8e6eb1603361e2c6cb1bead3fe78b8446283f583159547299493eb1",
+      "mod_sha256": "2ec88065dfc1fa75ba4c446dad2f63b7bb30275544b12d02983771690053884d",
+      "reason": "Updates province development, ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/1941 - Turov.txt",
+      "category": "history",
+      "vanilla_sha256": "10232eb4d840075aa2ea9dd7d10daeb6dda3440ff5247bfbbbcf22405731e541",
+      "mod_sha256": "7901ab95ca0bb12afba56eb925dad06e55bdf819528763a7f564d209fd2f9c10",
+      "reason": "Updates province ownership/cores, culture relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/1942 - Zhytomyr.txt",
+      "category": "history",
+      "vanilla_sha256": "807937956647828d2e8cbbe7b4a81e1c38d67032eb145881dbe0e9579a5d91c1",
+      "mod_sha256": "df337f4af3660334648c4a0e0cd6745d705f54076f13c8b3ef075394a9845955",
+      "reason": "Updates province development, ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/1943 - Bratslav.txt",
+      "category": "history",
+      "vanilla_sha256": "6569316ff51d635c3b3521f14fd0eb6357ca98cc649e5c5b808a990875a39bd2",
+      "mod_sha256": "0469e1a34ec7cd268a04980c938cd7d51f6a8c4f6984f8cedce074ede9b025ef",
+      "reason": "Updates province development, ownership/cores, buildings/holdings relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/1944 - Cherkasy.txt",
+      "category": "history",
+      "vanilla_sha256": "049797486b2403dbd00bd1bffab0b455fb37f6e5ab39fe9c7920325dd2063f37",
+      "mod_sha256": "107c71f3a7dc02b7324d90613f0a35f7480b1b57681040d3f3bb4cbb5f7f38b5",
+      "reason": "Updates province development, ownership/cores, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/1945 - Novgorod-Seversky.txt",
+      "category": "history",
+      "vanilla_sha256": "8f9737c886bcabb744714c4868b0235d9f61c94afac2d856caa0e0c94ef37183",
+      "mod_sha256": "ee7562872df537326b1a654dc44c64eec49ecffa3a7ef36858822b1395a3c2c0",
+      "reason": "Updates province development, ownership/cores, culture, capital naming, buildings/holdings, trade goods relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/1952 - Maramaros.txt",
+      "category": "history",
+      "vanilla_sha256": "dde2a95839904677f67e44a174f0d7fa3be597d6799ad20f2bc3ff17e66c70ad",
+      "mod_sha256": "3ecc9b38c921391a8493592fb668e36851b3202110d27ad2582385bfb5a1e587",
+      "reason": "Updates province development, ownership/cores, culture, religion, buildings/holdings, trade goods relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/1974 - Yedishkul.txt",
+      "category": "history",
+      "vanilla_sha256": "82a4ca4d1c859e0af13ffdc091e2484e2557639e4b83f5a5138f65eef8d804ac",
+      "mod_sha256": "eaa92b6785a5185c034de2fb2d661f17431b12ac7460d75218b4aa891c9d5e01",
+      "reason": "Updates province development, ownership/cores, culture, religion, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/2405 - Bendery.txt",
+      "category": "history",
+      "vanilla_sha256": "7819d6679e5efd7444ad6f00208cb5ed81a9a0fc1457b229f0b44eb09091e9ec",
+      "mod_sha256": "b4f05531711776cd28b8c0ef3a46d506d7721a5709d5371048846a9fa0a0f917",
+      "reason": "Updates province ownership/cores, capital naming, buildings/holdings relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/2406 - Ingil.txt",
+      "category": "history",
+      "vanilla_sha256": "409ba26a3171d54606fa06438461a23e1a01fb663ccace8ade999b593d4e3309",
+      "mod_sha256": "21d70de30b03cb7f6cff3a37ad4d13f7d33442c2b48cec830bb5faa3e496f339",
+      "reason": "Updates province development, ownership/cores, culture, religion relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/2407 - Pereyaslav.txt",
+      "category": "history",
+      "vanilla_sha256": "20124dbbc6197715f8daefcf81be3eefbe625871dd2297bc8447858297ba5353",
+      "mod_sha256": "db6d0423b037457af03b3d7c9cc6b8176daf2ff372e9ae6058526c4a85523690",
+      "reason": "Updates province development, ownership/cores, capital naming, buildings/holdings relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/2408 - Lipetsk.txt",
+      "category": "history",
+      "vanilla_sha256": "6ab0d5ef2e2f3834992d35c30343e19e723f581eeda6b10285dd829966dc326b",
+      "mod_sha256": "c94c7378e4102b9f562d8709314a62619d43c4f25ff11d57e4d41a451ace14c9",
+      "reason": "Updates province ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/2409 - Bahmut.txt",
+      "category": "history",
+      "vanilla_sha256": "12a04d41763a31930e8e31fbc86c5b0d34ddccbb4770da9f2da37efde8d51e26",
+      "mod_sha256": "b8f51e59ac394eebe7ff643338a6629aedf2a9756770ff3134f8a43c267c9326",
+      "reason": "Updates province development, ownership/cores, culture, religion, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/2410 - Theodoro.txt",
+      "category": "history",
+      "vanilla_sha256": "19a628af0a5fa9ae1721d2e50cb2e1232d7cc37877bfd8c5d83ef626cfb3307e",
+      "mod_sha256": "e349af43b4c69afe6ed35cc2b263395a7e3aac16b37c4abc2fbfad52044eaa4a",
+      "reason": "Updates province development, ownership/cores, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/2411 - Mansur.txt",
+      "category": "history",
+      "vanilla_sha256": "03a5e5085c3a06ca30443a985d11001af943591e904febe278fab4ad3cac0abe",
+      "mod_sha256": "bf2db991e9e57d905704301b864389110cc068eccc5e88670484f19cdb7cd467",
+      "reason": "Updates province development, ownership/cores, culture, religion, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/2412 - Kyzyl-Yar.txt",
+      "category": "history",
+      "vanilla_sha256": "9b18900f69103ca39e8a052e0c8453b8379531647d95aa3cd9da0152b0100b5b",
+      "mod_sha256": "33084b4a7dbd923348131c7766870fde17dc1d15b96c74209b5bb8c4151765a5",
+      "reason": "Updates province development, ownership/cores, culture, religion, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/2413 - Tyn.txt",
+      "category": "history",
+      "vanilla_sha256": "e5fec4167ea949926ef2cde9cb775bfda597012b686578fa121f52b21bee63bf",
+      "mod_sha256": "022b64c405935e2c1f2e4bcf750d6bf91b6c6ccf7f00aaec0d0c1d85eb0a332a",
+      "reason": "Updates province ownership/cores, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/2414 - Azaraba.txt",
+      "category": "history",
+      "vanilla_sha256": "7adc7e39e7a3f5fa9c6fd32b36d499805c6ccbf18535411eb9d6daab1596aed5",
+      "mod_sha256": "309237aec9a89eaccbb4aa6bebe9c14cb9e7147dfb5e9f292cc703d8037e0e1b",
+      "reason": "Updates province development, culture, religion relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/2424 - Peremyshl.txt",
+      "category": "history",
+      "vanilla_sha256": "c29ca800b86d8fa1c53c693bf4c6dafe5c8e6c00c3f18cc0490b2a6057a6c536",
+      "mod_sha256": "077c07e29cbe9c44ea43aa674960a5aa9586fc320db292161998339d93adab31",
+      "reason": "Updates province development, ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/2447 - Mantrega.txt",
+      "category": "history",
+      "vanilla_sha256": "29eec9d1f6dbe446353cf9662e1b2f1e71d2574cecb4e244816d6cc3503db98f",
+      "mod_sha256": "69e3b63e81d6516c2a308afa64f471f29bbd7848b082c10cb5a644c92fc9ae7a",
+      "reason": "Updates province development, ownership/cores, culture, religion, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/259 - Sandomierz.txt",
+      "category": "history",
+      "vanilla_sha256": "37604cc5a380bef9350308ce8fe992ae32fb17c10b1526fa80baad46b02cff91",
+      "mod_sha256": "cc32fbc6e30d0c118ae9cad35dd111cbcb8a48515e86078589d62564b2a40b07",
+      "reason": "Updates province development relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/260 - Lublin.txt",
+      "category": "history",
+      "vanilla_sha256": "573586e429375ffbbd053964dbcb847096ebc761a328bac7243afe6b99f17883",
+      "mod_sha256": "343de70a7313a7f010bbc16d2b3c411799723fa390376037a80386fa63b9f72d",
+      "reason": "Updates province development, ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/261 - Halicz.txt",
+      "category": "history",
+      "vanilla_sha256": "ebb1019de6de9a6fbdd4374d3bb4674a44e29476969df9d8d32374279949c4c3",
+      "mod_sha256": "9ddb05c2455c85b7df32a67e1e3d8fbe9cc159b243f44d1c71f5e238e176909f",
+      "reason": "Updates province development, ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/269 - Podlasia.txt",
+      "category": "history",
+      "vanilla_sha256": "5c975bc4ca565e11beeffb1c9afe12a8ed3d49aed96dd3cd9441f3a520a8b93a",
+      "mod_sha256": "d187f87babcde14422cb64b237a2fc706c778a1d999c670454ff4afae5aea6c9",
+      "reason": "Updates province development, ownership/cores, culture, capital naming, buildings/holdings relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/270 - Troki.txt",
+      "category": "history",
+      "vanilla_sha256": "0e6ae79f640e8c0081b630542c59266de35fecd9ee85a602a4768d46c1026ba2",
+      "mod_sha256": "ec9c7864a9c3d53136c44ad3fdca416715a729b1b732f0b62e98222108f25b3f",
+      "reason": "Updates province development, buildings/holdings relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/271 - Samogitia.txt",
+      "category": "history",
+      "vanilla_sha256": "7e4fca21ae0f11d56115e69d098956abcbaf0e0f5d35d7e04dc957123195297f",
+      "mod_sha256": "8116d42870427d4a3d72f114d955cfd4fd4d01c0172655f43b6d7471c0353416",
+      "reason": "Updates province development relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/272 - Lithuania.txt",
+      "category": "history",
+      "vanilla_sha256": "b6e6028958341823b30c755f239ddd0a96de67dccada0a5815122b65d73b7a60",
+      "mod_sha256": "cc9c847db7d0dc171736191c72eb2bc232e12360609e519df133f5c5d905b5f6",
+      "reason": "Updates province development relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/275 - Polotsk.txt",
+      "category": "history",
+      "vanilla_sha256": "ad6c82c8a37942a8a51ec15ab586ddb7108b361ac264b0eb8d99c96addb19b1b",
+      "mod_sha256": "67b5a31916c3edb24549e930fafde3b712bfd29716e941a11a1511a77d11e4a0",
+      "reason": "Updates province development, ownership/cores, religion, buildings/holdings relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/276 - Minsk.txt",
+      "category": "history",
+      "vanilla_sha256": "90cd8682b071df4a9b6c9b856ef5d78887a64f74436b5d2f18dfc8d1ed3b0f42",
+      "mod_sha256": "17a9d960573f2cbabe79b0fc6a6567f1434f354c9679daca22ca445b16258e94",
+      "reason": "Updates province development, ownership/cores, buildings/holdings relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/277 - Brest.txt",
+      "category": "history",
+      "vanilla_sha256": "b2cf35c48d5ef123ebda6bec3593e30377f755ff2b6c9ec84a9beb7811ee091c",
+      "mod_sha256": "3159f4006800fab7452a84b04302bcc05a66c57202a8ccfd975adf1081ba4645",
+      "reason": "Updates province ownership/cores, culture relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/278 - Pinsk.txt",
+      "category": "history",
+      "vanilla_sha256": "1d4bd5cd5723ea090e94d9b65ab9361e6d55ccec8cc3e55f71a7c4a0a9d1cd30",
+      "mod_sha256": "08fd86f6de393dbf0759f73f3d44d24aed66a7141f99f4dfadd7ab9e990c87e9",
+      "reason": "Updates province development relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/279 - Volhynia.txt",
+      "category": "history",
+      "vanilla_sha256": "10bb193e2be80305d26d248af95a48b409a1c8af37f2b58eb75bb53a2eb4a3ba",
+      "mod_sha256": "6a563cf0752305f5a0fca2b0aa60c3959f991bbb562b92273a9e56a09583b519",
+      "reason": "Updates province development, ownership/cores, buildings/holdings relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/280 - Kiev.txt",
+      "category": "history",
+      "vanilla_sha256": "7f976b31208bc3c74d8d2ada24a3bdbca5e3d26fa2120b67aa4b9d6e2995f3f3",
+      "mod_sha256": "3ba5669ff1ed63d0f28196ea3693e8b3160d161722bd66d748e11721ebf8b783",
+      "reason": "Updates province development, ownership/cores, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/281 - Kamienec.txt",
+      "category": "history",
+      "vanilla_sha256": "a002be36af7d43ef1f917cf2140ac64a203cb6ba69710f160703f8260d6f4b7e",
+      "mod_sha256": "3c80f95b6c31621ce76b5f0bd0f9bf12761af89187a4fa9f9acc49b9c5947270",
+      "reason": "Updates province development, ownership/cores, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/282 - Yedisan.txt",
+      "category": "history",
+      "vanilla_sha256": "321fdcacad3739fd35021e9f944222c8bc5c6f0cd288bd674b794750e9c5ce24",
+      "mod_sha256": "c3309672093b1cce94f74ecbd0b599977e94aa0ea4facf3be8650ef880b35296",
+      "reason": "Updates province development, ownership/cores, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/283 - Zaporozhia.txt",
+      "category": "history",
+      "vanilla_sha256": "e7dd3c41edf5cc99e5caccc41faa8ed5e21c77093442495a107c0a5229a4abd8",
+      "mod_sha256": "5c89db253857814f12e3c9f266c914dcf17fbe76995f37459e135d9c9e840ada",
+      "reason": "Updates province development, ownership/cores, culture, religion, capital naming, buildings/holdings relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/286 - Azow.txt",
+      "category": "history",
+      "vanilla_sha256": "e571804e352daf992625902b38c937d334c7d5b6e3ee5fd747242b22c5a440d1",
+      "mod_sha256": "71d7e8e6a112838e812e96b7b6e33a174565b081e51492def56a66272dda0b83",
+      "reason": "Updates province ownership/cores, capital naming, buildings/holdings, trade goods relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/287 - Kouban.txt",
+      "category": "history",
+      "vanilla_sha256": "5fdeafdd2729eae35ce4cf1d58c34086e58cbb05972a140fae9273a15db0afae",
+      "mod_sha256": "f9497c40fe69318b1aef3a21acbd6f2fb629e0f968c236765e9590ed0bfc8e91",
+      "reason": "Updates province ownership/cores, culture, religion, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/288 - Cherkassk.txt",
+      "category": "history",
+      "vanilla_sha256": "da9ae4412add816379bb224d4e61207f2b632bc13ed8cdcfef2bb4756fef08ee",
+      "mod_sha256": "5057c74da8e6c5117a82983c6ca557ef1b7d59a707e4f90c2ba27fbdccaf3852",
+      "reason": "Updates province ownership/cores, culture, religion, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/289 - Chernigov.txt",
+      "category": "history",
+      "vanilla_sha256": "edd91ae76f9bca819241c67acdbe04d4e22030443791e3322ede9e28992ffef1",
+      "mod_sha256": "4967fceb78f27494e05dea3f1d0493aa29675ffe5b38f72822d8894dde661fa7",
+      "reason": "Updates province ownership/cores, culture, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/290 - Poltava.txt",
+      "category": "history",
+      "vanilla_sha256": "dc03625549387e5515e296e1fb486844f09e87aa7ee7a8399fee3d5bede9225c",
+      "mod_sha256": "81101c93ab9880b43eaae46767199c7d9c876198e94463bf975f67fdfc84aa8e",
+      "reason": "Updates province development, ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/291 - Kharkov.txt",
+      "category": "history",
+      "vanilla_sha256": "267b54d4774310b3754106b3c594f57a68a4e86972710529326fada7b99cf4fe",
+      "mod_sha256": "16094ebb45684e7b4e9348700573fc1c2af4f86c7faf76cdbdd2617dafd24fcb",
+      "reason": "Updates province ownership/cores, culture, religion, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/292 - Mogilyov.txt",
+      "category": "history",
+      "vanilla_sha256": "fd6c70673d93c7afaf280b97b1af8063f64d55700c9848e43e682e4d615b13c7",
+      "mod_sha256": "c4697af90231319ac96f0b5d03825834f2ce8525ff7373d68ea573d1c558ec4d",
+      "reason": "Updates province development relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/293 - Smolensk.txt",
+      "category": "history",
+      "vanilla_sha256": "18856172e11ba162ad2517baab4121623c94522f92ffd4837d729887517f5a43",
+      "mod_sha256": "6a12b29a6744d8f49eabdcd056facc511e6c72dca14595927a9a97491752ecfa",
+      "reason": "Updates province development, ownership/cores, culture relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/295 - Moskva.txt",
+      "category": "history",
+      "vanilla_sha256": "82c6a8f90d728dbc25917e590781071ec429fc588d9f33c7ab1d91349a3d68ef",
+      "mod_sha256": "26c7263d416ab727fb440d21934a278f8ff51de2215f3f46ab5c9021ef88072f",
+      "reason": "Updates province development, buildings/holdings relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/2959 - Tarnow.txt",
+      "category": "history",
+      "vanilla_sha256": "56d2a5840049a4b19b387753fe2b5fe3f9a7690881ab53e87f040deafcc4172e",
+      "mod_sha256": "c32c85ff258f72f510cb52fb5de45b0995847d967baf784bfa8f1755b420f428",
+      "reason": "Updates province ownership/cores, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/2960 - Sadecki.txt",
+      "category": "history",
+      "vanilla_sha256": "ea0d51ea1b83cedd1652e708b1aedaf4956cf80d08bcbbdc9ae8f4e716c7acdb",
+      "mod_sha256": "2f36a70c9be7492d0f85c0ace769bc53833fa192f73812bc0bc970c599ea1c43",
+      "reason": "Updates province development, ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/2961 - Lwow.txt",
+      "category": "history",
+      "vanilla_sha256": "785fb25f668872df9d77e1ed86c833aefbcebd48c3c0bd4f28b2200cfa8fceaa",
+      "mod_sha256": "bbdf9bfc0782913b55e62925623e0948998a151df396038106a7f80a3077c642",
+      "reason": "Updates province development, ownership/cores, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/2962 - Rowne.txt",
+      "category": "history",
+      "vanilla_sha256": "6ba4aed20035e82295dfbe9526932c5780975c6ba290b4ef76597008da89d37c",
+      "mod_sha256": "c75715b7c20640254d89526634ae25b954ebc46d96fa6259e220b6ce91b9de80",
+      "reason": "Updates province development, ownership/cores, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/297 - Bryansk.txt",
+      "category": "history",
+      "vanilla_sha256": "45d30046c738cc30d2ae02c80e9a809b2767e72a7068dbe485bf4eebd9b2e3a9",
+      "mod_sha256": "3e79d16666280c639aa142e22bb8e1610230057575fce11dc505a1d1489f7fe3",
+      "reason": "Updates province development, culture relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/298 - Kursk.txt",
+      "category": "history",
+      "vanilla_sha256": "ca11b1395cb3f20312ae4ec499f80ced751b4a578fb2f84274027edfc77dabfb",
+      "mod_sha256": "bca4b5c83e239891cfeeea3da8a455f2cfe59478ca171f2964bd57a7f98d345d",
+      "reason": "Updates province ownership/cores, culture relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/299 - Voronezh.txt",
+      "category": "history",
+      "vanilla_sha256": "3747a0b46b175b84491acaf102a378557a6c5efa44a8675df63baba01f9fbcab",
+      "mod_sha256": "1f3bb735458375161f9e36dbebb9f8e8e4f9371e509a5ed3a928368bebe803a7",
+      "reason": "Updates province ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/300 - Tula.txt",
+      "category": "history",
+      "vanilla_sha256": "df7f8783e6d969e088e9c1fd98d47ef4cc53d6b06751dfcb94e657892b00e92d",
+      "mod_sha256": "89e241be7b3b010f902f32c95e20e13532e6c3b205f572ff147efa28ca487d31",
+      "reason": "Comment-only override of vanilla 1.37.5 (line-1 header comment `#300 - Tula` removed; gameplay data identical — candidate to drop).",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/301 - Ryazan.txt",
+      "category": "history",
+      "vanilla_sha256": "5d700d5373f3dc0546997e10d8a3a3319cd584c09f98d6434ae0416a4cc8e713",
+      "mod_sha256": "9e7273e7ca1bb429d54e4b140b7c12e2c94dcfc242c9e2ca50a49e196cf448c7",
+      "reason": "Comment-only override of vanilla 1.37.5 (line-1 header comment `#301 - Ryazan` removed; gameplay data identical — candidate to drop).",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4115 - Mazyr.txt",
+      "category": "history",
+      "vanilla_sha256": "58ee9ba85011724036bc2366f639455b7b72356ed13f92d18d4a637d62f51852",
+      "mod_sha256": "ebdf8b961837636dc0f8aa6c1419e20ef7fdc1e30404b68d1fc31e0e883d2f3c",
+      "reason": "Updates province development, ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4116 - Upper Oka.txt",
+      "category": "history",
+      "vanilla_sha256": "a39934e4539fdcdc12060b283f8b43906e0394bff4956d7a11ebb3391aa3b49a",
+      "mod_sha256": "cef6e17b78b42a91c70f1c79228d23d431aedf1f458ac459dcf822963543f532",
+      "reason": "Updates province culture relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4242 - Ula.txt",
+      "category": "history",
+      "vanilla_sha256": "898486a387713092a4477f5bb9cc4545661d963a958ed8ea16dba27c0a200731",
+      "mod_sha256": "62e2206aa3953589d1f8879686cef559dad2208bc55e2487c19db95e61771204",
+      "reason": "Updates province development, ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4243 - Toropets.txt",
+      "category": "history",
+      "vanilla_sha256": "162d3c44b7ca3e0e56aa427c22cec1dbfcfbfd40a436a6caae90ffa1abb17810",
+      "mod_sha256": "dd901968bca55321fe01de3325ca2d1bc27e53144f578a14bd5ac84c47978d26",
+      "reason": "Updates province development relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4244 - Starodub.txt",
+      "category": "history",
+      "vanilla_sha256": "96c77dabfd818372cfb17ad967c887f2a5e6535acbedba6ac501b7835b9e1f44",
+      "mod_sha256": "e3b9a563899b3703856dd7d61779fde9cc55a53d0cd2b43e2a4fcc63bdc7b8b2",
+      "reason": "Updates province development, ownership/cores, culture, religion, buildings/holdings relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4245 - Vyazma.txt",
+      "category": "history",
+      "vanilla_sha256": "3f122c08d07c384aafe85fb786844ee84c4d26ba5ff15de465e39624917a21c5",
+      "mod_sha256": "7ec2499f531744a2f31001ad4cf8e22bd6e93b2f31c4d9bab014ec8fba1f8cb6",
+      "reason": "Updates province development, culture, buildings/holdings relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4246 - Mstislav.txt",
+      "category": "history",
+      "vanilla_sha256": "52df170119b16f5b65a283562093a277377d770ff19340680d1c4447d627657f",
+      "mod_sha256": "906f99a712b512f3c3ec30a46a68e2b0529e1b26868517eaed321efcd5ce0668",
+      "reason": "Updates province development, ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4247 - Owrucz.txt",
+      "category": "history",
+      "vanilla_sha256": "d95e0dc122fa1cc099a5d62fd28c4756e9b273293d0d06c3dbfb64a5ca262a09",
+      "mod_sha256": "1ce4b6cca48e78ebc05cafb6eec965a15f2ee11354dafeac91326281a71bd120",
+      "reason": "Updates province development, ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4255 - Pronsk.txt",
+      "category": "history",
+      "vanilla_sha256": "fc4935482d1135e091305ba28de09723e4510d11a9e0e3b29809c6e8d037b0fb",
+      "mod_sha256": "0d34ec156f3dfa6042238d74d69655ba4ae68f51266e1991e883937528fc7f11",
+      "reason": "Comment-only override of vanilla 1.37.5 (line-1 header comment `#4255 - Pronsk` removed; gameplay data identical — candidate to drop).",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4527 - Checiny.txt",
+      "category": "history",
+      "vanilla_sha256": "37cbf4b0ee02a912591c983e2f5a11b41435e4a1001396d606da19b289ce8d4e",
+      "mod_sha256": "cbb0f6fc2c6d9c27dd51df6dc97483082fcc05710a00bf4b24178e60d4034edd",
+      "reason": "Updates province development relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4536 - Lida.txt",
+      "category": "history",
+      "vanilla_sha256": "957b5a0def6cbfaf4cf1c13715ad551ca890343b3983aa50ed11070ebe6df861",
+      "mod_sha256": "0829632f3dbc462d186a156fcaa21f95f82617e4c1789ebb0442ad9105faca2c",
+      "reason": "Updates province development, buildings/holdings relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4537 - Nowogrodek.txt",
+      "category": "history",
+      "vanilla_sha256": "0afea0ac1a2c71b82f68fd3c7ee7e17f14af9a43ed02a1374cf274995b70e47b",
+      "mod_sha256": "19049f3e94060aeb0e151da1aa3c5875ee90892d8c134334773e643d4f1fc4ad",
+      "reason": "Updates province development relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4538 - Chelm.txt",
+      "category": "history",
+      "vanilla_sha256": "f40629c2e34f24e50ee517e2b99191f9b2b943d2f62621fb51bf9c8871124967",
+      "mod_sha256": "77e62ac052a9a691e5f82e69b2d4fbdfbb7d57dbe3f4a3c5f11e1fff956a146b",
+      "reason": "Updates province ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4539 - Kremenets.txt",
+      "category": "history",
+      "vanilla_sha256": "4b056b9cd62ab995081f8819ff6bc9a555bac8a0a07a67d1b1e733daa5b8445d",
+      "mod_sha256": "b688fdf209ebc29fca2070a50042f3d47356072b4566121e719ce2e1958bdc99",
+      "reason": "Updates province development, ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4540 - Winnica.txt",
+      "category": "history",
+      "vanilla_sha256": "c29c3dbf93ca67f68b156ca3323b70b58cc23c4f180f2b28893f9a7949648faa",
+      "mod_sha256": "df762a66ffe379911218ebef6d837c27f5dd3a3682afbd5db2a4f325108939b6",
+      "reason": "Updates province development, ownership/cores, buildings/holdings relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4541 - Drohobycz.txt",
+      "category": "history",
+      "vanilla_sha256": "619ecb677cf382e22c6a0d513b7d7bfc4e0a0fb5812a6610ccce65fd008eef91",
+      "mod_sha256": "e25d088246a40fd19fa852750aabe359ee76ec5d81cdcb0e3e89012fc77bf14b",
+      "reason": "Updates province development, ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4542 - Lubnie.txt",
+      "category": "history",
+      "vanilla_sha256": "7dd3b04c4086cfcb378042578edbee3216e47266d363c790d23a32d4a73ba41a",
+      "mod_sha256": "f9a597d5d117e425b73ede6e1bb4bc382a25586498f553e6680a8187930a9f84",
+      "reason": "Updates province development, ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4543 - Rylsk.txt",
+      "category": "history",
+      "vanilla_sha256": "565480e0d9206765d2cd436d89a5331f708bdd74d2468615d1f80c14ba988fba",
+      "mod_sha256": "c8f6a6af8168abd0662bd60fb0c58f2db33ebf55d86e50b7cb63cdee2c069347",
+      "reason": "Updates province ownership/cores, culture relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4544 - Bobrujsk.txt",
+      "category": "history",
+      "vanilla_sha256": "92fa45037c2ec16a86b9e92facafc4ffb2c69eb9669dcad35dbb7d744998ed63",
+      "mod_sha256": "215f2a6846b5064a679e211196d285cb76f6c005c889f4c346ea10007b2f2a89",
+      "reason": "Updates province development relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4545 - Sluck.txt",
+      "category": "history",
+      "vanilla_sha256": "3ce85e4d574498d3b3a809df65b07a5b346fd00b1e3856cb43649005fd732f05",
+      "mod_sha256": "24d7c4fefb7faf706e12a011249fc877bbfa16c6ec8d8deeb68aa3a5eea6e5d0",
+      "reason": "Updates province development, ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/4706 - Tolcu.txt",
+      "category": "history",
+      "vanilla_sha256": "dab7186e89754da813c435b7c5f10458dd6c2f80b7f71e4e07dcf8ff92faf403",
+      "mod_sha256": "5320fd00fd130daf7d4fa7e28c0b015a551163487f5407cd3a56692e5b674384",
+      "reason": "Updates province ownership/cores, capital naming relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/provinces/771 - Vitebsk.txt",
+      "category": "history",
+      "vanilla_sha256": "663108ebcb792edaf8ae75aaf13e3cd0214894b876f5caba28468ec2567d8c04",
+      "mod_sha256": "846f350f60a3b7d8ce019881ff09cae4894f61fbfb63e9d07bf35449ce2b007b",
+      "reason": "Updates province development, ownership/cores relative to vanilla 1.37.5.",
+      "sync_check": null
+    },
+    {
+      "path": "history/wars/CrusadeOfVarna.txt",
+      "category": "history",
+      "vanilla_sha256": "a50006d821e3422a5ab6f9b14364b6549f0614b4e857197bf5d8846af294bbea",
+      "mod_sha256": "7f892e7d4b81cf31862696a8c048f0544ba41be5fc4290b087b3e12984e5a8f0",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation) relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "history/wars/FifthRussoTurkishWar.txt",
+      "category": "history",
+      "vanilla_sha256": "c3972ad92a10a21176c8441b4c34faed7f739f1278c18bece2bc57015c0d31ef",
+      "mod_sha256": "3621cee86928832f7d47fed8a937db53082491358f179a591883d2eee57b32de",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation) relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "history/wars/FirstMuscoviteLithuanianWar.txt",
+      "category": "history",
+      "vanilla_sha256": "90958ef084be2d5eee68b776da50d3bbb6eda7592b0f83ad1686cff7fc31bfe3",
+      "mod_sha256": "2f344d3207a61ed6b24e0fa15b0d3360f61925f7322166bc301caa05b38f1db0",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation), battle/commander/province war records relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "history/wars/FourthRussoTurkishWar.txt",
+      "category": "history",
+      "vanilla_sha256": "33a7af153a9df13cd49036e8973492b601e4fb82df2360a6bb31d9617447a870",
+      "mod_sha256": "b0e50133365aa97fb0a24dadeb3cd4b349259b7a9a09bb0c529131e4b004d26e",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation) relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "history/wars/FrancoItalianWar.txt",
+      "category": "history",
+      "vanilla_sha256": "c41218c2f7402d2f68cd4420b84f9cedd021caaa37a1f4bc6f0d33fbe000b9e8",
+      "mod_sha256": "1acacc4e7d6a816dd88c056e43f2c06b29294987955902aa50a0012262dcd3eb",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation), battle/commander/province war records relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "history/wars/GreatNordicWar.txt",
+      "category": "history",
+      "vanilla_sha256": "905bae3a7e0f9daa170c8cd02d7b7626cbc082eb2c7751dee1ee95eaf0ed9a56",
+      "mod_sha256": "4f793be54ef56313f9b1bf64f83d018ab737deed28d92564491149b94762d382",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation), battle/commander/province war records relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "history/wars/LivonianWar.txt",
+      "category": "history",
+      "vanilla_sha256": "31c303f9051c8dc53e321e7c1765e0b7a867e20a47b1c4c6977bda5c24604368",
+      "mod_sha256": "e783a7097d408c9e6294b54e6a494def89f1c45be921dc2e34857796585b3c46",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation), battle/commander/province war records relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "history/wars/OttomanCommonwealthWar.txt",
+      "category": "history",
+      "vanilla_sha256": "d796b142153462f79b0c55900587f25c5c858b374cc953efe53de16b5b5c465b",
+      "mod_sha256": "d7e6a42ca12133c8920c4ee2342d9dc7935dcd9da82a12a74353149170458e0c",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation), battle/commander/province war records relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "history/wars/PolishMuscoviteWar.txt",
+      "category": "history",
+      "vanilla_sha256": "2e4c075727f2cd84e3db74f29819a903d7b34f5d3c3fe64d3f13bdf139ab7dbd",
+      "mod_sha256": "4730b98b174c942fa34725f106b647241f973980fbd317e516a8ddf539e50387",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation), battle/commander/province war records relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "history/wars/RussoTurkishWar.txt",
+      "category": "history",
+      "vanilla_sha256": "5862de4ce686048ca35d04b8bb831e4b3aacf1d8132b5a4e8f82fb8d88de9d96",
+      "mod_sha256": "d801b0345d5cb86d211a3f5e7e6e68e32e250601d911974647eb2f55a77e8e4e",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation), battle/commander/province war records relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "history/wars/SecondMuscoviteLithuanianWar.txt",
+      "category": "history",
+      "vanilla_sha256": "ad7bf4ad317a585bb8c26bbd9ee0bde112419923cabc5e57394798ee8cf60392",
+      "mod_sha256": "f80b4991a779dfc3df10be83d5c3e3620ade3217df7f00e081fb24143774d392",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation) relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "history/wars/SecondOttomanHungarianWar.txt.txt",
+      "category": "history",
+      "vanilla_sha256": "ce4ceb74aecb29c2afdbacaba75cbeaed46db51da377da2bd0b00f1fdb3b1002",
+      "mod_sha256": "991e749ac363112e3ff1c2d46ae3deb83656ed35e3390bde1bbeb665895c22e1",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation), battle/commander/province war records relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "history/wars/SecondRussuTurkishWar.txt",
+      "category": "history",
+      "vanilla_sha256": "dd0935f2899686806b5d6cbcd064f273c96ba81bc232821fe5d34d3c01f9f9db",
+      "mod_sha256": "d834ee8d2850d70e22b8d7cc49ec9e85eb2c04117c00a856a03d51e0925ca5f4",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation), battle/commander/province war records relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "history/wars/SmolenskWar.txt",
+      "category": "history",
+      "vanilla_sha256": "53a8118c2f6b7bdf778ddeaf8becb1f30c6c321dfbe863b2197c20bb258aaefd",
+      "mod_sha256": "702dff250e882094baff027464dfdfde7d280593096552b33dfbdc954bfc28f6",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation) relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "history/wars/TheDeluge.txt",
+      "category": "history",
+      "vanilla_sha256": "32333285758654a15180912d51e556a1fefd6f2ebdb398efa8cbbaf64f0e9b5b",
+      "mod_sha256": "8064bec9201c853f2b99b10ef9fbd1347a6b23619db06d3ccd3be9d394e12789",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation), battle/commander/province war records relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "history/wars/ThirdRussoTurkishWar.txt",
+      "category": "history",
+      "vanilla_sha256": "460f1ce736020ad1faef53a75510ff06864755d481ea5a3b80a0e076adab66e7",
+      "mod_sha256": "4c93e10301fdaf39b06ad76bac8fd08a5093dff438a7177afc9303b29670a84d",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation) relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "history/wars/WarOfTheHolyLeague.txt",
+      "category": "history",
+      "vanilla_sha256": "42ea37f978f9c6fb5388182db75bfd3fe0954cf71401463b4d87af5238cb9848",
+      "mod_sha256": "99233d8c2be57b0f1c105737575197d8569b8b825b2a1426c3db051c2b7330fe",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation), battle/commander/province war records relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "history/wars/WarOfThePolishSuccession.txt",
+      "category": "history",
+      "vanilla_sha256": "203ea8f9710229bb3679820da29ebd0867ec227ca8f476b66d90301ee22bdba5",
+      "mod_sha256": "270aa7eb14d0ee6073c695c9cc43bd27944cfe0016f83a076af9936ac415b31b",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation) relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "history/wars/WarOfTheSixthCoalition.txt",
+      "category": "history",
+      "vanilla_sha256": "70654047c059e82de5c910241d8473022053a84f1c732932f93fb13f422fb496",
+      "mod_sha256": "be1d448940de319811f5cc6f7d53c98ce56e54639484d7e54463ed5152f716fd",
+      "reason": "Updates war history belligerents (RIP Ruthenian/Hetmanate/Zaporozhian participation), battle/commander/province war records relative to vanilla 1.37.5.",
+      "sync_check": "tests/check_war_history.py"
+    },
+    {
+      "path": "interface/countrygovernmentview.gui",
+      "category": "interface",
+      "vanilla_sha256": "37774e5170122bc7f938212c9eb6233817695e3c9b555d38fa3bdc269d96cd7b",
+      "mod_sha256": "71f17eda822575c7bda752ccb9b924eb4aa4a56617285ef1440ecbf994e4043f",
+      "reason": "Injects read-only RIP government explanation windows into vanilla government view (synced by build_government_status_ui.py / check_vanilla_gui_sync.py).",
+      "sync_check": "tests/check_vanilla_gui_sync.py"
+    },
+    {
+      "path": "interface/countryreligionview.gui",
+      "category": "interface",
+      "vanilla_sha256": "62280b2e620e46dbc3f18216bc3805637f663127d1d2b91ffc682ddb36f5437c",
+      "mod_sha256": "e6c7abe19a2536d43ecf2d56880abf0d9f7dceffa0472e3af4d5129e101826ff",
+      "reason": "Injects Greek Catholic and Russian Orthodox scripted church panels into vanilla religion view (synced by build_church_gui.py / check_vanilla_gui_sync.py).",
+      "sync_check": "tests/check_vanilla_gui_sync.py"
+    },
+    {
+      "path": "interface/parliament.gui",
+      "category": "interface",
+      "vanilla_sha256": "9c4b23ef182f8bc25af2a6f9e455f1f21aad0b957f76a772721bb45ff3c75ccb",
+      "mod_sha256": "0332b7f2bb9323c3251e0a038d9946789dfa5d14c6a707d2243593d6f324e24c",
+      "reason": "Injects dynamic Ruthenian parliament title widget into vanilla `parliament.gui` (synced by build_parliament_names.py).",
+      "sync_check": "tools/build_parliament_names.py"
+    },
+    {
+      "path": "interface/provinceview.gui",
+      "category": "interface",
+      "vanilla_sha256": "4cdd2c08139ed3daebcca777a7768f9d36e51e9bb6e58fe826579cd437c4b75f",
+      "mod_sha256": "3dc8f20d84dc57cb6730489842d5878bcae20d1a008a181d01bfc72c58b48827",
+      "reason": "Injects `rip_church_rite_panel` scripted church controls into vanilla `provinceview.gui` (synced by build_church_gui.py).",
+      "sync_check": "tools/build_church_gui.py"
+    },
+    {
+      "path": "missions/DOM_Russia_Missions.txt",
+      "category": "missions",
+      "vanilla_sha256": "1e8193ee61897678dd1eedb337b221248c9dd8495625d745d09a6bb6c03f1b0c",
+      "mod_sha256": "8db4a20ab2fdfbb041822a29680218f5df3a81258d638b967a63e58e825a2e4e",
+      "reason": "Full-file override integrating Muscovy/Russia Domination missions with RIP church and Ruthenian origin branches (synced by check_vanilla_mission_sync.py).",
+      "sync_check": "tests/check_vanilla_mission_sync.py"
+    },
+    {
+      "path": "missions/TR_Russian_Minors_Missions.txt",
+      "category": "missions",
+      "vanilla_sha256": "f4d6939403256291e0c7040f435ec5ebc7c33708c0979c4e82b847ec1a2b7ffe",
+      "mod_sha256": "0f7b79d668d2ea3fc8dd436ce2328e6e86b81dadb6747c96bcf89ae4d0d31c49",
+      "reason": "Full-file override keeping Third Rome Russian minors missions synced with RIP Ruthenian tags (synced by check_vanilla_mission_sync.py).",
+      "sync_check": "tests/check_vanilla_mission_sync.py"
+    },
+    {
+      "path": "missions/WoC_Austrian_Missions.txt",
+      "category": "missions",
+      "vanilla_sha256": "31ab8360b12f913bcf847c127aba35ea95caff1a9689873477b7e5c381a03206",
+      "mod_sha256": "50c252b4e26ead56cb70c7f6ce10b23b3511c8fb9fb0b4a6168c62444eb93472",
+      "reason": "Extends Winds of Change Austrian mission tree with Galicia branch slot (`rip_hab_galician_ruthenians` at 5, 8).",
+      "sync_check": null
+    }
+  ]
+}
