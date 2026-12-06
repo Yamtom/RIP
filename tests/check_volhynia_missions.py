@@ -327,7 +327,14 @@ dynastic, constitutional = [
 assert "vol_has_empire_proclaimed = yes" in dynastic and "is_great_power = yes" in dynastic
 assert "mission_completed = VOL_religious_settlement" in constitutional
 assert "has_country_modifier = vol_golden_liberty" in constitutional
-assert "vol_has_empire_proclaimed" not in constitutional and "is_great_power" not in constitutional
+assert (
+    "vol_has_empire_proclaimed" not in constitutional
+    and "is_great_power = yes" in constitutional
+    and "total_development = 600" in constitutional
+)
+vol_mods = read("common/event_modifiers/VOL_mission_modifiers.txt")
+const_mod = normalized(named_block(vol_mods, "vol_constitutional_triumph"))
+assert "administrative_efficiency = 0.05" in const_mod and "administrative_efficiency = 0.1 " not in const_mod, const_mod
 
 statutes = named_block(missions["hlc_constitutional_settlement"][3], "trigger")
 civic, martial, fallback = [

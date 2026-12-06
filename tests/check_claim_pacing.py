@@ -395,6 +395,16 @@ def check_ruthenian_eastward_expansion(failures: list[str]) -> None:
                     f"{event_id}: expansion follow-up event must not refund free monarch power")
 
 
+def check_chernihiv_missions(failures: list[str]) -> None:
+    chr_text = read("missions/Chernihiv_Missions.txt")
+    grain = named_block(chr_text, "chr_grain_consortium_charter")
+    require(
+        failures,
+        "carpathia_region" not in grain and "add_permanent_claim" not in grain,
+        "chr_grain_consortium_charter: must not grant permanent claims on Carpathia",
+    )
+
+
 def main() -> int:
     failures: list[str] = []
     check_kyiv_formations(failures)
@@ -410,6 +420,7 @@ def main() -> int:
                 f"Third Rome minor series {series} must exclude Polotsk and Smolensk")
     check_russia_balance_event(failures)
     check_ruthenian_eastward_expansion(failures)
+    check_chernihiv_missions(failures)
 
     if failures:
         print("Claim-pacing contract failures:")
@@ -417,7 +428,7 @@ def main() -> int:
             print(f"  {failure}")
         return 1
 
-    print("KIE/KRU, Russia, and long-range claim pacing contracts hold")
+    print("KIE/KRU, CHR, Russia, and long-range claim pacing contracts hold")
     return 0
 
 

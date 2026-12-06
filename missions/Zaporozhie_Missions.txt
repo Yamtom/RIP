@@ -1039,6 +1039,7 @@ ZAZ_missions_2_2 = {
 			}
 		}
 		effect = {
+			custom_tooltip = rip_zaz_speculative_course_tt
 			custom_tooltip = zaz_alternate_history
 			custom_tooltip = zaz_rada_review_hint_tt
 			if = {
@@ -1094,6 +1095,7 @@ ZAZ_missions_3_2 = {
 		effect = {
 			custom_tooltip = zaz_alternate_history
 			custom_tooltip = zaz_high_difficulty
+			custom_tooltip = rip_zaz_only_zaz_irreversible_tt
 			set_country_flag = zaz_only_zaz
 			country_event = {
 				id = zaz_flavor_m_4.1
@@ -1235,12 +1237,33 @@ ZAZ_crimean_diplomacy = {
 		position = 10
 		required_missions = { ZAZ_ally_crimea }
 		trigger = {
-			alliance_with = CRI
-			reverse_has_opinion = { who = CRI value = 125 }
+			OR = {
+				AND = {
+					alliance_with = CRI
+					reverse_has_opinion = { who = CRI value = 125 }
+				}
+				CRI = { is_subject_of = ROOT }
+				AND = {
+					OR = {
+						NOT = { exists = CRI }
+						CRI = {
+							is_subject = yes
+							NOT = { is_subject_of = ROOT }
+						}
+					}
+					crimea_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+			}
 		}
 		effect = {
 			add_dip_power = 50
-			add_trust = { who = CRI value = 5 mutual = yes }
+			if = {
+				limit = { alliance_with = CRI }
+				add_trust = { who = CRI value = 5 mutual = yes }
+			}
 			add_country_modifier = { name = chumak_salt_trade duration = 3650 }
 		}
 	}
@@ -1261,7 +1284,7 @@ ZAZ_CRI_missions_1 = {
 		position = 10
 		required_missions = { ZAZ_ally_crimea }
 		trigger = {
-			alliance_with = CRI
+			zaz_cri_pact_or_control = yes
 			army_size_percentage = 0.85
 			num_of_cavalry = 6
 			OR = {
@@ -1533,7 +1556,7 @@ ZAZ_CRI_missions_s2 = {
 		required_missions = { ZAZ_CRI_wild_fields_wintering }
 		trigger = {
 			mission_completed = ZAZ_cri_crossings_compact
-			alliance_with = CRI
+			zaz_cri_pact_or_control = yes
 			monthly_income = 25
 			284 = {
 				trade_share = {
@@ -1650,7 +1673,7 @@ ZAZ_CRI_missions_2 = {
 			NOT = { country_or_non_sovereign_subject_holds = ROOT }
 		}
 		trigger = {
-			alliance_with = CRI
+			zaz_cri_pact_or_control = yes
 			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
 				value = 5
 				OR = {
@@ -1784,16 +1807,37 @@ ZAZ_CRI_missions_4 = {
 		position = 10
 		required_missions = { ZAZ_ally_crimea }
 		trigger = {
-			alliance_with = CRI
-			reverse_has_opinion = { who = CRI value = 125 }
+			OR = {
+				AND = {
+					alliance_with = CRI
+					reverse_has_opinion = { who = CRI value = 125 }
+				}
+				CRI = { is_subject_of = ROOT }
+				AND = {
+					OR = {
+						NOT = { exists = CRI }
+						CRI = {
+							is_subject = yes
+							NOT = { is_subject_of = ROOT }
+						}
+					}
+					crimea_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+			}
 			diplomatic_reputation = 1
 			NOT = { has_country_modifier = zaz_slave_raiders }
 		}
 		effect = {
 			add_dip_power = 75
 			add_prestige = 10
-			CRI = {
-				add_trust = { who = ROOT value = 5 mutual = yes }
+			if = {
+				limit = { alliance_with = CRI }
+				CRI = {
+					add_trust = { who = ROOT value = 5 mutual = yes }
+				}
 			}
 			add_country_modifier = {
 				name = zaz_cri_ransom_commissions
@@ -1852,7 +1896,7 @@ ZAZ_CRI_missions_4 = {
 		position = 12
 		required_missions = { ZAZ_CRI_kaffa_treaty ZAZ_cri_crossings_compact }
 		trigger = {
-			alliance_with = CRI
+			zaz_cri_pact_or_control = yes
 			any_owned_province = {
 				has_port = yes
 			}
@@ -2048,7 +2092,7 @@ ZAZ_CRI_missions_5 = {
 			NOT = { country_or_non_sovereign_subject_holds = ROOT }
 		}
 		trigger = {
-			alliance_with = CRI
+			zaz_cri_pact_or_control = yes
 			owns_or_non_sovereign_subject_of = 280
 			owns_or_non_sovereign_subject_of = 1943
 			owns_or_non_sovereign_subject_of = 289
@@ -2564,17 +2608,25 @@ ZAZ_TUR_missions_4 = {
 		required_missions = { ZAZ_TUR_side_tur }
 		trigger = {
 			OR = {
-				NOT = {
-					reverse_has_opinion = {
-						who = RUS
-						value = -190
+				AND = {
+					exists = RUS
+					OR = {
+						is_rival = RUS
+						reverse_has_opinion_modifier = { who = RUS modifier = insulted }
+						NOT = { reverse_has_opinion = { who = RUS value = -50 } }
 					}
 				}
-				NOT = {
-					reverse_has_opinion = {
-						who = MOS
-						value = -190
+				AND = {
+					exists = MOS
+					OR = {
+						is_rival = MOS
+						reverse_has_opinion_modifier = { who = MOS modifier = insulted }
+						NOT = { reverse_has_opinion = { who = MOS value = -50 } }
 					}
+				}
+				AND = {
+					NOT = { exists = MOS }
+					NOT = { exists = RUS }
 				}
 			}
 		}
@@ -2622,7 +2674,10 @@ ZAZ_TUR_missions_4 = {
 		required_missions = { ZAZ_TUR_brake_rus ZAZ_TUR_slave_trade }
 		trigger = {
 			stability = 1
-			OR = { alliance_with = TUR alliance_with = RUM }
+			OR = {
+				OR = { alliance_with = TUR alliance_with = RUM }
+				zaz_tur_pact_or_hegemony = yes
+			}
 		}
 		effect = {
 			if = {
@@ -3367,16 +3422,26 @@ ZAZ_RUS_missions_3 = {
 		position = 9
 		required_missions = { ZAZ_ally_rus }
 		trigger = {
-			NOT = {
-				OR = {
-					reverse_has_opinion = {
-						who = TUR
-						value = -190
+			OR = {
+				AND = {
+					exists = TUR
+					OR = {
+						is_rival = TUR
+						reverse_has_opinion_modifier = { who = TUR modifier = insulted }
+						NOT = { reverse_has_opinion = { who = TUR value = -50 } }
 					}
-					reverse_has_opinion = {
-						who = RUM
-						value = -190
+				}
+				AND = {
+					exists = RUM
+					OR = {
+						is_rival = RUM
+						reverse_has_opinion_modifier = { who = RUM modifier = insulted }
+						NOT = { reverse_has_opinion = { who = RUM value = -50 } }
 					}
+				}
+				AND = {
+					NOT = { exists = TUR }
+					NOT = { exists = RUM }
 				}
 			}
 		}
@@ -4177,13 +4242,7 @@ ZAZ_GOL_missions_2 = {
 		trigger = {
 			dip = 3
 			legitimacy_equivalent = 90
-			OR = {
-				alliance_with = GOL
-				alliance_with = GLH
-				alliance_with = AST
-				alliance_with = NOG
-				alliance_with = KAZ
-			}
+			zaz_gol_pact_or_hegemony = yes
 		}
 		effect = {
 			if = {
@@ -4218,12 +4277,16 @@ ZAZ_GOL_missions_2 = {
 				}
 				set_dynasty = KAZ
 			}
-			else = {
+			else_if = {
+				limit = { alliance_with = GLH }
 				add_historical_friend = GLH
 				GLH = {
 					add_historical_friend = ROOT
 				}
 				set_dynasty = GLH
+			}
+			else = {
+				add_prestige = 15
 			}
 			set_country_flag = zaz_dynasties_gol
 			add_dip_power = 50
@@ -4237,13 +4300,7 @@ ZAZ_GOL_missions_2 = {
 		trigger = {
 			legitimacy_equivalent = 90
 			total_development = 350
-			OR = {
-				alliance_with = GOL
-				alliance_with = GLH
-				alliance_with = AST
-				alliance_with = NOG
-				alliance_with = KAZ
-			}
+			zaz_gol_pact_or_hegemony = yes
 		}
 		effect = {
 			add_prestige = 20
@@ -4308,6 +4365,14 @@ ZAZ_GOL_missions_3 = {
 						has_opinion = { who = ROOT value = 150 }
 						trust = { who = ROOT value = 60 }
 					}
+				}
+				AND = {
+					NOT = { exists = GOL }
+					NOT = { exists = GLH }
+					NOT = { exists = AST }
+					NOT = { exists = NOG }
+					NOT = { exists = KAZ }
+					total_development = 350
 				}
 			}
 			owns = 283
@@ -6985,8 +7050,8 @@ ZAZ_POL_missions_5 = {
 			dip = 3
 			legitimacy_equivalent = 90
 			OR = {
-				alliance_with = PLC
-				alliance_with = POL
+				OR = { alliance_with = PLC alliance_with = POL }
+				zaz_pol_pact_or_hegemony = yes
 			}
 		}
 		effect = {
@@ -6995,9 +7060,13 @@ ZAZ_POL_missions_5 = {
 				add_historical_friend = PLC
 				PLC = { add_historical_friend = ROOT }
 			}
-			else = {
+			else_if = {
+				limit = { alliance_with = POL }
 				add_historical_friend = POL
 				POL = { add_historical_friend = ROOT }
+			}
+			else = {
+				add_prestige = 15
 			}
 			country_event = { id = zaz_flavor_m_4.2 }
 		}
@@ -7011,8 +7080,8 @@ ZAZ_POL_missions_5 = {
 			legitimacy_equivalent = 90
 			total_development = 350
 			OR = {
-				alliance_with = PLC
-				alliance_with = POL
+				OR = { alliance_with = PLC alliance_with = POL }
+				zaz_pol_pact_or_hegemony = yes
 			}
 		}
 		effect = {

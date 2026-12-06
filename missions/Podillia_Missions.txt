@@ -1163,7 +1163,6 @@ PDL_missions_galician_synergy = {
 	ai = yes
 	potential = {
 		tag = PDL
-		exists = HLC
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -1172,16 +1171,51 @@ PDL_missions_galician_synergy = {
 		icon = mission_alliances
 		required_missions = { }
 		position = 5
+		provinces_to_highlight = {
+			OR = {
+				province_id = 261
+				province_id = 2961
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
 
 		trigger = {
-			exists = HLC
-			HLC = { is_subject = no }
-			alliance_with = HLC
+			OR = {
+				AND = {
+					exists = HLC
+					HLC = { is_subject = no }
+					alliance_with = HLC
+				}
+				AND = {
+					exists = VOL
+					VOL = { is_subject = no }
+					alliance_with = VOL
+				}
+				AND = {
+					2961 = { country_or_non_sovereign_subject_holds = ROOT }
+					261 = { country_or_non_sovereign_subject_holds = ROOT }
+				}
+			}
 		}
 
 		effect = {
 			set_country_flag = pdl_galician_compact
 			add_prestige = 10
+			if = {
+				limit = { alliance_with = HLC }
+				add_trust = { who = HLC value = 10 mutual = yes }
+			}
+			else_if = {
+				limit = { alliance_with = VOL }
+				add_trust = { who = VOL value = 10 mutual = yes }
+			}
+			else = {
+				add_legitimacy_equivalent = { amount = 10 republican_tradition = 5 }
+			}
+			add_country_modifier = {
+				name = pdl_galician_compact_mod
+				duration = 5475
+			}
 		}
 
 		ai_weight = {
@@ -1193,16 +1227,52 @@ PDL_missions_galician_synergy = {
 		icon = mission_dominate_home_trade_node
 		required_missions = { PDL_galician_compact }
 		position = 6
+		provinces_to_highlight = {
+			OR = {
+				province_id = 281
+				province_id = 2961
+			}
+		}
 
 		trigger = {
 			has_country_flag = pdl_galician_compact
-			exists = HLC
-			HLC = { is_subject = no }
+			281 = { country_or_non_sovereign_subject_holds = ROOT }
+			OR = {
+				AND = {
+					exists = HLC
+					HLC = {
+						is_subject = no
+						alliance_with = ROOT
+						owns = 2961
+					}
+				}
+				AND = {
+					exists = VOL
+					VOL = {
+						is_subject = no
+						alliance_with = ROOT
+						owns = 2961
+					}
+				}
+				2961 = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						has_building = marketplace
+						has_building = trade_depot
+						has_building = stock_exchange
+					}
+				}
+			}
 		}
 
 		effect = {
 			add_dip_power = 50
 			add_prestige = 15
+			281 = { add_base_production = 1 }
+			add_country_modifier = {
+				name = pdl_kamianets_lviv_corridor
+				duration = 7300
+			}
 		}
 
 		ai_weight = {

@@ -426,27 +426,39 @@ chr_missions_2 = {
 		}
 		position = 5
 		trigger = {
-			num_of_allies = 1
-			custom_trigger_tooltip = {
-				tooltip = chr_border_compacts_relations_tt
-				any_neighbor_country = {
-					OR = {
-						tag = PLC
-						tag = POL
-						tag = LIT
-						tag = MOS
-						tag = RUS
-						tag = CRI
-					}
-					has_opinion = {
-						who = ROOT
-						value = 125
-					}
-					NOT = {
-						is_rival = ROOT
+			is_at_war = no
+			OR = {
+				AND = {
+					num_of_allies = 1
+					custom_trigger_tooltip = {
+						tooltip = chr_border_compacts_relations_tt
+						any_neighbor_country = {
+							OR = {
+								tag = PLC
+								tag = POL
+								tag = LIT
+								tag = MOS
+								tag = RUS
+								tag = CRI
+							}
+							has_opinion = {
+								who = ROOT
+								value = 125
+							}
+							NOT = {
+								is_rival = ROOT
+							}
+						}
 					}
 				}
-				is_at_war = no
+				custom_trigger_tooltip = {
+					tooltip = chr_border_compacts_self_reliant_tt
+					num_of_owned_provinces_with = {
+						value = 3
+						has_fort_building_trigger = yes
+					}
+					army_size_percentage = 0.85
+				}
 			}
 		}
 		effect = {
@@ -579,31 +591,53 @@ chr_missions_2_diplomatic = {
 		trigger = {
 			has_country_flag = chr_border_compacts_diplomatic_path
 			is_at_war = no
-			custom_trigger_tooltip = {
-				tooltip = chr_commonwealth_protectorate_tt
-				OR = {
-					AND = {
-						exists = PLC
-						alliance_with = PLC
-						PLC = {
-							has_opinion = { who = ROOT value = 100 }
-							trust = { who = ROOT value = 50 }
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = chr_commonwealth_protectorate_tt
+					OR = {
+						AND = {
+							exists = PLC
+							alliance_with = PLC
+							PLC = {
+								has_opinion = { who = ROOT value = 100 }
+								trust = { who = ROOT value = 50 }
+							}
+						}
+						AND = {
+							exists = POL
+							alliance_with = POL
+							POL = {
+								has_opinion = { who = ROOT value = 100 }
+								trust = { who = ROOT value = 50 }
+							}
+						}
+						AND = {
+							exists = LIT
+							alliance_with = LIT
+							LIT = {
+								has_opinion = { who = ROOT value = 100 }
+								trust = { who = ROOT value = 50 }
+							}
 						}
 					}
-					AND = {
-						exists = POL
-						alliance_with = POL
-						POL = {
-							has_opinion = { who = ROOT value = 100 }
-							trust = { who = ROOT value = 50 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = chr_commonwealth_protectorate_fallback_tt
+					diplomatic_reputation = 2
+					OR = {
+						AND = {
+							NOT = { exists = PLC }
+							NOT = { exists = POL }
+							NOT = { exists = LIT }
+							total_development = 200
 						}
-					}
-					AND = {
-						exists = LIT
-						alliance_with = LIT
-						LIT = {
-							has_opinion = { who = ROOT value = 100 }
-							trust = { who = ROOT value = 50 }
+						num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+							value = 5
+							OR = {
+								region = poland_region
+								region = lithuania_region
+								area = red_ruthenia_area
+							}
 						}
 					}
 				}
@@ -790,23 +824,40 @@ chr_missions_2_frontier = {
 		trigger = {
 			has_country_flag = chr_border_compacts_militarized_path
 			manpower_percentage = 0.7
-			custom_trigger_tooltip = {
-				tooltip = chr_muscovy_alliance_tt
-				OR = {
-					AND = {
-						exists = RUS
-						alliance_with = RUS
-						RUS = {
-							has_opinion = { who = ROOT value = 100 }
-							trust = { who = ROOT value = 50 }
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = chr_muscovy_alliance_tt
+					OR = {
+						AND = {
+							exists = RUS
+							alliance_with = RUS
+							RUS = {
+								has_opinion = { who = ROOT value = 100 }
+								trust = { who = ROOT value = 50 }
+							}
+						}
+						AND = {
+							exists = MOS
+							alliance_with = MOS
+							MOS = {
+								has_opinion = { who = ROOT value = 100 }
+								trust = { who = ROOT value = 50 }
+							}
 						}
 					}
-					AND = {
-						exists = MOS
-						alliance_with = MOS
-						MOS = {
-							has_opinion = { who = ROOT value = 100 }
-							trust = { who = ROOT value = 50 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = chr_muscovy_alliance_fallback_tt
+					army_tradition = 40
+					army_size = 30
+					OR = {
+						AND = {
+							NOT = { exists = MOS }
+							NOT = { exists = RUS }
+						}
+						num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+							value = 5
+							region = russia_region
 						}
 					}
 				}
@@ -1528,17 +1579,6 @@ chr_missions_3 = {
 			}
 			else = {
 				add_adm_power = 100
-			}
-			carpathia_region = {
-				limit = {
-					NOT = {
-						is_core = ROOT
-					}
-					NOT = {
-						is_permanent_claim = ROOT
-					}
-				}
-				add_permanent_claim = ROOT
 			}
 			hidden_effect = {
 				set_country_flag = chr_grain_consortium_complete
