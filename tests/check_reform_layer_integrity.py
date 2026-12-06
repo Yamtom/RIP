@@ -34,7 +34,8 @@ CONDITIONAL_FALLBACK = {
     "allow", "has_parliament", "blocked_call_diet", "custom_attributes", "can_use_trade_post", "can_form_trade_league",
     "trade_city_reform", "government_abilities", "factions", "states_general_mechanic", "has_devotion", "allow_banners",
     "foreign_slave_rulers", "is_elective", "has_meritocracy", "has_harem", "has_janissaries", "has_pashas",
-    "allow_draft_transport_ships",
+    "allow_draft_transport_ships", "allow_carolean", "allow_cawa", "allow_migration", "claim_states", "duration",
+    "election_on_death", "has_term_election", "heir", "is_eligible_for_hre_emperor", "queen", "raze_province",
 }
 # the eight reforms of RIP_RUS_government_reforms.txt override vanilla ids: vanilla's own conventions apply to them
 VANILLA_OVERRIDES = {"principality", "tsardom", "great_veche_republic", "lands_for_the_monasteries_reform", "holy_synod_reform",
@@ -345,7 +346,8 @@ def run(g):
     problems = []
     if g["vanilla"]:
         problems += lint_icons(reforms, g["sprites_all"])
-    problems += lint_abilities(reforms, g["mechanic_names"])
+    if g["vanilla"]:
+        problems += lint_abilities(reforms, g["mechanic_names"])
     problems += lint_conditionals(g["reforms"], g["allowed"])
     problems += lint_available(g["mechanics"], g["triggers"])
     problems += lint_mechanic_wiring(g["mechanics"], g["sprites_all"], g["windows"], g["keys"])

@@ -1,6 +1,6 @@
 import subprocess
 import sys
-import io
+import os
 import argparse
 from pathlib import Path
 
@@ -95,30 +95,51 @@ scripts = [
 
 registered = set(scripts)
 scripts += sorted(path.as_posix() for path in Path('tests').glob('check_*.py') if path.as_posix() not in registered)
+def verdict(returncode, output):
+    """A check that said SKIP and exited 0 verified only part of its contract: not a pass."""
+    if returncode:
+        return "FAIL"
+    return "SKIP" if any(line.lstrip().startswith("SKIP") for line in output.splitlines()) else "PASS"
+
+
+assert [verdict(0, "ok"), verdict(0, "x\n  SKIP: no game"), verdict(1, "SKIP: no game")] == ["PASS", "SKIP", "FAIL"]
+
 
 all_ok = True
 failed = []
 complete_output = []
 for s in scripts:
-    res = subprocess.run([sys.executable, "-B", s], capture_output=True, text=True, encoding="utf-8", errors="replace")
+skipped = []
+    res = subprocess.run([sys.executable, "-B", s], capture_output=True, text=True, encoding="utf-8", errors="replace",
+                         env=dict(os.environ, PYTHONIOENCODING="utf-8"))
     complete_output.append(f"=== {s} -> Exit code {res.returncode} ===\n{res.stdout}\n{res.stderr}\n")
-    print(f"=== {s} -> Exit code {res.returncode} ===", flush=True)
+    state = verdict(res.returncode, res.stdout + "\n" + res.stderr)
+    print(f"=== {s} -> Exit code {res.returncode} {state} ===", flush=True)
     if res.stdout:
         print(res.stdout.strip()[:400])
     if res.stderr:
         print("ERR:", res.stderr.strip()[:400])
-    if res.returncode != 0:
+    if state == "FAIL":
         failed.append(s)
         all_ok = False
 
 # Name every red check, so a new failure cannot hide among ones already red
+    elif state == "SKIP":
+        reason = next(line.strip() for line in (res.stdout + "\n" + res.stderr).splitlines()
+                      if line.lstrip().startswith("SKIP"))
+        skipped.append(f"{s}: {reason[:160]}")
 # (stdout above is cut at 400 characters; --log keeps the full output).
-print(f"\n{len(scripts) - len(failed)}/{len(scripts)} checks passed")
+summary = (f"{len(scripts) - len(failed) - len(skipped)}/{len(scripts)} checks passed, "
+           f"{len(skipped)} skipped in whole or in part, {len(failed)} failed")
+print(f"\n{summary}")
+for s in skipped:
+    print(f"  SKIPPED: {s}")
 for s in failed:
     print(f"  FAILED: {s}")
 print(f"\nALL CRITICAL TESTS PASS: {all_ok}")
 if args.log:
     args.log.parent.mkdir(parents=True, exist_ok=True)
-    args.log.write_text("\n".join(complete_output) + f"\nALL CRITICAL TESTS PASS: {all_ok}\n", encoding="utf-8")
+    args.log.write_text("\n".join(complete_output) + f"\n{summary}\nALL CRITICAL TESTS PASS: {all_ok}\n",
+                        encoding="utf-8")
     print(f"Complete output: {args.log}")
 raise SystemExit(0 if all_ok else 1)

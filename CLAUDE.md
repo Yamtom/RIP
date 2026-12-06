@@ -43,15 +43,16 @@ missions/  customizable_localization/  sound/
 
 ## Автоматична перевірка BOM і дужок
 
-BOM у `.gfx`, `.gui`, `.txt` і `descriptor.mod` ламає запуск гри (`Unexpected token`),
-а `.yml` локалізації, навпаки, вимагає BOM. Тому **після кожної правки і перед
-кожним комітом** запускайте `python tests/check_clausewitz_braces.py` (0,5 с):
-вона перевіряє BOM, баланс дужок в `interface/*.gfx|*.gui`, `descriptor.mod` і те,
-що кожен рядок локалізації є ключем. Це автоматизовано: хук `.claude/settings.json`
-після `Write`/`Edit`, `.githooks/pre-commit` (увімкнути раз:
-`git config core.hooksPath .githooks`) і CI `.github/workflows/clausewitz-files.yml`.
-Після злиття `main` у гілку завжди повторюйте її: злиття вже ламало
-`interface/provinceview.gui` (подвійна панель і зайва дужка).
+Перед редагуванням файлів рушія і перед завершенням роботи запустіть обидві перевірки.
+
+```powershell
+python -B tests/check_file_encoding.py
+python -B tests/check_clausewitz_braces.py
+```
+
+Перша перевіряє суворе UTF-8 і BOM, друга — синтаксис даних Clausewitz.
+Для локалізації потрібен один BOM. Файли рушія та Git-хуки зберігайте без BOM.
+Хук для комітів вмикається командою `git config --local core.hooksPath .githooks`.
 
 ## Команди перевірки
 
@@ -61,12 +62,18 @@ BOM у `.gfx`, `.gui`, `.txt` і `descriptor.mod` ламає запуск гри
 **Гейт злиття — один прогін:**
 
 ```powershell
-python tests/run_all_tests.py
+python -B tests/run_all_tests.py --log full_run.log
 ```
 
 Він запускає перелічені в ньому та автоматично знайдені перевірки і друкує
 підсумок `ALL CRITICAL TESTS PASS`. Ненульовий код будь-якої перевірки,
 зокрема `check_script_layer.py`, робить гейт червоним.
+
+CI запускає цей самий набір на pull request і push у main.
+`check_generators_current.py` знаходить генератори за маскою `tools/build_*.py`.
+Для графіки потрібні Pillow та NumPy. Результат SKIP у журналі позначає
+пропущену частину перевірки. Ручна задача installed-eu4 запускає повний набір
+на Windows із встановленою EU4.
 
 Далі наведено вибірку перевірок, а не повний перелік:
 

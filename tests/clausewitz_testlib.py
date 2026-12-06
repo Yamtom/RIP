@@ -220,6 +220,8 @@ def vanilla_root():
             _vanilla_root = path
             break
         rejected.append(f"{vanilla_version(path) or 'unknown version'} at {path}")
+    if _vanilla_root is None and not rejected:
+        print('SKIP: compatible EU4 game data unavailable (set EU4_DIR)')
     if _vanilla_root is None and rejected:
         print("SKIP: target EU4 " + str(target_vanilla_series()) +
               " data unavailable; donor install excluded: " + "; ".join(rejected))

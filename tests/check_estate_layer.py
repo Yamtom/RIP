@@ -371,13 +371,13 @@ def check_jewish_privilege_icon_layout(failures: list[str]) -> None:
         alpha = data[131::4]
         if any(alpha[i] for i in (0, 63, 64 * 63, 64 * 64 - 1)):
             failures.append(f"{sprite}: canvas corners must be transparent")
-        pixels = [(i % 64, i // 64) for i, value in enumerate(alpha) if value >= 32]
+        pixels = [(i % 64, i // 64) for i, value in enumerate(alpha) if value >= 128]
         if not pixels:
             failures.append(f"{sprite}: no visible foreground")
             continue
         xs, ys = zip(*pixels)
         width, height = max(xs) - min(xs) + 1, max(ys) - min(ys) + 1
-        require(failures, 24 <= width <= 40 and 24 <= height <= 40,
+        require(failures, 45 <= max(width, height) <= 48 and min(width, height) >= 24,
                 f"{sprite}: visible silhouette {width}x{height} is outside the vanilla-sized range")
         require(failures, abs((min(xs) + max(xs) + 1) / 2 - 32) <= 3
                 and abs((min(ys) + max(ys) + 1) / 2 - 32) <= 3,

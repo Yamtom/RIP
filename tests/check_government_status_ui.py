@@ -3,9 +3,12 @@ import importlib.util
 import re
 import subprocess
 import sys
-from clausewitz_testlib import ROOT, read, keyed_blocks, named_block, normalized
+from clausewitz_testlib import ROOT, read, keyed_blocks, named_block, normalized, vanilla_root
 from clausewitz_testlib import read_custom_localization
 from check_vanilla_mission_sync import dump, parse
+if vanilla_root() is None:  # the builder reads the native government window as it is imported
+    print('SKIP: the government status UI is built from the installed game window')
+    sys.exit(0)
 spec = importlib.util.spec_from_file_location('government_status', ROOT/'tools/build_government_status_ui.py')
 g = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(g)

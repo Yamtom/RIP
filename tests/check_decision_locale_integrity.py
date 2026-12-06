@@ -34,17 +34,12 @@ from clausewitz_testlib import ROOT, read, keyed_blocks, matching_brace, _mask_c
 LANGUAGES = ("english", "french", "german", "spanish")
 LOC_ENTRY = re.compile(r'^\s*([A-Za-z0-9_.\-]+):\s*\d*\s*"([^"]*)"', re.M)
 
-# Cache vanilla localization keys once
-_VANILLA_KEYS: dict[str, set[str]] = {}
+# Cache vanilla localization keys once; None means the game is not here and absence cannot be told.
+_VANILLA_KEYS: dict[str, set[str]] | None = None
 if vanilla_available():
-    for lang in LANGUAGES:
-        try:
-            _VANILLA_KEYS[lang] = vanilla_localisation_keys(lang)
-        except Exception:
-            _VANILLA_KEYS[lang] = set()
-else:
-    for lang in LANGUAGES:
-        _VANILLA_KEYS[lang] = set()
+    _VANILLA_KEYS = {lang: vanilla_localisation_keys(lang) for lang in LANGUAGES}
+# The planted mutations use invented keys, so for them the game is known not to have any.
+NO_VANILLA_KEYS: dict[str, set[str]] = {lang: set() for lang in LANGUAGES}
 
 
 def load_localization(language: str) -> tuple[dict[str, tuple[str, str]], dict[str, list[str]]]:
@@ -173,6 +168,7 @@ def collect_reachable_events(
 def verify_decision_keys(
     decisions: list[tuple[str, str, list[str]]],
     loc_by_lang: dict[str, dict[str, tuple[str, str]]],
+    vanilla: dict[str, set[str]] | None = _VANILLA_KEYS,
 ) -> list[str]:
     """Verify standard _title and _desc for all decisions."""
     errors = []
@@ -181,10 +177,10 @@ def verify_decision_keys(
         desc_key = f"{dname}_desc"
         for lang in LANGUAGES:
             mod_keys = loc_by_lang[lang]
-            vanilla_k = _VANILLA_KEYS.get(lang, set())
+            vanilla_k = None if vanilla is None else vanilla.get(lang, set())
             
             # Strict title check: must be exactly `<decision>_title`, NOT bare `<decision>`
-            has_title = title_key in mod_keys or title_key in vanilla_k
+            has_title = title_key in mod_keys or vanilla_k is None or title_key in vanilla_k
             if not has_title:
                 has_bare = dname in mod_keys or dname in vanilla_k
                 if has_bare:
@@ -197,7 +193,7 @@ def verify_decision_keys(
                     )
             
             # Strict desc check: must be exactly `<decision>_desc`
-            has_desc = desc_key in mod_keys or desc_key in vanilla_k
+            has_desc = desc_key in mod_keys or vanilla_k is None or desc_key in vanilla_k
             if not has_desc:
                 errors.append(
                     f"[{lang}] Decision '{dname}' ({fname}) missing standard desc '{desc_key}'"
@@ -209,6 +205,7 @@ def verify_reachable_events(
     reachable_events: set[str],
     event_defs: dict[str, dict],
     loc_by_lang: dict[str, dict[str, tuple[str, str]]],
+    vanilla: dict[str, set[str]] | None = _VANILLA_KEYS,
 ) -> list[str]:
     """Verify localization for all events reachable from decisions."""
     errors = []
@@ -227,9 +224,9 @@ def verify_reachable_events(
             
         for lang in LANGUAGES:
             mod_keys = loc_by_lang[lang]
-            vanilla_k = _VANILLA_KEYS.get(lang, set())
+            vanilla_k = None if vanilla is None else vanilla.get(lang, set())
             for ktype, k in keys:
-                has_key = k in mod_keys or k in vanilla_k
+                has_key = k in mod_keys or vanilla_k is None or k in vanilla_k
                 if not has_key:
                     errors.append(
                         f"[{lang}] Event '{eid}' ({ed['file']}) missing {ktype} localization key '{k}'"
@@ -266,7 +263,7 @@ def test_planted_regressions(
         lang: {"planted_decision_bare": ("Some Title", "fake.yml")}
         for lang in LANGUAGES
     }
-    errs = verify_decision_keys(fake_decisions, fake_loc)
+    errs = verify_decision_keys(fake_decisions, fake_loc, NO_VANILLA_KEYS)
     assert any("uses bare key" in e for e in errs), "Failed to catch bare title mutation"
 
     # 2. Missing desc mutation
@@ -274,7 +271,7 @@ def test_planted_regressions(
         lang: {"planted_decision_bare_title": ("Some Title", "fake.yml")}
         for lang in LANGUAGES
     }
-    errs = verify_decision_keys(fake_decisions, fake_loc_no_desc)
+    errs = verify_decision_keys(fake_decisions, fake_loc_no_desc, NO_VANILLA_KEYS)
     assert any("missing standard desc" in e for e in errs), "Failed to catch missing desc mutation"
 
     # 3. Missing event option mutation
@@ -296,7 +293,7 @@ def test_planted_regressions(
         }
         for lang in LANGUAGES
     }
-    errs = verify_reachable_events(fake_events, fake_event_defs, fake_loc_event)
+    errs = verify_reachable_events(fake_events, fake_event_defs, fake_loc_event, NO_VANILLA_KEYS)
     assert any("fake.1.missing_option" in e for e in errs), "Failed to catch missing event option mutation"
 
     # 4. Duplicate key mutation
