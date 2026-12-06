@@ -1759,7 +1759,6 @@ guiTypes = {
 			}
 
 
-			#TODO make a nice button
 			guiButtonType = {
 				name ="tradepost_button"
 				spriteType = "GFX_trade_post_button"
@@ -4233,7 +4232,7 @@ windowType = {
 			spriteType = "GFX_unit_types_strip"
 			position = { x= 5 y = -4 }
 			Orientation = "UPPER_LEFT"
-		#	alwaystransparent = yes
+			# This control has no explicit always-transparent property override.
 		}
 
 		instantTextBoxType = {
@@ -4261,7 +4260,7 @@ windowType = {
 			maxWidth = 60
 			maxHeight = 32
 			Orientation = "UPPER_LEFT"
-			#alwaystransparent = yes
+			# This control has no explicit always-transparent property override.
 		}
 
 		instantTextBoxType = {
@@ -4274,7 +4273,7 @@ windowType = {
 			maxWidth = 150
 			maxHeight = 32
 			Orientation = "UPPER_LEFT"
-			#alwaystransparent = yes
+			# This control has no explicit always-transparent property override.
 		}
 
 		iconType =
@@ -4542,7 +4541,7 @@ windowType = {
 			position = { x= 10 y = -2 }
 			Orientation = "UPPER_LEFT"
 			scale = 0.75
-		#	alwaystransparent = yes
+			# This control has no explicit always-transparent property override.
 		}
 
 		instantTextBoxType = {
@@ -5860,6 +5859,7 @@ windowType = {
 
 	### New buildings window (Common Sense and beyond) where layout is manual
 	windowType = {
+		# EU4 selects each building sprite by the name of its checkbox.
 		name = "new_buildings_entry2"
 		backGround=""
 		position = { x=0 y =0}
@@ -5896,7 +5896,7 @@ windowType = {
 		checkboxType = {
 			name = "build_marketplace"
 			position = { x = 9 y = 32 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -5912,7 +5912,7 @@ windowType = {
 		checkboxType = {
 			name = "build_trade_depot"
 			position = { x = 61 y = 32 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -5934,7 +5934,7 @@ windowType = {
 		checkboxType = {
 			name = "build_stock_exchange"
 			position = { x = 113 y = 32 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -5979,7 +5979,7 @@ windowType = {
 		checkboxType = {
 			name = "build_town_hall"
 			position = { x = 268 y = 32 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -5995,7 +5995,7 @@ windowType = {
 		checkboxType = {
 			name = "build_courthouse"
 			position = { x = 216 y = 32 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6017,7 +6017,7 @@ windowType = {
 		checkboxType = {
 			name = "build_university"
 			position = { x = 320 y = 32 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6060,7 +6060,7 @@ windowType = {
 		checkboxType = {
 			name = "build_dock"
 			position = { x = 9 y = 129 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6076,7 +6076,7 @@ windowType = {
 		checkboxType = {
 			name = "build_drydock"
 			position = { x = 61 y = 129 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6098,7 +6098,7 @@ windowType = {
 		checkboxType = {
 			name = "build_shipyard"
 			position = { x = 113 y = 129 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6114,7 +6114,7 @@ windowType = {
 		checkboxType = {
 			name = "build_grand_shipyard"
 			position = { x = 165 y = 129 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6159,7 +6159,7 @@ windowType = {
 		checkboxType = {
 			name = "build_workshop"
 			position = { x = 268 y = 129 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6175,7 +6175,7 @@ windowType = {
 		checkboxType = {
 			name = "build_counting_house"
 			position = { x = 320 y = 129 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6224,7 +6224,7 @@ windowType = {
 		checkboxType = {
 			name = "build_barracks"
 			position = { x = 9 y = 226 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6240,7 +6240,7 @@ windowType = {
 		checkboxType = {
 			name = "build_training_fields"
 			position = { x = 61 y = 226 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6262,7 +6262,7 @@ windowType = {
 		checkboxType = {
 			name = "build_regimental_camp"
 			position = { x = 113 y = 226 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6278,7 +6278,7 @@ windowType = {
 		checkboxType = {
 			name = "build_conscription_center"
 			position = { x = 165 y = 226 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6323,7 +6323,7 @@ windowType = {
 		checkboxType = {
 			name = "build_temple"
 			position = { x = 268 y = 226 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6339,7 +6339,7 @@ windowType = {
 		checkboxType = {
 			name = "build_cathedral"
 			position = { x = 320 y = 226 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6388,7 +6388,7 @@ windowType = {
 		checkboxType = {
 			name = "build_fort_15th"
 			position = { x = 9 y = 323 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6404,7 +6404,7 @@ windowType = {
 		checkboxType = {
 			name = "build_fort_16th"
 			position = { x = 61 y = 323 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6426,7 +6426,7 @@ windowType = {
 		checkboxType = {
 			name = "build_fort_17th"
 			position = { x = 113 y = 323 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6448,7 +6448,7 @@ windowType = {
 		checkboxType = {
 			name = "build_fort_18th"
 			position = { x = 165 y = 323 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6495,7 +6495,7 @@ windowType = {
 		checkboxType = {
 			name = "build_coastal_defence"
 			position = { x = 268 y = 322 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6511,7 +6511,7 @@ windowType = {
 		checkboxType = {
 			name = "build_naval_battery"
 			position = { x = 320 y = 322 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6559,7 +6559,7 @@ windowType = {
 		checkboxType = {
 			name = "build_manufactory"
 			position = { x = 9 y = 420 }
-			quadTextureSprite = "GFX_courthouse_muslimgfx" #Placeholder, real sprite is decided by game (based on button name).
+			quadTextureSprite = "GFX_courthouse_muslimgfx"
 		}
 
 		instantTextBoxType={
@@ -6914,7 +6914,6 @@ windowType = {
 			verticalBorder= ""
 			fullScreen = no
 			moveable = 0
-			#Orientation = "LOWER_LEFT"
 
 			iconType =
 			{

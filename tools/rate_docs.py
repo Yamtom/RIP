@@ -24,12 +24,13 @@ for p in docs:
     title = next((l[2:].strip() for l in t.splitlines() if l.startswith('# ')), n)
     inb = sum(1 for q, x in text.items() if q != p and n in x)
     date = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', p], capture_output=True, text=True).stdout.strip()
-    op = len(re.findall(r'(?i)відкрит|не перевіре|TODO|чекає|потребує перевірк|pending', t))
+    op = len(re.findall(r'(?i)\bвідкрит(?:е|і|ий|а)\s+(?:питання|проблем|перевірк)|не перевіре|TODO|чекає|потребує перевірк|pending', t))
     dn = len(re.findall(r'(?i)виправлено|закрито|виконано|зроблено|пройдено|реалізовано|перевірено', t))
     stale = bool(re.search(r'(?i)застар|історичний зріз|superseded', t))
     dup = n in ('NARRATIVE_AND_LOCALISATION_REVIEW_20261127.uk.md',)
     # відповідність: звʼязок із тестами/кодом, свіжість, застарілість
-    a = 8 + (1 if n in tests_refs else 0) + (1 if date >= '2026-11-25' else 0) - (2 if date < '2026-10-01' else 0) - (1 if stale else 0)
+    # An old commit date alone does not establish a factual mismatch.
+    a = 8 + (1 if n in tests_refs else 0) + (1 if date >= '2026-11-25' else 0) - (1 if stale else 0)
     # доречність: на нього посилаються, свіжість, дублікати
     b = 6 + min(inb, 4) * 0.8 + (1 if n in tests_refs else 0) + (1 if date >= '2026-11-25' else 0) - (3 if dup else 0) - (1 if lines < 30 else 0)
     # реалізація: частка закритого серед відкритого

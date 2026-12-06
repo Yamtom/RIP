@@ -66,144 +66,144 @@ static_actions = { # static_actions is a reserved token.
 #	alert_index = 40
 #	alert_tooltip = demand_dummy_alert_tooltip
 #
-#	require_acceptance = yes # Whether the recipient gets an option to decline
+# The example gives the recipient a choice to accept or decline.
 #
-#	is_visible = {
-#		always = no ############################ Remove this line to unleash the magic ########################################
-#		religion_group = christian
-#		is_subject = no
-#		FROM = {
-#			is_subject = no
-#		}
-#	}
-#	is_allowed = {
-#		variable_arithmetic_trigger = {
-#			custom_tooltip = HAS_OLDER_RULER_THAN_THEIR_HEIR
-#			export_to_variable = { # All export to variable will happen first. Then the other effects and triggers will be executed/evaluated in order
-#				variable_name = my_age
-#				value = trigger_value:ruler_age
-#			}
-#			export_to_variable = {
-#				variable_name = their_age
-#				value = trigger_value:heir_age
-#				who = FROM
-#			}
-#			ruler_age = 0 # This is a normal trigger.
-#			FROM = {
-#				heir_age = 0 # This is a normal trigger too.
-#			}
-#			check_variable = { # This trigger is only allowed inside a variable_arithmetic_trigger.
-#				which = my_age
-#				which = their_age
-#			}
-#		}
-#		religion = catholic
-#	}
-#	on_accept = {
-#		add_trust = {
-#			who = FROM
-#			value = 20
-#			mutual = yes
-#		}
-#		create_subject = {
-#			subject_type = dummy
-#			subject = FROM
-#		}
-#	}
+# Visibility conditions determine whether the actor can see the example action.
+# The example visibility gate always fails, keeping this demonstration out of the diplomatic menu.
+# The example also restricts the actor to the Christian religion group.
+# The actor must be independent to satisfy this example visibility condition.
+# The recipient scope begins here for the subject status check.
+# The example requires the recipient to be independent as well.
+# The recipient independence check ends before actor visibility is completed.
+# All visibility conditions belong to the same example action.
+# Eligibility conditions are evaluated when the actor attempts this example action.
+# The age comparison uses a variable arithmetic trigger for both countries.
+# The age comparison supplies a tooltip explaining the ruler and heir condition.
+# Age exports are collected before the remaining arithmetic conditions are evaluated.
+# The actor ruler age is stored under the local variable named my age.
+# The actor ruler age comes from the corresponding numeric trigger value.
+# The first export finishes after selecting the actor ruler age.
+# A second export collects the heir age from the recipient.
+# The recipient heir age is stored under the local variable named their age.
+# The heir age export reads the corresponding numeric trigger value.
+# This export changes its source scope to the diplomatic recipient.
+# The second export ends after reading the recipient heir age.
+# The example also evaluates the actor ruler age as a regular trigger.
+# The recipient scope is entered again for a regular heir age check.
+# The example evaluates the recipient heir age as a regular trigger.
+# The regular heir age check completes inside the recipient scope.
+# The two exported ages are compared inside the variable arithmetic trigger.
+# The first comparison operand is the actor ruler age stored earlier.
+# The second comparison operand is the recipient heir age stored earlier.
+# The age comparison ends after specifying both exported operands.
+# The arithmetic trigger finishes before the actor religion check.
+# The example eligibility gate additionally requires a Catholic actor.
+# Eligibility ends after the age comparison and actor religion check.
+# The example acceptance effect begins with trust and subject changes.
+# The acceptance example first specifies a trust adjustment between the countries.
+# The recipient is the other country in this trust adjustment.
+# Acceptance raises trust by twenty points in the example.
+# The trust increase applies in both directions between actor and recipient.
+# The trust adjustment ends before the example subject creation effect.
+# The example then describes creating a subject relationship for the recipient.
+# The example subject type is named dummy in the donor template.
+# The diplomatic recipient is selected as the subject in that template.
+# The subject creation example ends after selecting type and recipient.
+# The acceptance example ends after the trust and subject changes.
 #	on_decline =
-#	{
-#		add_trust = {
-#			who = FROM
-#			value = -100
-#			mutual = no
-#		}
-#	}
+# The decline example contains a trust penalty against the recipient.
+# The decline trust adjustment begins inside the example rejection effect.
+# The diplomatic recipient is selected for the rejection trust penalty.
+# Rejection subtracts one hundred trust points in the example.
+# The rejection trust change applies in only one direction.
+# The rejection trust adjustment ends after specifying its direction.
+# The example rejection effect finishes after the trust penalty.
 #
-#	ai_acceptance = { # This works similarly to variable_arithmetic_trigger, but does not support triggers generally. Instead, "limit" will be evaluated first and the rest ignored if it isn't passed.
-#		add_entry = {
-#			name = TRUST
-#			limit = { religion = catholic }
-#			export_to_variable = {
-#				variable_name = ai_value # Each "add_entry" must create one variable called "ai_value", the value of which will be extracted after executing all effects
-#				value = trust
-#				who = FROM
-#				with = THIS
-#			}
-#			subtract_variable = { which = ai_value value = 50 }
-#			multiply_variable = { which = ai_value value = 2 }
-#		}
-#		add_entry = {
-#			name = TRUST
-#			limit = { NOT = { religion = catholic } }
-#			export_to_variable = {
-#				variable_name = ai_value
-#				value = trust
-#				who = FROM
-#				with = THIS
-#			}
-#			export_to_variable = {
-#				variable_name = is_defender
-#				value = trigger_value:is_defender_of_faith # This sets is_defender to either 0.0 or 1.0
-#			}
-#			multiply_variable = {
-#				which = is_defender
-#				value = 10
-#			}
-#			change_variable = {
-#				which = ai_value
-#				which = is_defender # This adds 10 to ai_value if you are defender of faith
-#			}
-#			subtract_variable = { which = ai_value value = 50 }
-#		}
-#		add_entry = {
-#			name = OPINION
-#			export_to_variable = {
-#				variable_name = ai_value
-#				value = opinion
-#				who = FROM
-#				with = THIS
-#			}
-#			divide_variable = { which = ai_value value = 4 }
-#		}
-#	}
+# AI acceptance entries evaluate their limits before calculating each contribution.
+# The first acceptance entry calculates a trust contribution for Catholics.
+# The first acceptance entry labels its contribution as trust.
+# This acceptance contribution requires the current country to be Catholic.
+# The first acceptance entry begins by exporting a trust value.
+# Each acceptance entry must supply its final contribution through the AI value variable.
+# The first acceptance export reads trust between the selected countries.
+# The first trust export selects the recipient as its source country.
+# The first trust export measures the relationship with the current country.
+# The first trust export completes before applying its arithmetic adjustments.
+# The Catholic trust contribution subtracts fifty points from exported trust.
+# The Catholic trust contribution then doubles the remaining value.
+# The Catholic acceptance entry ends after scaling its trust contribution.
+# A second acceptance entry handles the alternative religious condition.
+# The second acceptance entry also labels its contribution as trust.
+# The second entry applies when the current country is outside Catholicism.
+# The second acceptance entry begins by exporting its trust value.
+# The second entry stores exported trust in the AI value variable.
+# The second acceptance export reads trust between its selected countries.
+# The second trust export selects the recipient as its source country.
+# The second trust export measures trust toward the current country.
+# The second trust export finishes before the defender bonus calculation.
+# An additional export reads whether the current country defends the faith.
+# The defender status is stored in a separate local arithmetic variable.
+# The faith defender trigger exports one for true and zero for false.
+# The defender status export completes before its bonus is scaled.
+# The example scales the exported defender status into an acceptance bonus.
+# The defender status variable is selected for this multiplication.
+# Multiplying defender status by ten produces a ten point bonus when true.
+# The defender bonus multiplication ends before adding it to trust.
+# The second entry adds the calculated defender bonus to its contribution.
+# The AI value variable receives the defender status bonus.
+# The scaled defender status provides the amount added to the contribution.
+# The bonus addition finishes before the second trust subtraction.
+# The second trust contribution subtracts fifty after adding the defender bonus.
+# The alternative religion trust entry ends after that final subtraction.
+# A third acceptance entry calculates the recipient opinion contribution.
+# The third acceptance entry labels its contribution as opinion.
+# The opinion contribution begins by exporting the current relationship value.
+# The third entry stores opinion in the AI value variable.
+# This export reads opinion between the selected source and target countries.
+# The opinion export selects the recipient as its source country.
+# The opinion export measures the relationship with the current country.
+# The opinion export ends before its contribution is scaled.
+# Dividing the exported opinion by four gives its acceptance contribution.
+# The opinion acceptance entry ends after scaling its exported value.
+# The example acceptance calculation finishes after its three separate contributions.
 #
-#	ai_will_do = { # this is a trigger
-#		has_opinion_modifier = {
-#			modifier = insulted
-#			who = FROM
-#		}
-#	}
-#}
+# The AI willingness block acts as a trigger for proposing the example action.
+# The AI trigger checks whether the actor holds an opinion modifier.
+# The example AI check looks specifically for the insulted opinion modifier.
+# The opinion modifier check targets the diplomatic recipient country.
+# The insulted opinion modifier check finishes inside the AI trigger block.
+# The AI willingness trigger closes after checking the insulted modifier.
+# The primary example diplomatic action definition closes at this line.
 #
-#cancel_dummy =  {
-#	category = influence
-#	require_acceptance = no
-#	is_visible = {
-#		overlord_of = FROM
-#		FROM = {
-#			is_subject_of_type = dummy
-#		}
-#	}
-#	is_allowed = {
-#		reverse_has_opinion_modifier = {
-#			modifier = insulted
-#			who = FROM
-#		}
-#	}
-#	on_accept = {
-#		add_trust = {
-#			who = FROM
-#			value = -100
-#			mutual = yes
-#		}
-#		FROM = {
-#			grant_independence = yes
-#		}
-#	}
-#	ai_will_do = {
-#		always = no
-#	}
-#}
+# A paired example action shows how to cancel the demonstration subject relation.
+# The cancel example is placed under the influence diplomatic category.
+# Cancelling the example relation takes effect immediately without recipient acceptance.
+# Visibility for the cancel example checks the current subject relationship.
+# The actor must be the overlord of the target country to see this action.
+# Visibility then switches scope to the diplomatic recipient country.
+# The recipient must hold the demonstration subject type named dummy.
+# The recipient subject type check closes inside the visibility block.
+# Visibility for the cancel example finishes after confirming the subject type.
+# Eligibility for the cancel example verifies an opinion prerequisite.
+# The eligibility block checks whether the recipient holds a reverse opinion modifier.
+# The cancel example requires the insulted opinion modifier on the target.
+# The reverse opinion check evaluates the relationship against the recipient.
+# The reverse opinion modifier check ends inside the eligibility block.
+# Eligibility for the cancel example finishes after the insult prerequisite.
+# Executing the cancel example adjusts trust and releases the subject.
+# The cancel effect starts by applying a mutual trust penalty.
+# The trust penalty targets the diplomatic recipient of the cancellation.
+# Cancelling the relation subtracts one hundred trust points in this example.
+# The mutual flag applies that trust penalty to both countries.
+# The cancellation trust penalty block finishes before releasing the subject.
+# The cancel effect next switches scope to the subject country.
+# The recipient is granted independence inside the cancellation effect.
+# The recipient independence block closes inside the cancellation effect.
+# The cancel example effect block ends after granting independence.
+# The cancel example defines an AI willingness trigger block.
+# Setting always to no keeps the AI from invoking the cancel example.
+# The AI willingness block for the cancel example closes here.
+# The paired cancel example diplomatic action definition ends at this line.
 
 # Sell indulgence
 sell_indulgence = {
@@ -1902,64 +1902,6 @@ promote_appanage_heir = {
 			}
 		}
 	}
-
-	#ai_acceptance = {
-    #    add_entry = {
-    #        name = DIPLO_OPPINION
-	#		export_to_variable = {
-	#			variable_name = ai_value
-	#			value = opinion
-	#			who = FROM
-	#			with = ROOT
-	#		}
-	#		multiply_variable = {
-	#			which = ai_value 
-	#			value = 0.2
-	#		}
-    #    }
-	#	add_entry = {
-	#		name = AI_TRUST_TOWARDS_ROOT
-	#		export_to_variable = {
-	#			variable_name = ai_value
-	#			value = trust
-	#			who = FROM
-	#			with = ROOT
-	#		}			
-	#		subtract_variable = { 
-	#			which = ai_value
-	#			value = 50
-	#		}
-	#		#1 trust = +4 ai points
-	#		multiply_variable = {
-	#			which = ai_value
-	#			value = 0.4
-	#		}
-	#	}
-	#	add_entry = {
-	#		name = AI_DIPLOMATIC_REPUTATION
-	#		export_to_variable = {
-	#			variable_name = ai_value
-	#			value = trigger_value:diplomatic_reputation
-	#		}
-	#		#1 rep = 4
-	#		multiply_variable = {
-	#			which = ai_value
-	#			value = 4
-	#		}
-	#	}
-	#	add_entry = {
-	#		name = AI_LIBERTY_DESIRE
-	#		export_to_variable = {
-	#			variable_name = ai_value
-	#			value = liberty_desire
-	#			who = FROM
-	#		}
-	#		multiply_variable = {
-	#			which = ai_value
-	#			value = -1
-	#		}
-	#	}
-	#}
 }
 
 # Allow Commercial Enterprise to dow
@@ -2767,7 +2709,6 @@ create_pronoia = {
 	on_accept = {
 		from = { grant_independence = { keep_liberty_desire = yes } }
 		hidden_effect = {
-			# country_event = { id = MEE_Byzantine_Events.56 }
 			FROM = {
 				set_saved_name = {
 					key = byzantine_general
@@ -4316,15 +4257,6 @@ send_royal_ambassador = {
 				NOT = { war_with = from }
 			}
 		}
-		#if = {
-		#	limit = {
-		#		FROM = { is_subject = yes }
-		#	}
-		#	custom_trigger_tooltip = {
-		#		tooltip = CANNOT_DO_ACTION_TO_SUBJECTS_TT
-		#		FROM = { is_subject = no }
-		#	}
-		#}
 		if = {
 			limit = {
 				FROM = { has_opinion_modifier = { who = root modifier = royal_ambassador_visit } }
