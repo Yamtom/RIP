@@ -215,8 +215,8 @@ rip_revoke_the_udil = {
 		FROM = {
 			remove_country_modifier = rip_held_as_an_udil
 			remove_country_modifier = rip_tenure_lapsed
-			# principality_appanage carries allow_normal_conversion = no and
-			# locked_government_type = yes, so an ex-udil left holding it could
+			# principality_appanage carries allow_normal_conversion = no and also
+			# sets locked_government_type = yes, so an ex-udil left holding it could
 			# never change government again. The hand that gave it takes it back.
 			if = {
 				limit = { has_reform = principality_appanage }

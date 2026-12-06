@@ -7,8 +7,7 @@
 # events/ZaporizhianCrossroadsHistory.txt). Four country variables -
 # zaz_lean_cantons, zaz_lean_host_state, zaz_lean_sacred_order,
 # zaz_lean_sacred_horde - track which argument is winning; nothing on screen
-# shows the number. Same $PARAM$ idiom as rip_estate_mood_effect in
-# rip_estate_effects.txt.
+# shows the number. Callers pass the variable name as PATH and the increment as AMOUNT.
 
 zaz_crossroads_advance_effect = {
 	change_variable = { which = $PATH$ value = $AMOUNT$ }

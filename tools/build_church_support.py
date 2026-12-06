@@ -233,6 +233,16 @@ if GAME is not None:
     restricted = policy
     for gate in ('potential', 'can_select', 'can_maintain'):
         restricted = restricted.replace(gate + ' = {', gate + ' = {' + guard, 1)
+    inactive_gates = (
+        '\t\t\t\t#OR = {\n'
+        '\t\t\t\t#\thas_country_flag = can_use_propagate_religion\n'
+        '\t\t\t\t#\thas_government_attribute = can_propogate_religion\n'
+        '\t\t\t\t#}\n',
+        '\t\t\t\t\t#has_government_attribute = can_spread_the_reformation\n',
+    )
+    for example in inactive_gates:
+        assert restricted.count(example) == 2, 'Re-audit the native Propagate Religion policy comments'
+        restricted = restricted.replace(example, '')
     output('common/trading_policies/00_trading_policies.txt',
            '# RIP - Shared vanilla policies for all countries.\n'
            '# Keep this vanilla filename to override the complete native file.\n'

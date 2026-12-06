@@ -641,6 +641,23 @@ def attach(file,host,body):
         print('SKIP: vanilla '+file+' unavailable; the committed file is left unchanged')
         return
     if file=='provinceview.gui':
+        # Keep the native sprite fields and document the engine binding once.
+        sprite_note = ' #Placeholder, real sprite is decided by game (based on button name).'
+        assert s.count(sprite_note) == 25, 'Re-audit native building sprite comments'
+        s = s.replace(sprite_note, '')
+        buildings_host = '\t\tname = "new_buildings_entry2"'
+        assert s.count(buildings_host) == 1, 'Re-audit the native buildings window'
+        s = s.replace(
+            buildings_host,
+            '\t\t# EU4 selects each building sprite by the name of its checkbox.\n' + buildings_host,
+        )
+        trade_post_note = '\t\t\t#TODO make a nice button\n'
+        assert s.count(trade_post_note) == 1, 'Re-audit the native trade post button comment'
+        s = s.replace(trade_post_note, '')
+        # The native edict window has no orientation override.
+        inactive_orientation = '\t\t\t#Orientation = "LOWER_LEFT"\n\n\t\t\ticonType =\n\t\t\t{\n\t\t\t\tname ="edicts_bg"'
+        assert s.count(inactive_orientation) == 1, 'Re-audit the native edict window'
+        s = s.replace(inactive_orientation, inactive_orientation.split('\n', 1)[1])
         # State is a documented province-scoped host. Cover the native row only
         # for GC, preserving the engine-managed Orthodox button and callback.
         state_name=re.search(r'name\s*=\s*"state_window"',s)
@@ -648,6 +665,49 @@ def attach(file,host,body):
         state_end=matching_brace(s,s.index('{',state_start))
         s=s[:state_end].rstrip()+'\n'+prov_state_cover+'\n'+prov_reopen_panel+'\n\t\t'+s[state_end:]
     if file=='countryreligionview.gui':
+        # Remove inactive native widget examples and overrides from the generated host.
+        inactive_examples = (
+            (
+                "#\t\t\t\tscale = 0.75\n",
+                5,
+            ),
+            (
+                "\t\t#\ticonType =\n"
+                "\t\t#\t{\n"
+                "\t\t#\t\tname =\"protestant_aspects_frame_bg\"\n"
+                "\t\t#\t\tspriteType = \"GFX_country_religion_view_protestant_bg\"\n"
+                "\t\t#\t\tposition = { x= 3 y = -44 }\n"
+                "\t\t#\t}\n",
+                1,
+            ),
+            (
+                "\t\t\t# iconType =\n"
+                "\t\t\t# {\n"
+                "\t\t\t# \tname = \"fervor_bg\"\n"
+                "\t\t\t# \tspriteType = \"GFX_country_religion_view_fervor_bg\"\n"
+                "\t\t\t# \tposition = { x = 6 y = -63 }\n"
+                "\t\t\t# \tOrientation = \"UPPER_LEFT\"\n"
+                "\t\t\t# }\n",
+                1,
+            ),
+            (
+                "#\t\t\tbuttonText = \"TIME\"\n"
+                "#\t\t\tbuttonFont = \"vic_18\"\n",
+                1,
+            ),
+            (
+                "\t#\t\tscale = 0.75\n",
+                2,
+            ),
+            (
+                "\t\t\t\t#position = { x= -39 y = -310 }\n",
+                3,
+            ),
+        )
+        for example, expected in inactive_examples:
+            allowed_counts = (expected,) if GAME is not None else (0, expected)
+            assert s.count(example) in allowed_counts, 'Re-audit inactive native religion widgets'
+            s = s.replace(example, '')
         # The native province list reserves only 135px for names. A long
         # Muscovite name such as "Starodub Ryapolovskiy" wraps by one pixel
         # and collides vertically with the adjacent Yuriev row. The next
