@@ -2,20 +2,20 @@
 Згенеровано: tools/export_mod_comments.py (не правити вручну розділ Б)
 Коментар = усе після # у файлах common, decisions, events, history, interface, gfx, localisation, missions, customizable_localization, sound (у .yml — лише рядки, що починаються з #).
 Оцінки 1–12: В = відповідність, Д = доречність, Р = стан реалізації. Евристичні.
-Усього коментарів: 15749
+Усього коментарів: 15680
 
 ПІДСУМОК ЗА КАТЕГОРІЯМИ (кількість · середні В/Д/Р)
-  ознайомчі       7462 · 9.3 / 5.0 / 9.9
-  технічні        6680 · 8.9 / 7.3 / 9.6
-  дизайнерські    1607 · 9.1 / 7.4 / 10.0
+  ознайомчі       7443 · 9.3 / 5.0 / 9.9
+  технічні        6622 · 9.0 / 7.3 / 9.7
+  дизайнерські    1615 · 9.1 / 7.4 / 10.0
 ПІДСУМОК ЗА ТЕКАМИ
-  common                       10988 · 9.2 / 6.3 / 9.8
-  events                        1749 · 8.9 / 6.4 / 9.8
+  common                       10931 · 9.3 / 6.3 / 9.8
+  events                        1738 · 8.9 / 6.5 / 9.8
   history                       1499 · 9.0 / 5.3 / 10.0
-  decisions                      387 · 8.9 / 6.1 / 9.9
+  decisions                      386 · 8.9 / 6.1 / 9.9
   localisation                   378 · 8.0 / 7.2 / 9.7
   missions                       363 · 9.0 / 6.8 / 10.0
-  interface                      271 · 7.9 / 5.1 / 8.3
+  interface                      271 · 8.2 / 5.4 / 8.7
   customizable_localization       86 · 8.3 / 5.8 / 10.0
   sound                           23 · 8.3 / 8.3 / 9.8
   gfx                              5 · 8.6 / 8.2 / 10.0
@@ -1864,103 +1864,101 @@ common/government_reforms/RIP_UZH_government_reforms.txt:16 | технічні |
 common/government_reforms/RIP_UZH_government_reforms.txt:17 | технічні | 11/8/10 | # (missions/Zakarpatta_Missions.txt). The term election itself moves it by 0.33
 common/government_reforms/RIP_UZH_government_reforms.txt:18 | технічні | 11/11/10 | # either way: vanilla's elections.720 fires from on_new_term_election for every
 common/government_reforms/RIP_UZH_government_reforms.txt:19 | ознайомчі | 11/6/10 | # holder of a states_general_mechanic.
-common/government_reforms/RIP_UZH_government_reforms.txt:34 | ознайомчі | 11/9/10 | # Dynastic fields. Vanilla never combines has_term_election with
-common/government_reforms/RIP_UZH_government_reforms.txt:35 | технічні | 4/3/2 | # queen = yes: every term-election reform sets queen = no and heir = no
-common/government_reforms/RIP_UZH_government_reforms.txt:36 | ознайомчі | 11/6/10 | # (states_general_reform, livonian_naval_monarchy, dutch_theocracy_reform).
-common/government_reforms/RIP_UZH_government_reforms.txt:37 | технічні | 9/11/10 | # The only vanilla rulers who are chosen rather than born and still marry
-common/government_reforms/RIP_UZH_government_reforms.txt:38 | ознайомчі | 11/6/10 | # are the soldier kings (commander_king_reform, admiral_king_reform,
-common/government_reforms/RIP_UZH_government_reforms.txt:39 | технічні | 11/8/10 | # livonian_mercenary_monarchy): queen = yes, heir = no, royal_marriage = yes.
-common/government_reforms/RIP_UZH_government_reforms.txt:40 | технічні | 11/11/10 | # Palanok follows that second pattern. royal_marriage stays on because the
-common/government_reforms/RIP_UZH_government_reforms.txt:41 | технічні | 11/8/10 | # monarchy branch of uz_resist_habsburgs asks for a royal marriage
-common/government_reforms/RIP_UZH_government_reforms.txt:42 | технічні | 11/6/10 | # (missions/Zakarpatta_Missions.txt). Not observed in a played campaign:
-common/government_reforms/RIP_UZH_government_reforms.txt:43 | технічні | 9/8/10 | # whether an elected captain's consort survives the next election.
-common/government_reforms/RIP_UZH_government_reforms.txt:60 | технічні | 9/8/10 | # The captaincy's structural drag, constant whichever side is in
-common/government_reforms/RIP_UZH_government_reforms.txt:61 | технічні | 9/8/10 | # power; the swing sits on the two sides below. Kept literal
-common/government_reforms/RIP_UZH_government_reforms.txt:62 | ознайомчі | 4/11/10 | # (check_government_reforms.py) so the burden never becomes a no-op
-common/government_reforms/RIP_UZH_government_reforms.txt:63 | технічні | 11/8/10 | # under one party. Net land_morale with the sides: Sejm in power
-common/government_reforms/RIP_UZH_government_reforms.txt:64 | технічні | 11/8/10 | # -5%, Captains in power +5% (-5% here, +10% on partia_kapitaniv).
-common/government_reforms/RIP_UZH_government_reforms.txt:73 | технічні | 9/11/10 | # The scale needs Res Publica or Winds of Change, like every vanilla
-common/government_reforms/RIP_UZH_government_reforms.txt:74 | дизайнерські | 11/8/10 | # states_general_mechanic block; without either the reform is the same
-common/government_reforms/RIP_UZH_government_reforms.txt:75 | технічні | 9/8/10 | # elective captaincy with its structural modifiers and no bar. Side
-common/government_reforms/RIP_UZH_government_reforms.txt:76 | технічні | 11/11/10 | # modifiers avoid republican_tradition and legitimacy because the reform
-common/government_reforms/RIP_UZH_government_reforms.txt:77 | технічні | 9/8/10 | # is offered in both a monarchy (M1) and a republic (R1) tier.
-common/government_reforms/RIP_UZH_government_reforms.txt:86 | технічні | 9/8/10 | # Left end: the Sejm of merchant magnates and guild elders.
-common/government_reforms/RIP_UZH_government_reforms.txt:93 | технічні | 9/8/10 | # Right end: the castle captains and their haiduk levies.
-common/government_reforms/RIP_UZH_government_reforms.txt:211 | технічні | 11/11/10 | # parliament_backing_chance is a modifier: the engine rejects it inside `conditional`
-common/government_reforms/RIP_UZH_government_reforms.txt:212 | технічні | 9/11/10 | # (error.log, 1.37.5), and vanilla keeps it here, inert without a parliament.
-common/government_reforms/RIP_UZH_government_reforms.txt:311 | технічні | 9/8/10 | # The Uhro-Rusyn road ends where its Hungarian model does: a noble
-common/government_reforms/RIP_UZH_government_reforms.txt:312 | технічні | 9/8/10 | # class assimilated far enough into the Kingdom of Hungary's own
-common/government_reforms/RIP_UZH_government_reforms.txt:313 | технічні | 9/11/10 | # court life to draw on the same crown privileges. Real vanilla
-common/government_reforms/RIP_UZH_government_reforms.txt:314 | ознайомчі | 4/6/10 | # government_attributes, confirmed against Hungary's own
-common/government_reforms/RIP_UZH_government_reforms.txt:315 | ознайомчі | 11/6/10 | # apostolic_kingdom / extend_the_unio_trium_nationum_reform /
-common/government_reforms/RIP_UZH_government_reforms.txt:316 | технічні | 11/11/10 | # continue_the_renaissance_reform / cuman_lancers_reform in the vanilla file of
-common/government_reforms/RIP_UZH_government_reforms.txt:317 | технічні | 11/11/10 | # common reforms, and black_army_reform in the vanilla monarchy reforms file -
-common/government_reforms/RIP_UZH_government_reforms.txt:318 | технічні | 9/11/10 | # these are real vanilla names, not invented ones.
-common/government_reforms/RIP_UZH_government_reforms.txt:373 | технічні | 11/8/10 | # See uzh_palatial_uhro_reform above for the source of these four.
-common/government_reforms/RIP_UZH_government_reforms.txt:451 | ознайомчі | 8/5/9 | # =============================================================================
-common/government_reforms/RIP_UZH_government_reforms.txt:452 | технічні | 9/8/10 | # The Eparchial Road - a genuine theocracy exit for UZH, not another add-on
-common/government_reforms/RIP_UZH_government_reforms.txt:453 | ознайомчі | 11/8/10 | # to a secular crown. decisions/UzhEparchyPath.txt fires change_government =
-common/government_reforms/RIP_UZH_government_reforms.txt:454 | технічні | 9/6/10 | # theocracy and hands this reform over once
-common/government_reforms/RIP_UZH_government_reforms.txt:455 | ознайомчі | 7/6/10 | # common/scripted_triggers/uzh_eparchy_triggers.txt is satisfied. Built on
-common/government_reforms/RIP_UZH_government_reforms.txt:456 | ознайомчі | 11/8/10 | # the Union of Uzhhorod (uzh_union_synod_reform above) rather than
-common/government_reforms/RIP_UZH_government_reforms.txt:457 | дизайнерські | 9/11/10 | # duplicating it: that reform never registers under theocracy's
-common/government_reforms/RIP_UZH_government_reforms.txt:458 | ознайомчі | 11/6/10 | # reform_levels (common/governments/00_governments.txt), so change_government
-common/government_reforms/RIP_UZH_government_reforms.txt:459 | технічні | 11/8/10 | # clears it the same way it already clears uzh_komitat_system_reform and
-common/government_reforms/RIP_UZH_government_reforms.txt:460 | технічні | 4/8/10 | # its siblings on a type switch (events/Uzh.txt, uzh.204). It also stays
-common/government_reforms/RIP_UZH_government_reforms.txt:461 | технічні | 9/8/10 | # clear of the Greek Catholic religion's own hierarchy mechanics
-common/government_reforms/RIP_UZH_government_reforms.txt:462 | ознайомчі | 7/4/10 | # (common/religions/zz_greek_catholic.txt, decisions/GreekCatholicDecisions.txt)
-common/government_reforms/RIP_UZH_government_reforms.txt:463 | технічні | 9/11/10 | # - those are read, never edited, here. Same celibate-elective shape as
-common/government_reforms/RIP_UZH_government_reforms.txt:464 | технічні | 11/6/10 | # kyivan_metropolitanate_reform and zaz_sacred_host_order_reform: a
-common/government_reforms/RIP_UZH_government_reforms.txt:465 | ознайомчі | 11/8/10 | # consecrated bishop cannot found a dynasty, so queen/heir/royal_marriage
-common/government_reforms/RIP_UZH_government_reforms.txt:466 | ознайомчі | 9/4/10 | # stay off.
-common/government_reforms/RIP_UZH_government_reforms.txt:467 | ознайомчі | 8/5/9 | #
-common/government_reforms/RIP_UZH_government_reforms.txt:468 | технічні | 9/8/10 | # Restored 2026-09-27: e3d2c80d deleted this block ("simplification and
-common/government_reforms/RIP_UZH_government_reforms.txt:469 | технічні | 9/8/10 | # integration of theocracy mechanics") while leaving every reference to it
-common/government_reforms/RIP_UZH_government_reforms.txt:470 | ознайомчі | 11/6/10 | # intact (decisions/UzhEparchyPath.txt still grants it, common/governments/
-common/government_reforms/RIP_UZH_government_reforms.txt:471 | технічні | 11/8/10 | # 00_governments.txt still lists it in a tier, common/government_names/
-common/government_reforms/RIP_UZH_government_reforms.txt:472 | ознайомчі | 4/6/10 | # 000_RIP_names.txt still names its ranks) - check_government_reforms.py
-common/government_reforms/RIP_UZH_government_reforms.txt:473 | технічні | 9/8/10 | # failed (114 expected, 118 found) the moment that happened. No replacement
-common/government_reforms/RIP_UZH_government_reforms.txt:474 | технічні | 9/8/10 | # mechanic exists anywhere in the church-redesign files for the same role
-common/government_reforms/RIP_UZH_government_reforms.txt:475 | технічні | 9/8/10 | # (head of state via consecrated eparch), so this restores the working
-common/government_reforms/RIP_UZH_government_reforms.txt:476 | дизайнерські | 9/8/10 | # reform rather than guessing at an unfinished integration.
-common/government_reforms/RIP_UZH_government_reforms.txt:477 | ознайомчі | 8/5/9 | # =============================================================================
-common/government_reforms/RIP_UZH_government_reforms.txt:526 | ознайомчі | 8/5/9 | # =============================================================================
-common/government_reforms/RIP_UZH_government_reforms.txt:527 | технічні | 9/8/10 | # Two further chapters for the eparchy, on the model of HLC's own two-fork
-common/government_reforms/RIP_UZH_government_reforms.txt:528 | ознайомчі | 11/4/10 | # continuation (hlc_halych_synodal_confirmation_reform,
-common/government_reforms/RIP_UZH_government_reforms.txt:529 | ознайомчі | 11/6/10 | # hlc_lviv_uniate_synod_reform - RIP_HLC_government_reforms.txt): each sits in
-common/government_reforms/RIP_UZH_government_reforms.txt:530 | ознайомчі | 11/6/10 | # its own reform_levels category (common/governments/00_governments.txt) so
-common/government_reforms/RIP_UZH_government_reforms.txt:531 | технічні | 11/8/10 | # both stack on top of uzh_mukachevo_eparchy_reform instead of replacing it,
-common/government_reforms/RIP_UZH_government_reforms.txt:532 | технічні | 9/6/10 | # and neither requires the other.
-common/government_reforms/RIP_UZH_government_reforms.txt:533 | ознайомчі | 8/5/9 | #
-common/government_reforms/RIP_UZH_government_reforms.txt:534 | технічні | 11/6/10 | # Chronology check performed before writing these: decisions/UzhEparchyPath.txt
-common/government_reforms/RIP_UZH_government_reforms.txt:535 | дизайнерські | 11/8/10 | # already gates uzh_mukachevo_eparchy_reform's own grant on is_year = 1771 -
-common/government_reforms/RIP_UZH_government_reforms.txt:536 | технічні | 9/8/10 | # the historical bull Eximia Regalium Principum that freed Mukachevo from
-common/government_reforms/RIP_UZH_government_reforms.txt:537 | дизайнерські | 9/8/10 | # Eger's Latin jurisdiction for good (the reform's own English desc already
-common/government_reforms/RIP_UZH_government_reforms.txt:538 | технічні | 9/8/10 | # says as much: "Freed from Eger's tutelage"). Bishop Vasyl Tarasovych's 1646
-common/government_reforms/RIP_UZH_government_reforms.txt:539 | технічні | 9/8/10 | # fight for the same jurisdictional independence therefore predates this
-common/government_reforms/RIP_UZH_government_reforms.txt:540 | технічні | 9/8/10 | # mod's own Th1 gate and cannot be a later tier without making Th1
-common/government_reforms/RIP_UZH_government_reforms.txt:541 | дизайнерські | 9/8/10 | # unreachable before it. Rather than reopen the just-restored Th1 decision,
-common/government_reforms/RIP_UZH_government_reforms.txt:542 | технічні | 9/8/10 | # both new tiers are anchored to real, later chapters of the same see:
-common/government_reforms/RIP_UZH_government_reforms.txt:543 | ознайомчі | 8/5/9 | #
-common/government_reforms/RIP_UZH_government_reforms.txt:544 | дизайнерські | 9/8/10 | # Th2 - Bishop Andriy Bachynskyi (1772-1809) moved the bishopric's own
-common/government_reforms/RIP_UZH_government_reforms.txt:545 | технічні | 9/8/10 | # residence and chancery from Mukachevo Castle into Uzhhorod itself, founding
-common/government_reforms/RIP_UZH_government_reforms.txt:546 | дизайнерські | 9/8/10 | # the town's theological seminary in 1778. The see's institutional life
-common/government_reforms/RIP_UZH_government_reforms.txt:547 | ознайомчі | 9/8/10 | # finally catches up to the country's own name.
-common/government_reforms/RIP_UZH_government_reforms.txt:548 | дизайнерські | 9/8/10 | # Th3 - in 1818 Rome carved the Presov eparchy for the northern Rusyn
-common/government_reforms/RIP_UZH_government_reforms.txt:549 | технічні | 9/8/10 | # parishes out of Mukachevo's own territory - the mature see outgrowing a
-common/government_reforms/RIP_UZH_government_reforms.txt:550 | технічні | 9/6/10 | # single cathedra, not a second union.
-common/government_reforms/RIP_UZH_government_reforms.txt:551 | ознайомчі | 8/5/9 | # =============================================================================
-common/government_reforms/RIP_UZH_government_reforms.txt:639 | технічні | 9/8/10 | # The Carpathian Captaincy: the middle of three UZH military lines, after the
-common/government_reforms/RIP_UZH_government_reforms.txt:640 | технічні | 9/8/10 | # Palanok scale (M1) and before the Border Commissariat (M11). Castle captains
-common/government_reforms/RIP_UZH_government_reforms.txt:641 | технічні | 9/8/10 | # hold the passes, the customs posts and the salt road of the march, each
-common/government_reforms/RIP_UZH_government_reforms.txt:642 | технічні | 9/8/10 | # answering to the prince for his district; what the prince may order of them is
-common/government_reforms/RIP_UZH_government_reforms.txt:643 | ознайомчі | 11/4/10 | # uzh_carpathian_captaincy_mechanic (common/government_mechanics/
-common/government_reforms/RIP_UZH_government_reforms.txt:644 | ознайомчі | 4/6/10 | # rip_uzh_carpathian_captaincy.txt). The potential is deliberately tighter than
-common/government_reforms/RIP_UZH_government_reforms.txt:645 | технічні | 11/8/10 | # ruthenian_reform_visible: like every other UZH reform it is shown to UZH and to
-common/government_reforms/RIP_UZH_government_reforms.txt:646 | технічні | 9/8/10 | # whoever already holds it, so a tag change keeps the card. Registered at M5 and R5
-common/government_reforms/RIP_UZH_government_reforms.txt:647 | технічні | 11/8/10 | # (military_doctrines). Lifecycle: losing the reform ends the posts and the
-common/government_reforms/RIP_UZH_government_reforms.txt:648 | технічні | 9/8/10 | # Opryshky; the salt pledge is a debt and runs its ten years. Rates are design
-common/government_reforms/RIP_UZH_government_reforms.txt:649 | технічні | 9/6/10 | # values, not campaign-validated balance.
+common/government_reforms/RIP_UZH_government_reforms.txt:34 | технічні | 11/11/10 | # Vanilla term elections exclude consorts and heirs, as in states_general_reform.
+common/government_reforms/RIP_UZH_government_reforms.txt:35 | технічні | 9/11/10 | # The only vanilla rulers who are chosen rather than born and still marry
+common/government_reforms/RIP_UZH_government_reforms.txt:36 | ознайомчі | 11/6/10 | # are the soldier kings (commander_king_reform, admiral_king_reform,
+common/government_reforms/RIP_UZH_government_reforms.txt:37 | технічні | 11/8/10 | # livonian_mercenary_monarchy): queen = yes, heir = no, royal_marriage = yes.
+common/government_reforms/RIP_UZH_government_reforms.txt:38 | технічні | 11/11/10 | # Palanok follows that second pattern. royal_marriage stays on because the
+common/government_reforms/RIP_UZH_government_reforms.txt:39 | технічні | 11/8/10 | # monarchy branch of uz_resist_habsburgs asks for a royal marriage
+common/government_reforms/RIP_UZH_government_reforms.txt:40 | технічні | 11/6/10 | # (missions/Zakarpatta_Missions.txt). Not observed in a played campaign:
+common/government_reforms/RIP_UZH_government_reforms.txt:41 | технічні | 9/8/10 | # whether an elected captain's consort survives the next election.
+common/government_reforms/RIP_UZH_government_reforms.txt:58 | технічні | 9/8/10 | # The captaincy's structural drag, constant whichever side is in
+common/government_reforms/RIP_UZH_government_reforms.txt:59 | технічні | 9/8/10 | # power; the swing sits on the two sides below. Kept literal
+common/government_reforms/RIP_UZH_government_reforms.txt:60 | ознайомчі | 4/11/10 | # (check_government_reforms.py) so the burden never becomes a no-op
+common/government_reforms/RIP_UZH_government_reforms.txt:61 | технічні | 11/8/10 | # under one party. Net land_morale with the sides: Sejm in power
+common/government_reforms/RIP_UZH_government_reforms.txt:62 | технічні | 11/8/10 | # -5%, Captains in power +5% (-5% here, +10% on partia_kapitaniv).
+common/government_reforms/RIP_UZH_government_reforms.txt:71 | технічні | 9/11/10 | # The scale needs Res Publica or Winds of Change, like every vanilla
+common/government_reforms/RIP_UZH_government_reforms.txt:72 | дизайнерські | 11/8/10 | # states_general_mechanic block; without either the reform is the same
+common/government_reforms/RIP_UZH_government_reforms.txt:73 | технічні | 9/8/10 | # elective captaincy with its structural modifiers and no bar. Side
+common/government_reforms/RIP_UZH_government_reforms.txt:74 | технічні | 11/11/10 | # modifiers avoid republican_tradition and legitimacy because the reform
+common/government_reforms/RIP_UZH_government_reforms.txt:75 | технічні | 9/8/10 | # is offered in both a monarchy (M1) and a republic (R1) tier.
+common/government_reforms/RIP_UZH_government_reforms.txt:84 | технічні | 9/8/10 | # Left end: the Sejm of merchant magnates and guild elders.
+common/government_reforms/RIP_UZH_government_reforms.txt:91 | технічні | 9/8/10 | # Right end: the castle captains and their haiduk levies.
+common/government_reforms/RIP_UZH_government_reforms.txt:209 | технічні | 11/11/10 | # parliament_backing_chance is a modifier: the engine rejects it inside `conditional`
+common/government_reforms/RIP_UZH_government_reforms.txt:210 | технічні | 9/11/10 | # (error.log, 1.37.5), and vanilla keeps it here, inert without a parliament.
+common/government_reforms/RIP_UZH_government_reforms.txt:309 | технічні | 9/8/10 | # The Uhro-Rusyn road ends where its Hungarian model does: a noble
+common/government_reforms/RIP_UZH_government_reforms.txt:310 | технічні | 9/8/10 | # class assimilated far enough into the Kingdom of Hungary's own
+common/government_reforms/RIP_UZH_government_reforms.txt:311 | технічні | 9/11/10 | # court life to draw on the same crown privileges. Real vanilla
+common/government_reforms/RIP_UZH_government_reforms.txt:312 | ознайомчі | 4/6/10 | # government_attributes, confirmed against Hungary's own
+common/government_reforms/RIP_UZH_government_reforms.txt:313 | ознайомчі | 11/6/10 | # apostolic_kingdom / extend_the_unio_trium_nationum_reform /
+common/government_reforms/RIP_UZH_government_reforms.txt:314 | технічні | 11/11/10 | # continue_the_renaissance_reform / cuman_lancers_reform in the vanilla file of
+common/government_reforms/RIP_UZH_government_reforms.txt:315 | технічні | 11/11/10 | # common reforms, and black_army_reform in the vanilla monarchy reforms file -
+common/government_reforms/RIP_UZH_government_reforms.txt:316 | технічні | 9/11/10 | # these are real vanilla names, not invented ones.
+common/government_reforms/RIP_UZH_government_reforms.txt:371 | технічні | 11/8/10 | # See uzh_palatial_uhro_reform above for the source of these four.
+common/government_reforms/RIP_UZH_government_reforms.txt:449 | ознайомчі | 8/5/9 | # =============================================================================
+common/government_reforms/RIP_UZH_government_reforms.txt:450 | технічні | 9/8/10 | # The Eparchial Road - a genuine theocracy exit for UZH, not another add-on
+common/government_reforms/RIP_UZH_government_reforms.txt:451 | ознайомчі | 11/8/10 | # to a secular crown. decisions/UzhEparchyPath.txt fires change_government =
+common/government_reforms/RIP_UZH_government_reforms.txt:452 | технічні | 9/6/10 | # theocracy and hands this reform over once
+common/government_reforms/RIP_UZH_government_reforms.txt:453 | ознайомчі | 7/6/10 | # common/scripted_triggers/uzh_eparchy_triggers.txt is satisfied. Built on
+common/government_reforms/RIP_UZH_government_reforms.txt:454 | ознайомчі | 11/8/10 | # the Union of Uzhhorod (uzh_union_synod_reform above) rather than
+common/government_reforms/RIP_UZH_government_reforms.txt:455 | дизайнерські | 9/11/10 | # duplicating it: that reform never registers under theocracy's
+common/government_reforms/RIP_UZH_government_reforms.txt:456 | ознайомчі | 11/6/10 | # reform_levels (common/governments/00_governments.txt), so change_government
+common/government_reforms/RIP_UZH_government_reforms.txt:457 | технічні | 11/8/10 | # clears it the same way it already clears uzh_komitat_system_reform and
+common/government_reforms/RIP_UZH_government_reforms.txt:458 | технічні | 4/8/10 | # its siblings on a type switch (events/Uzh.txt, uzh.204). It also stays
+common/government_reforms/RIP_UZH_government_reforms.txt:459 | технічні | 9/8/10 | # clear of the Greek Catholic religion's own hierarchy mechanics
+common/government_reforms/RIP_UZH_government_reforms.txt:460 | ознайомчі | 7/4/10 | # (common/religions/zz_greek_catholic.txt, decisions/GreekCatholicDecisions.txt)
+common/government_reforms/RIP_UZH_government_reforms.txt:461 | технічні | 9/11/10 | # - those are read, never edited, here. Same celibate-elective shape as
+common/government_reforms/RIP_UZH_government_reforms.txt:462 | технічні | 11/6/10 | # kyivan_metropolitanate_reform and zaz_sacred_host_order_reform: a
+common/government_reforms/RIP_UZH_government_reforms.txt:463 | ознайомчі | 11/8/10 | # consecrated bishop cannot found a dynasty, so queen/heir/royal_marriage
+common/government_reforms/RIP_UZH_government_reforms.txt:464 | ознайомчі | 9/4/10 | # stay off.
+common/government_reforms/RIP_UZH_government_reforms.txt:465 | ознайомчі | 8/5/9 | #
+common/government_reforms/RIP_UZH_government_reforms.txt:466 | технічні | 9/8/10 | # Restored 2026-09-27: e3d2c80d deleted this block ("simplification and
+common/government_reforms/RIP_UZH_government_reforms.txt:467 | технічні | 9/8/10 | # integration of theocracy mechanics") while leaving every reference to it
+common/government_reforms/RIP_UZH_government_reforms.txt:468 | ознайомчі | 11/6/10 | # intact (decisions/UzhEparchyPath.txt still grants it, common/governments/
+common/government_reforms/RIP_UZH_government_reforms.txt:469 | технічні | 11/8/10 | # 00_governments.txt still lists it in a tier, common/government_names/
+common/government_reforms/RIP_UZH_government_reforms.txt:470 | ознайомчі | 4/6/10 | # 000_RIP_names.txt still names its ranks) - check_government_reforms.py
+common/government_reforms/RIP_UZH_government_reforms.txt:471 | технічні | 9/8/10 | # failed (114 expected, 118 found) the moment that happened. No replacement
+common/government_reforms/RIP_UZH_government_reforms.txt:472 | технічні | 9/8/10 | # mechanic exists anywhere in the church-redesign files for the same role
+common/government_reforms/RIP_UZH_government_reforms.txt:473 | технічні | 9/8/10 | # (head of state via consecrated eparch), so this restores the working
+common/government_reforms/RIP_UZH_government_reforms.txt:474 | дизайнерські | 9/8/10 | # reform rather than guessing at an unfinished integration.
+common/government_reforms/RIP_UZH_government_reforms.txt:475 | ознайомчі | 8/5/9 | # =============================================================================
+common/government_reforms/RIP_UZH_government_reforms.txt:524 | ознайомчі | 8/5/9 | # =============================================================================
+common/government_reforms/RIP_UZH_government_reforms.txt:525 | технічні | 9/8/10 | # Two further chapters for the eparchy, on the model of HLC's own two-fork
+common/government_reforms/RIP_UZH_government_reforms.txt:526 | ознайомчі | 11/4/10 | # continuation (hlc_halych_synodal_confirmation_reform,
+common/government_reforms/RIP_UZH_government_reforms.txt:527 | ознайомчі | 11/6/10 | # hlc_lviv_uniate_synod_reform - RIP_HLC_government_reforms.txt): each sits in
+common/government_reforms/RIP_UZH_government_reforms.txt:528 | ознайомчі | 11/6/10 | # its own reform_levels category (common/governments/00_governments.txt) so
+common/government_reforms/RIP_UZH_government_reforms.txt:529 | технічні | 11/8/10 | # both stack on top of uzh_mukachevo_eparchy_reform instead of replacing it,
+common/government_reforms/RIP_UZH_government_reforms.txt:530 | технічні | 9/6/10 | # and neither requires the other.
+common/government_reforms/RIP_UZH_government_reforms.txt:531 | ознайомчі | 8/5/9 | #
+common/government_reforms/RIP_UZH_government_reforms.txt:532 | технічні | 11/6/10 | # Chronology check performed before writing these: decisions/UzhEparchyPath.txt
+common/government_reforms/RIP_UZH_government_reforms.txt:533 | дизайнерські | 11/8/10 | # already gates uzh_mukachevo_eparchy_reform's own grant on is_year = 1771 -
+common/government_reforms/RIP_UZH_government_reforms.txt:534 | технічні | 9/8/10 | # the historical bull Eximia Regalium Principum that freed Mukachevo from
+common/government_reforms/RIP_UZH_government_reforms.txt:535 | дизайнерські | 9/8/10 | # Eger's Latin jurisdiction for good (the reform's own English desc already
+common/government_reforms/RIP_UZH_government_reforms.txt:536 | технічні | 9/8/10 | # says as much: "Freed from Eger's tutelage"). Bishop Vasyl Tarasovych's 1646
+common/government_reforms/RIP_UZH_government_reforms.txt:537 | технічні | 9/8/10 | # fight for the same jurisdictional independence therefore predates this
+common/government_reforms/RIP_UZH_government_reforms.txt:538 | технічні | 9/8/10 | # mod's own Th1 gate and cannot be a later tier without making Th1
+common/government_reforms/RIP_UZH_government_reforms.txt:539 | дизайнерські | 9/8/10 | # unreachable before it. Rather than reopen the just-restored Th1 decision,
+common/government_reforms/RIP_UZH_government_reforms.txt:540 | технічні | 9/8/10 | # both new tiers are anchored to real, later chapters of the same see:
+common/government_reforms/RIP_UZH_government_reforms.txt:541 | ознайомчі | 8/5/9 | #
+common/government_reforms/RIP_UZH_government_reforms.txt:542 | дизайнерські | 9/8/10 | # Th2 - Bishop Andriy Bachynskyi (1772-1809) moved the bishopric's own
+common/government_reforms/RIP_UZH_government_reforms.txt:543 | технічні | 9/8/10 | # residence and chancery from Mukachevo Castle into Uzhhorod itself, founding
+common/government_reforms/RIP_UZH_government_reforms.txt:544 | дизайнерські | 9/8/10 | # the town's theological seminary in 1778. The see's institutional life
+common/government_reforms/RIP_UZH_government_reforms.txt:545 | ознайомчі | 9/8/10 | # finally catches up to the country's own name.
+common/government_reforms/RIP_UZH_government_reforms.txt:546 | дизайнерські | 9/8/10 | # Th3 - in 1818 Rome carved the Presov eparchy for the northern Rusyn
+common/government_reforms/RIP_UZH_government_reforms.txt:547 | технічні | 9/8/10 | # parishes out of Mukachevo's own territory - the mature see outgrowing a
+common/government_reforms/RIP_UZH_government_reforms.txt:548 | технічні | 9/6/10 | # single cathedra, not a second union.
+common/government_reforms/RIP_UZH_government_reforms.txt:549 | ознайомчі | 8/5/9 | # =============================================================================
+common/government_reforms/RIP_UZH_government_reforms.txt:637 | технічні | 9/8/10 | # The Carpathian Captaincy: the middle of three UZH military lines, after the
+common/government_reforms/RIP_UZH_government_reforms.txt:638 | технічні | 9/8/10 | # Palanok scale (M1) and before the Border Commissariat (M11). Castle captains
+common/government_reforms/RIP_UZH_government_reforms.txt:639 | технічні | 9/8/10 | # hold the passes, the customs posts and the salt road of the march, each
+common/government_reforms/RIP_UZH_government_reforms.txt:640 | технічні | 9/8/10 | # answering to the prince for his district; what the prince may order of them is
+common/government_reforms/RIP_UZH_government_reforms.txt:641 | ознайомчі | 11/4/10 | # uzh_carpathian_captaincy_mechanic (common/government_mechanics/
+common/government_reforms/RIP_UZH_government_reforms.txt:642 | ознайомчі | 4/6/10 | # rip_uzh_carpathian_captaincy.txt). The potential is deliberately tighter than
+common/government_reforms/RIP_UZH_government_reforms.txt:643 | технічні | 11/8/10 | # ruthenian_reform_visible: like every other UZH reform it is shown to UZH and to
+common/government_reforms/RIP_UZH_government_reforms.txt:644 | технічні | 9/8/10 | # whoever already holds it, so a tag change keeps the card. Registered at M5 and R5
+common/government_reforms/RIP_UZH_government_reforms.txt:645 | технічні | 11/8/10 | # (military_doctrines). Lifecycle: losing the reform ends the posts and the
+common/government_reforms/RIP_UZH_government_reforms.txt:646 | технічні | 9/8/10 | # Opryshky; the salt pledge is a debt and runs its ten years. Rates are design
+common/government_reforms/RIP_UZH_government_reforms.txt:647 | технічні | 9/6/10 | # values, not campaign-validated balance.
 common/government_reforms/RIP_VLN_government_reforms.txt:1 | ознайомчі | 8/5/9 | # =============================================================================
 common/government_reforms/RIP_VLN_government_reforms.txt:2 | ознайомчі | 9/4/10 | # RIP_VLN_government_reforms
 common/government_reforms/RIP_VLN_government_reforms.txt:3 | технічні | 9/4/10 | # Definitions are grouped by polity or by an explicitly shared reform family.
@@ -2399,114 +2397,163 @@ common/ideas/00_country_ideas.txt:140 | ознайомчі | 9/4/10 | # agincour
 common/ideas/00_country_ideas.txt:141 | ознайомчі | 9/6/10 | # magna carta, parliament
 common/ideas/00_country_ideas.txt:151 | ознайомчі | 9/4/10 | #will be added at load.
 common/ideas/00_country_ideas.txt:193 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:236 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:280 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:323 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:329 | ознайомчі | 9/4/10 | #For completion's sake
-common/ideas/00_country_ideas.txt:367 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:655 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:693 | ознайомчі | 9/4/10 | #For completion's sake
-common/ideas/00_country_ideas.txt:700 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:743 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:788 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:834 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:876 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:924 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:967 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1008 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1049 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1088 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1098 | ознайомчі | 9/4/10 | #For completion's sake
-common/ideas/00_country_ideas.txt:1133 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1173 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1216 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1248 | ознайомчі | 9/4/10 | #For completion's sake
-common/ideas/00_country_ideas.txt:1259 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1298 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1337 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1381 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1431 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1478 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1481 | ознайомчі | 9/4/10 | #Present in the previous VEN_ideas ideaset
+common/ideas/00_country_ideas.txt:207 | технічні | 4/3/2 | #british_merchant_navy = {
+common/ideas/00_country_ideas.txt:208 | технічні | 4/3/2 | #	global_tariffs = 0.15
+common/ideas/00_country_ideas.txt:209 | технічні | 4/3/2 | #}
+common/ideas/00_country_ideas.txt:239 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:283 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:326 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:332 | ознайомчі | 9/4/10 | #For completion's sake
+common/ideas/00_country_ideas.txt:370 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:658 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:696 | ознайомчі | 9/4/10 | #For completion's sake
+common/ideas/00_country_ideas.txt:703 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:746 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:791 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:837 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:879 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:927 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:970 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1011 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1052 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1091 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1101 | ознайомчі | 9/4/10 | #For completion's sake
+common/ideas/00_country_ideas.txt:1136 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1176 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1219 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1251 | ознайомчі | 9/4/10 | #For completion's sake
+common/ideas/00_country_ideas.txt:1262 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1301 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1340 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1384 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1434 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1481 | ознайомчі | 9/4/10 | #will be added at load.
 common/ideas/00_country_ideas.txt:1484 | ознайомчі | 9/4/10 | #Present in the previous VEN_ideas ideaset
 common/ideas/00_country_ideas.txt:1487 | ознайомчі | 9/4/10 | #Present in the previous VEN_ideas ideaset
-common/ideas/00_country_ideas.txt:1494 | ознайомчі | 9/4/10 | #Present in the previous VEN_ideas ideaset
+common/ideas/00_country_ideas.txt:1490 | ознайомчі | 9/4/10 | #Present in the previous VEN_ideas ideaset
 common/ideas/00_country_ideas.txt:1497 | ознайомчі | 9/4/10 | #Present in the previous VEN_ideas ideaset
-common/ideas/00_country_ideas.txt:1518 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1524 | ознайомчі | 9/4/10 | #Present in the previous VEN_ideas ideaset
-common/ideas/00_country_ideas.txt:1560 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1601 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1642 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1682 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1724 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1766 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1806 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1849 | ознайомчі | 9/6/10 | #Same for all of them
-common/ideas/00_country_ideas.txt:1855 | ознайомчі | 9/6/10 | #Same for all of them
-common/ideas/00_country_ideas.txt:1863 | ознайомчі | 9/6/10 | #Same for all of them
-common/ideas/00_country_ideas.txt:1869 | ознайомчі | 9/6/10 | #Same for all of them
-common/ideas/00_country_ideas.txt:1935 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:1978 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:2074 | ознайомчі | 9/6/10 | #same as in PER_ideas
-common/ideas/00_country_ideas.txt:2099 | технічні | 9/8/10 | #Before you change any of the ideas here, make sure ERANA_ideas are adjusted too, or else they will have empty ideas.
-common/ideas/00_country_ideas.txt:2153 | ознайомчі | 9/4/10 | #For completion's sake
-common/ideas/00_country_ideas.txt:2282 | ознайомчі | 9/4/10 | #For completion's sake
-common/ideas/00_country_ideas.txt:2456 | дизайнерські | 11/8/10 | #Mission reward to double mam_monopoly_ports // see mam_establish_merchant_escorts
-common/ideas/00_country_ideas.txt:2540 | технічні | 9/8/10 | #University of Naples, Angevine Heritage, Academies, centre of Neapolitan renaissance.
-common/ideas/00_country_ideas.txt:2541 | технічні | 9/8/10 | #One of the main trade port of the mediterrenean for much of the timeframe
-common/ideas/00_country_ideas.txt:2561 | ознайомчі | 9/6/10 | #Often among the largest cities of Europe
-common/ideas/00_country_ideas.txt:2576 | ознайомчі | 9/4/10 | #For completion's sake
-common/ideas/00_country_ideas.txt:2772 | ознайомчі | 11/6/10 | #Replaces byz_admin_power for Purple Phoenix events
-common/ideas/00_country_ideas.txt:2977 | ознайомчі | 9/4/10 | #For completion's sake
-common/ideas/00_country_ideas.txt:3021 | ознайомчі | 9/4/10 | #For completion's sake
-common/ideas/00_country_ideas.txt:3238 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3277 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3322 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3367 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3412 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3452 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3460 | ознайомчі | 9/6/10 | #defined in SAR_ideas
-common/ideas/00_country_ideas.txt:3492 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3500 | технічні | 9/6/10 | #effect in SAV_ideas
-common/ideas/00_country_ideas.txt:3532 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3573 | ознайомчі | 9/4/10 | #Marathas
-common/ideas/00_country_ideas.txt:3574 | ознайомчі | 9/4/10 | #Baroda
-common/ideas/00_country_ideas.txt:3578 | ознайомчі | 9/6/10 | #Sindhias of Gwalior
-common/ideas/00_country_ideas.txt:3740 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3820 | ознайомчі | 9/4/10 | #Gajapati
-common/ideas/00_country_ideas.txt:3850 | ознайомчі | 9/6/10 | #melting pot of religions
-common/ideas/00_country_ideas.txt:3901 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:3968 | ознайомчі | 9/4/10 | #Ahomization
-common/ideas/00_country_ideas.txt:4022 | ознайомчі | 9/4/10 | #Florence
-common/ideas/00_country_ideas.txt:4110 | ознайомчі | 9/6/10 | #will be triggered at load
-common/ideas/00_country_ideas.txt:4151 | ознайомчі | 9/4/10 | #will be added at load
-common/ideas/00_country_ideas.txt:4234 | ознайомчі | 9/4/10 | #will be added at load
-common/ideas/00_country_ideas.txt:4316 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:4355 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:4399 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:4440 | ознайомчі | 9/4/10 | # will be added at load
-common/ideas/00_country_ideas.txt:4478 | ознайомчі | 9/4/10 | # will be added at load
-common/ideas/00_country_ideas.txt:4520 | ознайомчі | 9/4/10 | # will be added at load
-common/ideas/00_country_ideas.txt:4561 | ознайомчі | 9/4/10 | # will be added at load
-common/ideas/00_country_ideas.txt:4604 | ознайомчі | 9/4/10 | # will be added at load
-common/ideas/00_country_ideas.txt:4647 | ознайомчі | 9/4/10 | # will be added at load
-common/ideas/00_country_ideas.txt:4686 | ознайомчі | 9/4/10 | # will be added at load
-common/ideas/00_country_ideas.txt:4726 | ознайомчі | 9/4/10 | # will be added at load
-common/ideas/00_country_ideas.txt:4764 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:4803 | ознайомчі | 9/4/10 | #will be added at load
-common/ideas/00_country_ideas.txt:4846 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:5059 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:5181 | ознайомчі | 9/6/10 | #wibe added at load.
-common/ideas/00_country_ideas.txt:5226 | ознайомчі | 9/6/10 | #wibe added at load.
-common/ideas/00_country_ideas.txt:5316 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:5398 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:5438 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:5477 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:5770 | технічні | 9/6/10 | #reused from Bosnia
-common/ideas/00_country_ideas.txt:5793 | ознайомчі | 9/4/10 | #will be added at load
-common/ideas/00_country_ideas.txt:5836 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:5880 | ознайомчі | 9/4/10 | #will be added at load.
-common/ideas/00_country_ideas.txt:5933 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1500 | ознайомчі | 9/4/10 | #Present in the previous VEN_ideas ideaset
+common/ideas/00_country_ideas.txt:1521 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1527 | ознайомчі | 9/4/10 | #Present in the previous VEN_ideas ideaset
+common/ideas/00_country_ideas.txt:1563 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1604 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1645 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1685 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1727 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1769 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1809 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1852 | ознайомчі | 9/6/10 | #Same for all of them
+common/ideas/00_country_ideas.txt:1858 | ознайомчі | 9/6/10 | #Same for all of them
+common/ideas/00_country_ideas.txt:1866 | ознайомчі | 9/6/10 | #Same for all of them
+common/ideas/00_country_ideas.txt:1872 | ознайомчі | 9/6/10 | #Same for all of them
+common/ideas/00_country_ideas.txt:1938 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:1981 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:2077 | ознайомчі | 9/6/10 | #same as in PER_ideas
+common/ideas/00_country_ideas.txt:2078 | технічні | 4/3/2 | #caravan_power = 0.2
+common/ideas/00_country_ideas.txt:2103 | технічні | 9/8/10 | #Before you change any of the ideas here, make sure ERANA_ideas are adjusted too, or else they will have empty ideas.
+common/ideas/00_country_ideas.txt:2128 | технічні | 4/3/2 | #ERANA_ideas = {
+common/ideas/00_country_ideas.txt:2129 | технічні | 4/3/2 | #	start = {
+common/ideas/00_country_ideas.txt:2130 | технічні | 4/3/2 | #		core_creation = -0.25
+common/ideas/00_country_ideas.txt:2131 | технічні | 4/3/2 | #		cavalry_power = 0.20
+common/ideas/00_country_ideas.txt:2132 | технічні | 4/3/2 | #	}
+common/ideas/00_country_ideas.txt:2133 | ознайомчі | 8/5/9 | #
+common/ideas/00_country_ideas.txt:2134 | технічні | 4/3/2 | #	bonus = {
+common/ideas/00_country_ideas.txt:2135 | технічні | 4/3/2 | #		technology_cost = -0.05
+common/ideas/00_country_ideas.txt:2136 | технічні | 4/3/2 | #	}
+common/ideas/00_country_ideas.txt:2137 | ознайомчі | 8/5/9 | #
+common/ideas/00_country_ideas.txt:2138 | технічні | 4/3/2 | #	trigger = {
+common/ideas/00_country_ideas.txt:2139 | технічні | 4/3/2 | #		tag = MUG
+common/ideas/00_country_ideas.txt:2140 | технічні | 4/3/2 | #		NOT = { has_country_flag = per_blend_with_mug_ideas_flag }
+common/ideas/00_country_ideas.txt:2141 | технічні | 4/3/2 | #	}
+common/ideas/00_country_ideas.txt:2142 | технічні | 4/3/2 | #	free = yes
+common/ideas/00_country_ideas.txt:2143 | технічні | 9/6/10 | #	#Modifiers are defined in PER_ideas and ERANA_ideas
+common/ideas/00_country_ideas.txt:2144 | технічні | 4/3/2 | #	mansabdari_system = {
+common/ideas/00_country_ideas.txt:2145 | технічні | 4/3/2 | #	}
+common/ideas/00_country_ideas.txt:2146 | технічні | 4/3/2 | #	persian_rug_production = {
+common/ideas/00_country_ideas.txt:2147 | технічні | 4/3/2 | #	}
+common/ideas/00_country_ideas.txt:2148 | технічні | 4/3/2 | #	mughal_ibadat_khana = {
+common/ideas/00_country_ideas.txt:2149 | технічні | 4/3/2 | #	}
+common/ideas/00_country_ideas.txt:2150 | технічні | 4/3/2 | #	an_indian_padshah = {
+common/ideas/00_country_ideas.txt:2151 | технічні | 4/3/2 | #	}
+common/ideas/00_country_ideas.txt:2152 | технічні | 4/3/2 | #	promotion_of_irrigation = {
+common/ideas/00_country_ideas.txt:2153 | технічні | 4/3/2 | #	}
+common/ideas/00_country_ideas.txt:2154 | технічні | 4/3/2 | #	encouraged_art = {
+common/ideas/00_country_ideas.txt:2155 | технічні | 4/3/2 | #	}
+common/ideas/00_country_ideas.txt:2156 | технічні | 4/3/2 | #	fatawa_e_alamgiri = {
+common/ideas/00_country_ideas.txt:2157 | технічні | 4/3/2 | #	}
+common/ideas/00_country_ideas.txt:2158 | технічні | 4/3/2 | #}
+common/ideas/00_country_ideas.txt:2188 | ознайомчі | 9/4/10 | #For completion's sake
+common/ideas/00_country_ideas.txt:2317 | ознайомчі | 9/4/10 | #For completion's sake
+common/ideas/00_country_ideas.txt:2491 | дизайнерські | 11/8/10 | #Mission reward to double mam_monopoly_ports // see mam_establish_merchant_escorts
+common/ideas/00_country_ideas.txt:2575 | технічні | 9/8/10 | #University of Naples, Angevine Heritage, Academies, centre of Neapolitan renaissance.
+common/ideas/00_country_ideas.txt:2576 | технічні | 9/8/10 | #One of the main trade port of the mediterrenean for much of the timeframe
+common/ideas/00_country_ideas.txt:2596 | ознайомчі | 9/6/10 | #Often among the largest cities of Europe
+common/ideas/00_country_ideas.txt:2611 | ознайомчі | 9/4/10 | #For completion's sake
+common/ideas/00_country_ideas.txt:2807 | ознайомчі | 11/6/10 | #Replaces byz_admin_power for Purple Phoenix events
+common/ideas/00_country_ideas.txt:2986 | технічні | 4/3/2 | #hanguel_alphabet = {
+common/ideas/00_country_ideas.txt:2987 | технічні | 4/3/2 | #	technology_cost = -0.1
+common/ideas/00_country_ideas.txt:2988 | технічні | 4/3/2 | #}
+common/ideas/00_country_ideas.txt:2989 | технічні | 4/3/2 | #grand_code = {
+common/ideas/00_country_ideas.txt:2990 | технічні | 4/3/2 | #	stability_cost_modifier = -0.10
+common/ideas/00_country_ideas.txt:2991 | технічні | 4/3/2 | #}
+common/ideas/00_country_ideas.txt:2992 | технічні | 4/3/2 | #hopae_system = {
+common/ideas/00_country_ideas.txt:2993 | технічні | 4/3/2 | #	global_manpower_modifier = 0.10
+common/ideas/00_country_ideas.txt:2994 | технічні | 4/3/2 | #}
+common/ideas/00_country_ideas.txt:2995 | технічні | 4/3/2 | #kor_economy_reform = {
+common/ideas/00_country_ideas.txt:2996 | технічні | 4/3/2 | #	global_tax_modifier = 0.10
+common/ideas/00_country_ideas.txt:2997 | технічні | 4/3/2 | #}
+common/ideas/00_country_ideas.txt:3024 | ознайомчі | 9/4/10 | #For completion's sake
+common/ideas/00_country_ideas.txt:3068 | ознайомчі | 9/4/10 | #For completion's sake
+common/ideas/00_country_ideas.txt:3285 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3324 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3369 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3414 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3459 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3499 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3507 | ознайомчі | 9/6/10 | #defined in SAR_ideas
+common/ideas/00_country_ideas.txt:3508 | технічні | 4/3/2 | #		ae_impact = -0.1
+common/ideas/00_country_ideas.txt:3540 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3548 | технічні | 9/6/10 | #effect in SAV_ideas
+common/ideas/00_country_ideas.txt:3549 | технічні | 4/3/2 | #		papal_influence = 1
+common/ideas/00_country_ideas.txt:3550 | технічні | 4/3/2 | #		prestige = 0.5
+common/ideas/00_country_ideas.txt:3582 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3623 | ознайомчі | 9/4/10 | #Marathas
+common/ideas/00_country_ideas.txt:3624 | ознайомчі | 9/4/10 | #Baroda
+common/ideas/00_country_ideas.txt:3628 | ознайомчі | 9/6/10 | #Sindhias of Gwalior
+common/ideas/00_country_ideas.txt:3790 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:3870 | ознайомчі | 9/4/10 | #Gajapati
+common/ideas/00_country_ideas.txt:3900 | ознайомчі | 9/6/10 | #melting pot of religions
+common/ideas/00_country_ideas.txt:3951 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:4018 | ознайомчі | 9/4/10 | #Ahomization
+common/ideas/00_country_ideas.txt:4072 | ознайомчі | 9/4/10 | #Florence
+common/ideas/00_country_ideas.txt:4160 | ознайомчі | 9/6/10 | #will be triggered at load
+common/ideas/00_country_ideas.txt:4201 | ознайомчі | 9/4/10 | #will be added at load
+common/ideas/00_country_ideas.txt:4284 | ознайомчі | 9/4/10 | #will be added at load
+common/ideas/00_country_ideas.txt:4366 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:4405 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:4449 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:4490 | ознайомчі | 9/4/10 | # will be added at load
+common/ideas/00_country_ideas.txt:4528 | ознайомчі | 9/4/10 | # will be added at load
+common/ideas/00_country_ideas.txt:4570 | ознайомчі | 9/4/10 | # will be added at load
+common/ideas/00_country_ideas.txt:4611 | ознайомчі | 9/4/10 | # will be added at load
+common/ideas/00_country_ideas.txt:4654 | ознайомчі | 9/4/10 | # will be added at load
+common/ideas/00_country_ideas.txt:4697 | ознайомчі | 9/4/10 | # will be added at load
+common/ideas/00_country_ideas.txt:4736 | ознайомчі | 9/4/10 | # will be added at load
+common/ideas/00_country_ideas.txt:4776 | ознайомчі | 9/4/10 | # will be added at load
+common/ideas/00_country_ideas.txt:4814 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:4853 | ознайомчі | 9/4/10 | #will be added at load
+common/ideas/00_country_ideas.txt:4896 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:5109 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:5231 | ознайомчі | 9/6/10 | #wibe added at load.
+common/ideas/00_country_ideas.txt:5276 | ознайомчі | 9/6/10 | #wibe added at load.
+common/ideas/00_country_ideas.txt:5366 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:5448 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:5488 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:5527 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:5820 | технічні | 9/6/10 | #reused from Bosnia
+common/ideas/00_country_ideas.txt:5843 | ознайомчі | 9/4/10 | #will be added at load
+common/ideas/00_country_ideas.txt:5886 | ознайомчі | 9/4/10 | #will be added at load.
+common/ideas/00_country_ideas.txt:5930 | ознайомчі | 9/4/10 | #will be added at load.
 common/ideas/00_country_ideas.txt:5983 | ознайомчі | 9/4/10 | #will be added at load.
 common/ideas/00_country_ideas.txt:6033 | ознайомчі | 9/4/10 | #will be added at load.
 common/ideas/00_country_ideas.txt:6080 | ознайомчі | 9/4/10 | #will be added at load.
@@ -11472,7 +11519,7 @@ decisions/ZaporizhiaDecisions.txt:493 | технічні | 9/8/10 | # three, and
 decisions/ZaporizhiaDecisions.txt:629 | ознайомчі | 8/5/9 | # --- the Host is a camp before it is a capital, and a camp can be moved.
 decisions/ZaporizhiaDecisions.txt:630 | дизайнерські | 11/8/10 | # zaz_relocate_sich in ZaporizhiaDecisions.txt moves the Sich inside the
 decisions/ZaporizhiaDecisions.txt:631 | технічні | 9/8/10 | # old country's own steppe. This one is the harder move: a whole Cossack
-decisions/ZaporizhiaDecisions.txt:632 | технічні | 6/8/4 | # polity carrying its seat somewhere it does not yet hold, which is what
+decisions/ZaporizhiaDecisions.txt:632 | дизайнерські | 9/8/10 | # polity carrying its seat into lands outside its current domain, which is what
 decisions/ZaporizhiaDecisions.txt:633 | дизайнерські | 9/8/10 | # the Host did in 1709 and again in 1775.
 decisions/ZaporizhiaDecisions.txt:672 | дизайнерські | 9/6/10 | # AI stays home unless genuinely cornered:
 decisions/ZaporizhiaDecisions.txt:673 | технічні | 9/8/10 | # either Zaporozhia (283) is lost and the Host is down to <= 2 provinces,
@@ -11993,8 +12040,8 @@ events/RIP_MOS_RUS_TimeOfTroubles.txt:13 | технічні | 9/8/10 | # marked 
 events/RIP_MOS_RUS_TimeOfTroubles.txt:14 | технічні | 9/8/10 | # deliberately NOT the Muscovite story: no Godunov, no Bolotnikov, no
 events/RIP_MOS_RUS_TimeOfTroubles.txt:15 | дизайнерські | 9/8/10 | # regency. It is the story of what the Commonwealth's Ruthenian lands did
 events/RIP_MOS_RUS_TimeOfTroubles.txt:16 | технічні | 9/8/10 | # with a neighbour that had stopped working, and what it cost them - the
-events/RIP_MOS_RUS_TimeOfTroubles.txt:17 | дизайнерські | 9/8/10 | # Host learned its own price here, which is the debt Khmelnytsky collects
-events/RIP_MOS_RUS_TimeOfTroubles.txt:18 | ознайомчі | 4/4/10 | # in events/KhmelnytskyUprisings.txt.
+events/RIP_MOS_RUS_TimeOfTroubles.txt:17 | дизайнерські | 9/8/10 | # Host learned its own price here, which is the debt that Khmelnytsky
+events/RIP_MOS_RUS_TimeOfTroubles.txt:18 | ознайомчі | 11/6/10 | # collects in events/RIP_shared_cossack_KhmelnytskyUprisings.txt.
 events/RIP_MOS_RUS_TimeOfTroubles.txt:19 | ознайомчі | 8/5/9 | #
 events/RIP_MOS_RUS_TimeOfTroubles.txt:20 | дизайнерські | 9/6/10 | # Flags for other files to read:
 events/RIP_MOS_RUS_TimeOfTroubles.txt:21 | дизайнерські | 11/6/10 | #   rip_tot_pretender_backed   - our magnates outfitted a claimant
@@ -14748,7 +14795,7 @@ interface/RIP_shared_government_interactions.gui:24 | технічні | 9/8/10 
 interface/RIP_shared_government_interactions.gui:25 | технічні | 9/11/10 | # a power of its own, so they are only the placeholders the engine insists on).
 interface/RIP_shared_government_interactions.gui:26 | ознайомчі | 8/5/9 | # ---------------------------------------------------------------------------------------------
 interface/RIP_shared_government_interactions.gui:36 | ознайомчі | 9/4/10 | ### interaction button
-interface/RIP_shared_government_interactions.gui:39 | технічні | 6/8/4 | #placeholder so we don't get an assert - you have to set something - but this will be overridden by the interaction's icon
+interface/RIP_shared_government_interactions.gui:39 | технічні | 9/11/10 | # Default fallback sprite required so the engine does not assert; overridden at runtime by the interaction icon.
 interface/RIP_shared_government_interactions.gui:50 | технічні | 9/8/10 | #bar and frame for the power type associated with this interaction (hidden: the power is not unique to the interaction)
 interface/RIP_shared_great_project_icons.gfx:1 | ознайомчі | 9/8/10 | # RIP monument artwork: reviewed painted masters, exported by
 interface/RIP_shared_great_project_icons.gfx:2 | ознайомчі | 7/6/10 | # tools/build_great_project_art.py to 300x150 BGRA DDS.
@@ -14809,52 +14856,77 @@ interface/countryreligionview.gui:655 | технічні | 9/8/10 | # RIP resour
 interface/countryreligionview.gui:681 | ознайомчі | 9/6/10 | ############## SHINTO ISOLATIONISM ######
 interface/countryreligionview.gui:795 | ознайомчі | 9/6/10 | ############## CONFUCIANISM HARMONY ##############
 interface/countryreligionview.gui:957 | ознайомчі | 9/6/10 | ############## COPTIC HOLY SITES	######
-interface/countryreligionview.gui:1086 | ознайомчі | 9/4/10 | ################# MUSLIM PIETY
-interface/countryreligionview.gui:1181 | ознайомчі | 9/4/10 | ################# BUDDHIST KARMA
-interface/countryreligionview.gui:1271 | ознайомчі | 9/4/10 | ################# personal deity
-interface/countryreligionview.gui:1338 | ознайомчі | 9/4/10 | ################# Fetishist cults
-interface/countryreligionview.gui:1405 | ознайомчі | 9/4/10 | ################# Sikh Gurus
-interface/countryreligionview.gui:1516 | ознайомчі | 9/6/10 | ############## TOTEMISM ANCESTORS ##############
-interface/countryreligionview.gui:1572 | ознайомчі | 9/6/10 | ###Religion specific datafield
-interface/countryreligionview.gui:1704 | ознайомчі | 9/6/10 | ###Religion specific datafield
-interface/countryreligionview.gui:1843 | технічні | 9/8/10 | # Used when religion cant unlock aspects, only one-time fire them
-interface/countryreligionview.gui:1980 | ознайомчі | 9/4/10 | ###Religious unity
-interface/countryreligionview.gui:2005 | ознайомчі | 9/4/10 | ###Missionary Strength
-interface/countryreligionview.gui:2085 | технічні | 9/6/10 | # Needs location linking and button linking
-interface/countryreligionview.gui:2279 | ознайомчі | 9/6/10 | ###Defender of the Faith
-interface/countryreligionview.gui:2346 | ознайомчі | 9/6/10 | # Needs txt linking
-interface/countryreligionview.gui:2430 | ознайомчі | 9/4/10 | ################# deity SELECTION
-interface/countryreligionview.gui:2470 | технічні | 9/4/10 | ################# icon SELECTION
-interface/countryreligionview.gui:2510 | ознайомчі | 9/4/10 | ################# scholar SELECTION
-interface/countryreligionview.gui:2550 | ознайомчі | 9/4/10 | ################# Cult SELECTION
-interface/countryreligionview.gui:2590 | ознайомчі | 9/6/10 | ################# Church aspect SELECTION for Protestant
-interface/countryreligionview.gui:2644 | технічні | 9/8/10 | # RIP church custom controls, descendants of the supported host.
-interface/countryreligionview.gui:3015 | ознайомчі | 9/4/10 | ################# personal deity
-interface/countryreligionview.gui:3068 | технічні | 9/4/10 | ################# icon orthodoxy
-interface/countryreligionview.gui:3120 | ознайомчі | 9/4/10 | ################# religious school
-interface/countryreligionview.gui:3138 | ознайомчі | 11/6/10 | # Delete school_relation Please
-interface/countryreligionview.gui:3192 | ознайомчі | 9/4/10 | ################# Cult item
-interface/countryreligionview.gui:3257 | ознайомчі | 8/5/9 | ################################################################################################
-interface/countryreligionview.gui:3258 | ознайомчі | 8/5/9 | ### --- Unlocked church aspect item
-interface/countryreligionview.gui:3279 | ознайомчі | 8/5/9 | ################################################################################################
-interface/countryreligionview.gui:3280 | ознайомчі | 9/6/10 | ################# Church aspect item (for selection) For Protestants
-interface/countryreligionview.gui:3332 | ознайомчі | 8/5/9 | ################################################################################################
-interface/countryreligionview.gui:3333 | ознайомчі | 9/6/10 | ################# Church aspect item (for selection) For Protestants
-interface/countryreligionview.gui:3385 | ознайомчі | 8/5/9 | ################################################################################################
-interface/countryreligionview.gui:3386 | ознайомчі | 9/6/10 | ################# Church aspect item (for selection) For Jewish
-interface/countryreligionview.gui:3437 | ознайомчі | 8/5/9 | ################################################################################################
-interface/countryreligionview.gui:3438 | ознайомчі | 9/6/10 | ################# Church aspect item (for selection) For Anglican
-interface/countryreligionview.gui:3490 | ознайомчі | 8/5/9 | ################################################################################################
-interface/countryreligionview.gui:3491 | ознайомчі | 8/5/9 | ### --- Cardinal item
-interface/countryreligionview.gui:3512 | ознайомчі | 8/5/9 | ################################################################################################
-interface/countryreligionview.gui:3513 | ознайомчі | 8/5/9 | ### --- Blessing item
-interface/countryreligionview.gui:3553 | ознайомчі | 9/6/10 | ############## CONFUCIANISM RELIGION SELECT ##############
-interface/countryreligionview.gui:3585 | ознайомчі | 9/8/10 | #{ x = 115 y = 5 }
-interface/countryreligionview.gui:3592 | ознайомчі | 9/6/10 | ############## CONFUCIANISM HARMONIZED RELIGIONS ##############
-interface/countryreligionview.gui:3608 | технічні | 4/3/2 | #alwaystransparent = yes
-interface/countryreligionview.gui:3609 | технічні | 4/3/2 | #scale = 0.5
-interface/countryreligionview.gui:3613 | ознайомчі | 9/6/10 | ############## SIKHISM GURU TEACHINGS ##############
-interface/countryreligionview.gui:3728 | ознайомчі | 9/6/10 | ############## TOTEMISM ANCESTORS ##############
+interface/countryreligionview.gui:990 | технічні | 4/3/2 | #				scale = 0.75
+interface/countryreligionview.gui:1011 | технічні | 4/3/2 | #				scale = 0.75
+interface/countryreligionview.gui:1032 | технічні | 4/3/2 | #				scale = 0.75
+interface/countryreligionview.gui:1053 | технічні | 4/3/2 | #				scale = 0.75
+interface/countryreligionview.gui:1074 | технічні | 4/3/2 | #				scale = 0.75
+interface/countryreligionview.gui:1091 | ознайомчі | 9/4/10 | ################# MUSLIM PIETY
+interface/countryreligionview.gui:1186 | ознайомчі | 9/4/10 | ################# BUDDHIST KARMA
+interface/countryreligionview.gui:1276 | ознайомчі | 9/4/10 | ################# personal deity
+interface/countryreligionview.gui:1343 | ознайомчі | 9/4/10 | ################# Fetishist cults
+interface/countryreligionview.gui:1410 | ознайомчі | 9/4/10 | ################# Sikh Gurus
+interface/countryreligionview.gui:1521 | ознайомчі | 9/6/10 | ############## TOTEMISM ANCESTORS ##############
+interface/countryreligionview.gui:1577 | ознайомчі | 9/6/10 | ###Religion specific datafield
+interface/countryreligionview.gui:1709 | ознайомчі | 9/6/10 | ###Religion specific datafield
+interface/countryreligionview.gui:1848 | технічні | 9/8/10 | # Used when religion cant unlock aspects, only one-time fire them
+interface/countryreligionview.gui:1870 | ознайомчі | 9/4/10 | #	iconType =
+interface/countryreligionview.gui:1871 | технічні | 4/3/2 | #	{
+interface/countryreligionview.gui:1872 | технічні | 4/3/2 | #		name ="protestant_aspects_frame_bg"
+interface/countryreligionview.gui:1873 | технічні | 4/3/2 | #		spriteType = "GFX_country_religion_view_protestant_bg"
+interface/countryreligionview.gui:1874 | технічні | 4/3/2 | #		position = { x= 3 y = -44 }
+interface/countryreligionview.gui:1875 | технічні | 4/3/2 | #	}
+interface/countryreligionview.gui:1906 | ознайомчі | 9/4/10 | # iconType =
+interface/countryreligionview.gui:1907 | технічні | 4/3/2 | # {
+interface/countryreligionview.gui:1908 | технічні | 4/3/2 | # 	name = "fervor_bg"
+interface/countryreligionview.gui:1909 | технічні | 4/3/2 | # 	spriteType = "GFX_country_religion_view_fervor_bg"
+interface/countryreligionview.gui:1910 | технічні | 4/3/2 | # 	position = { x = 6 y = -63 }
+interface/countryreligionview.gui:1911 | технічні | 4/3/2 | # 	Orientation = "UPPER_LEFT"
+interface/countryreligionview.gui:1912 | технічні | 4/3/2 | # }
+interface/countryreligionview.gui:1998 | ознайомчі | 9/4/10 | ###Religious unity
+interface/countryreligionview.gui:2023 | ознайомчі | 9/4/10 | ###Missionary Strength
+interface/countryreligionview.gui:2099 | технічні | 4/3/2 | #			buttonText = "TIME"
+interface/countryreligionview.gui:2100 | технічні | 4/3/2 | #			buttonFont = "vic_18"
+interface/countryreligionview.gui:2105 | технічні | 9/6/10 | # Needs location linking and button linking
+interface/countryreligionview.gui:2299 | ознайомчі | 9/6/10 | ###Defender of the Faith
+interface/countryreligionview.gui:2353 | технічні | 4/3/2 | #		scale = 0.75
+interface/countryreligionview.gui:2365 | технічні | 4/3/2 | #		scale = 0.75
+interface/countryreligionview.gui:2368 | ознайомчі | 9/6/10 | # Needs txt linking
+interface/countryreligionview.gui:2452 | ознайомчі | 9/4/10 | ################# deity SELECTION
+interface/countryreligionview.gui:2468 | технічні | 4/3/2 | #position = { x= -39 y = -310 }
+interface/countryreligionview.gui:2493 | технічні | 9/4/10 | ################# icon SELECTION
+interface/countryreligionview.gui:2509 | технічні | 4/3/2 | #position = { x= -39 y = -310 }
+interface/countryreligionview.gui:2534 | ознайомчі | 9/4/10 | ################# scholar SELECTION
+interface/countryreligionview.gui:2550 | технічні | 4/3/2 | #position = { x= -39 y = -310 }
+interface/countryreligionview.gui:2575 | ознайомчі | 9/4/10 | ################# Cult SELECTION
+interface/countryreligionview.gui:2615 | ознайомчі | 9/6/10 | ################# Church aspect SELECTION for Protestant
+interface/countryreligionview.gui:2669 | технічні | 9/8/10 | # RIP church custom controls, descendants of the supported host.
+interface/countryreligionview.gui:3040 | ознайомчі | 9/4/10 | ################# personal deity
+interface/countryreligionview.gui:3093 | технічні | 9/4/10 | ################# icon orthodoxy
+interface/countryreligionview.gui:3145 | ознайомчі | 9/4/10 | ################# religious school
+interface/countryreligionview.gui:3163 | ознайомчі | 11/6/10 | # Delete school_relation Please
+interface/countryreligionview.gui:3217 | ознайомчі | 9/4/10 | ################# Cult item
+interface/countryreligionview.gui:3282 | ознайомчі | 8/5/9 | ################################################################################################
+interface/countryreligionview.gui:3283 | ознайомчі | 8/5/9 | ### --- Unlocked church aspect item
+interface/countryreligionview.gui:3304 | ознайомчі | 8/5/9 | ################################################################################################
+interface/countryreligionview.gui:3305 | ознайомчі | 9/6/10 | ################# Church aspect item (for selection) For Protestants
+interface/countryreligionview.gui:3357 | ознайомчі | 8/5/9 | ################################################################################################
+interface/countryreligionview.gui:3358 | ознайомчі | 9/6/10 | ################# Church aspect item (for selection) For Protestants
+interface/countryreligionview.gui:3410 | ознайомчі | 8/5/9 | ################################################################################################
+interface/countryreligionview.gui:3411 | ознайомчі | 9/6/10 | ################# Church aspect item (for selection) For Jewish
+interface/countryreligionview.gui:3462 | ознайомчі | 8/5/9 | ################################################################################################
+interface/countryreligionview.gui:3463 | ознайомчі | 9/6/10 | ################# Church aspect item (for selection) For Anglican
+interface/countryreligionview.gui:3515 | ознайомчі | 8/5/9 | ################################################################################################
+interface/countryreligionview.gui:3516 | ознайомчі | 8/5/9 | ### --- Cardinal item
+interface/countryreligionview.gui:3537 | ознайомчі | 8/5/9 | ################################################################################################
+interface/countryreligionview.gui:3538 | ознайомчі | 8/5/9 | ### --- Blessing item
+interface/countryreligionview.gui:3578 | ознайомчі | 9/6/10 | ############## CONFUCIANISM RELIGION SELECT ##############
+interface/countryreligionview.gui:3610 | ознайомчі | 9/8/10 | #{ x = 115 y = 5 }
+interface/countryreligionview.gui:3617 | ознайомчі | 9/6/10 | ############## CONFUCIANISM HARMONIZED RELIGIONS ##############
+interface/countryreligionview.gui:3633 | технічні | 4/3/2 | #alwaystransparent = yes
+interface/countryreligionview.gui:3634 | технічні | 4/3/2 | #scale = 0.5
+interface/countryreligionview.gui:3638 | ознайомчі | 9/6/10 | ############## SIKHISM GURU TEACHINGS ##############
+interface/countryreligionview.gui:3753 | ознайомчі | 9/6/10 | ############## TOTEMISM ANCESTORS ##############
 interface/parliament.gui:53 | технічні | 11/8/10 | #####	present_debate_slot should only be visible when there is an active debate.
 interface/parliament.gui:60 | технічні | 11/8/10 | #####	previous_debate_slot should only be visible when there is a previous debate.
 interface/provinceview.gui:3 | ознайомчі | 9/4/10 | #Janissaries

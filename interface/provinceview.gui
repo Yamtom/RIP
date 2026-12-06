@@ -1759,6 +1759,7 @@ guiTypes = {
 			}
 
 
+			#TODO make a nice button
 			guiButtonType = {
 				name ="tradepost_button"
 				spriteType = "GFX_trade_post_button"
@@ -4232,7 +4233,7 @@ windowType = {
 			spriteType = "GFX_unit_types_strip"
 			position = { x= 5 y = -4 }
 			Orientation = "UPPER_LEFT"
-			# This control has no explicit always-transparent property override.
+		#	alwaystransparent = yes
 		}
 
 		instantTextBoxType = {
@@ -4260,7 +4261,7 @@ windowType = {
 			maxWidth = 60
 			maxHeight = 32
 			Orientation = "UPPER_LEFT"
-			# This control has no explicit always-transparent property override.
+			#alwaystransparent = yes
 		}
 
 		instantTextBoxType = {
@@ -4273,7 +4274,7 @@ windowType = {
 			maxWidth = 150
 			maxHeight = 32
 			Orientation = "UPPER_LEFT"
-			# This control has no explicit always-transparent property override.
+			#alwaystransparent = yes
 		}
 
 		iconType =
@@ -4541,7 +4542,7 @@ windowType = {
 			position = { x= 10 y = -2 }
 			Orientation = "UPPER_LEFT"
 			scale = 0.75
-			# This control has no explicit always-transparent property override.
+		#	alwaystransparent = yes
 		}
 
 		instantTextBoxType = {
@@ -5852,7 +5853,6 @@ windowType = {
 
 	### New buildings window (Common Sense and beyond) where layout is manual
 	windowType = {
-		# EU4 selects each building sprite by the name of its checkbox.
 		name = "new_buildings_entry2"
 		backGround=""
 		position = { x=0 y =0}

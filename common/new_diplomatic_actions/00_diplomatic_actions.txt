@@ -1759,6 +1759,64 @@ promote_appanage_heir = {
 			}
 		}
 	}
+
+	#ai_acceptance = {
+    #    add_entry = {
+    #        name = DIPLO_OPPINION
+	#		export_to_variable = {
+	#			variable_name = ai_value
+	#			value = opinion
+	#			who = FROM
+	#			with = ROOT
+	#		}
+	#		multiply_variable = {
+	#			which = ai_value 
+	#			value = 0.2
+	#		}
+    #    }
+	#	add_entry = {
+	#		name = AI_TRUST_TOWARDS_ROOT
+	#		export_to_variable = {
+	#			variable_name = ai_value
+	#			value = trust
+	#			who = FROM
+	#			with = ROOT
+	#		}			
+	#		subtract_variable = { 
+	#			which = ai_value
+	#			value = 50
+	#		}
+	#		#1 trust = +4 ai points
+	#		multiply_variable = {
+	#			which = ai_value
+	#			value = 0.4
+	#		}
+	#	}
+	#	add_entry = {
+	#		name = AI_DIPLOMATIC_REPUTATION
+	#		export_to_variable = {
+	#			variable_name = ai_value
+	#			value = trigger_value:diplomatic_reputation
+	#		}
+	#		#1 rep = 4
+	#		multiply_variable = {
+	#			which = ai_value
+	#			value = 4
+	#		}
+	#	}
+	#	add_entry = {
+	#		name = AI_LIBERTY_DESIRE
+	#		export_to_variable = {
+	#			variable_name = ai_value
+	#			value = liberty_desire
+	#			who = FROM
+	#		}
+	#		multiply_variable = {
+	#			which = ai_value
+	#			value = -1
+	#		}
+	#	}
+	#}
 }
 
 # Allow Commercial Enterprise to dow
@@ -2566,6 +2624,7 @@ create_pronoia = {
 	on_accept = {
 		from = { grant_independence = { keep_liberty_desire = yes } }
 		hidden_effect = {
+			# country_event = { id = MEE_Byzantine_Events.56 }
 			FROM = {
 				set_saved_name = {
 					key = byzantine_general
@@ -4114,6 +4173,15 @@ send_royal_ambassador = {
 				NOT = { war_with = from }
 			}
 		}
+		#if = {
+		#	limit = {
+		#		FROM = { is_subject = yes }
+		#	}
+		#	custom_trigger_tooltip = {
+		#		tooltip = CANNOT_DO_ACTION_TO_SUBJECTS_TT
+		#		FROM = { is_subject = no }
+		#	}
+		#}
 		if = {
 			limit = {
 				FROM = { has_opinion_modifier = { who = root modifier = royal_ambassador_visit } }
