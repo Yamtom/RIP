@@ -1,5 +1,8 @@
 # Reconcile every month. A gap in control, alliance or independence resets
 # the waiting period. A concluded treaty resumes its bonus on reconciliation.
+# If an unconcluded signatory ceases to exist, clear the signature and start
+# the five-year refusal cooldown so the sponsor can negotiate a replacement
+# rather than remaining permanently locked out.
 # Until conclusion, a five-year modifier shows the player the running count.
 rip_update_sovereign_accord = {
 	if = {
@@ -32,11 +35,36 @@ rip_update_sovereign_accord = {
 				limit = { has_country_modifier = $reward$ }
 				remove_country_modifier = $reward$
 			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = $concluded$ }
+					NOT = {
+						any_known_country = {
+							has_opinion_modifier = { who = ROOT modifier = $opinion$ }
+						}
+					}
+				}
+				clr_country_flag = $signed$
+				set_country_flag = $refused$
+			}
 		}
 	}
 }
 
 rip_update_sovereign_accords = {
+	if = {
+		limit = {
+			has_country_flag = rip_dniester_accord_signed
+			NOT = { has_country_flag = rip_dniester_accord_concluded }
+			owns_or_non_sovereign_subject_of = 1756
+		}
+		clr_country_flag = rip_dniester_accord_signed
+		clr_country_flag = rip_dniester_accord_held
+		if = {
+			limit = { has_country_modifier = rip_dniester_accord_maturing }
+			remove_country_modifier = rip_dniester_accord_maturing
+		}
+	}
 	rip_update_sovereign_accord = {
 		signed = rip_hadiach_accord_signed
 		opinion = rip_hadiach_accord_opinion
@@ -45,6 +73,7 @@ rip_update_sovereign_accords = {
 		concluded = rip_hadiach_accord_concluded
 		reward = rip_hadiach_accord_reward
 		maturing = rip_hadiach_accord_maturing
+		refused = rip_hadiach_accord_refused
 	}
 	rip_update_sovereign_accord = {
 		signed = rip_kyiv_accord_signed
@@ -54,6 +83,7 @@ rip_update_sovereign_accords = {
 		concluded = rip_kyiv_accord_concluded
 		reward = rip_kyiv_accord_reward
 		maturing = rip_kyiv_accord_maturing
+		refused = rip_kyiv_accord_refused
 	}
 	rip_update_sovereign_accord = {
 		signed = rip_dniester_accord_signed
@@ -63,5 +93,6 @@ rip_update_sovereign_accords = {
 		concluded = rip_dniester_accord_concluded
 		reward = rip_dniester_accord_reward
 		maturing = rip_dniester_accord_maturing
+		refused = rip_dniester_accord_refused
 	}
 }

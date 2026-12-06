@@ -46,7 +46,7 @@ for route, payment, finale, name in (
                   "no fixed end", "1825 days", "monthly check",
                   "falls below 75", "alliance ends", "subject",
                   "pay no ducats or diplomatic power", "resume with us",
-                  "cannot sign with a replacement partner"):
+                  "replacement partner may be approached only after five years if our state ceases to exist"):
         assert token.lower() in dialog.lower(), (key, token)
     action = named_block(actions, f"rip_sign_{route}_accord")
     assert "require_acceptance = yes" in action
@@ -93,6 +93,8 @@ assert "owned_by = PREV" in expanded("rip_accord_dniester_partner")
 upkeep = named_block(effects, "rip_update_sovereign_accord")
 assert "clr_country_flag = $held$" in named_block(upkeep, "else")
 assert "remove_country_modifier = $reward$" in named_block(upkeep, "else")
+assert "clr_country_flag = $signed$" in named_block(upkeep, "else")
+assert "set_country_flag = $refused$" in named_block(upkeep, "else")
 assert "on_monthly_pulse" in read("common/on_actions/RIP_sovereign_accords_on_actions.txt")
 
 # The earlier tiles only require a live accord. The five-year requirement is
