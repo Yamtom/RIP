@@ -726,10 +726,22 @@ country_event = {
 				id = zaz_flavor_m_7.1
 				days = 45
 			}
-			TUR = {
-				country_event = {
-					id = zaz_flavor_m_8.1
-					days = 60
+			if = {
+				limit = { exists = TUR }
+				TUR = {
+					country_event = {
+						id = zaz_flavor_m_8.1
+						days = 60
+					}
+				}
+			}
+			else_if = {
+				limit = { exists = RUM }
+				RUM = {
+					country_event = {
+						id = zaz_flavor_m_8.1
+						days = 60
+					}
 				}
 			}
 		}
@@ -748,7 +760,14 @@ country_event = {
 	option = {
 		name = zaz_flavor_m_7.a
 		add_prestige = 1
-		add_historical_rival = TUR
+		if = {
+			limit = { exists = TUR }
+			add_historical_rival = TUR
+		}
+		else_if = {
+			limit = { exists = RUM }
+			add_historical_rival = RUM
+		}
 		add_country_modifier = {
 			name = zaz_rivaled_tur
 			#Needs localisation

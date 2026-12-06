@@ -10,7 +10,7 @@ parser.add_argument('--check', action='store_true')
 args = parser.parse_args()
 stale = []
 for key in ('war', 'mercy', 'building', 'mission'):
-    source = ROOT / f'assets/church_banners/ro_banner_{key}_v2.png'
+    source = ROOT / f'art_src/church_banners/ro_banner_{key}_v2.png'
     with Image.open(source) as raw:
         image = raw.convert('RGBA')
     assert image.getchannel('A').getextrema() == (0, 255), source
@@ -24,7 +24,7 @@ for key in ('war', 'mercy', 'building', 'mission'):
         stale.append(key)
         if not args.check:
             output.write_bytes(data)
-            image.save(ROOT / f'assets/church_banners/ro_banner_{key}_64.png')
+            image.save(ROOT / f'art_src/church_banners/ro_banner_{key}_64.png')
 if args.check and stale:
     raise SystemExit('STALE: ' + ', '.join(stale))
 print(f'PASS: four 64px RGBA banners; {len(stale)} rebuilt' if not args.check else 'PASS: four banners match their sources')

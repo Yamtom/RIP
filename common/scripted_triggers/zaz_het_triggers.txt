@@ -85,6 +85,68 @@ zaz_rada_has_patron_alliance = {
 	}
 }
 
+zaz_cri_pact_or_control = {
+	OR = {
+		alliance_with = CRI
+		CRI = { is_subject_of = ROOT }
+		AND = {
+			OR = {
+				NOT = { exists = CRI }
+				CRI = {
+					is_subject = yes
+					NOT = { is_subject_of = ROOT }
+				}
+			}
+			crimea_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+	}
+}
+
+zaz_pol_pact_or_hegemony = {
+	OR = {
+		alliance_with = PLC
+		alliance_with = POL
+		AND = {
+			NOT = { exists = PLC }
+			NOT = { exists = POL }
+			total_development = 300
+		}
+	}
+}
+
+zaz_gol_pact_or_hegemony = {
+	OR = {
+		alliance_with = GOL
+		alliance_with = GLH
+		alliance_with = AST
+		alliance_with = NOG
+		alliance_with = KAZ
+		AND = {
+			NOT = { exists = GOL }
+			NOT = { exists = GLH }
+			NOT = { exists = AST }
+			NOT = { exists = NOG }
+			NOT = { exists = KAZ }
+			total_development = 300
+		}
+	}
+}
+
+zaz_tur_pact_or_hegemony = {
+	OR = {
+		alliance_with = TUR
+		alliance_with = RUM
+		AND = {
+			NOT = { exists = TUR }
+			NOT = { exists = RUM }
+			total_development = 300
+		}
+	}
+}
+
 is_cossack_nation = {
 	OR = {
 		tag = ZAZ

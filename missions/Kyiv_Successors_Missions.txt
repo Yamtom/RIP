@@ -292,7 +292,7 @@ UKR_missions_2 = {
 		icon = mission_alliances
 		position = 6
 		required_missions = { UKR_princely_compact }
-		# The seats before signature, the signatory's lands afterwards.
+		# The seats before signature or when consolidating directly, the signatory's lands afterwards.
 		provinces_to_highlight = {
 			OR = {
 				AND = {
@@ -304,22 +304,58 @@ UKR_missions_2 = {
 		}
 		trigger = {
 			is_at_war = no
-			rip_kyiv_accord_status = yes
-			custom_trigger_tooltip = {
-				tooltip = rip_kyiv_accord_held_tt
-				had_country_flag = { flag = rip_kyiv_accord_held days = 1825 }
-				rip_sovereign_accord_active = {
-					signed = rip_kyiv_accord_signed
-					opinion = rip_kyiv_accord_opinion
-					partner = rip_accord_kyiv_partner
+			OR = {
+				AND = {
+					rip_kyiv_accord_status = yes
+					custom_trigger_tooltip = {
+						tooltip = rip_kyiv_accord_held_tt
+						had_country_flag = { flag = rip_kyiv_accord_held days = 1825 }
+						rip_sovereign_accord_active = {
+							signed = rip_kyiv_accord_signed
+							opinion = rip_kyiv_accord_opinion
+							partner = rip_accord_kyiv_partner
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = rip_kyiv_league_consolidated_tt
+					is_subject = no
+					279 = {
+						country_or_non_sovereign_subject_holds = ROOT
+						has_fort_building_trigger = yes
+					}
+					289 = {
+						country_or_non_sovereign_subject_holds = ROOT
+						has_fort_building_trigger = yes
+					}
+					2961 = {
+						country_or_non_sovereign_subject_holds = ROOT
+						has_fort_building_trigger = yes
+					}
 				}
 			}
 		}
 		effect = {
 			add_prestige = 20
 			change_government_reform_progress = 50
-			set_country_flag = rip_kyiv_accord_concluded
-			rip_update_sovereign_accords = yes
+			if = {
+				limit = {
+					had_country_flag = { flag = rip_kyiv_accord_held days = 1825 }
+					rip_sovereign_accord_active = {
+						signed = rip_kyiv_accord_signed
+						opinion = rip_kyiv_accord_opinion
+						partner = rip_accord_kyiv_partner
+					}
+				}
+				set_country_flag = rip_kyiv_accord_concluded
+				rip_update_sovereign_accords = yes
+			}
+			else = {
+				add_country_modifier = {
+					name = rip_kyiv_consolidated_watch
+					duration = 9125
+				}
+			}
 		}
 	}
 

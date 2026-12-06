@@ -42,7 +42,9 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="repla
 
 PN_DIR = ROOT / "common" / "province_names"
 EU4_DIR = vanilla_root()
-DONOR_SNAPSHOT = ROOT / "diagnostics/vanilla_donors/eu4_1.30.3"
+EXT_DONOR_SNAPSHOT = ROOT.parent / "RIP.diagnostics/vanilla_donors/eu4_1.30.3"
+LOCAL_DONOR_SNAPSHOT = ROOT / "diagnostics/vanilla_donors/eu4_1.30.3"
+DONOR_SNAPSHOT = EXT_DONOR_SNAPSHOT if (EXT_DONOR_SNAPSHOT / "map/definition.csv").is_file() else LOCAL_DONOR_SNAPSHOT
 DONOR_DIR = DONOR_SNAPSHOT if (DONOR_SNAPSHOT / "map/definition.csv").is_file() else vanilla_installation_root()
 
 ENTRY = re.compile(r'^\s*(\d+)\s*=\s*"([^"]*)"\s*(?:#.*)?$')

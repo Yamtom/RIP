@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -210,13 +211,14 @@ def build_graphics_inventory(
                 "overrides_vanilla": overrides_vanilla,
             })
 
-    assets_dir = root / "assets"
-    assets_files = sorted(p for p in assets_dir.rglob("*") if p.is_file()) if assets_dir.is_dir() else []
-    assets_subdirs = sorted({
-        p.relative_to(assets_dir).parts[0]
-        for p in assets_files
-        if len(p.relative_to(assets_dir).parts) > 1
+    art_src_dir = root / "art_src"
+    art_src_files = sorted(p for p in art_src_dir.rglob("*") if p.is_file()) if art_src_dir.is_dir() else []
+    art_src_subdirs = sorted({
+        p.relative_to(art_src_dir).parts[0]
+        for p in art_src_files
+        if len(p.relative_to(art_src_dir).parts) > 1
     })
+    art_manifest_path = art_src_dir / "art_manifest.json"
     registry_path = root / "tools/data/art_provenance_registry.json"
     registry_count = 0
     registry_rel = None
@@ -235,9 +237,10 @@ def build_graphics_inventory(
         "unreferenced_packaged_textures": unreferenced_packaged,
         "excluded_gfx_variants_and_sources": sorted(p for p in excluded_non_runtime if p.startswith("gfx/")),
         "source_art_inventory": {
-            "assets_file_count": len(assets_files),
-            "assets_total_bytes": sum(p.stat().st_size for p in assets_files),
-            "assets_subdirectories": assets_subdirs,
+            "art_src_file_count": len(art_src_files),
+            "art_src_total_bytes": sum(p.stat().st_size for p in art_src_files),
+            "art_src_subdirectories": art_src_subdirs,
+            "art_manifest_path": "art_src/art_manifest.json" if art_manifest_path.is_file() else None,
             "provenance_registry_path": registry_rel,
             "provenance_entry_count": registry_count,
         },
@@ -393,7 +396,9 @@ def build_package(
     package_name: str = "RIP_release",
     policy: dict | None = None,
 ) -> dict:
-    """Build a deterministic EU4 release ZIP and SHA-256 manifest."""
+    """Build a deterministic EU4 release ZIP and SHA-256 manifest from a clean staging directory."""
+    import tempfile
+
     if policy is None:
         policy = load_policy()
     included_files, excluded_non_runtime, errors = collect_inventory(root, policy)
@@ -415,15 +420,21 @@ def build_package(
     zip_path = output_dir / archive_name
     manifest_path = output_dir / f"{package_name}.manifest.json"
 
-    with zipfile.ZipFile(zip_path, mode="w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
-        for entry in included_files:
-            rel = entry["path"]
-            data = (root / rel).read_bytes()
-            zi = zipfile.ZipInfo(filename=rel, date_time=FIXED_ZIP_TIME)
-            zi.compress_type = zipfile.ZIP_DEFLATED
-            zi.create_system = 3
-            zi.external_attr = 0o644 << 16
-            zf.writestr(zi, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)
+    with tempfile.TemporaryDirectory(prefix="rip_stage_") as tmp:
+        stage_path = Path(tmp) / "stage"
+        stage_release(root, stage_path, policy=policy, rewrite_descriptor_path=False)
+        for forbidden in policy.get("forbidden_top_level", []):
+            if (stage_path / forbidden).exists():
+                raise ValueError(f"Forbidden top-level directory leaked into staging dir: {forbidden}")
+        with zipfile.ZipFile(zip_path, mode="w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+            for entry in included_files:
+                rel = entry["path"]
+                data = (stage_path / rel).read_bytes()
+                zi = zipfile.ZipInfo(filename=rel, date_time=FIXED_ZIP_TIME)
+                zi.compress_type = zipfile.ZIP_DEFLATED
+                zi.create_system = 3
+                zi.external_attr = 0o644 << 16
+                zf.writestr(zi, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)
 
     manifest = {
         "schema_version": 2,
@@ -448,6 +459,63 @@ def build_package(
     }
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return manifest
+
+
+def stage_release(
+    root: Path,
+    stage_dir: Path,
+    *,
+    policy: dict | None = None,
+    rewrite_descriptor_path: bool = True,
+) -> dict:
+    """Populate a clean, launcher-ready EU4 staging directory from allowlisted runtime files."""
+    if policy is None:
+        policy = load_policy()
+    resolved_root = root.resolve()
+    resolved_stage = stage_dir.resolve()
+    if resolved_stage == resolved_root or resolved_stage in resolved_root.parents:
+        raise ValueError(f"Refusing to stage into mod root or its parent: {resolved_stage}")
+    for runtime_dir in policy["included_directories"]:
+        protected = (resolved_root / runtime_dir).resolve()
+        if resolved_stage == protected or protected in resolved_stage.parents:
+            raise ValueError(f"Refusing to stage inside runtime directory: {resolved_stage}")
+
+    included_files, _, errors = collect_inventory(root, policy)
+    if errors:
+        raise ValueError("Pre-publication checks failed:\n- " + "\n- ".join(errors))
+    graphics_inv = build_graphics_inventory(root, included_files, [], policy)
+    if graphics_inv["missing_sprite_references"]:
+        raise ValueError(
+            "Missing sprite texture references:\n- "
+            + "\n- ".join(f"{r['sprite_id']} -> {r['texture_path']}" for r in graphics_inv["missing_sprite_references"])
+        )
+
+    if resolved_stage.exists():
+        shutil.rmtree(resolved_stage)
+    resolved_stage.mkdir(parents=True, exist_ok=True)
+
+    for entry in included_files:
+        rel = entry["path"]
+        src = root / rel
+        dst = resolved_stage / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if rel == "descriptor.mod" and rewrite_descriptor_path:
+            text = src.read_text(encoding="utf-8")
+            stage_posix = resolved_stage.as_posix()
+            if re.search(r'(?m)^path\s*=\s*"[^"]*"', text):
+                text = re.sub(r'(?m)^path\s*=\s*"[^"]*"', lambda _: f'path="{stage_posix}"', text, count=1)
+            else:
+                text = text.rstrip("\r\n") + f'\npath="{stage_posix}"\n'
+            dst.write_bytes(text.encode("utf-8"))
+        else:
+            shutil.copy2(src, dst)
+
+    return {
+        "stage_dir": str(resolved_stage),
+        "file_count": len(included_files),
+        "total_bytes": sum(entry["length"] for entry in included_files),
+        "inventory_fingerprint": inventory_fingerprint(included_files),
+    }
 
 
 def verify_package(
@@ -557,9 +625,17 @@ def main() -> None:
                         help="ZIP archive to verify alongside --verify")
     parser.add_argument("--check-workspace", action="store_true",
                         help="When verifying, also require exact match against the current workspace")
+    parser.add_argument("--stage-dir", type=Path, metavar="DIR",
+                        help="Populate a clean launcher/Workshop staging directory with allowlisted runtime files")
     args = parser.parse_args()
 
     policy = load_policy()
+    if args.stage_dir:
+        staged = stage_release(ROOT, args.stage_dir, policy=policy)
+        total_mib = staged["total_bytes"] / 1048576
+        print(f"RELEASE STAGE PASS: {staged['file_count']} files ({total_mib:.2f} MiB) -> "
+              f"{staged['stage_dir']} (fingerprint={staged['inventory_fingerprint'][:16]}...)")
+        return
     if args.verify:
         zip_path = args.zip
         if zip_path is None:

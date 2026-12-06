@@ -72,7 +72,7 @@ def defined(directory, pattern):
 
 
 tag_files = ''.join((r / 'common/country_tags' / name).read_text(encoding='latin-1')
-                    for r in roots for name in ('01_countries.txt', '00_countries.txt') if (r / 'common/country_tags' / name).exists())
+                    for r in roots for name in ('RIP_countries.txt', '01_countries.txt', '00_countries.txt') if (r / 'common/country_tags' / name).exists())
 for tag, seat in table.items():
     if game is not None:
         assert re.search(rf'^{tag}\s*=', tag_files, re.M), tag + ' is not a known tag'

@@ -99,4 +99,28 @@ assert (c['id'],'rip_church_opinion_broken_charter') in other['opinion_modifiers
 w.day=3651
 w.run('rip_church_refresh_relations_effect',c)
 assert (c['id'],'rip_church_opinion_broken_charter') not in other['opinion_modifiers']
+
+# Monthly governance upkeep gates its province loop behind country-level flags/modifiers.
+from clausewitz_testlib import named_block
+upkeep_src = named_block(read('common/scripted_effects/rip_church_governance_effects.txt'), 'rip_church_governance_upkeep_effect')
+outer_if = named_block(upkeep_src, 'hidden_effect')
+assert 'has_country_flag = rip_church_has_compact_province' in outer_if
+assert 'has_country_flag = rip_church_coercion_active' in outer_if
+assert not any(line.startswith('  every_owned_province') for line in outer_if.splitlines()), \
+    'every_owned_province must stay gated inside a country-level if'
+
+w = GovernanceWorld(); mng = w.country('MNG', 'confucian')
+mp = w.province(1816, mng, 'confucian')
+mng_before = deepcopy(mng); mp_before = deepcopy(mp)
+w.run('rip_church_governance_upkeep_effect', mng)
+assert mng == mng_before and mp == mp_before, 'unrelated countries must skip the monthly province loop untouched'
+
+w = GovernanceWorld(); c = w.country('RUT', 'greek_catholic')
+c.update(adm_power=200, dip_power=100, stability=1)
+p = w.province(280, c, 'orthodox')
+w.run('rip_church_full_compact_effect', p)
+assert 'rip_church_has_compact_province' in c['flags']
+p['flags'].pop('rip_church_compact')
+w.run('rip_church_governance_upkeep_effect', c)
+assert 'rip_church_has_compact_province' not in c['flags']
 print('PASS: governance cost/cooldown, confessional cleanup, both charter paths, breach idempotence, majority preservation, Mission usefulness and non-circular network gates.')

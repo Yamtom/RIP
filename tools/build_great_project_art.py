@@ -5,21 +5,33 @@ Only resizes and converts approved artwork; no procedural scene generation.
 """
 from pathlib import Path
 import argparse
+from io import BytesIO
+import os
 import re
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / 'gfx/interface/great_projects'
+SOURCE = ROOT / 'art_src/interface/great_projects/source'
 NAMES = ('vilnius_palace', 'palanok_fortress', 'zaporozhian_sich')
 
 
 def render(name: str) -> Image.Image:
     if name not in NAMES:
         raise ValueError(name)
-    with Image.open(ART / 'source' / (name + '_reference.png')) as master:
+    with Image.open(SOURCE / (name + '_reference.png')) as master:
         if master.width != 2 * master.height:
             raise ValueError(f'{name}: master must have 2:1 aspect ratio')
-        return master.convert('RGBA').resize((300, 150), Image.Resampling.LANCZOS)
+        img = master.convert('RGBA').resize((300, 150), Image.Resampling.LANCZOS)
+        # Soft top-edge dark scrim inside the gold frame (x=3..296, y=3..29) so the
+        # game's white title text at (17, 11) stays legible over bright sky clouds.
+        scrim = Image.new('RGBA', img.size, (0, 0, 0, 0))
+        px = scrim.load()
+        for y in range(3, 30):
+            alpha = round(255 * 0.42 * ((29 - y) / 26.0) ** 1.6)
+            for x in range(3, 297):
+                px[x, y] = (14, 14, 18, alpha)
+        return Image.alpha_composite(img, scrim)
 
 
 def main() -> None:
@@ -37,7 +49,11 @@ def main() -> None:
                     unchanged = (existing.size == expected.size and
                                  existing.convert('RGBA').tobytes() == expected.tobytes())
             if not unchanged:
-                expected.save(target, format='DDS')
+                buf = BytesIO()
+                expected.save(buf, format='DDS')
+                tmp = target.with_suffix('.dds.tmp')
+                tmp.write_bytes(buf.getvalue())
+                os.replace(tmp, target)
         with Image.open(target) as actual:
             assert actual.size == (300, 150), target
             assert actual.convert('RGBA').tobytes() == expected.tobytes(), target

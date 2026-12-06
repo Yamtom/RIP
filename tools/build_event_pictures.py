@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image, ImageEnhance, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_DIR = ROOT / "assets" / "event_pictures"
+SOURCE_DIR = ROOT / "art_src" / "event_pictures"
 TARGET_DIR = ROOT / "gfx" / "event_pictures" / "event_pictures_rip"
 SIZE = (512, 132)
 DXT1_BYTES = 128 + (SIZE[0] // 4) * (SIZE[1] // 4) * 8

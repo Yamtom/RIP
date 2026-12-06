@@ -12,7 +12,7 @@ from clausewitz_testlib import ROOT, vanilla_root
 
 def main() -> int:
     failures: list[str] = []
-    mapping = (ROOT / "common/country_tags/01_countries.txt").read_text(encoding="utf-8")
+    mapping = (ROOT / "common/country_tags/RIP_countries.txt").read_text(encoding="utf-8")
     if not re.search(r'^TRV\s*=\s*"countries/Turov\.txt"\s*$', mapping, re.M):
         failures.append("TRV must resolve to RIP's Turov country definition")
 

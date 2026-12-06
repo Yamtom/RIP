@@ -2,58 +2,166 @@ rip_rus_historical_record_1 = {
 	slot = 1
 	generic = no
 	ai = yes
+	potential_on_load = {
+		has_dlc = "Domination"
+	}
 	potential = {
 		tag = RUS
+		has_dlc = "Domination"
+		NOT = { was_tag = NOV }
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
 
 	rip_record_baturyn = {
 		icon = mission_build_up_to_force_limit
-		position = 19
-		required_missions = {  }
+		position = 15
+		required_missions = { rip_rus_ruthenian_press }
 		trigger = {
 			is_year = 1708
 			289 = { country_or_non_sovereign_subject_holds = ROOT }
 			treasury = 60
 		}
-		effect = { country_event = { id = rip_historical_record.1 } }
+		effect = {
+			if = {
+				limit = { NOT = { mission_completed = rip_record_baturyn_classic } }
+				country_event = { id = rip_historical_record.1 }
+			}
+		}
 	}
 
 	rip_record_chortomlyk = {
 		icon = mission_noble_council
-		position = 20
-		required_missions = {  }
+		position = 16
+		required_missions = { rip_record_baturyn }
 		trigger = {
 			is_year = 1709
 			283 = { country_or_non_sovereign_subject_holds = ROOT }
 			adm_power = 30
 		}
-		effect = { country_event = { id = rip_historical_record.2 } }
+		effect = {
+			if = {
+				limit = { NOT = { mission_completed = rip_record_chortomlyk_classic } }
+				country_event = { id = rip_historical_record.2 }
+			}
+		}
 	}
 
 	rip_record_new_sich = {
 		icon = mission_noble_council
-		position = 21
-		required_missions = {  }
+		position = 17
+		required_missions = { rip_record_chortomlyk }
 		trigger = {
 			is_year = 1775
 			283 = { country_or_non_sovereign_subject_holds = ROOT }
 			adm_power = 45
 		}
-		effect = { country_event = { id = rip_historical_record.6 } }
+		effect = {
+			if = {
+				limit = { NOT = { mission_completed = rip_record_new_sich_classic } }
+				country_event = { id = rip_historical_record.6 }
+			}
+		}
 	}
 
 	rip_record_solovki = {
 		icon = mission_noble_council
-		position = 22
+		position = 18
 		required_missions = { rip_record_new_sich }
 		trigger = {
 			is_year = 1776
 			283 = { country_or_non_sovereign_subject_holds = ROOT }
 			dip_power = 35
 		}
-		effect = { country_event = { id = rip_historical_record.7 } }
+		effect = {
+			if = {
+				limit = { NOT = { mission_completed = rip_record_solovki_classic } }
+				country_event = { id = rip_historical_record.7 }
+			}
+		}
+	}
+}
+
+rip_rus_historical_record_1_classic = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		tag = RUS
+		OR = {
+			NOT = { has_dlc = "Domination" }
+			was_tag = NOV
+		}
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	rip_record_baturyn_classic = {
+		icon = mission_build_up_to_force_limit
+		position = 1
+		required_missions = { rip_rus_ruthenian_press_alt }
+		trigger = {
+			is_year = 1708
+			289 = { country_or_non_sovereign_subject_holds = ROOT }
+			treasury = 60
+		}
+		effect = {
+			if = {
+				limit = { NOT = { mission_completed = rip_record_baturyn } }
+				country_event = { id = rip_historical_record.1 }
+			}
+		}
+	}
+
+	rip_record_chortomlyk_classic = {
+		icon = mission_noble_council
+		position = 2
+		required_missions = { rip_record_baturyn_classic }
+		trigger = {
+			is_year = 1709
+			283 = { country_or_non_sovereign_subject_holds = ROOT }
+			adm_power = 30
+		}
+		effect = {
+			if = {
+				limit = { NOT = { mission_completed = rip_record_chortomlyk } }
+				country_event = { id = rip_historical_record.2 }
+			}
+		}
+	}
+
+	rip_record_new_sich_classic = {
+		icon = mission_noble_council
+		position = 3
+		required_missions = { rip_record_chortomlyk_classic }
+		trigger = {
+			is_year = 1775
+			283 = { country_or_non_sovereign_subject_holds = ROOT }
+			adm_power = 45
+		}
+		effect = {
+			if = {
+				limit = { NOT = { mission_completed = rip_record_new_sich } }
+				country_event = { id = rip_historical_record.6 }
+			}
+		}
+	}
+
+	rip_record_solovki_classic = {
+		icon = mission_noble_council
+		position = 4
+		required_missions = { rip_record_new_sich_classic }
+		trigger = {
+			is_year = 1776
+			283 = { country_or_non_sovereign_subject_holds = ROOT }
+			dip_power = 35
+		}
+		effect = {
+			if = {
+				limit = { NOT = { mission_completed = rip_record_solovki } }
+				country_event = { id = rip_historical_record.7 }
+			}
+		}
 	}
 }
 
@@ -61,58 +169,284 @@ rip_rus_historical_record_5 = {
 	slot = 5
 	generic = no
 	ai = yes
+	potential_on_load = {
+		has_dlc = "Domination"
+	}
 	potential = {
 		tag = RUS
+		has_dlc = "Domination"
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
 
 	rip_record_presses = {
 		icon = mission_early_game_buildings
-		position = 19
-		required_missions = {  }
+		position = 12
+		required_missions = { rus_the_courts_direction }
 		trigger = {
 			is_year = 1720
 			280 = { country_or_non_sovereign_subject_holds = ROOT }
 			adm_power = 35
 		}
-		effect = { country_event = { id = rip_historical_record.3 } }
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_record_presses_classic }
+					NOT = { mission_completed = rip_record_presses_vanilla }
+				}
+				country_event = { id = rip_historical_record.3 }
+			}
+		}
 	}
 
 	rip_record_ladoga = {
 		icon = mission_high_income
-		position = 20
-		required_missions = {  }
+		position = 13
+		required_missions = { rip_record_presses }
 		trigger = {
 			is_year = 1721
 			any_owned_province = { area = east_dniepr_area }
 			treasury = 75
 		}
-		effect = { country_event = { id = rip_historical_record.4 } }
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_record_ladoga_classic }
+					NOT = { mission_completed = rip_record_ladoga_vanilla }
+				}
+				country_event = { id = rip_historical_record.4 }
+			}
+		}
 	}
 
 	rip_record_polubotok = {
 		icon = mission_alliances
-		position = 21
-		required_missions = {  }
+		position = 14
+		required_missions = { rip_record_ladoga }
 		trigger = {
 			is_year = 1723
 			any_owned_province = { area = east_dniepr_area }
 			dip_power = 30
 		}
-		effect = { country_event = { id = rip_historical_record.5 } }
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_record_polubotok_classic }
+					NOT = { mission_completed = rip_record_polubotok_vanilla }
+				}
+				country_event = { id = rip_historical_record.5 }
+			}
+		}
 	}
 
 	rip_record_serfdom = {
 		icon = mission_high_income
-		position = 22
-		required_missions = {  }
+		position = 15
+		required_missions = { rip_record_polubotok }
 		trigger = {
 			is_year = 1783
 			any_owned_province = { area = east_dniepr_area }
 			adm_power = 50
 		}
-		effect = { country_event = { id = rip_historical_record.8 } }
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_record_serfdom_classic }
+					NOT = { mission_completed = rip_record_serfdom_vanilla }
+				}
+				country_event = { id = rip_historical_record.8 }
+			}
+		}
+	}
+}
+
+rip_rus_historical_record_5_classic = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Third Rome"
+		NOT = { has_dlc = "Domination" }
+	}
+	potential = {
+		tag = RUS
+		NOT = { has_dlc = "Domination" }
+		has_dlc = "Third Rome"
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	rip_record_presses_classic = {
+		icon = mission_early_game_buildings
+		position = 8
+		required_missions = { rus_alaskan_colony }
+		trigger = {
+			is_year = 1720
+			280 = { country_or_non_sovereign_subject_holds = ROOT }
+			adm_power = 35
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_record_presses }
+					NOT = { mission_completed = rip_record_presses_vanilla }
+				}
+				country_event = { id = rip_historical_record.3 }
+			}
+		}
+	}
+
+	rip_record_ladoga_classic = {
+		icon = mission_high_income
+		position = 9
+		required_missions = { rip_record_presses_classic }
+		trigger = {
+			is_year = 1721
+			any_owned_province = { area = east_dniepr_area }
+			treasury = 75
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_record_ladoga }
+					NOT = { mission_completed = rip_record_ladoga_vanilla }
+				}
+				country_event = { id = rip_historical_record.4 }
+			}
+		}
+	}
+
+	rip_record_polubotok_classic = {
+		icon = mission_alliances
+		position = 10
+		required_missions = { rip_record_ladoga_classic }
+		trigger = {
+			is_year = 1723
+			any_owned_province = { area = east_dniepr_area }
+			dip_power = 30
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_record_polubotok }
+					NOT = { mission_completed = rip_record_polubotok_vanilla }
+				}
+				country_event = { id = rip_historical_record.5 }
+			}
+		}
+	}
+
+	rip_record_serfdom_classic = {
+		icon = mission_high_income
+		position = 11
+		required_missions = { rip_record_polubotok_classic }
+		trigger = {
+			is_year = 1783
+			any_owned_province = { area = east_dniepr_area }
+			adm_power = 50
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_record_serfdom }
+					NOT = { mission_completed = rip_record_serfdom_vanilla }
+				}
+				country_event = { id = rip_historical_record.8 }
+			}
+		}
+	}
+}
+
+rip_rus_historical_record_5_vanilla = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		tag = RUS
+		NOT = { has_dlc = "Domination" }
+		NOT = { has_dlc = "Third Rome" }
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	rip_record_presses_vanilla = {
+		icon = mission_early_game_buildings
+		position = 7
+		required_missions = { subjugate_crimea }
+		trigger = {
+			is_year = 1720
+			280 = { country_or_non_sovereign_subject_holds = ROOT }
+			adm_power = 35
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_record_presses }
+					NOT = { mission_completed = rip_record_presses_classic }
+				}
+				country_event = { id = rip_historical_record.3 }
+			}
+		}
+	}
+
+	rip_record_ladoga_vanilla = {
+		icon = mission_high_income
+		position = 8
+		required_missions = { rip_record_presses_vanilla }
+		trigger = {
+			is_year = 1721
+			any_owned_province = { area = east_dniepr_area }
+			treasury = 75
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_record_ladoga }
+					NOT = { mission_completed = rip_record_ladoga_classic }
+				}
+				country_event = { id = rip_historical_record.4 }
+			}
+		}
+	}
+
+	rip_record_polubotok_vanilla = {
+		icon = mission_alliances
+		position = 9
+		required_missions = { rip_record_ladoga_vanilla }
+		trigger = {
+			is_year = 1723
+			any_owned_province = { area = east_dniepr_area }
+			dip_power = 30
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_record_polubotok }
+					NOT = { mission_completed = rip_record_polubotok_classic }
+				}
+				country_event = { id = rip_historical_record.5 }
+			}
+		}
+	}
+
+	rip_record_serfdom_vanilla = {
+		icon = mission_high_income
+		position = 10
+		required_missions = { rip_record_polubotok_vanilla }
+		trigger = {
+			is_year = 1783
+			any_owned_province = { area = east_dniepr_area }
+			adm_power = 50
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_record_serfdom }
+					NOT = { mission_completed = rip_record_serfdom_classic }
+				}
+				country_event = { id = rip_historical_record.8 }
+			}
+		}
 	}
 }
 
@@ -128,8 +462,8 @@ rip_plc_historical_record_1 = {
 
 	rip_record_solonytsia = {
 		icon = mission_build_up_to_force_limit
-		position = 21
-		required_missions = {  }
+		position = 18
+		required_missions = { pol_crown_ruthenian_integration }
 		trigger = {
 			is_year = 1596
 			4542 = { country_or_non_sovereign_subject_holds = ROOT }
@@ -140,8 +474,8 @@ rip_plc_historical_record_1 = {
 
 	rip_record_kodnia = {
 		icon = mission_noble_council
-		position = 22
-		required_missions = {  }
+		position = 19
+		required_missions = { rip_record_solonytsia }
 		trigger = {
 			is_year = 1768
 			1942 = { country_or_non_sovereign_subject_holds = ROOT }

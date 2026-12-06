@@ -16,14 +16,14 @@ rip_church_restore_elections_effect = {
 # episcopal elections. Neither version grants an automatic conversion.
 rip_church_full_compact_effect = {
  if = { limit = { rip_church_compact_parish = yes owner = { rip_church_can_pay_compact = yes } }
-  owner = { add_adm_power = -75 add_dip_power = -50 }
+  owner = { add_adm_power = -75 add_dip_power = -50 set_country_flag = rip_church_has_compact_province }
   set_province_flag = rip_church_compact set_province_flag = rip_church_episcopal_elections
   add_province_modifier = { name = rip_church_episcopal_guarantees duration = -1 }
  }
 }
 rip_church_royal_compact_effect = {
  if = { limit = { rip_church_compact_parish = yes owner = { rip_church_can_pay_compact = yes } }
-  owner = { add_adm_power = -75 add_dip_power = -50 }
+  owner = { add_adm_power = -75 add_dip_power = -50 set_country_flag = rip_church_has_compact_province }
   set_province_flag = rip_church_compact
   add_province_modifier = { name = rip_church_royal_concordat duration = -1 }
  }
@@ -55,27 +55,57 @@ rip_church_governance_upkeep_effect = {
    remove_country_modifier = rip_church_confessional_mobilization
   }
   if = { limit = { is_at_war = no } remove_country_modifier = rip_church_confessional_mobilization }
-  every_owned_province = {
-   # A right survives conquest; its benefits are suspended under an unrelated
-   # confession or a broken charter, rather than being erased with the minority.
-   if = { limit = { has_province_flag = rip_church_compact }
-    remove_province_modifier = rip_church_episcopal_guarantees
-    remove_province_modifier = rip_church_royal_concordat
-    if = { limit = { owner = { rip_church_compact_crown = yes } NOT = { has_province_flag = rip_church_compact_broken } }
-     if = { limit = { has_province_flag = rip_church_episcopal_elections } add_province_modifier = { name = rip_church_episcopal_guarantees duration = 62 } }
-     else = { add_province_modifier = { name = rip_church_royal_concordat duration = 62 } }
+  if = {
+   limit = {
+    OR = {
+     has_country_flag = rip_church_has_compact_province
+     has_country_flag = rip_church_coercion_active
+     AND = {
+      rip_church_ro_jurisdiction = yes
+      OR = {
+       has_country_modifier = rip_church_theological_censorship
+       has_country_modifier = rip_church_confessional_mobilization
+      }
+     }
     }
    }
-   remove_province_modifier = rip_church_coercion_resistance
-   if = { limit = {
-    owner = { rip_church_ro_jurisdiction = yes OR = { has_country_modifier = rip_church_theological_censorship has_country_modifier = rip_church_confessional_mobilization } }
-    OR = { NOT = { religion = owner } has_province_flag = rip_ob_community }
-   } add_province_modifier = { name = rip_church_coercion_resistance duration = 62 } }
-   if = { limit = {
-    has_province_flag = rip_church_compact NOT = { has_province_flag = rip_church_compact_broken }
-    owner = { rip_church_compact_crown = yes }
-    OR = { has_missionary = yes NOT = { OR = { religion = orthodox religion = greek_catholic } } }
-   } rip_church_breach_compact_effect = yes }
+   if = {
+    limit = {
+     rip_church_ro_jurisdiction = yes
+     OR = {
+      has_country_modifier = rip_church_theological_censorship
+      has_country_modifier = rip_church_confessional_mobilization
+     }
+    }
+    set_country_flag = rip_church_coercion_active
+   }
+   else = { clr_country_flag = rip_church_coercion_active }
+   every_owned_province = {
+    # A right survives conquest; its benefits are suspended under an unrelated
+    # confession or a broken charter, rather than being erased with the minority.
+    if = { limit = { has_province_flag = rip_church_compact }
+     remove_province_modifier = rip_church_episcopal_guarantees
+     remove_province_modifier = rip_church_royal_concordat
+     if = { limit = { owner = { rip_church_compact_crown = yes } NOT = { has_province_flag = rip_church_compact_broken } }
+      if = { limit = { has_province_flag = rip_church_episcopal_elections } add_province_modifier = { name = rip_church_episcopal_guarantees duration = 62 } }
+      else = { add_province_modifier = { name = rip_church_royal_concordat duration = 62 } }
+     }
+    }
+    remove_province_modifier = rip_church_coercion_resistance
+    if = { limit = {
+     owner = { rip_church_ro_jurisdiction = yes OR = { has_country_modifier = rip_church_theological_censorship has_country_modifier = rip_church_confessional_mobilization } }
+     OR = { NOT = { religion = owner } has_province_flag = rip_ob_community }
+    } add_province_modifier = { name = rip_church_coercion_resistance duration = 62 } }
+    if = { limit = {
+     has_province_flag = rip_church_compact NOT = { has_province_flag = rip_church_compact_broken }
+     owner = { rip_church_compact_crown = yes }
+     OR = { has_missionary = yes NOT = { OR = { religion = orthodox religion = greek_catholic } } }
+    } rip_church_breach_compact_effect = yes }
+   }
+   if = {
+    limit = { has_country_flag = rip_church_has_compact_province NOT = { any_owned_province = { has_province_flag = rip_church_compact } } }
+    clr_country_flag = rip_church_has_compact_province
+   }
   }
  }
 }

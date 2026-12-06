@@ -156,8 +156,9 @@ def test_local_contracts():
 def test_against_vanilla():
     v = vanilla_root()
     if v is None:
-        donor_137 = ROOT / 'diagnostics/vanilla_donors/eu4_1.37.5'
-        v = donor_137 if donor_137.is_dir() else None
+        ext_donor = ROOT.parent / 'RIP.diagnostics/vanilla_donors/eu4_1.37.5'
+        local_donor = ROOT / 'diagnostics/vanilla_donors/eu4_1.37.5'
+        v = ext_donor if ext_donor.is_dir() else (local_donor if local_donor.is_dir() else None)
     if v is None:
         print('WAR CHECK SKIPPED (vanilla EU4 1.37.5 not detected)')
         return

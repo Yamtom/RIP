@@ -22,6 +22,7 @@
     "status": {
       "enum": ["running", "completed", "failed", "timed_out"]
     },
+    "provisional": { "type": "boolean" },
     "seed": { "type": "integer" },
     "started_at_utc": { "type": "string", "format": "date-time" },
     "completed_at_utc": {
@@ -77,6 +78,13 @@
         "bootstrap_mode": { "enum": ["AutoRun", "ManualConsole"] },
         "no_gui": { "type": "boolean" },
         "smoke": { "type": "boolean" },
+        "start_tag": { "type": "string", "minLength": 1 },
+        "variant": { "enum": ["RIP", "vanilla"] },
+        "pair_id": { "type": ["string", "null"] },
+        "enabled_mods": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
         "command_file": { "type": "string" },
         "arguments": {
           "type": "array",

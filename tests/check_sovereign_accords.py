@@ -41,8 +41,10 @@ upkeep = named_block(effects, "rip_update_sovereign_accord")
 assert "rip_sovereign_accord_active" in upkeep
 inactive = named_block(upkeep, "else")
 assert "clr_country_flag = $held$" in inactive and "remove_country_modifier = $reward$" in inactive
+assert "clr_country_flag = $signed$" in inactive and "set_country_flag = $refused$" in inactive
 assert "rip_accord_dniester_fort = yes" in named_block(triggers, "rip_accord_dniester_partner")
 assert "owned_by = PREV" in named_block(triggers, "rip_accord_dniester_fort")
+assert "NOT = { owns_or_non_sovereign_subject_of = 1756 }" in named_block(dniester, "rip_conclude_dniester_accord")
 
 # The tooltips show each condition by itself, and the countdown is visible.
 modifiers = read("common/event_modifiers/rip_sovereign_accord_modifiers.txt")
@@ -60,6 +62,8 @@ for route, entry, finale in (
     status = named_block(triggers, f"rip_{route}_accord_status")
     assert f"has_country_flag = rip_{route}_accord_signed" in status, route
     assert f"rip_accord_signatory_status = {{ opinion = rip_{route}_accord_opinion }}" in status, route
+assert "rip_kyiv_consolidated_watch" in named_block(kyiv, "UKR_defensive_league")
+assert named_block(modifiers, "rip_kyiv_consolidated_watch")
 assert "custom_tooltip = rip_compact_league_requirement_tt" in named_block(kyiv, "UKR_princely_compact")
 
 # Every language warns before the single signature. The recipient's consent
