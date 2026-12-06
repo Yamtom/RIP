@@ -536,9 +536,8 @@ def collect_non_generated_targets(rebalance: bool = False) -> tuple[dict[tuple[s
 
 def render_loc_file(owner: str, entity: str, lang: str, entries: list[tuple[str, str, str]]) -> bytes:
     header_comment = (
-        f"# Tag-scoped replacement localisation: owner={owner}, entity={entity}.\n"
-        if lang == "english"
-        else f"# Tag-scoped replacement fallback ({lang}): owner={owner}, entity={entity}.\n"
+        f"# Tag-scoped replacement localisation ({lang}) for owner {owner}, entity {entity}: "
+        "EU4 loads replace/ after localisation/, so these keys win.\n"
     )
     lines = [f"l_{lang}:", f" {header_comment.rstrip()}"]
     for key, ver, val in sorted(entries, key=lambda item: item[0].lower()):
