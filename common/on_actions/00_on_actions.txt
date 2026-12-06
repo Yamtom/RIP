@@ -190,7 +190,6 @@ on_peace_recipient = {
 }
 
 # country
-# root = winning country, from = loser country
 on_war_won = {
 	if = {
 		limit = {
@@ -347,7 +346,6 @@ on_war_won = {
 }
 
 # country
-# root = winning country, from = loser country
 on_main_war_won = {
 	on_main_war_won_effect = yes
 	events = {
@@ -357,7 +355,6 @@ on_main_war_won = {
 }
 
 # country
-# root = winning country, from = loser country
 on_separate_war_won = {
 	if = {
 		limit = {
@@ -383,7 +380,6 @@ on_separate_war_won = {
 }
 
 # country
-# root = loser country, from = winner country
 on_war_lost = {
 	if = {
 		limit = {
@@ -471,7 +467,6 @@ on_separate_war_lost = {
 
 
 # country
-# root = winning country, from = loser country
 on_battle_won_country = {
 	on_battle_ended_effect = yes
 	on_battle_won_country_effect = yes
@@ -500,7 +495,6 @@ on_battle_won_country = {
 }
 
 # country
-# root = loser country, from = winner country
 on_battle_lost_country = {
 	on_battle_ended_effect = yes
 	battle_cult_spreading_effect = yes #Scripted effect for fetishist cult mechanics.
@@ -523,7 +517,6 @@ on_battle_lost_country = {
 }
 
 # province
-# root = location, from = loser country
 on_battle_won_province = {
 	if = {
 		limit = {
@@ -902,7 +895,6 @@ on_battle_lost_province = {
 }
 
 # country
-# root = winning country, from = location
 on_siege_won_country = {
 	if = {
 		limit = {
@@ -1019,7 +1011,6 @@ on_siege_won_country = {
 }
 
 # country
-# root = losing country, from = location
 on_siege_lost_country = {
 	events = {
 		curia.8
@@ -2632,7 +2623,6 @@ on_bi_yearly_pulse_5 = {
 on_thri_yearly_pulse = {
 	#events = {
 	#	flavor_dan.100
-	#}
 	random_events = {
 		# Republics
 		100 = republics.4
@@ -2850,7 +2840,6 @@ on_thri_yearly_pulse_4 = {
 		10 = china_events.52
 		10 = china_events.53
 		50 = china_events.54
-		#10 = china_events.55 (triggers via neighbors)
 		10 = china_events.56
 		75 = china_events.57
 		50 = china_events.58
@@ -3219,7 +3208,6 @@ on_four_year_pulse_4 = {
 		100 = 727
 		100 = 728
 		100 = 729
-		#100 = random_event.1
 		300 = random_event.2
 		100 = random_event.3
 		100 = random_event.4
@@ -3665,7 +3653,6 @@ on_five_year_pulse_2 = {
 		100 = dhimmi_estate_events.8
 		# Cossacks
 		100 = cossack_estate_events.1
-		#100 = cossack_estate_events.2 (triggers in neighbor country)
 		100 = cossack_estate_events.6
 		100 = cossack_estate_events.7
 		100 = cossack_estate_events.8
@@ -3782,7 +3769,6 @@ on_five_year_pulse_3 = {
 		100 = propagate_religion_events.8
 		100 = propagate_religion_events.9
 		100 = propagate_religion_events.10
-		#100 = propagate_religion_events.11 #Province event
 		1000 = 0
 	}
 }
@@ -5793,7 +5779,6 @@ on_golden_bull_enacted = {
 
 
 # province:  spawned whenever a new owner takes over the province
-# FROM = The previous owner.
 on_conquest = {
 	on_conquest_effect = yes
 }
@@ -5831,15 +5816,12 @@ on_federation_leader_change = {
 	}
 }
 
-#FROM = country pillaged, ROOT = country doing the pillaging
 on_pillaged_capital = {
 	slave_raid_pillage_capital_effect = yes
 }
 
-#FROM = country dev was transferred from, ROOT = country doing the transferring. It is triggered by normal concentrate too though FROM isn't set in that case
 on_transfer_development = {
 }
-#FROM = overlord, ROOT - colony
 on_colonial_type_change = {
 	clr_country_flag = encourage_cash_crops_flag
 }
@@ -5996,7 +5978,6 @@ on_estate_removed = {
 on_colony_established = {
 }
 
-#scope = new country, FROM = parent country
 on_colonial_nation_established = {
 }
 
@@ -6006,7 +5987,6 @@ on_colonist_boosting_colony = {
 	on_colonist_boosting_colony_effect = yes
 }
 
-#ROOT = converted country, FROM = country which force converts ROOT, on_action gets called on Force religion peace and Enforce Religion subject interaction
 on_force_conversion = {
 	on_force_conversion_effect = yes
 }
@@ -6023,12 +6003,10 @@ on_institution_embracement = {
 }
 on_national_focus_change = {}
 
-#ROOT = new capital province, FROM = old capital
 on_capital_moved = {
 	on_capital_moved_effect = yes
 }
 
-#ROOT = province that was expanded in, FROM = country that did it
 on_expanded_infrastructure = {
 	if = {
 		limit = {
@@ -6093,7 +6071,6 @@ on_expanded_infrastructure = {
 on_expanded_infrastructure_removed = {
 }
 
-#ROOT = province that was centralized in
 on_centralized_state = {
 	if = {
 		limit = {
@@ -6135,7 +6112,6 @@ on_centralized_state = {
 	}
 }
 
-#ROOT = country
 monarch_on_shipwreck = {
 }
 heir_on_shipwreck = {
@@ -6143,7 +6119,6 @@ heir_on_shipwreck = {
 consort_on_shipwreck = {
 }
 
-#ROOT = country
 on_defender_of_faith_loss = {
 	on_defender_of_faith_loss_effect = yes
 }
