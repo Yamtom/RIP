@@ -491,6 +491,7 @@ wr_dispatch_three_circle_congress_stage1_effect = {
 				}
 			}
 		}
+		# Separate `if`s: the engine drops events fired from else bodies.
 		if = {
 			limit = {
 				wr_is_carrier_country = yes
@@ -501,8 +502,14 @@ wr_dispatch_three_circle_congress_stage1_effect = {
 				days = 3
 			}
 		}
-		else_if = {
+		if = {
 			limit = {
+				NOT = {
+					AND = {
+						wr_is_carrier_country = yes
+						NOT = { has_country_flag = wr_distinctiveness_recognized }
+					}
+				}
 				wr_has_accepted_target_culture = yes
 				NOT = { has_country_flag = wr_distinctiveness_recognized }
 			}
@@ -511,8 +518,20 @@ wr_dispatch_three_circle_congress_stage1_effect = {
 				days = 4
 			}
 		}
-		else_if = {
+		if = {
 			limit = {
+				NOT = {
+					AND = {
+						wr_is_carrier_country = yes
+						NOT = { has_country_flag = wr_distinctiveness_recognized }
+					}
+				}
+				NOT = {
+					AND = {
+						wr_has_accepted_target_culture = yes
+						NOT = { has_country_flag = wr_distinctiveness_recognized }
+					}
+				}
 				wr_has_unaccepted_target_provinces = yes
 			}
 			country_event = {
@@ -955,6 +974,7 @@ wr_dispatch_three_circle_congress_stage2_effect = {
 				}
 			}
 		}
+		# Separate `if`s: the engine drops events fired from else bodies.
 		if = {
 			limit = {
 				wr_is_carrier_country = yes
@@ -964,8 +984,11 @@ wr_dispatch_three_circle_congress_stage2_effect = {
 				days = 3
 			}
 		}
-		else_if = {
+		if = {
 			limit = {
+				NOT = {
+					wr_is_carrier_country = yes
+				}
 				wr_has_accepted_target_culture = yes
 			}
 			country_event = {
@@ -973,8 +996,14 @@ wr_dispatch_three_circle_congress_stage2_effect = {
 				days = 4
 			}
 		}
-		else_if = {
+		if = {
 			limit = {
+				NOT = {
+					wr_is_carrier_country = yes
+				}
+				NOT = {
+					wr_has_accepted_target_culture = yes
+				}
 				wr_has_unaccepted_target_provinces = yes
 			}
 			country_event = {
@@ -1021,6 +1050,7 @@ wr_dispatch_three_circle_congress_stage3_effect = {
 				}
 			}
 		}
+		# Separate `if`s: the engine drops events fired from else bodies.
 		if = {
 			limit = {
 				wr_is_carrier_country = yes
@@ -1030,8 +1060,11 @@ wr_dispatch_three_circle_congress_stage3_effect = {
 				days = 3
 			}
 		}
-		else_if = {
+		if = {
 			limit = {
+				NOT = {
+					wr_is_carrier_country = yes
+				}
 				wr_has_accepted_target_culture = yes
 			}
 			country_event = {
@@ -1039,8 +1072,14 @@ wr_dispatch_three_circle_congress_stage3_effect = {
 				days = 4
 			}
 		}
-		else_if = {
+		if = {
 			limit = {
+				NOT = {
+					wr_is_carrier_country = yes
+				}
+				NOT = {
+					wr_has_accepted_target_culture = yes
+				}
 				wr_has_unaccepted_target_provinces = yes
 			}
 			country_event = {
@@ -1423,6 +1462,7 @@ wr_dispatch_three_circle_congress_stage4_effect = {
 				}
 			}
 		}
+		# Separate `if`s: the engine drops events fired from else bodies.
 		if = {
 			limit = {
 				wr_is_carrier_country = yes
@@ -1432,8 +1472,11 @@ wr_dispatch_three_circle_congress_stage4_effect = {
 				days = 3
 			}
 		}
-		else_if = {
+		if = {
 			limit = {
+				NOT = {
+					wr_is_carrier_country = yes
+				}
 				wr_has_accepted_target_culture = yes
 			}
 			country_event = {
@@ -1441,8 +1484,14 @@ wr_dispatch_three_circle_congress_stage4_effect = {
 				days = 4
 			}
 		}
-		else_if = {
+		if = {
 			limit = {
+				NOT = {
+					wr_is_carrier_country = yes
+				}
+				NOT = {
+					wr_has_accepted_target_culture = yes
+				}
 				wr_has_unaccepted_target_provinces = yes
 			}
 			country_event = {

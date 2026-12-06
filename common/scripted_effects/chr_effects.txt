@@ -153,9 +153,16 @@ chr_restore_border_doctrine = {
 		clr_country_flag = chr_border_compacts_diplomatic_path
 		set_country_flag = chr_border_compacts_militarized_path
 	}
-	else = {
-		# Before either follow-up was completed, a review could have overwritten
-		# the only evidence of the player's choice. Let the council confirm it.
+	# Before either follow-up was completed, a review could have overwritten the
+	# only evidence of the player's choice. Let the council confirm it.
+	# A separate `if`: the engine drops an event fired from an else body.
+	if = {
+		limit = {
+			NOT = { has_country_flag = chr_diplomatic_branch_taken }
+			NOT = { mission_completed = chr_diplomatic_network }
+			NOT = { has_country_flag = chr_frontier_branch_taken }
+			NOT = { mission_completed = chr_frontier_garrisons }
+		}
 		set_country_flag = chr_border_compacts_fired
 		country_event = { id = chr_flavor.38 }
 	}

@@ -60,6 +60,8 @@ rip_church_v3_monthly_effect = {
  rip_church_ro_history_monthly_effect = yes
  rip_church_v3_initialize_effect = yes
  rip_church_complete_florence_effect = yes
+ # Branches that reach add_opinion stand in their own `if`: the engine drops it from an else body.
+ if = { limit = { NOT = { rip_church_ro_jurisdiction = yes } NOT = { religion = greek_catholic } has_country_flag = rip_church_v3_active } rip_church_v3_exit_effect = yes }
  if = { limit = { rip_church_ro_jurisdiction = yes }
  rip_church_ro_monthly_effect = yes
  rip_church_gc_clear_privilege_effect = yes
@@ -69,14 +71,13 @@ rip_church_v3_monthly_effect = {
  rip_church_ro_clear_active_effect = yes
  rip_church_gc_monthly_effect = yes
  }
- else_if = { limit = { has_country_flag = rip_church_v3_active } rip_church_v3_exit_effect = yes }
  if = { limit = { rip_church_is_new_faith = yes }
  rip_church_refresh_pa_effect = yes
  rip_church_ro_isolation_effect = yes
  rip_church_refresh_relations_effect = yes
  if = { limit = { ai = yes } rip_church_ai_effect = yes }
  }
- else_if = { limit = { rip_church_ro_jurisdiction = yes ai = yes } rip_church_ai_effect = yes }
+ if = { limit = { NOT = { rip_church_is_new_faith = yes } rip_church_ro_jurisdiction = yes ai = yes } rip_church_ai_effect = yes }
 }
 rip_church_v3_religion_change_effect = {
  # ROOT is a country. Preserve milestone/cooldown flags across confession changes.
@@ -103,6 +104,15 @@ rip_church_province_change_effect = {
  owner = { if = { limit = { religion = greek_catholic } rip_church_gui_refresh_parishes_effect = yes } }
 }
 rip_church_ai_effect = {
+ if = { limit = { religion = greek_catholic NOT = { rip_church_ro_jurisdiction = yes } }
+ if = { limit = { adm_power = 150 NOT = { num_of_loans = 1 } any_owned_province = { rip_church_can_recognize_rite = yes unrest = 1 } }
+ random_owned_province = { limit = { rip_church_can_recognize_rite = yes unrest = 1 } rip_church_recognize_rite_effect = yes }
+ }
+ if = { limit = { NOT = { AND = { rip_church_gc_can_coexistence = yes NOT = { num_of_loans = 1 } treasury = 150 any_owned_province = { rip_church_gc_synod_community = yes unrest = 1 } } } rip_church_gc_can_infrastructure = yes NOT = { num_of_loans = 1 } treasury = 125 num_of_owned_provinces_with = { value = 3 religion = greek_catholic is_core = ROOT controlled_by = ROOT } } rip_church_gc_infrastructure_effect = yes }
+ if = { limit = { rip_church_gc_can_coexistence = yes NOT = { num_of_loans = 1 } treasury = 150 any_owned_province = { rip_church_gc_synod_community = yes unrest = 1 } } rip_church_gc_coexistence_effect = yes }
+ rip_church_gc_ai_icons_effect = yes
+ if = { limit = { rip_church_can_ecumenism = yes } rip_church_achieve_ecumenism_effect = yes }
+ }
  if = { limit = { rip_church_ro_jurisdiction = yes }
  if = { limit = { has_country_flag = rip_church_icon_mission OR = {
   NOT = { rip_church_ai_mission_useful = yes }
@@ -117,15 +127,6 @@ rip_church_ai_effect = {
  if = { limit = { rip_church_can_activate_mission = yes rip_church_ai_mission_useful = yes rip_church_ai_mission_affordable = yes check_variable = { which = muscovy_fervor value = 40 } OR = { NOT = { check_variable = { which = rip_church_icons value = 2 } } is_in_important_war = yes } } rip_church_toggle_mission_effect = yes }
  if = { limit = { is_in_important_war = no check_variable = { which = rip_church_icons value = 3 } NOT = { num_of_rebel_armies = 1 } } rip_church_ro_disable_last_effect = yes }
  rip_church_ro_ai_nodes_effect = yes
- }
- else_if = { limit = { religion = greek_catholic }
- if = { limit = { adm_power = 150 NOT = { num_of_loans = 1 } any_owned_province = { rip_church_can_recognize_rite = yes unrest = 1 } }
- random_owned_province = { limit = { rip_church_can_recognize_rite = yes unrest = 1 } rip_church_recognize_rite_effect = yes }
- }
- if = { limit = { rip_church_gc_can_coexistence = yes NOT = { num_of_loans = 1 } treasury = 150 any_owned_province = { rip_church_gc_synod_community = yes unrest = 1 } } rip_church_gc_coexistence_effect = yes }
- else_if = { limit = { rip_church_gc_can_infrastructure = yes NOT = { num_of_loans = 1 } treasury = 125 num_of_owned_provinces_with = { value = 3 religion = greek_catholic is_core = ROOT controlled_by = ROOT } } rip_church_gc_infrastructure_effect = yes }
- rip_church_gc_ai_icons_effect = yes
- if = { limit = { rip_church_can_ecumenism = yes } rip_church_achieve_ecumenism_effect = yes }
  }
 }
 

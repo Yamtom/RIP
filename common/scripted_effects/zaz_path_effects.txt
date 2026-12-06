@@ -31,6 +31,31 @@ zaz_take_the_road_effect = {
 # (retaining cores for eventual reconquest).
 cossack_carry_the_host_effect = {
 	save_event_target_as = host_carrying_country
+	# A human holder is asked only when no AI holder exists. This stands first and in
+	# its own `if`: the engine drops an event fired from an else body, and the AI
+	# branch below changes who holds what.
+	if = {
+		limit = {
+			NOT = {
+				any_known_country = {
+					ai = yes
+					is_valid_host_refuge_holder = yes
+				}
+			}
+			any_known_country = {
+				ai = no
+				is_valid_host_refuge_holder = yes
+			}
+		}
+		set_country_flag = host_refuge_request_pending
+		random_known_country = {
+			limit = {
+				ai = no
+				is_valid_host_refuge_holder = yes
+			}
+			country_event = { id = zaz_paths.6 }
+		}
+	}
 	if = {
 		limit = {
 			any_known_country = {
@@ -52,22 +77,6 @@ cossack_carry_the_host_effect = {
 			}
 		}
 		zaz_complete_carry_the_host_effect = yes
-	}
-	else_if = {
-		limit = {
-			any_known_country = {
-				ai = no
-				is_valid_host_refuge_holder = yes
-			}
-		}
-		set_country_flag = host_refuge_request_pending
-		random_known_country = {
-			limit = {
-				ai = no
-				is_valid_host_refuge_holder = yes
-			}
-			country_event = { id = zaz_paths.6 }
-		}
 	}
 }
 
