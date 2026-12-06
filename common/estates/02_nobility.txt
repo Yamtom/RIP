@@ -3,9 +3,6 @@ estate_nobles = {
 
 	# If true, country will get estate
 	trigger = {
-		#NOT = { has_government_attribute = is_merchant_republic }
-		#NOT = { has_reform = veche_republic }
-		#NOT = { has_reform = trading_city }
 		NOT = { has_government_attribute = disables_estate_nobles }
 		NOT = { has_disabled_estate = { estate = estate_nobles } }
 		OR = {
@@ -33,10 +30,6 @@ estate_nobles = {
 				}
 			}
 		}
-		#OR = {
-		#	NOT = { has_reform = celestial_empire }
-		#	has_dlc = "Mandate of Heaven"
-		#}
 	}
 
 	country_modifier_happy = {
