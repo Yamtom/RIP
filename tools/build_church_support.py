@@ -271,6 +271,13 @@ if GAME is not None:
     new_weights = new_weights.replace('NOT = { has_country_flag = can_propagate_religion_in_abrahamic_provinces }',
                                     'NOT = { has_country_flag = can_propagate_religion_in_abrahamic_provinces }\n                NOT = { religion = russian_orthodox }')
     conversions = conversions.replace(profile, profile.replace(weights, new_weights), 1)
+    # The active gates use reformer_state_reform in both Catholic weight modifiers.
+    conversions, removed = re.subn(
+        r'(?m)^[ \t]*#(?:NOT = \{ has_government_attribute = can_spread_the_reformation \}'
+        r'|has_government_attribute = can_spread_the_reformation)[ \t]*\n',
+        '', conversions,
+    )
+    assert removed == 2, 'Re-audit the two native propagation examples'
     # Comment-only localization of the province name keeps the repository's ID audit precise.
     conversions = re.sub(r'(province_id\s*=\s*118)\s*#.*', r'\1 # Roma', conversions)
     output('common/religious_conversions/00_religious_conversions.txt', conversions)

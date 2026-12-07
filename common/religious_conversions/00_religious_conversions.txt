@@ -84,7 +84,6 @@ propagate_religion_policy = {
 			FROM = {
 				NOT = { has_country_flag = can_propagate_religion_in_abrahamic_provinces }
                 NOT = { religion = russian_orthodox }
-				#NOT = { has_government_attribute = can_spread_the_reformation }
 				NOT = { has_reform = reformer_state_reform }
 			}
 		}
@@ -92,7 +91,6 @@ propagate_religion_policy = {
 			factor = 10
 			religion = catholic
 			FROM = {
-				#has_government_attribute = can_spread_the_reformation
 				has_reform = reformer_state_reform
 			}
 		}
