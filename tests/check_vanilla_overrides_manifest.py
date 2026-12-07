@@ -5,7 +5,7 @@ Asserted:
     vanilla_version='1.37.5', sorted unique paths, 64-hex SHA-256 digests, non-empty
     reason, valid sync_check reference if set);
   - Offline (always): every declared override exists in ROOT, matches its recorded
-    mod_sha256, and differs from vanilla_sha256 (no byte-identical shadow copies);
+    mod_sha256 (ignoring uniform LF/CRLF conversion for mod scripts), and differs from vanilla_sha256 (no byte-identical shadow copies);
   - With installed EU4 (when vanilla_root() is present): the allowlisted runtime inventory
     matches the manifest 1-to-1 (no unlisted override, no stale deleted entry), and every
     vanilla_sha256 matches the installed game file (detects EU4 patch drift).
@@ -88,13 +88,32 @@ def validate_manifest_schema(manifest: dict, root: Path = ROOT, check_sync_files
     return by_path
 
 
+def _alternate_mod_script_hash(path: Path, data: bytes) -> str | None:
+    # Git can convert line endings in these scripts at checkout. Never normalize
+    # binaries, installed vanilla bytes, or a deliberately mixed-ending script.
+    if path.suffix.lower() not in {'.txt', '.gui'} or b'\0' in data:
+        return None
+    lf = data.replace(b'\r\n', b'\n')
+    if b'\r' in lf or b'\n' not in lf:
+        return None
+    if lf != data:
+        if lf.replace(b'\n', b'\r\n') != data:
+            return None
+        alternate = lf
+    else:
+        alternate = lf.replace(b'\n', b'\r\n')
+    return hashlib.sha256(alternate).hexdigest()
+
+
 def validate_offline(by_path: dict[str, dict], root: Path = ROOT) -> None:
-    """Verify every documented override exists in root with exact matching mod_sha256."""
+    """Verify every documented override exists in root with matching mod_sha256 under its checkout line-ending policy."""
     for rel, entry in by_path.items():
         mod_file = root / rel
         assert mod_file.is_file(), f"Documented override missing in workspace: {rel}"
-        actual_mod_sha = _sha256_file(mod_file)
-        assert actual_mod_sha == entry["mod_sha256"], (
+        data = mod_file.read_bytes()
+        actual_mod_sha = hashlib.sha256(data).hexdigest()
+        assert (actual_mod_sha == entry["mod_sha256"]
+                or _alternate_mod_script_hash(mod_file, data) == entry["mod_sha256"]), (
             f"{rel}: mod_sha256 drift (manifest={entry['mod_sha256'][:12]}..., disk={actual_mod_sha[:12]}...)"
         )
 
@@ -168,6 +187,20 @@ def planted() -> None:
         (mod_dir / "common/override.txt").write_bytes(b"mod_val = 999\n")
         _assert_raises(lambda: validate_offline(good_map, root=mod_dir), "stale mod_sha256")
         (mod_dir / "common/override.txt").write_bytes(b"mod_val = 2\n")
+
+        # A checkout may use the other uniform EOL convention; content changes
+        # and mixed line endings still cannot masquerade as such a conversion.
+        override = mod_dir / "common/override.txt"
+        override.write_bytes(b"mod_val = 2\r\n")
+        validate_offline(good_map, root=mod_dir)
+        crlf_map = {"common/override.txt": {**good_map["common/override.txt"], "mod_sha256": _sha256_file(override)}}
+        override.write_bytes(b"mod_val = 2\n")
+        validate_offline(crlf_map, root=mod_dir)
+        assert _alternate_mod_script_hash(Path("flag.tga"), b"x\r\ny\r\n") is None
+        assert _alternate_mod_script_hash(override, b"x\r\ny\n") is None
+        (van_dir / "common/override.txt").write_bytes(b"mod_val = 1\r\n")
+        _assert_raises(lambda: validate_against_vanilla(good_map, ["common/override.txt"], van_dir),
+                       "installed vanilla EOL drift")
 
         # (c) Vanilla hash drift rejected
         (van_dir / "common/override.txt").write_bytes(b"mod_val = 1 # patch\n")

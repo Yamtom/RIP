@@ -298,6 +298,21 @@ if install:
             assert sum(advance[ord(c)] for c in shown) <= 548 - 40, (key, shown)
 
 # ---- The generator is current, and the guide lists every title ----------------------------------------
+# Check the game-free path even on a machine that has EU4 installed.
+original_game, original_rules = generator_module.GAME, generator_module.RULES
+try:
+    generator_module.GAME = None
+    generator_module.validate()
+    generator_module.RULES = [*original_rules, ('test_unknown', 'Test', 'tag = QQQ', '')]
+    try:
+        generator_module.validate()
+    except SystemExit as exc:
+        assert 'test_unknown: tag QQQ is not defined' in str(exc)
+    else:
+        raise AssertionError('Unknown tags must still fail offline')
+finally:
+    generator_module.GAME, generator_module.RULES = original_game, original_rules
+
 result = subprocess.run([sys.executable, '-B', str(ROOT / 'tools/build_parliament_names.py'), '--check'], capture_output=True, text=True)
 assert result.returncode == 0, result.stdout + result.stderr
 guide = read('docs/RUTHENIAN_PARLIAMENT_NAMES.uk.md')
