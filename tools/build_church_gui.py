@@ -652,6 +652,16 @@ def attach(file,host,body):
         orient='\t\t\t#Orientation = "LOWER_LEFT"\n'
         assert s.count(orient)==2, 'Re-audit vanilla orientation note'
         s=s.replace(orient,'')
+        dead_prov_blocks = (
+            '\t\t#position = { x=0 y=-583 }\n',
+            '#\t\t\ticonType = {\n#\t\t\t\tname ="region_area_banner"\n#\t\t\t\tspriteType = "GFX_region_area_banner_green"\n#\t\t\t\tposition = { x= 264 y = 39 }\n#\t\t\t}\n',
+        )
+        for dead in dead_prov_blocks:
+            assert s.count(dead)==1, f'Re-audit dead provinceview block: {dead!r}'
+            s=s.replace(dead,'')
+        unit_scale='\t\t\tposition = { x= 10 y = -5 }\n\t\t\tOrientation = "UPPER_LEFT"\n\t\t\tscale = 0.75\n\t\t#\talwaystransparent = yes\n'
+        assert s.count(unit_scale)==1, 'Re-audit dead unit icon alwaystransparent note'
+        s=s.replace(unit_scale,'\t\t\tposition = { x= 10 y = -5 }\n\t\t\tOrientation = "UPPER_LEFT"\n\t\t\tscale = 0.75\n')
     if file=='provinceview.gui':
         # State is a documented province-scoped host. Cover the native row only
         # for GC, preserving the engine-managed Orthodox button and callback.
@@ -660,6 +670,14 @@ def attach(file,host,body):
         state_end=matching_brace(s,s.index('{',state_start))
         s=s[:state_end].rstrip()+'\n'+prov_state_cover+'\n'+prov_reopen_panel+'\n\t\t'+s[state_end:]
     if file=='countryreligionview.gui':
+        if GAME is not None:
+            dead_rel_blocks = (
+                '\t\t#position = { x=0 y=140 }\t\n',
+                '\t\t\t#alwaystransparent = yes\n\t\t\t#scale = 0.5\n',
+            )
+            for dead in dead_rel_blocks:
+                assert s.count(dead)==1, f'Re-audit dead countryreligionview block: {dead!r}'
+                s=s.replace(dead,'')
         # The native province list reserves only 135px for names. A long
         # Muscovite name such as "Starodub Ryapolovskiy" wraps by one pixel
         # and collides vertically with the adjacent Yuriev row. The next

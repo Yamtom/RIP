@@ -7,9 +7,8 @@ namespace = kyiv_trade_cities
 # on_province_owner_change in common/on_actions/RIP_KIE_on_actions.txt, which
 # explains why it waits a day.
 #
-# ROOT = the new country. By now it holds principality_appanage, sits in the
-# founder's Trade League and is nobody's subject. Becoming a subject takes it
-# out of the league. A princedom under kyivan_rus_reform, a senior_udil under the
+# Becoming a subject removes the trading city from the founder's Trade League.
+# It becomes a princedom under kyivan_rus_reform or a senior_udil under the
 # Seniorate, exactly as rip_grant_the_udil makes them.
 country_event = {
 	id = kyiv_trade_cities.1
