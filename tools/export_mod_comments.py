@@ -25,7 +25,7 @@ DIRS = ["common", "decisions", "events", "history", "interface", "gfx",
 EXTS = {".txt", ".yml", ".gui", ".gfx", ".asset", ".lua", ".sfx", ".csv"}
 TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9_]{5,}")
 IDENT = re.compile(r"\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b")
-PATH = re.compile(r"\b[\w./-]+\.(?:txt|yml|gui|gfx|py|md|dds|tga|png)\b")
+PATH = re.compile(r"\b[\w./-]+\.(?:txt|yml|gui|gfx|py|md|dds|tga|png|json)\b")
 
 
 def tracked():
@@ -85,30 +85,47 @@ def collect():
     return comments, own_tokens
 
 
-def vanilla_tokens():
+def find_vanilla_dir():
     d = os.environ.get("EU4_DIR")
     cands = [d] if d else []
     cands += [r"D:\Programs Files(x86)\Steam\steamapps\common\Europa Universalis IV"]
     for base in cands:
         if base and os.path.isdir(base):
-            toks = set()
-            for sub in ("common", "events", "decisions", "missions", "interface",
-                        "localisation", "history", "gfx", "map"):
-                for dp, _, fs in os.walk(os.path.join(base, sub)):
-                    for f in fs:
-                        if os.path.splitext(f)[1].lower() in EXTS | {".csv"}:
-                            try:
-                                toks.update(TOKEN.findall(read(os.path.join(dp, f))))
-                            except OSError:
-                                pass
-            return toks
+            return base
     return None
 
 
+def vanilla_tokens(base=None):
+    base = base or find_vanilla_dir()
+    if base:
+        toks = set()
+        for sub in ("common", "events", "decisions", "missions", "interface",
+                    "localisation", "history", "gfx", "map"):
+            for dp, _, fs in os.walk(os.path.join(base, sub)):
+                for f in fs:
+                    if os.path.splitext(f)[1].lower() in EXTS | {".csv"}:
+                        try:
+                            toks.update(TOKEN.findall(read(os.path.join(dp, f))))
+                        except OSError:
+                            pass
+        return toks
+    return None
+
+
+def path_exists(rel, van_dir):
+    return os.path.exists(os.path.join(ROOT, rel)) or bool(van_dir and os.path.exists(os.path.join(van_dir, rel)))
+
+
 CODE = re.compile(r"^#+\s*[\w.:@\"'\[\]-]+\s*(=|<|>)\s*[\w\"{.-]|^#+\s*[}{]\s*$|^#\s*\w+\s*=\s*\{")
+SCOPE_DOC = re.compile(r"^(?:ROOT|FROM|PREV|THIS|OWNER|CONTROLLER|ACTOR|RECIPIENT)\b\s*=\s*(.+)$", re.I)
+PROSE_ASSIGN = re.compile(r"^[a-z][a-z0-9_]+\s*(?:=|<|>)\s*[a-z][a-z0-9_]+(?:\s+[a-z][a-z0-9_.,;:-]*){3,}")
+TEMPLATE_PARAM = re.compile(r"=\s*\{\s*[A-Z][A-Z0-9_]{2,}\s*=")
 SEP = re.compile(r"^#+[\s#=\-_*~.]*$|^#+\s*[=\-_*~]{3,}")
 TODO = re.compile(r"(?i)\b(todo|fixme|xxx|hack|wip|placeholder|stub|not yet|поки що|заглушк|плану|буде додано)\b")
-OFF = re.compile(r"(?i)\b(disabled|removed|deprecated|legacy|unused|obsolete|вимкнен|прибрано|видалено|застар)\b")
+OFF = re.compile(
+    r"(?i)\b(disabled|removed|deprecated|legacy|unused|obsolete|вимкнен|прибрано|видалено|застар)\b"
+)
+RESERVE = re.compile(r"(?i)^reserve modifier\b|\bheld in reserve\b")
 WHY = re.compile(r"(?i)\b(because|so that|since|otherwise|must|never|trap|engine|eu4|vanilla|bug|"
                  r"щоб|тому|інакше|рушій|ваніл|не можна|мусить|пастк|помилк)\b")
 TECH = re.compile(r"(?i)\b(scope|root|from|prev|this|trigger|effect|on_action|modifier|scripted|flag|"
@@ -121,12 +138,35 @@ DESIGN = re.compile(r"(?i)\b(histor|design|balance|player|ai\b|gameplay|flavou?r
                     r"шлях|династ|гетьман|князівств)\b")
 
 
+def is_commented_code(c):
+    if not CODE.match(c):
+        return False
+    t = c.lstrip("#").strip()
+    m = SCOPE_DOC.match(t)
+    if m and not m.group(1).lstrip().startswith("{"):
+        return False
+    if PROSE_ASSIGN.match(t):
+        return False
+    if TEMPLATE_PARAM.search(t):
+        return False
+    return True
+
+
+def has_todo(t):
+    hits = [m.group(1).lower() for m in TODO.finditer(t)]
+    if not hits:
+        return False
+    if set(hits) == {"stub"} and re.search(r"(?i)\bvanilla(?:'s|’s)?\b", t):
+        return False
+    return True
+
+
 def categorise(c, path, has_code):
     t = c.lstrip("#").strip()
     words = len(t.split())
     if SEP.match(c) or t == "":
         return "ознайомчі"
-    if CODE.match(c):
+    if is_commented_code(c):
         return "технічні"
     tech, des = len(TECH.findall(t)), len(DESIGN.findall(t))
     if tech and tech >= des:
@@ -144,11 +184,36 @@ def clamp(x):
     return max(1, min(12, round(x)))
 
 
-def rate(c, path, dupes, known):
+def _resolve_wrapped(t, prev_t, next_t, van_dir):
+    """Reassemble path/identifier fragments wrapped across adjacent comment lines."""
+    t_eff = t
+    if next_t:
+        m_tail = re.search(r"((?:[A-Za-z0-9_.-]+/)+[A-Za-z0-9_.-]*|[a-z][a-z0-9_]+_)$", t_eff)
+        m_head = re.match(r"^([A-Za-z0-9_./-]+)", next_t)
+        if m_tail and m_head:
+            joined = m_tail.group(1) + m_head.group(1)
+            p_m = PATH.search(joined)
+            if "/" in joined and p_m and path_exists(p_m.group(0), van_dir):
+                t_eff = t_eff[:m_tail.start(1)] + joined
+            elif "_" in joined and "/" not in joined:
+                t_eff = t_eff[:m_tail.start(1)] + joined
+    if prev_t:
+        m_ptail = re.search(r"((?:[A-Za-z0-9_.-]+/)+[A-Za-z0-9_.-]*)$", prev_t)
+        m_head = re.match(r"^([A-Za-z0-9_./-]+)", t_eff)
+        if m_ptail and m_head:
+            joined = m_ptail.group(1) + m_head.group(1)
+            p_m = PATH.search(joined)
+            if p_m and path_exists(p_m.group(0), van_dir):
+                t_eff = t_eff[m_head.end(1):] + " " + p_m.group(0)
+    return t_eff
+
+
+def rate(c, path, dupes, known, van_dir=None, prev_t=None, next_t=None):
     t = c.lstrip("#").strip()
     words = len(t.split())
     is_sep = bool(SEP.match(c)) or t == ""
-    is_code = bool(CODE.match(c))
+    is_code = is_commented_code(c)
+    todo_flag = has_todo(t)
     # відповідність
     resp = 9
     if is_code:
@@ -156,14 +221,19 @@ def rate(c, path, dupes, known):
     elif is_sep:
         resp = 8
     else:
-        ids = [i for i in IDENT.findall(t) if len(i) > 7]
-        paths = [p for p in PATH.findall(t) if "/" in p]
+        t_eff = _resolve_wrapped(t, prev_t, next_t, van_dir)
+        paths = [p for p in PATH.findall(t_eff) if "/" in p]
+        pmiss = [p for p in paths if not path_exists(p, van_dir)]
+        t_no_valid_paths = t_eff
+        for p in paths:
+            if p not in pmiss:
+                t_no_valid_paths = t_no_valid_paths.replace(p, " ")
+        ids = [i for i in IDENT.findall(t_no_valid_paths) if len(i) > 7]
         miss = [i for i in ids if not known(i)]
-        pmiss = [p for p in paths if not os.path.exists(os.path.join(ROOT, p))]
         if ids or paths:
             bad = len(miss) + len(pmiss)
             resp = 11 if bad == 0 else (7 if bad < len(ids) + len(paths) else 4)
-        if TODO.search(t):
+        if todo_flag:
             resp = min(resp, 6)
     # доречність
     rel = 8
@@ -187,22 +257,29 @@ def rate(c, path, dupes, known):
         impl = 2
     elif is_sep:
         impl = 9
-    elif TODO.search(t):
+    elif todo_flag:
         impl = 4
     elif OFF.search(t):
         impl = 5
+    if RESERVE.search(t):
+        # An accurate design note can still describe a modifier with no live caller.
+        rel = min(rel, 6)
+        impl = 2
     return clamp(resp), clamp(rel), clamp(impl)
 
 
 def main():
     comments, own = collect()
-    van = vanilla_tokens()
+    van_dir = find_vanilla_dir()
+    van = vanilla_tokens(van_dir)
     known = lambda i: i in own or i.title().replace("_", "") in own or (van is not None and i in van)
     dupes = collections.Counter(c.lstrip("#").strip() for _, _, c, _ in comments)
     rows = []
-    for p, n, c, has_code in comments:
+    for idx, (p, n, c, has_code) in enumerate(comments):
+        prev_t = comments[idx - 1][2].lstrip("#").strip() if idx > 0 and comments[idx - 1][0] == p and comments[idx - 1][1] == n - 1 else None
+        next_t = comments[idx + 1][2].lstrip("#").strip() if idx + 1 < len(comments) and comments[idx + 1][0] == p and comments[idx + 1][1] == n + 1 else None
         cat = categorise(c, p, has_code)
-        rows.append((p, n, cat, rate(c, p, dupes, known), c))
+        rows.append((p, n, cat, rate(c, p, dupes, known, van_dir, prev_t, next_t), c))
     stat = collections.defaultdict(lambda: [0, 0, 0, 0])
     area = collections.defaultdict(lambda: [0, 0, 0, 0])
     for p, n, cat, (a, b, d), c in rows:

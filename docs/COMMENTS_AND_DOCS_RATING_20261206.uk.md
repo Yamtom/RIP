@@ -4,13 +4,13 @@
 
 ## Як читати оцінки
 
-Шкала 1–12: **В** — відповідність коду й іншим документам, **Д** — доречність (чи потрібен і чи на нього посилаються), **Р** — стан реалізації описаного. Оцінки **евристичні**: беруть звʼязок із тестами, кількість посилань, свіжість, маркери «виправлено/відкрито/застаріло»; вміст кожного з 136 документів вручну не перечитувався. Оцінки 1–4 і 11–12 варто перевіряти людиною.
+Шкала 1–12: **В** — відповідність коду й іншим документам, **Д** — доречність (чи потрібен і чи на нього посилаються), **Р** — оцінка за текстовими ознаками стану робіт. Формула враховує посилання, дату коміту та маркери на кшталт «виправлено» і «чекає». Автоматичний звіт охоплює 137 документів. Стан механіки та її поведінку в EU4 підтверджують код і результати перевірок. Оцінки 1–4 і 11–12 варто перевіряти людиною.
 
 ## Підсумок за категоріями
 
 | Категорія | Документів | В | Д | Р |
 |---|---|---|---|---|
-| ознайомчі | 24 | 8.3 | 8.6 | 7.3 |
+| ознайомчі | 24 | 8.3 | 8.7 | 7.4 |
 | технічні | 33 | 8.4 | 8.5 | 7.4 |
 | дизайнерські | 80 | 8.5 | 8.6 | 7.6 |
 
@@ -20,10 +20,10 @@
 |---|---|---|---|---|---|
 | `AUTHENTICITY_IMPLEMENTATION_137.uk.md` | 104 | 2026-11-18 | 9 | 9 | 8 |
 | `CHERNIHIV_HISTORICAL_PROCESSES.md` | 162 | 2026-11-18 | 8 | 7 | 8 |
-| `CHERNIHIV_PATHS.md` | 174 | 2026-08-24 | 8 | 8 | 6 |
+| `CHERNIHIV_PATHS.md` | 213 | 2026-12-06 | 8 | 9 | 7 |
 | `EPARCHY_TIMELINE.uk.md` | 280 | 2026-11-18 | 8 | 9 | 6 |
 | `GREEK_CATHOLIC_WINDOW_GUIDE.uk.md` | 259 | 2026-11-26 | 10 | 11 | 7 |
-| `HANDOFF.md` | 2496 | 2026-12-06 | 9 | 11 | 7 |
+| `HANDOFF.md` | 1016 | 2026-12-06 | 9 | 11 | 7 |
 | `KYIV_DNIEPER_HISTORICAL_PROCESSES.md` | 419 | 2026-11-18 | 8 | 7 | 8 |
 | `KYIV_MISSION_HISTORICAL_CONTEXT.uk.md` | 55 | 2026-11-25 | 9 | 9 | 7 |
 | `OLD_MOD_INTEGRATION.md` | 195 | 2026-11-18 | 8 | 7 | 8 |
@@ -52,7 +52,7 @@
 | `CANONICAL_ROOT_MIGRATION.md` | 56 | 2026-08-18 | 8 | 9 | 7 |
 | `CHURCH_BALANCE_PROTOCOL.uk.md` | 124 | 2026-09-29 | 8 | 9 | 7 |
 | `CHURCH_GUI_LAYOUT_STATUS.uk.md` | 305 | 2026-10-19 | 8 | 9 | 8 |
-| `CHURCH_LOAD_CRASH_20260912.uk.md` | 43 | 2026-09-12 | 8 | 8 | 8 |
+| `CHURCH_LOAD_CRASH_20260912.uk.md` | 61 | 2026-12-06 | 8 | 9 | 8 |
 | `CHURCH_REDESIGN_VERIFICATION.uk.md` | 223 | 2026-09-29 | 8 | 9 | 8 |
 | `CHURCH_SCRIPT_ERRORS_20261019.uk.md` | 217 | 2026-10-27 | 8 | 9 | 5 |
 | `COUNTRY_HISTORY_AUDIT.uk.md` | 169 | 2026-11-25 | 9 | 8 | 7 |
@@ -60,7 +60,7 @@
 | `DECISION_AUDIT_137.uk.md` | 2456 | 2026-11-25 | 9 | 8 | 7 |
 | `DIPLOMACY_HISTORY_AUDIT.uk.md` | 224 | 2026-11-16 | 8 | 7 | 8 |
 | `DIPLOMACY_VANILLA_COMPARISON.md` | 151 | 2026-11-16 | 8 | 8 | 7 |
-| `EU4_MOD_AUDITOR_SKILL_IMPORT.uk.md` | 73 | 2026-08-23 | 8 | 7 | 7 |
+| `EU4_MOD_AUDITOR_SKILL_IMPORT.uk.md` | 92 | 2026-12-06 | 9 | 8 | 7 |
 | `EVENTS_LAYOUT_AUDIT_20261027.uk.md` | 181 | 2026-11-26 | 9 | 11 | 8 |
 | `EVENT_CHAINS_AUDIT_2026-02-28.md` | 112 | 2026-10-27 | 8 | 8 | 8 |
 | `GOVERNMENT_AUDIT_20261017.uk.md` | 816 | 2026-11-18 | 8 | 8 | 8 |
@@ -97,7 +97,7 @@
 | `CHURCH_BANNER_UI.uk.md` | 31 | 2026-10-15 | 8 | 8 | 7 |
 | `CHURCH_GOVERNANCE_20261015.uk.md` | 107 | 2026-10-15 | 8 | 8 | 8 |
 | `CHURCH_REDESIGN_20260911.uk.md` | 471 | 2026-10-10 | 9 | 10 | 7 |
-| `COMMENTS_AND_DOCS_RATING_20261206.uk.md` | 182 | 2026-12-06 | 9 | 8 | 8 |
+| `COMMENTS_AND_DOCS_RATING_20261206.uk.md` | 168 | 2026-12-06 | 10 | 8 | 7 |
 | `CULTURAL_AUTHENTICITY_130.uk.md` | 180 | 2026-09-09 | 8 | 8 | 8 |
 | `CULTURE_REDESIGN_PROPOSAL.uk.md` | 291 | 2026-10-27 | 8 | 7 | 7 |
 | `DESIGN_DECISIONS_AND_RUNTIME_QA_20261021.uk.md` | 236 | 2026-10-22 | 8 | 8 | 8 |
@@ -112,7 +112,7 @@
 | `GC_ICON_AI.uk.md` | 48 | 2026-11-26 | 8 | 10 | 8 |
 | `GC_SYNOD_CONSEQUENCES.uk.md` | 55 | 2026-11-26 | 8 | 9 | 8 |
 | `GFX_INTERFACE_VISION.uk.md` | 277 | 2026-12-06 | 9 | 9 | 8 |
-| `GOVERNMENT_AUTHENTICITY_105.uk.md` | 395 | 2026-12-05 | 10 | 11 | 8 |
+| `GOVERNMENT_AUTHENTICITY_105.uk.md` | 396 | 2026-12-05 | 10 | 11 | 8 |
 | `GOVERNMENT_COUNCIL_FIXES_20261017.uk.md` | 22 | 2026-10-17 | 8 | 6 | 7 |
 | `GOVERNMENT_REDESIGN_PROPOSAL.uk.md` | 427 | 2026-10-27 | 8 | 8 | 8 |
 | `GOVERNMENT_REFORMS_MAP.uk.md` | 675 | 2026-12-05 | 10 | 11 | 8 |
@@ -152,7 +152,7 @@
 | `RUSSIAN_ORTHODOX_TRADE_MISSIONS.md` | 79 | 2026-10-13 | 8 | 9 | 8 |
 | `RUTHENIAN_CONTACT_MISSIONS_20261124.uk.md` | 67 | 2026-11-25 | 9 | 9 | 7 |
 | `RUTHENIAN_GOVERNMENT_UI.uk.md` | 408 | 2026-11-24 | 9 | 10 | 8 |
-| `RUTHENIAN_LEGACY_RESTORATION.uk.md` | 94 | 2026-11-21 | 8 | 8 | 8 |
+| `RUTHENIAN_LEGACY_RESTORATION.uk.md` | 94 | 2026-12-06 | 9 | 9 | 8 |
 | `RUTHENIAN_NAMESAKE_SEAT.uk.md` | 121 | 2026-12-04 | 9 | 10 | 8 |
 | `RUTHENIAN_PARLIAMENT_NAMES.uk.md` | 264 | 2026-11-29 | 10 | 11 | 8 |
 | `RUTHENIAN_PETITIONS.uk.md` | 21 | 2026-11-24 | 8 | 6 | 7 |
