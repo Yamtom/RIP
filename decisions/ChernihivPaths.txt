@@ -4,21 +4,21 @@ country_decisions = {
 	# chr_path_chosen through chr_take_the_road_effect, which shuts the other
 	# two, and each hands over a tier-1 government type that locks its level.
 	# The second stage of a road is a statute; the third waits on Great
-	# Chernihiv, in common/scripted_triggers/chr/chr_path_triggers.txt.
+	# Chernihiv, in common/scripted_triggers/chr_chr_path_triggers.txt.
 
 	# ======================= ROAD A - THE TOWNS =======================
-	# Each road's potential now also asks for chr_ready_<reform>, set by
-	# common/scripted_effects/chr_path_progress_effects.txt once the matching
-	# chr_history capacity crosses its threshold. The old numeric conditions
-	# stay in allow unchanged - a country still has to qualify - but it no
-	# longer sees the choice before the history behind it exists.
+	# Historical choices make each first-stage decision visible at 40 progress.
+	# Several roads can qualify until the country enacts one of them.
+	# Later stages retain their readiness flags and preceding-reform gates.
+	# Allow checks the country's current qualifications and the decision's price.
+	# Reading the first-stage counters directly also recovers progress in old saves.
 
 	chr_road_of_the_towns = {
 		major = yes
 		potential = {
 			chr_at_the_crossroads = yes
 			NOT = { has_country_flag = chr_road_towns_open }
-			has_country_flag = chr_ready_desna_staple
+			check_variable = { which = chr_desna_staple_progress value = 40 }
 		}
 		allow = {
 			chr_can_take_towns_road = yes
@@ -108,7 +108,7 @@ country_decisions = {
 		potential = {
 			chr_at_the_crossroads = yes
 			NOT = { has_country_flag = chr_road_houses_open }
-			has_country_flag = chr_ready_magistrat_rule
+			check_variable = { which = chr_magistrat_rule_progress value = 40 }
 		}
 		allow = {
 			chr_can_take_houses_road = yes
@@ -197,7 +197,7 @@ country_decisions = {
 		potential = {
 			chr_at_the_crossroads = yes
 			NOT = { has_country_flag = chr_road_chancery_open }
-			has_country_flag = chr_ready_kanceliaryst_republic
+			check_variable = { which = chr_kanceliaryst_republic_progress value = 40 }
 		}
 		allow = {
 			chr_can_take_chancery_road = yes

@@ -6,9 +6,10 @@
 # Effects behind the three roads out of the Siversk Veche and behind Great
 # Chernihiv.
 
-# Taking a road at all. Whichever body loses the argument remembers it: the
-# towns on the road of the houses, the houses on the road of the towns.
+# Every first-stage decision closes the other roads and grants the same
+# prestige, stability or administrative power, and ten-year transition modifier.
 chr_take_the_road_effect = {
+	custom_tooltip = chr_path_exclusive_choice_tt
 	add_prestige = 10
 	add_stability_or_adm_power = yes
 	set_country_flag = chr_path_chosen

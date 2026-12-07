@@ -3,43 +3,19 @@
 # Country Scope: CHR (Chernihiv / Siversk)
 # =========================================================================
 
-# Hidden capacity behind the nine reforms of decisions/ChernihivPaths.txt.
-# Historical options in the chr_history namespace (events/ChernihivHistorical.txt)
-# nudge one country variable per reform instead of changing government
-# directly. Once a variable reaches CHR_PATH_THRESHOLD (40) the matching
-# chr_ready_<reform> flag is set; that flag is required, alongside the
-# existing conditions, by the corresponding decision's potential.
+# Each historical option in events/RIP_CHR_ChernihivHistorical.txt advances
+# one or more country counters. The three first-stage decisions read their
+# own counter directly, so historical choices can open several roads at once.
+# Taking a road sets chr_path_chosen and closes the three entry decisions.
+# Stages two and three require the previous reform and their own readiness
+# flag, which is set at 40 progress.
 #
-# The three first-stage reforms (chr_desna_staple_reform, chr_magistrat_rule_reform,
-# chr_kanceliaryst_republic_reform - one per road) also compete: whichever
-# reaches the threshold first sets its road's chr_road_x_committed flag, and
-# that flag permanently blocks the other two from ever reaching "ready", even
-# if their own counters keep climbing on later flavour picks. The four
-# second- and third-stage reforms behind each road have no siblings to
-# dampen - the road itself already picked one of them by the time either can
-# be reached - so their checks are a plain threshold test.
-#
-# Usage, following rip_estate_mood_effect's parameter style:
-#   chr_gain_desna_staple_effect = { AMOUNT = 15 }
+# The gain effects take the number of progress points as their AMOUNT parameter.
 
 # --- Road A, the towns
 
-chr_check_desna_staple_ready_effect = {
-	if = {
-		limit = {
-			NOT = { has_country_flag = chr_ready_desna_staple }
-			NOT = { has_country_flag = chr_road_b_committed }
-			NOT = { has_country_flag = chr_road_c_committed }
-			check_variable = { which = chr_desna_staple_progress value = 40 }
-		}
-		set_country_flag = chr_ready_desna_staple
-		set_country_flag = chr_road_a_committed
-	}
-}
-
 chr_gain_desna_staple_effect = {
 	change_variable = { which = chr_desna_staple_progress value = $AMOUNT$ }
-	chr_check_desna_staple_ready_effect = yes
 }
 
 chr_check_town_union_ready_effect = {
@@ -74,22 +50,8 @@ chr_gain_rada_of_lands_effect = {
 
 # --- Road B, the houses
 
-chr_check_magistrat_rule_ready_effect = {
-	if = {
-		limit = {
-			NOT = { has_country_flag = chr_ready_magistrat_rule }
-			NOT = { has_country_flag = chr_road_a_committed }
-			NOT = { has_country_flag = chr_road_c_committed }
-			check_variable = { which = chr_magistrat_rule_progress value = 40 }
-		}
-		set_country_flag = chr_ready_magistrat_rule
-		set_country_flag = chr_road_b_committed
-	}
-}
-
 chr_gain_magistrat_rule_effect = {
 	change_variable = { which = chr_magistrat_rule_progress value = $AMOUNT$ }
-	chr_check_magistrat_rule_ready_effect = yes
 }
 
 chr_check_siversk_principality_ready_effect = {
@@ -124,22 +86,8 @@ chr_gain_prykaz_tsardom_effect = {
 
 # --- Road C, the chancery
 
-chr_check_kanceliaryst_republic_ready_effect = {
-	if = {
-		limit = {
-			NOT = { has_country_flag = chr_ready_kanceliaryst_republic }
-			NOT = { has_country_flag = chr_road_a_committed }
-			NOT = { has_country_flag = chr_road_b_committed }
-			check_variable = { which = chr_kanceliaryst_republic_progress value = 40 }
-		}
-		set_country_flag = chr_ready_kanceliaryst_republic
-		set_country_flag = chr_road_c_committed
-	}
-}
-
 chr_gain_kanceliaryst_republic_effect = {
 	change_variable = { which = chr_kanceliaryst_republic_progress value = $AMOUNT$ }
-	chr_check_kanceliaryst_republic_ready_effect = yes
 }
 
 chr_check_dzhura_corps_ready_effect = {
