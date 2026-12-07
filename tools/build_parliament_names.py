@@ -39,6 +39,9 @@ from clausewitz_testlib import matching_brace, vanilla_root  # noqa: E402
 from build_kru_rada import REFORM_IDS  # noqa: E402  (the six ids of the Rada of Three Estates)
 
 GAME = vanilla_root()
+# Base-game registrations needed by the ladder but not repeated in RIP.
+# With EU4 present, validate these against the installed registrations too.
+OFFLINE_VANILLA_TAGS = frozenset({'CHR', 'KIE', 'LIT', 'PLT', 'UKR', 'ZAZ'})
 LANGUAGES = ('english', 'french', 'german', 'spanish')
 
 # The Ruthenian tags of the mod. Each gets a plain noun in <TAG>_parliament_name (LIT keeps vanilla's Seimas).
@@ -210,17 +213,19 @@ def validate():
     for folder in tag_files:
         for path in folder.glob('*.txt'):
             tags.update(re.findall(r'(?m)^([A-Z0-9]{3})\s*=', path.read_text(encoding='utf-8-sig', errors='replace')))
+    if GAME is None:
+        tags.update(OFFLINE_VANILLA_TAGS)
     for rule_id, title, trigger, why in RULES:
         for reform in re.findall(r'has_reform = (\w+)', trigger):
             if reform not in known:
                 errors.append(f'{rule_id}: reform {reform} is not defined')
         for tag in re.findall(r'\btag = ([A-Z0-9]{3})', trigger):
-            if tags and tag not in tags:
+            if tag not in tags:
                 errors.append(f'{rule_id}: tag {tag} is not defined')
         if not title or '"' in title or '\n' in title:
             errors.append(f'{rule_id}: bad title')
     for tag in TAGS:
-        if tags and tag not in tags:
+        if tag not in tags:
             errors.append(f'tag {tag} is not defined')
     if errors:
         raise SystemExit('Parliament naming rules are inconsistent:\n  ' + '\n  '.join(errors))

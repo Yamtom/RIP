@@ -1,5 +1,6 @@
 """Check generated documentation counts and the handoff's text integrity."""
 
+import re
 import subprocess
 import sys
 import tempfile
@@ -45,6 +46,7 @@ with tempfile.TemporaryDirectory() as directory:
 
 handoff = (ROOT / "docs/HANDOFF.md").read_bytes()
 assert b"\0" not in handoff
+assert not re.search(rb"(?m)^(?:<{7} |={7}\r?$|>{7} )", handoff), "Unresolved merge markers in HANDOFF.md"
 assert handoff.count(b"# \xd0\x9f\xd0\xb5\xd1\x80\xd0\xb5\xd0\xb4\xd0\xb0\xd1\x87\xd0\xb0 \xd0\xba\xd0\xbe\xd0\xbd\xd1\x82\xd0\xb5\xd0\xba\xd1\x81\xd1\x82\xd1\x83") == 1
 subprocess.run([sys.executable, "-B", str(ROOT / "tools/update_document_inventory.py"), "--check"], check=True)
 print("DOCUMENT INVENTORY PASS: source counts, stale content and handoff integrity")
