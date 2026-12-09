@@ -22,10 +22,9 @@ from audit_diplomacy_history import date, province_tree
 VANILLA_DEFAULT = Path(r"D:\Programs Files(x86)\Steam\steamapps\common\Europa Universalis IV")
 EU4_START = dt.date(1444, 11, 11)
 EU4_END = dt.date(1821, 1, 2)
-EXPECTED_IDENTICAL_FIXTURES = {"300", "301", "4255"}
+EXPECTED_IDENTICAL_FIXTURES: set[str] = set()
 KNOWN_VANILLA_QUIRKS = {
     # Inherited vanilla quirks outside 1444.11.11 that are deliberately left intact
-    "270": {"quoted_religion"},
     "281": {"owner_lacks_core:TUR"},
     "293": {"owner_lacks_core:LIT"},
     "1943": {"owner_lacks_core:TUR"},
@@ -481,7 +480,6 @@ def format_report(version: str, vanilla: Path, results: list[dict], errors: list
         f"1444.11.11 ownership breakdown: {dict(owner_counts_1444.most_common())}.",
         "",
         "Only RIP overrides in `history/provinces/` are compared; unoverridden vanilla provinces inherit vanilla history verbatim.",
-        "Identical fixture provinces (`300`, `301`, `4255`) are intentionally retained for `tests/check_culture_key_compatibility.py`.",
         "",
         "| ID | File | Comparison | 1444 Owner (V->RIP) | 1444 Culture (V->RIP) | 1444 Religion | 1444 Dev (V->RIP) | Trade Good | CoT | 1444 Cores | Dated Blocks |",
         "|---|---|---|---|---|---|---|---|---|---|---|",

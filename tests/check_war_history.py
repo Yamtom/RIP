@@ -75,7 +75,7 @@ def test_planted_mutations():
 def test_local_contracts():
     war_dir = ROOT / 'history/wars'
     files = sorted(war_dir.glob('*.txt'))
-    assert len(files) == 25, f'Expected 25 RIP war files, got {len(files)}'
+    assert len(files) == 18, f'Expected 18 RIP war files, got {len(files)}'
 
     parsed = {}
     for p in files:
@@ -144,13 +144,6 @@ def test_local_contracts():
     assert parsed['SecondRussuTurkishWar.txt'][1]['war_goal']['province'] == '286'
     assert 'ZAZ' in parsed['FourthRussoTurkishWar.txt'][1]['tags']
     assert 'ZAZ' in parsed['FifthRussoTurkishWar.txt'][1]['tags']
-    assert 'TEU' not in parsed['LivonianWar.txt'][1]['tags'] and 'PRU' in parsed['LivonianWar.txt'][1]['tags']
-    pmw_txt, pmw = parsed['PolishMuscoviteWar.txt']
-    assert 'TEU' not in pmw['tags'] and 'PRU' in pmw['tags'] and 'Stanislaw Zolkiewski' in pmw_txt
-    assert parsed['SecondOttomanHungarianWar.txt.txt'][1]['war_goal']['province'] == '153'
-    assert 'SAV' not in parsed['WarOfThePolishSuccession.txt'][1]['tags'] and 'SPI' in parsed['WarOfThePolishSuccession.txt'][1]['tags']
-    assert 'HES' not in parsed['WarOfTheSixthCoalition.txt'][1]['tags']
-    assert 'SIL' not in parsed['FrancoItalianWar.txt'][1]['tags']
 
 
 def test_against_vanilla():

@@ -37,12 +37,9 @@ def verify_live_provinces(vanilla: Path) -> None:
 
     by_id = {r["pid"]: r for r in results}
 
-    # Redundant dead copies removed; required test fixtures retained
-    for removed in ("262 - Krakow.txt", "268 - Moldavia.txt"):
+    # These province histories are inherited from EU4.
+    for removed in ("262 - Krakow.txt", "268 - Moldavia.txt", "300 - Tula.txt", "301 - Ryazan.txt", "4255 - Pronsk.txt"):
         req(not (ROOT / "history/provinces" / removed).exists(), f"Redundant override restored: {removed}")
-    for fixture in ("300 - Tula.txt", "301 - Ryazan.txt", "4255 - Pronsk.txt"):
-        req((ROOT / "history/provinces" / fixture).exists(), f"Missing compatibility fixture: {fixture}")
-
     # Expected 1444.11.11 ownership counts for RIP playable/custom anchors
     owners_1444 = [r["rip_1444"]["owner"] for r in results]
     for tag, count in (("HLC", 5), ("VLN", 5), ("KIE", 7), ("CHR", 9), ("ZAZ", 3), ("UZH", 1)):

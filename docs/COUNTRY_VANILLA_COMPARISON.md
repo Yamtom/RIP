@@ -4,9 +4,9 @@ Installed baseline: **EU4 v1.37.5.0 Inca (491d)**
 
 Path: `D:\Programs Files(x86)\Steam\steamapps\common\Europa Universalis IV`
 
-Counts: {'addition': 22, 'override': 7, 'identical': 3}
+Counts: {'addition': 22, 'override': 7}
 
-Only the 32 RIP country histories are reviewed; inherited vanilla countries are not a global historical audit.
+Only the 29 RIP country histories are reviewed; inherited vanilla countries are not a global historical audit.
 Definition checks establish identifier presence, not reform eligibility or runtime behavior. Province labels are file names, not geographic proof.
 
 | Tag | Comparison | Capital (effective province file) | Government / reform | Distinct dated blocks |
@@ -19,7 +19,7 @@ Definition checks establish identifier presence, not reform eligibility or runti
 | KHK | addition | 291: Kharkov | republic / rip_cossacks_reform | 1 |
 | KIE | override | 280: Kiev | monarchy / ruthenian_principality_reform | 5 |
 | KRU | addition | 280: Kiev | monarchy / kyivan_rus_reform | 0 |
-| KUY | addition | 280: Kiev | monarchy / ruthenian_tsardom | 1 |
+| KUY | addition | 280: Kiev | monarchy / iqta | 1 |
 | MSK | addition | 276: Minsk | monarchy / principality | 1 |
 | MSL | addition | 4246: Mstislav | monarchy / principality | 1 |
 | NOV | override | 310: Novgorod | republic / veche_republic | 6 |
@@ -27,21 +27,18 @@ Definition checks establish identifier presence, not reform eligibility or runti
 | OKA | override | 4116: Upper Oka | monarchy / principality | 3 |
 | OKH | addition | 298: Kursk | republic / rip_cossacks_reform | 1 |
 | PDL | addition | 281: Kamienec | monarchy / pdl_frontier_voivodeship_reform | 9 |
-| PLT | identical | 275: Polotsk | monarchy / principality | 0 |
 | PRL | addition | 2407: Pereyaslav | monarchy / prl_ancient_principality_reform | 0 |
 | RPS | addition | 278: Pinsk | monarchy / principality | 1 |
 | RUT | addition | 280: Kiev | monarchy / ruthenian_tsardom | 0 |
-| RYA | identical | 301: Ryazan | monarchy / principality | 4 |
 | SMO | override | 293: Smolensk | monarchy / principality | 1 |
 | SMY | addition | 299: Voronezh | republic / rip_cossacks_reform | 1 |
 | SRK | addition | 456: Turkestan | monarchy / feudalism_reform | 0 |
 | TRV | addition | 1941: Turov | monarchy / principality | 1 |
-| UKR | identical | 280: Kiev | monarchy / feudalism_reform | 0 |
 | UZH | addition | 1952: Maramaros | monarchy / uzh_palanok_captaincy_reform | 1 |
 | VLN | addition | 279: Volhynia | monarchy / vln_voivodeship_reform | 0 |
 | VOL | override | 279: Volhynia | monarchy / feudalism_reform | 1 |
 | VTB | addition | 771: Vitebsk | monarchy / principality | 1 |
-| ZAZ | override | 283: Zaporozhia | republic / rip_cossacks_reform | 66 |
+| ZAZ | override | 283: Zaporozhia | republic / rip_cossacks_reform | 61 |
 | ZLK | addition | 2106: Furdan | monarchy / feudalism_reform | 0 |
 
 ## Review findings
@@ -143,7 +140,7 @@ Vanilla SHA256: `24c7846bef0694146f3e04a3e9f46fabb68933c0f5b6c2813090c978627e0ce
 
 ### HET - Hetmanate.txt
 
-RIP SHA256: `7d3bb7b77acf08503a77c2f7abc2a18eef0a8cc3c1fdf5edcb3154c809b92d78`
+RIP SHA256: `9f8a4467f39977e85f06d2098104e4dfc8bec09f10f956e8cbae3164e537ce84`
 
 No vanilla counterpart; historical validation needs external sources.
 
@@ -243,7 +240,7 @@ No vanilla counterpart; historical validation needs external sources.
 
 ### KUY - Kuyaba.txt
 
-RIP SHA256: `39c7205cd11db2be11d38eb07423635edac7eee6947605f98d2d6519b4c35c5f`
+RIP SHA256: `09c8fabc5bad48ecdbb13542aae4a3d31c44256d8a6dfc853884786ed7b2340c`
 
 No vanilla counterpart; historical validation needs external sources.
 
@@ -514,33 +511,6 @@ RIP SHA256: `0849d2ccdddfe95a887fa0dadc3a2b187b110947961c94691047d270e5ca72b7`
 
 No vanilla counterpart; historical validation needs external sources.
 
-### PLT - Polotsk.txt
-
-RIP SHA256: `caab1f96990da5b3c9c29b9d77b1450c41c3a8036462e941e9aa577ca536b115`
-
-Vanilla SHA256: `5049804eeac11379f72f1e8f2a43c29477a314f428d76bfdbe7aeb6b5b6c3ede`
-
-```diff
---- vanilla/PLT - Polotsk.txt
-+++ RIP/PLT - Polotsk.txt
-@@ -1,8 +1,14 @@
-+# RIP Polotsk: vanilla 1.37.5 fallback for a released/restored principality.
-+# This does not assert an independent Polotsk ruler in 1444.
-+# decisions/PolesianBelarusianNations.txt handles the formation path and rank.
-+# Sophian autonomy is a conditional gameplay reform, not a default historical
-+# entitlement; preserve principality until its own eligibility rules are met.
-+# No invented dynasty or backdated religious privileges are assigned here.
- government = monarchy
- add_government_reform = principality
- government_rank = 1
- primary_culture = byelorussian
- religion = orthodox
- technology_group = eastern
--capital = 275	# Polotsk
--fixed_capital = 275 # Cannot move capital away from this province & no power cost to move to it+capital = 275 # Polotsk
-+fixed_capital = 275
-```
-
 ### PRL - Pereiaslav.txt
 
 RIP SHA256: `fc90408d13edc799f1611950214197d6bf5808fa6ffc6f104946fb3f7bcb00b0`
@@ -558,168 +528,6 @@ No vanilla counterpart; historical validation needs external sources.
 RIP SHA256: `e311396c75fb6dd116bf711d4c1a5c3db95549148a65bb4f09f9a02c3f6dc229`
 
 No vanilla counterpart; historical validation needs external sources.
-
-### RYA - Ryazan.txt
-
-RIP SHA256: `c0c8273487dfce1f988aa94d074d51cf6d914b8f6ae1875b5f90bd4d8696532e`
-
-Vanilla SHA256: `9261155f2191a723f4935e1761da47465360866f4d0aeab77dbf06e428cf58b9`
-
-```diff
---- vanilla/RYA - Ryazan.txt
-+++ RIP/RYA - Ryazan.txt
-@@ -1,75 +1,75 @@
--government = monarchy
--add_government_reform = principality
--government_rank = 1
--primary_culture = ryazanian
--religion = orthodox
--technology_group = eastern
--capital = 301	# Ryazan
--fixed_capital = 301 # Cannot move capital away from this province & no power cost to move to it
--
--1372.1.1 = {
--	monarch = {
--		name = "Oleg Ivanovich"
--		dynasty = "Rurikovich"
--		adm = 1
--		dip = 3
--		mil = 1
--	}
--}
--
--1372.1.1 = {
--	heir = {
--		name = "Fyodor Olegovich"
--		monarch_name = "Fyodor Olegovich"
--		dynasty = "Rurikovich"
--		birth_date = 1372.1.1
--		death_date = 1427.1.1
--		claim = 95
--		adm = 2
--		dip = 3
--		mil = 2
--	}
--}
--
--1402.1.1 = {
--	monarch = {
--		name = "Fyodor Olegovich"
--		dynasty = "Rurikovich"
--		birth_date = 1372.1.1
--		adm = 2
--		dip = 3
--		mil = 2
--	}
--}
--
--1402.1.1 = {
--	heir = {
--		name = "Ivan Fyodorovich"
--		monarch_name = "Ivan Fyodorovich"
--		dynasty = "Rurikovich"
--		birth_date = 1402.1.1
--		death_date = 1456.1.1
--		claim = 95
--		adm = 3
--		dip = 3
--		mil = 1
--	}
--}
--
--1427.1.1 = {
--	monarch = {
--		name = "Ivan Fyodorovich"
--		dynasty = "Rurikovich"
--		birth_date = 1402.1.1
--		adm = 3
--		dip = 3
--		mil = 1
--	}
--	clear_scripted_personalities = yes
--	add_ruler_personality = zealot_personality
--	add_ruler_personality = craven_personality
--}
--
--1454.1.1 = {
--	government_rank = 1
--}
-+government = monarchy
-+add_government_reform = principality
-+government_rank = 1
-+primary_culture = ryazanian
-+religion = orthodox
-+technology_group = eastern
-+capital = 301	# Ryazan
-+fixed_capital = 301 # Cannot move capital away from this province & no power cost to move to it
-+
-+1372.1.1 = {
-+	monarch = {
-+		name = "Oleg Ivanovich"
-+		dynasty = "Rurikovich"
-+		adm = 1
-+		dip = 3
-+		mil = 1
-+	}
-+}
-+
-+1372.1.1 = {
-+	heir = {
-+		name = "Fyodor Olegovich"
-+		monarch_name = "Fyodor Olegovich"
-+		dynasty = "Rurikovich"
-+		birth_date = 1372.1.1
-+		death_date = 1427.1.1
-+		claim = 95
-+		adm = 2
-+		dip = 3
-+		mil = 2
-+	}
-+}
-+
-+1402.1.1 = {
-+	monarch = {
-+		name = "Fyodor Olegovich"
-+		dynasty = "Rurikovich"
-+		birth_date = 1372.1.1
-+		adm = 2
-+		dip = 3
-+		mil = 2
-+	}
-+}
-+
-+1402.1.1 = {
-+	heir = {
-+		name = "Ivan Fyodorovich"
-+		monarch_name = "Ivan Fyodorovich"
-+		dynasty = "Rurikovich"
-+		birth_date = 1402.1.1
-+		death_date = 1456.1.1
-+		claim = 95
-+		adm = 3
-+		dip = 3
-+		mil = 1
-+	}
-+}
-+
-+1427.1.1 = {
-+	monarch = {
-+		name = "Ivan Fyodorovich"
-+		dynasty = "Rurikovich"
-+		birth_date = 1402.1.1
-+		adm = 3
-+		dip = 3
-+		mil = 1
-+	}
-+	clear_scripted_personalities = yes
-+	add_ruler_personality = zealot_personality
-+	add_ruler_personality = craven_personality
-+}
-+
-+1454.1.1 = {
-+	government_rank = 1
-+}
-```
 
 ### SMO - Smolensk.txt
 
@@ -771,7 +579,7 @@ Vanilla SHA256: `16199b9a6df19d70b0aa490d7a77dc8731b79ec8a51f14f96473cd62957ea1f
 
 ### SMY - Sumy Regiment.txt
 
-RIP SHA256: `1184064b9233dc6a30c75ec47253e2157334ecdadb990cfb9f59ee77c4e11238`
+RIP SHA256: `aeee89d13ca5db0c8943792634e0c56297d60b45fd866115eebb5504ddaff172`
 
 No vanilla counterpart; historical validation needs external sources.
 
@@ -787,34 +595,9 @@ RIP SHA256: `97663a8abb93516224ecef4f14983356df44c288c2485cd5caed99de70e5036d`
 
 No vanilla counterpart; historical validation needs external sources.
 
-### UKR - Ukraine.txt
-
-RIP SHA256: `f5215448051f92377960f8e48b13e5fe07e4bef6f9c0226998e53913dedcf11e`
-
-Vanilla SHA256: `210c3f27a932cbf80a21ca02e9e147822c90ff0e801f0a65fe95e638f84d09ee`
-
-```diff
---- vanilla/UKR - Ukraine.txt
-+++ RIP/UKR - Ukraine.txt
-@@ -1,6 +1,12 @@
-+# RIP Ruthenia/Ukraine: vanilla 1.37.5 fallback for the formable tag.
-+# This is an alternative state-building outcome, not a claim that a united
-+# independent state with this government existed in Kyiv in 1444.
-+# decisions/RuthenianNation.txt controls formation, rank and conditional reforms.
-+# Keep the Kyivan lineage flag exclusive to its KIE origin; do not grant it here.
-+# No invented monarch or fixed capital: preserve the vanilla fallback settings.
- government = monarchy
- add_government_reform = feudalism_reform
- technology_group = eastern
- religion = orthodox
- primary_culture = ruthenian
--capital = 280	# Kiev
-+capital = 280 # Kyiv
-```
-
 ### UZH - Huszt.txt
 
-RIP SHA256: `63fe4209330ccb525c7275edef79ca1447a625dc473bd9d1cd8f73f1cf41d0b3`
+RIP SHA256: `2dcc16eba9ddb709f75f44a3e081f8c7fbfee5eb27fd82dfd13d05856d75520e`
 
 No vanilla counterpart; historical validation needs external sources.
 
@@ -871,14 +654,14 @@ No vanilla counterpart; historical validation needs external sources.
 
 ### ZAZ - Zaporozhie.txt
 
-RIP SHA256: `af474b6376691dc1eea62d7e4dd93768c46fa2f0d6c36aa8d23705f61946cf31`
+RIP SHA256: `8ae7d648707bb4fcd81dfd741c17993f437d98e172e0b51cea5a53f2774f3d31`
 
 Vanilla SHA256: `644700595c8d47147fa281817a9ee081a907b474f61612fb190a58c5baa2d33b`
 
 ```diff
 --- vanilla/ZAZ - Zaporozhie.txt
 +++ RIP/ZAZ - Zaporozhie.txt
-@@ -1,483 +1,780 @@
+@@ -1,483 +1,738 @@
 -government = republic
 -add_government_reform = cossacks_reform
 -technology_group = eastern
@@ -1968,178 +1751,136 @@ Vanilla SHA256: `644700595c8d47147fa281817a9ee081a907b474f61612fb190a58c5baa2d33
 +1648.1.1 = {
 +	monarch = {
 +		name = "Bohdan"
-+		dynasty = Khmelnitsky
++		dynasty = Khmelnytsky
 +		adm = 4
 +		dip = 6
 +		mil = 5
 +	}
-+	government_rank = 3
-+}	
++	government_rank = 2
++}
 +
 +1654.1.8 = {
-+	government_rank = 2
++	government_rank = 1
 +}
 +
 +1657.1.1 = {
 +	monarch = {
-+		name = "Ivan"
-+		dynasty = Vygovskyy
-+		adm = 1
-+		dip = 1
-+		mil = 1
++		name = "Yakiv"
++		dynasty = Barabash
++		adm = 2
++		dip = 2
++		mil = 3
 +	}
 +}
 +
 +1659.1.1 = {
 +	monarch = {
-+		name = "Yuriy"
-+		dynasty = Khmelnitsky
++		name = "Ivan"
++		dynasty = Sirko
 +		adm = 3
-+		dip = 4
-+		mil = 4
++		dip = 3
++		mil = 6
 +	}
 +}
 +
-+1660.1.1 = {
-+	government_rank = 1
-+}
-+1660.1.1 = {
++1680.8.1 = {
 +	monarch = {
-+		name = "Yuriy"
-+		dynasty = Khmelnitsky
-+		adm = 3
-+		dip = 4
-+		mil = 4
-+	}
-+}
-+
-+1663.1.1 = {
-+	monarch = {
-+		name = "Pavlo"
-+		dynasty = Teteria
++		name = "Ivan"
++		dynasty = Stiahailo
 +		adm = 2
-+		dip = 4
++		dip = 2
 +		mil = 3
 +	}
 +}
 +
-+1665.1.1 = {
++1688.1.1 = {
 +	monarch = {
-+		name = "Petro"
-+		dynasty = Doroshenko
++		name = "Filon"
++		dynasty = Lykhopoi
 +		adm = 2
 +		dip = 2
-+		mil = 4
++		mil = 3
 +	}
 +}
 +
-+
-+1668.1.1 = {
++1693.1.1 = {
 +	monarch = {
 +		name = "Petro"
-+		dynasty = Doroshenko
++		dynasty = Sorochynskyi
 +		adm = 2
-+		dip = 2
-+		mil = 4
-+	}
-+	government_rank = 2
-+}
-+
-+1669.1.1 = {
-+	monarch = {
-+		name = "Petro"
-+		dynasty = Doroshenko
-+		adm = 2
-+		dip = 2
-+		mil = 4
-+	}
-+}
-+
-+1678.1.1 = {
-+	monarch = {
-+		name = "Yuriy"
-+		dynasty = Khmelnitsky
-+		adm = 3
-+		dip = 3
-+		mil = 4
-+	}
-+}
-+
-+1681.1.1 = {
-+	monarch = {
-+		name = "Ivan"
-+		dynasty = Samoilovych
-+		adm = 3
-+		dip = 4
-+		mil = 4
-+	}
-+}
-+
-+1685.1.1 = {
-+	monarch = {
-+		name = "Yuriy"
-+		dynasty = Khmelnitsky
-+		adm = 3
-+		dip = 3
-+		mil = 4
-+	}
-+}
-+
-+
-+1687.1.1 = {
-+	monarch = {
-+		name = "Ivan"
-+		dynasty = Mazepa-Kaledynskyi
-+		adm = 1
-+		dip = 3
-+		mil = 5
-+	}
-+}
-+
-+1695.1.1 = { leader = {	name = "Mazepa"               	type = general fire = 2	shock = 4	manuever = 5	siege = 0 death_date = 1710.1.1 }}
-+
-+1708.1.1 = {
-+	monarch = {
-+		name = "Ivan"
-+		dynasty = Skoropadskyi
-+		adm = 1
-+		dip = 5
-+		mil = 5
-+	}
-+}
-+
-+1718.1.1 = {
-+	monarch = {
-+		name = "Pylyp"
-+		dynasty = Orlyk
-+		adm = 6
-+		dip = 1
-+		mil = 1
-+	}
-+}
-+
-+1727.1.1 = {
-+	monarch = {
-+		name = "Danylo"
-+		dynasty = Apostol
-+		adm = 0
 +		dip = 3
 +		mil = 3
 +	}
 +}
 +
-+1750.1.1 = {
++1702.1.1 = {
 +	monarch = {
-+		name = "Kyrylo"
-+		dynasty = Rozumovskyi
-+		adm = 0
-+		dip = 1
++		name = "Kost"
++		dynasty = Hordiyenko
++		adm = 3
++		dip = 4
++		mil = 4
++	}
++}
++
++1734.6.1 = {
++	monarch = {
++		name = "Ivan"
++		dynasty = Malashevych
++		adm = 3
++		dip = 3
++		mil = 4
++	}
++}
++
++1740.1.1 = {
++	monarch = {
++		name = "Hryhorii"
++		dynasty = Lantukh
++		adm = 2
++		dip = 2
 +		mil = 3
 +	}
 +}
 +
-+1775.8.3 = {
-+	government_rank = 2
++1765.1.1 = {
++	monarch = {
++		name = "Petro"
++		dynasty = Kalnyshevskyi
++		adm = 4
++		dip = 4
++		mil = 4
++	}
++}
++
++1778.1.1 = {
++	monarch = {
++		name = "Andrii"
++		dynasty = Liakh
++		adm = 2
++		dip = 3
++		mil = 3
++	}
++}
++
++1794.1.1 = {
++	monarch = {
++		name = "Hnat"
++		dynasty = Kovaliv
++		adm = 2
++		dip = 3
++		mil = 3
++	}
++}
++
++1813.1.1 = {
++	monarch = {
++		name = "Nykyfor"
++		dynasty = Biluha
++		adm = 2
++		dip = 3
++		mil = 3
++	}
 +}
 ```
 

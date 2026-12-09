@@ -2,27 +2,22 @@
 
 Installed baseline: **EU4 v1.37.5.0 Inca (491d)**
 
-Path: `D:\Users\Yamtom\Documents\Paradox Interactive\Europa Universalis IV\mod\RIP\diagnostics\vanilla_donors\eu4_1.37.5`
+Path: `D:\Programs Files(x86)\Steam\steamapps\common\Europa Universalis IV`
 
-Reviewed `81` RIP province history files: {'override': 78, 'identical': 3}.
-Total 1444.11.11 development across reviewed provinces: vanilla **557** -> RIP **720** (**+163**).
-1444.11.11 ownership breakdown: {'LIT': 22, 'CHR': 9, 'KIE': 7, 'CRI': 6, 'POL': 5, 'HLC': 5, 'VLN': 5, 'RYA': 4, 'ZAZ': 3, 'GOL': 3, 'HUN': 2, 'GEN': 2, 'MOL': 2, 'MOS': 1, 'MAZ': 1, 'UZH': 1, 'FEO': 1, 'OKA': 1, 'TUR': 1}.
+Reviewed `72` RIP province history files: {'override': 72}.
+Total 1444.11.11 development across reviewed provinces: vanilla **482** -> RIP **629** (**+147**).
+1444.11.11 ownership breakdown: {'LIT': 18, 'CHR': 9, 'KIE': 7, 'CRI': 6, 'HLC': 5, 'VLN': 5, 'POL': 3, 'ZAZ': 3, 'GOL': 3, 'GEN': 2, 'MOL': 2, 'HUN': 1, 'PLT': 1, 'MOS': 1, 'MAZ': 1, 'UZH': 1, 'RYA': 1, 'FEO': 1, 'OKA': 1, 'TUR': 1}.
 
 Only RIP overrides in `history/provinces/` are compared; unoverridden vanilla provinces inherit vanilla history verbatim.
-Identical fixture provinces (`300`, `301`, `4255`) are intentionally retained for `tests/check_culture_key_compatibility.py`.
 
 | ID | File | Comparison | 1444 Owner (V->RIP) | 1444 Culture (V->RIP) | 1444 Religion | 1444 Dev (V->RIP) | Trade Good | CoT | 1444 Cores | Dated Blocks |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 153 | 153 - Pest.txt | override | HUN -> HUN | hungarian -> hungarian | catholic | 11 -> 12 (+1) | grain | 2 | HUN | 14 |
 | 162 | 162 - Zemplen.txt | override | HUN -> HUN | slovak -> slovak | catholic | 7 -> 9 (+2) | grain | — | HUN,SLO,TRA,UZH | 12 |
-| 259 | 259 - Sandomierz.txt | override | POL -> POL | polish -> polish | catholic | 9 -> 12 (+3) | cloth | — | POL | 14 |
 | 260 | 260 - Lublin.txt | override | POL -> POL | polish -> polish | catholic | 13 -> 16 (+3) | cloth | 2 | POL,VLN | 18 |
 | 261 | 261 - Halicz.txt | override | POL -> HLC | ruthenian -> ruthenian | orthodox | 8 -> 12 (+4) | grain | — | HLC,POL | 15 |
 | 269 | 269 - Podlasia.txt | override | LIT -> LIT | polish -> ruthenian | catholic | 13 -> 19 (+6) | livestock | — | LIT,VLN | 12 |
-| 270 | 270 - Troki.txt | override | LIT -> LIT | lithuanian -> lithuanian | catholic | 8 -> 11 (+3) | livestock | — | LIT | 4 |
-| 271 | 271 - Samogitia.txt | override | LIT -> LIT | lithuanian -> lithuanian | catholic | 6 -> 9 (+3) | livestock | — | LIT | 9 |
 | 272 | 272 - Lithuania.txt | override | LIT -> LIT | lithuanian -> lithuanian | catholic | 13 -> 16 (+3) | grain | 1 | LIT | 9 |
-| 275 | 275 - Polotsk.txt | override | LIT -> LIT | byelorussian -> byelorussian | orthodox | 9 -> 12 (+3) | iron | — | LIT,PLT | 7 |
+| 275 | 275 - Polotsk.txt | override | LIT -> PLT | byelorussian -> byelorussian | orthodox | 9 -> 12 (+3) | iron | — | LIT,PLT | 7 |
 | 276 | 276 - Minsk.txt | override | LIT -> LIT | byelorussian -> byelorussian | orthodox | 7 -> 10 (+3) | naval_supplies | — | LIT,MSK | 8 |
 | 277 | 277 - Brest.txt | override | LIT -> VLN | byelorussian -> ruthenian | orthodox | 6 -> 6 (+0) | wool | — | LIT,VLN | 9 |
 | 278 | 278 - Pinsk.txt | override | LIT -> LIT | byelorussian -> byelorussian | orthodox | 6 -> 9 (+3) | wool | — | LIT | 8 |
@@ -43,11 +38,8 @@ Identical fixture provinces (`300`, `301`, `4255`) are intentionally retained fo
 | 297 | 297 - Bryansk.txt | override | LIT -> LIT | ryazanian -> ruthenian | orthodox | 5 -> 8 (+3) | grain | — | LIT,SMO | 9 |
 | 298 | 298 - Kursk.txt | override | LIT -> CHR | ryazanian -> ruthenian | orthodox | 4 -> 4 (+0) | grain | — | CHR,KHK,OKH | 7 |
 | 299 | 299 - Voronezh.txt | override | GOL -> GOL | mishary -> mishary | sunni | 8 -> 8 (+0) | livestock | — | GOL,KHK,SMY | 3 |
-| 300 | 300 - Tula.txt | identical | RYA -> RYA | ryazanian -> ryazanian | orthodox | 8 -> 8 (+0) | iron | — | RYA | 8 |
-| 301 | 301 - Ryazan.txt | identical | RYA -> RYA | ryazanian -> ryazanian | orthodox | 13 -> 13 (+0) | wool | — | RYA | 9 |
 | 771 | 771 - Vitebsk.txt | override | LIT -> LIT | byelorussian -> byelorussian | orthodox | 5 -> 8 (+3) | grain | — | LIT,PLT,VTB | 10 |
 | 1756 | 1756 - Budjak.txt | override | MOL -> MOL | romanian -> romanian | orthodox | 11 -> 11 (+0) | wool | — | MOL | 16 |
-| 1936 | 1936 - Kovno.txt | override | LIT -> LIT | lithuanian -> lithuanian | catholic | 7 -> 10 (+3) | livestock | — | LIT | 11 |
 | 1937 | 1937 - Grodno.txt | override | LIT -> LIT | byelorussian -> byelorussian | orthodox | 5 -> 11 (+6) | livestock | — | LIT,VLN | 6 |
 | 1940 | 1940 - Belz.txt | override | MAZ -> MAZ | ruthenian -> ruthenian | orthodox | 9 -> 13 (+4) | livestock | — | HLC,MAZ,VOL | 11 |
 | 1941 | 1941 - Turov.txt | override | LIT -> KIE | byelorussian -> ruthenian | orthodox | 3 -> 3 (+0) | wool | — | KIE,TRV | 9 |
@@ -81,8 +73,6 @@ Identical fixture provinces (`300`, `301`, `4255`) are intentionally retained fo
 | 4245 | 4245 - Vyazma.txt | override | LIT -> LIT | ryazanian -> byelorussian | orthodox | 5 -> 8 (+3) | cloth | — | LIT,SMO | 17 |
 | 4246 | 4246 - Mstislav.txt | override | LIT -> LIT | byelorussian -> byelorussian | orthodox | 3 -> 6 (+3) | wool | — | LIT,MSL,PLT | 8 |
 | 4247 | 4247 - Owrucz.txt | override | LIT -> KIE | ruthenian -> ruthenian | orthodox | 4 -> 7 (+3) | grain | — | KIE | 10 |
-| 4255 | 4255 - Pronsk.txt | identical | RYA -> RYA | ryazanian -> ryazanian | orthodox | 6 -> 6 (+0) | iron | — | RYA | 8 |
-| 4527 | 4527 - Checiny.txt | override | POL -> POL | polish -> polish | catholic | 7 -> 10 (+3) | cloth | — | POL | 14 |
 | 4536 | 4536 - Lida.txt | override | LIT -> LIT | lithuanian -> lithuanian | catholic | 6 -> 9 (+3) | livestock | — | LIT | 4 |
 | 4537 | 4537 - Nowogrodek.txt | override | LIT -> LIT | byelorussian -> byelorussian | orthodox | 4 -> 7 (+3) | wool | — | LIT | 8 |
 | 4538 | 4538 - Chelm.txt | override | POL -> VLN | ruthenian -> ruthenian | orthodox | 5 -> 5 (+0) | wool | — | POL,VLN | 9 |
@@ -95,18 +85,14 @@ Identical fixture provinces (`300`, `301`, `4255`) are intentionally retained fo
 | 4545 | 4545 - Sluck.txt | override | LIT -> LIT | byelorussian -> byelorussian | orthodox | 6 -> 9 (+3) | cloth | — | LIT,MSK | 8 |
 | 4706 | 4706 - Tolcu.txt | override | TUR -> TUR | bulgarian -> bulgarian | orthodox | 4 -> 4 (+0) | wool | — | BUL,TUR | 9 |
 
-## Development delta summary (56 provinces changed; net +163)
+## Development delta summary (50 provinces changed; net +147)
 
 | ID | Province | Vanilla Tax/Prod/Man (Total) | RIP Tax/Prod/Man (Total) | Delta |
 |---|---|---|---|---|
-| 153 | Pest | 5/4/2 (11) | 6/4/2 (12) | +1 |
 | 162 | Zemplen | 3/2/2 (7) | 4/3/2 (9) | +2 |
-| 259 | Sandomierz | 4/4/1 (9) | 5/5/2 (12) | +3 |
 | 260 | Lublin | 5/5/3 (13) | 6/6/4 (16) | +3 |
 | 261 | Halicz | 3/3/2 (8) | 4/4/4 (12) | +4 |
 | 269 | Podlasia | 5/5/3 (13) | 7/7/5 (19) | +6 |
-| 270 | Troki | 3/3/2 (8) | 4/4/3 (11) | +3 |
-| 271 | Samogitia | 2/2/2 (6) | 3/3/3 (9) | +3 |
 | 272 | Lithuania | 5/5/3 (13) | 6/6/4 (16) | +3 |
 | 275 | Polotsk | 4/4/1 (9) | 5/5/2 (12) | +3 |
 | 276 | Minsk | 3/3/1 (7) | 4/4/2 (10) | +3 |
@@ -122,7 +108,6 @@ Identical fixture provinces (`300`, `301`, `4255`) are intentionally retained fo
 | 295 | Moskva | 6/6/5 (17) | 5/5/4 (14) | -3 |
 | 297 | Bryansk | 2/2/1 (5) | 3/3/2 (8) | +3 |
 | 771 | Vitebsk | 2/2/1 (5) | 3/3/2 (8) | +3 |
-| 1936 | Kovno | 3/3/1 (7) | 4/4/2 (10) | +3 |
 | 1937 | Grodno | 2/2/1 (5) | 4/4/3 (11) | +6 |
 | 1940 | Belz | 4/3/2 (9) | 5/4/4 (13) | +4 |
 | 1942 | Zhytomyr | 1/2/1 (4) | 2/3/2 (7) | +3 |
@@ -146,7 +131,6 @@ Identical fixture provinces (`300`, `301`, `4255`) are intentionally retained fo
 | 4245 | Vyazma | 2/2/1 (5) | 3/3/2 (8) | +3 |
 | 4246 | Mstislav | 1/1/1 (3) | 2/2/2 (6) | +3 |
 | 4247 | Owrucz | 1/2/1 (4) | 2/3/2 (7) | +3 |
-| 4527 | Checiny | 3/2/2 (7) | 4/3/3 (10) | +3 |
 | 4536 | Lida | 2/2/2 (6) | 3/3/3 (9) | +3 |
 | 4537 | Nowogrodek | 2/1/1 (4) | 3/2/2 (7) | +3 |
 | 4539 | Kremenets | 1/1/1 (3) | 2/2/2 (6) | +3 |
@@ -174,31 +158,6 @@ No structural errors.
 - 4540 (Winnica)@1685.1.1: owner TUR lacks core (inherited vanilla quirk)
 
 ## Complete override diffs
-
-### 153 - Pest.txt
-
-RIP SHA256: `13658b35b19b2475ff043c18f508c8fb5aa9f4454c0d59986f8632fe252db23e`
-
-Vanilla SHA256: `6abba11a4e7e1f9f5264ca5df53b8094a974e4f6edacf49df1f1f06080db5ed6`
-
-```diff
---- vanilla/153 - Pest.txt
-+++ RIP/153 - Pest.txt
-@@ -1,4 +1,3 @@
--#153 - Pest (Pest + Pilis + Esztergom + Kalocsa + most of Kiskunság + Parts of Nógrád )
- 
- owner = HUN
- controller = HUN 
-@@ -7,7 +6,7 @@
- capital = "Buda"
- trade_goods = grain
- hre = no
--base_tax = 5
-+base_tax = 6
- base_production = 4
- base_manpower = 2
- is_city = yes
-```
 
 ### 162 - Zemplen.txt
 
@@ -282,34 +241,6 @@ Vanilla SHA256: `65a122e28bc26b7f206f2b47ca8591ac6594b6516573a9838a01590ac0fbe76
 +} # Thokoly uprising suppressed
 +1703.1.1 = { unrest = 6 } # Rakoczi uprising
 +1711.1.1 = { unrest = 0 } # Treaty of Szatmar
-```
-
-### 259 - Sandomierz.txt
-
-RIP SHA256: `cc32fbc6e30d0c118ae9cad35dd111cbcb8a48515e86078589d62564b2a40b07`
-
-Vanilla SHA256: `37604cc5a380bef9350308ce8fe992ae32fb17c10b1526fa80baad46b02cff91`
-
-```diff
---- vanilla/259 - Sandomierz.txt
-+++ RIP/259 - Sandomierz.txt
-@@ -1,4 +1,3 @@
--#259 - Sandomierz
- 
- owner = POL
- controller = POL
-@@ -7,9 +6,9 @@
- religion = catholic
- trade_goods = cloth
- hre = no
--base_tax = 4
--base_production = 4
--base_manpower = 1
-+base_tax = 5
-+base_production = 5
-+base_manpower = 2
- is_city = yes
- add_core = POL
 ```
 
 ### 260 - Lublin.txt
@@ -446,74 +377,6 @@ Vanilla SHA256: `5c975bc4ca565e11beeffb1c9afe12a8ed3d49aed96dd3cd9441f3a520a8b93
  	controller = PLC
 ```
 
-### 270 - Troki.txt
-
-RIP SHA256: `ec9c7864a9c3d53136c44ad3fdca416715a729b1b732f0b62e98222108f25b3f`
-
-Vanilla SHA256: `0e6ae79f640e8c0081b630542c59266de35fecd9ee85a602a4768d46c1026ba2`
-
-```diff
---- vanilla/270 - Troki.txt
-+++ RIP/270 - Troki.txt
-@@ -1,4 +1,3 @@
--#270 Troki
- 
- owner = LIT
- controller = LIT
-@@ -7,11 +6,10 @@
- capital = "Trakai"
- trade_goods = livestock
- hre = no
--base_tax = 3
--base_production = 3
--base_manpower = 2 
-+base_tax = 4
-+base_production = 4
-+base_manpower = 3 
- is_city = yes
--#fort_15th = yes #Trakai Castles "Little Marienburg"
- add_core = LIT
- discovered_by = western
- discovered_by = eastern
-```
-
-### 271 - Samogitia.txt
-
-RIP SHA256: `8116d42870427d4a3d72f114d955cfd4fd4d01c0172655f43b6d7471c0353416`
-
-Vanilla SHA256: `7e4fca21ae0f11d56115e69d098956abcbaf0e0f5d35d7e04dc957123195297f`
-
-```diff
---- vanilla/271 - Samogitia.txt
-+++ RIP/271 - Samogitia.txt
-@@ -1,4 +1,3 @@
--#271 - Samogitia
- 
- owner = LIT
- controller = LIT
-@@ -7,9 +6,9 @@
- capital = "Varniai"
- trade_goods = livestock
- hre = no
--base_tax = 2
--base_production = 2
--base_manpower = 2
-+base_tax = 3
-+base_production = 3
-+base_manpower = 3
- is_city = yes
- add_core = LIT
- discovered_by = KAZ
-@@ -31,7 +30,6 @@
- } # Union of Lublin
- 1701.1.1 = { controller = SWE } # Swedish occupation
- 1706.9.24 = { controller = PLC } # Treaty of Altranstadt
-- # Great plague, lost almost two thirds of its population
- 1794.3.24 = { unrest = 6 } # Kosciuszko uprising
- 1794.11.16 = { unrest = 0 }
- 1795.10.24 = { owner = RUS controller = RUS add_core = RUS } # Annexed by Russia, third partition
-```
-
 ### 272 - Lithuania.txt
 
 RIP SHA256: `cc9c847db7d0dc171736191c72eb2bc232e12360609e519df133f5c5d905b5f6`
@@ -545,20 +408,22 @@ Vanilla SHA256: `b6e6028958341823b30c755f239ddd0a96de67dccada0a5815122b65d73b7a6
 
 ### 275 - Polotsk.txt
 
-RIP SHA256: `e63e0ad98676d06d6f8ab2949b672bdd5e16dda9f91bae9f0fe5f0ed5a1b7b20`
+RIP SHA256: `67b5a31916c3edb24549e930fafde3b712bfd29716e941a11a1511a77d11e4a0`
 
 Vanilla SHA256: `ad6c82c8a37942a8a51ec15ab586ddb7108b361ac264b0eb8d99c96addb19b1b`
 
 ```diff
 --- vanilla/275 - Polotsk.txt
 +++ RIP/275 - Polotsk.txt
-@@ -1,31 +1,32 @@
+@@ -1,31 +1,34 @@
  #275 - Polotsk
  
 -owner = LIT 
 -controller = LIT 
-+owner = LIT
-+controller = LIT
++# RIP 1444 setup: Polotsk is a one-province vassal of Lithuania (history/diplomacy/PolotskVassalage.txt).
++# Vanilla gives it to LIT directly; the 1569.7.1 entry below ends the vassalage with the Union of Lublin.
++owner = PLT
++controller = PLT
  culture = byelorussian
 -religion = orthodox 
 +religion = orthodox
@@ -596,7 +461,7 @@ Vanilla SHA256: `ad6c82c8a37942a8a51ec15ab586ddb7108b361ac264b0eb8d99c96addb19b1
  1772.8.5 = {
  	add_core = RUS
  	owner = RUS
-@@ -33,5 +34,5 @@
+@@ -33,5 +36,5 @@
  	remove_core = PLC
  	add_local_autonomy = -50
  } # First partition of Poland
@@ -1698,38 +1563,6 @@ Vanilla SHA256: `3747a0b46b175b84491acaf102a378557a6c5efa44a8675df63baba01f9fbca
  discovered_by = muslim
 ```
 
-### 300 - Tula.txt
-
-RIP SHA256: `89e241be7b3b010f902f32c95e20e13532e6c3b205f572ff147efa28ca487d31`
-
-Vanilla SHA256: `df7f8783e6d969e088e9c1fd98d47ef4cc53d6b06751dfcb94e657892b00e92d`
-
-```diff
---- vanilla/300 - Tula.txt
-+++ RIP/300 - Tula.txt
-@@ -1,4 +1,3 @@
--#300 - Tula
- 
- owner = RYA
- controller = RYA
-```
-
-### 301 - Ryazan.txt
-
-RIP SHA256: `9e7273e7ca1bb429d54e4b140b7c12e2c94dcfc242c9e2ca50a49e196cf448c7`
-
-Vanilla SHA256: `5d700d5373f3dc0546997e10d8a3a3319cd584c09f98d6434ae0416a4cc8e713`
-
-```diff
---- vanilla/301 - Ryazan.txt
-+++ RIP/301 - Ryazan.txt
-@@ -1,4 +1,3 @@
--#301 - Ryazan
- 
- owner = RYA
- controller = RYA
-```
-
 ### 771 - Vitebsk.txt
 
 RIP SHA256: `846f350f60a3b7d8ce019881ff09cae4894f61fbfb63e9d07bf35449ce2b007b`
@@ -1822,30 +1655,6 @@ Vanilla SHA256: `d3fef70ae7b9142dad1bed58ce4fe509bdb1a03d35418cfd35db082ef7b6cc1
  1806.1.1 = { controller = RUS } # Occupied by Russia
 -1812.5.28 = { owner = RUS add_core = RUS remove_core = TUR } # Treaty of Bucharest, ceded to Russia
 +1812.5.28 = { owner = RUS add_core = RUS remove_core = TUR } # Treaty of Bucharest
-```
-
-### 1936 - Kovno.txt
-
-RIP SHA256: `0e910590545378461d94ff11e4694de2d2d6c34053185fb3945f70e130f407a6`
-
-Vanilla SHA256: `ffba6b241952368b191798dfa5548e9570d901a0ef4b9ce22a4691fcf1a4705c`
-
-```diff
---- vanilla/1936 - Kovno.txt
-+++ RIP/1936 - Kovno.txt
-@@ -7,9 +7,9 @@
- capital = "Kovno"
- trade_goods = livestock
- hre = no
--base_tax = 3
--base_production = 3
--base_manpower = 1
-+base_tax = 4
-+base_production = 4
-+base_manpower = 2
- is_city = yes
- fort_15th = yes
- add_core = LIT
 ```
 
 ### 1937 - Grodno.txt
@@ -2963,7 +2772,7 @@ Vanilla SHA256: `29eec9d1f6dbe446353cf9662e1b2f1e71d2574cecb4e244816d6cc3503db98
 
 ### 2959 - Tarnow.txt
 
-RIP SHA256: `7f70a8fd5d6fe15f8e74c6cb7d0719fe719ffac691a8b72cad810f18042a1df3`
+RIP SHA256: `c32c85ff258f72f510cb52fb5de45b0995847d967baf784bfa8f1755b420f428`
 
 Vanilla SHA256: `56d2a5840049a4b19b387753fe2b5fe3f9a7690881ab53e87f040deafcc4172e`
 
@@ -3419,55 +3228,6 @@ Vanilla SHA256: `d95e0dc122fa1cc099a5d62fd28c4756e9b273293d0d06c3dbfb64a5ca262a0
  1793.1.23 = {
  	owner = RUS
  	controller = RUS
-```
-
-### 4255 - Pronsk.txt
-
-RIP SHA256: `0d34ec156f3dfa6042238d74d69655ba4ae68f51266e1991e883937528fc7f11`
-
-Vanilla SHA256: `fc4935482d1135e091305ba28de09723e4510d11a9e0e3b29809c6e8d037b0fb`
-
-```diff
---- vanilla/4255 - Pronsk.txt
-+++ RIP/4255 - Pronsk.txt
-@@ -1,4 +1,3 @@
--#4255 - Pronsk
- 
- owner = RYA
- controller = RYA
-@@ -31,4 +30,4 @@
- 1657.1.1 = { unrest = 0 }
- 1711.1.1 = { base_tax = 7 base_production = 7 } # Governmental reforms and the absolutism
- 1767.1.1 = { base_tax = 8 base_production = 8 } # Legislative reform
--1778.1.1 = { capital = "Ryazan" } # Ryazan governorate formed, city renamed+1778.1.1 = { capital = "Ryazan" } # Ryazan governorate formed, city renamed
-```
-
-### 4527 - Checiny.txt
-
-RIP SHA256: `cbb0f6fc2c6d9c27dd51df6dc97483082fcc05710a00bf4b24178e60d4034edd`
-
-Vanilla SHA256: `37cbf4b0ee02a912591c983e2f5a11b41435e4a1001396d606da19b289ce8d4e`
-
-```diff
---- vanilla/4527 - Checiny.txt
-+++ RIP/4527 - Checiny.txt
-@@ -1,4 +1,3 @@
--#4527 - Checiny
- 
- owner = POL
- controller = POL
-@@ -7,9 +6,9 @@
- religion = catholic
- trade_goods = cloth
- hre = no
--base_tax = 3
--base_production = 2
--base_manpower = 2
-+base_tax = 4
-+base_production = 3
-+base_manpower = 3
- is_city = yes
- add_core = POL
 ```
 
 ### 4536 - Lida.txt
