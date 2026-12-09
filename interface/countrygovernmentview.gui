@@ -18,7 +18,7 @@ guiTypes = {
 
 	windowType = {
 		name = "countrygovernmentview"
-		# The government window uses its animated show and hide positions below.
+		#position = { x=0 y=140 }
 		position = { x=-600 y=140 }
 		show_position = { x=0 y =140 }
 		hide_position = { x=-600 y =140 }
@@ -374,13 +374,13 @@ guiTypes = {
 		}
 
 #		iconType =
-# The donor example describes an additional accepted culture icon.
-# The proposed icon would use the accepted culture widget name.
-# The proposed icon would reuse the accepted culture sprite.
-# The proposed icon position is fifteen pixels right and three hundred fifty pixels down.
-# The proposed icon would anchor to the upper left corner.
-# The proposed icon would display the first sprite frame.
-# These icon settings are documentation and create no visible widget.
+#		{
+#			name ="accepted_culture"
+#			spriteType = "GFX_icon_accepted_culture"
+#			position = { x = 15 y = 350 }
+#			Orientation = "UPPER_LEFT"
+#			frame = 1
+#		}
 
 		windowType = {
 			name = "cultures_window"
@@ -443,7 +443,7 @@ guiTypes = {
 				horizontal = 0
 				spacing = 2
 				scrollbartype = "standardlistbox_slider"
-				# The donor list example suggests a ten pixel border on each axis.
+				#borderSize = {x = 10 y = 10}
 			}
 
 			instantTextBoxType = {
@@ -503,7 +503,7 @@ guiTypes = {
 				horizontal = 0
 				spacing = 2
 				scrollbartype = "standardlistbox_slider"
-				# The donor list example suggests a ten pixel border on each axis.
+				#borderSize = {x = 10 y = 10}
 			}
 
 			instantTextBoxType = {
@@ -577,7 +577,7 @@ guiTypes = {
 				horizontal = 0
 				spacing = 2
 				scrollbartype = "standardlistbox_slider"
-				# The donor list example suggests a ten pixel border on each axis.
+				#borderSize = {x = 10 y = 10}
 
 				if_resolution = {
 					max_height = 867
@@ -651,7 +651,7 @@ guiTypes = {
 				horizontal = 0
 				spacing = 2
 				scrollbartype = "standardlistbox_slider"
-				# The donor list example suggests a ten pixel border on each axis.
+				#borderSize = {x = 10 y = 10}
 
 				if_resolution = {
 					max_height = 867
@@ -1103,7 +1103,7 @@ instantTextBoxType = { name = "rip_gov_rv_state_RegisterSettlement_reg0_l" scrip
 		### interaction button
 		guiButtonType = {
 			name = "government_interaction_button"
-			quadTextureSprite = "GFX_russian_ability_ADM" # A fallback sprite prevents an empty-icon assertion; the interaction's icon replaces it.
+			quadTextureSprite = "GFX_russian_ability_ADM" #placeholder so we don't get an assert - you have to set something - but this will be overridden by the interaction's icon
 			position = { x = 8 y = 4 }
 			tooltip = ""
 			tooltipText = ""
