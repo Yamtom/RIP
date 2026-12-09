@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 import sys
 
-from clausewitz_testlib import ROOT, named_block, normalized
+from clausewitz_testlib import ROOT, named_block, normalized, vanilla_read
 
 
 CULTURES = ROOT / "common/cultures/00_cultures.txt"
@@ -77,7 +77,11 @@ def main() -> int:
             failures.append(f"{rel}: expected culture = ruthenian")
 
     for rel in RYAZANIAN_KEPT_PROVINCES:
-        txt = (ROOT / rel).read_text(encoding="utf-8")
+        path = ROOT / rel
+        txt = path.read_text(encoding="utf-8") if path.is_file() else vanilla_read(rel)
+        if txt is None:
+            print(f"SKIP: inherited province {rel} (no installed vanilla)")
+            continue
         if not re.search(r"\bculture\s*=\s*ryazanian\b", txt):
             failures.append(f"{rel}: expected ryazanian culture to remain")
 

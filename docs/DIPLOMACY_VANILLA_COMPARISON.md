@@ -10,7 +10,8 @@ Ownership screen evaluates province history on the relation start date only. It 
 |---|---|---|---|---|
 | Baltic_alliances.txt | 16 | override | 2 | 0 |
 | KyivanProtection.txt | 1 | addition | 0 | 1 |
-| Russian_alliances.txt | 49 | override | 2 | 1 |
+| PolotskVassalage.txt | 1 | addition | 0 | 1 |
+| Russian_alliances.txt | 49 | override | 1 | 0 |
 | VolynHalich.txt | 5 | addition | 0 | 5 |
 | ZaporizhiaHetmanate.txt | 20 | addition | 0 | 20 |
 
@@ -35,6 +36,7 @@ Ownership screen evaluates province history on the relation start date only. It 
 | Baltic_alliances.txt#15 | vassal | LIT → TVE | 1449.8.31–1454.1.1 | same | — |
 | Baltic_alliances.txt#16 | alliance | POL → GOL | 1472.1.1–1481.1.6 | same | — |
 | KyivanProtection.txt#1 | guarantee | LIT → KIE | 1444.11.1–1471.1.1 | RIP | — |
+| PolotskVassalage.txt#1 | vassal | LIT → PLT | 1444.11.11–1569.7.1 | RIP | — |
 | Russian_alliances.txt#1 | vassal | MOS → PSK | 1444.1.1–1503.4.1 | same | — |
 | Russian_alliances.txt#2 | vassal | RUS → PSK | 1503.4.2–1510.1.19 | same | — |
 | Russian_alliances.txt#3 | vassal | MOS → YAR | 1444.1.1–1463.1.1 | same | — |
@@ -42,7 +44,7 @@ Ownership screen evaluates province history on the relation start date only. It 
 | Russian_alliances.txt#5 | vassal | MOS → RSO | 1444.1.1–1474.1.1 | same | — |
 | Russian_alliances.txt#6 | vassal | MOS → QAS | 1445.7.7–1503.4.1 | same | QAS |
 | Russian_alliances.txt#7 | vassal | RUS → QAS | 1503.4.2–1681.1.1 | same | — |
-| Russian_alliances.txt#8 | vassal | MOS → PRM | 1444.11.11–1503.4.1 | RIP | — |
+| Russian_alliances.txt#8 | vassal | MOS → PRM | 1444.1.1–1503.4.1 | same | — |
 | Russian_alliances.txt#9 | vassal | RUS → PRM | 1503.4.1–1505.4.1 | same | — |
 | Russian_alliances.txt#10 | royal_marriage | MOS → TVE | 1452.6.4–1467.4.22 | same | — |
 | Russian_alliances.txt#11 | vassal | MOS → TVE | 1454.1.1–1485.1.1 | same | — |
@@ -131,15 +133,17 @@ Vanilla SHA256: `0f0f1ea8339cf0d3c3c07f90cc9ddec661b42bb48a441ffc77a881da0a6061b
 
 RIP SHA256: `64770db6d8d36c7817b323452a476106e48d32e7ad22ea0cbde499597c898cfc`
 
+### PolotskVassalage.txt
+
+RIP SHA256: `6e75ec95356911bbd3262c43d142b1cc99529ca737ecaa4085a2f89513db9373`
+
 ### Russian_alliances.txt
 
-RIP SHA256: `a586fca7660d17b2f534bdf52dc24e5f46035a774407171edae50808e4fec974`
+RIP SHA256: `9ae7ca47bc2fc062326b9f0a3238846b65debd73aa306a7d905132b89deb3299`
 
 Vanilla SHA256: `2c29c816b6e4d87d898a182f4b5aa7b6ec73b7ff5d3cb5786a0e94481dfd115a`
 
-- Removed (1): `vassal {'end_date': '1503.4.1', 'first': 'MOS', 'second': 'PRM', 'start_date': '1444.1.1'}`
 - Removed (1): `vassal {'end_date': '1775.8.3', 'first': 'RUS', 'second': 'ZAZ', 'start_date': '1654.1.8'}`
-- Added (1): `vassal {'end_date': '1503.4.1', 'first': 'MOS', 'second': 'PRM', 'start_date': '1444.11.11'}`
 ### VolynHalich.txt
 
 RIP SHA256: `9396a6329f7403bdf6b3e2daedc8b4a6c33d1f9c254f50f6835a75328ff2eb2f`

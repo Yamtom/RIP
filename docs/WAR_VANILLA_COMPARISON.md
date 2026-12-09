@@ -7,31 +7,24 @@ Evaluation simulates merged `RIP + vanilla` province ownership on every dated wa
 
 | File | War | Mode | Span | War goal | Local findings |
 |---|---|---|---|---|---|
-| `CrusadeOfVarna.txt` | Crusade of Varna | override | `1443.1.1..1444.11.11` | superiority_crusade (cb_crusade) | 0 |
 | `FifthRussoTurkishWar.txt` | Fifth Russo-Turkish War | override | `1806.1.1..1812.5.28` | take_capital_liberation (cb_liberation) | 0 |
 | `FirstMuscoviteLithuanianWar.txt` | First Muscovite-Lithuanian War | override | `1486.1.1..1495.1.1` | take_province_nationalist (cb_nationalist) @ 272 Lithuania | 0 |
 | `FourthMuscoviteLithuanianWar.txt` | Starodub War | addition | `1534.2.15..1537.2.18` | take_core (cb_core) @ 4244 Starodub | 0 |
 | `FourthRussoTurkishWar.txt` | Fourth Russo-Turkish War | override | `1787.8.24..1792.1.9` | take_core (cb_core) @ 287 Kouban | 0 |
-| `FrancoItalianWar.txt` | Franco-Italian War | override | `1542.1.1..1546.8.1` | take_core (cb_core) @ 104 Milan | 0 |
 | `GreatNordicWar.txt` | Great Nordic War | override | `1699.12.10..1721.8.30` | superiority_punitive (cb_super_badboy) @ 1 Uppland | 0 |
 | `KhmelnytskyUprising.txt` | Khmelnytsky Uprising | addition | `1648.4.19..1649.8.18` | defend_capital_independence (cb_independence_war) | 0 |
-| `LivonianWar.txt` | Livonian War | override | `1558.1.22..1583.8.10` | take_claim (cb_conquest) @ 1834 Dorpat | 0 |
 | `OttomanCommonwealthWar.txt` | Ottoman-Commonwealth War | override | `1672.6.4..1676.10.17` | take_border (cb_border_war) @ 2961 Lwow | 0 |
 | `PolishCossackTatarWar.txt` | Polish-Cossack-Tatar War | addition | `1667.1.30..1667.10.19` | take_capital_vassalize (cb_vassalize_mission) @ 1944 Cherkasy | 0 |
 | `PolishHetmanateWar.txt` | Polish-Cossack War | addition | `1651.2.20..1654.1.17` | take_capital_vassalize (cb_vassalize_mission) @ 290 Poltava | 0 |
-| `PolishMuscoviteWar.txt` | Russo-Commonwealth War | override | `1605.1.1..1618.12.11` | take_capital_throne (cb_claim_throne) | 0 |
 | `PolishOttomanWar1620.txt` | Polish-Ottoman War (Khotyn) | addition | `1620.9.1..1621.10.9` | take_claim (cb_conquest) @ 281 Kamienec | 0 |
 | `RussoTurkishWar.txt` | Russo-Turkish War | override | `1676.11.1..1681.1.3` | take_claim (cb_conquest) @ 280 Kiev | 0 |
 | `SecondMuscoviteLithuanianWar.txt` | Second Muscovite-Lithuanian War | override | `1500.5.1..1503.3.21` | take_province_nationalist (cb_nationalist) @ 293 Smolensk | 0 |
-| `SecondOttomanHungarianWar.txt.txt` | Second Ottoman-Hungarian War | override | `1521.5.18..1526.8.30` | take_claim (cb_conquest) @ 153 Pest | 0 |
 | `SecondRussuTurkishWar.txt` | Second Russo-Turkish War | override | `1735.7.1..1739.10.3` | take_claim (cb_conquest) @ 286 Azow | 0 |
 | `SmolenskWar.txt` | Smolensk War | override | `1632.6.1..1634.6.14` | take_core (cb_core) @ 293 Smolensk | 0 |
 | `TheDeluge.txt` | Russo-Polish War | override | `1654.1.18..1667.1.30` | take_claim (cb_conquest) @ 276 Minsk | 0 |
 | `ThirdMuscoviteLithuanianWar.txt` | Third Muscovite-Lithuanian War | addition | `1507.2.2..1508.10.18` | take_core (cb_core) @ 289 Chernigov | 0 |
 | `ThirdRussoTurkishWar.txt` | Third Russo-Turkish War | override | `1768.9.25..1774.7.21` | take_claim (cb_conquest) @ 291 Kharkov | 0 |
 | `WarOfTheHolyLeague.txt` | War of the Holy League | override | `1683.3.1..1700.6.13` | take_claim (cb_conquest) @ 265 Brno | 0 |
-| `WarOfThePolishSuccession.txt` | War of the Polish Succession | override | `1733.8.14..1735.10.3` | take_capital_throne (cb_claim_throne) | 0 |
-| `WarOfTheSixthCoalition.txt` | War of the Sixth Coalition | override | `1812.6.21..1814.4.11` | superiority_revolution (cb_spread_the_revolution) | 0 |
 
 ## Local RIP findings
 
@@ -43,33 +36,22 @@ Evaluation simulates merged `RIP + vanilla` province ownership on every dated wa
 
 ## Inherited vanilla Eastern European findings (unoverridden files)
 
+- CrusadeOfVarna.txt: UNCLOSED:att=['MOL'],dfn=[]
+- FrancoItalianWar.txt: 1542.1.1: LANDLESS_DFN:SIL
+- LivonianWar.txt: 1558.1.22: LANDLESS_DFN:TEU
+- LivonianWar.txt: 1558.1.22: LANDLESS_DFN:KUR
 - OttomanMamlukWar.txt: WG_NOT_DEFENDER:378(Tripoli,owner=SYR,dfn=['MAM'])
 - OttomanSaudiWar.txt: WG_NOT_DEFENDER:405(Tadmor,owner=TUR,dfn=['NAJ'])
+- PolishMuscoviteWar.txt: 1605.1.1: LANDLESS_ATT:TEU
 - RussoPersianWar.txt: WG_NOT_DEFENDER:425(Dagestan,owner=GAZ,dfn=['PER'])
+- SecondOttomanHungarianWar.txt.txt: WG_NOT_DEFENDER:152(Belovar,owner=HAB,dfn=['HUN'])
 - SecondRussoPersianWar.txt: 1796.11.1: REM_MISSING_DFN:ARM
 - SecondRussoPersianWar.txt: WG_NOT_DEFENDER:421(Shirvan,owner=SRV,dfn=['ARM', 'PER', 'TBR'])
 - ThirdRussoPersianWar.txt: WG_NOT_DEFENDER:416(Tabriz,owner=TBR,dfn=['ARD', 'ARM', 'MGR', 'MLK', 'PER'])
+- WarOfThePolishSuccession.txt: 1733.10.10: LANDLESS_DFN:SAV
+- WarOfTheSixthCoalition.txt: 1812.6.21: LANDLESS_ATT:HES
 
 ## Override diffs and SHA256 hashes
-
-### CrusadeOfVarna.txt
-
-RIP SHA256: `7f892e7d4b81cf31862696a8c048f0544ba41be5fc4290b087b3e12984e5a8f0`
-
-Vanilla SHA256: `a50006d821e3422a5ab6f9b14364b6549f0614b4e857197bf5d8846af294bbea`
-
-```diff
---- vanilla/CrusadeOfVarna.txt
-+++ RIP/CrusadeOfVarna.txt
-@@ -51,6 +51,7 @@
- 	rem_attacker = LIT
- 	rem_attacker = BOS
- 	rem_attacker = WAL
-+	rem_attacker = MOL
- 	rem_attacker = VEN
- 	rem_attacker = PAP
- 	rem_defender = TUR
-```
 
 ### FifthRussoTurkishWar.txt
 
@@ -177,42 +159,6 @@ Vanilla SHA256: `33a7af153a9df13cd49036e8973492b601e4fb82df2360a6bb31d9617447a87
  	rem_defender = RUS
  	rem_defender = KZH
  	rem_defender = GEO
-```
-
-### FrancoItalianWar.txt
-
-RIP SHA256: `1acacc4e7d6a816dd88c056e43f2c06b29294987955902aa50a0012262dcd3eb`
-
-Vanilla SHA256: `c41218c2f7402d2f68cd4420b84f9cedd021caaa37a1f4bc6f0d33fbe000b9e8`
-
-```diff
---- vanilla/FrancoItalianWar.txt
-+++ RIP/FrancoItalianWar.txt
-@@ -21,7 +21,6 @@
- 	add_attacker = GEL
- 	add_defender = SPA
- 	add_defender = HAB
--	add_defender = SIL
- 	add_defender = ENG
- }
- 
-@@ -60,7 +59,7 @@
- 		location = 1272
- 		attacker = {
- 			commander = "Claude d'Annebault"	# Claude d'Annebault
--			heavy_ship = 80 
-+			heavy_ship = 80
- 			light_ship = 60
- 			losses = 10	# percent
- 			country = FRA
-@@ -86,7 +85,6 @@
- 	rem_attacker = TUN
- 	rem_defender = SPA
- 	rem_defender = HAB
--	rem_defender = SIL
- }
- 
- # End of the war
 ```
 
 ### GreatNordicWar.txt
@@ -343,55 +289,6 @@ RIP SHA256: `07bbe36cb5bb67e0a51230752f0e4802b84e9344a9bd4bb58b87ff67e389e45e`
 
 New RIP war file (`addition`).
 
-### LivonianWar.txt
-
-RIP SHA256: `e783a7097d408c9e6294b54e6a494def89f1c45be921dc2e34857796585b3c46`
-
-Vanilla SHA256: `31c303f9051c8dc53e321e7c1765e0b7a867e20a47b1c4c6977bda5c24604368`
-
-```diff
---- vanilla/LivonianWar.txt
-+++ RIP/LivonianWar.txt
-@@ -2,7 +2,7 @@
- war_goal = {
- 	type = take_claim
- 	casus_belli = cb_conquest
--	province = 1834 #Dorpat
-+	province = 1834 # Dorpat
- }
- 
- 1558.1.22 = {
-@@ -12,13 +12,17 @@
- 	add_defender = LIV
- 	add_defender = POL
- 	add_defender = LIT
--	add_defender = TEU
--	add_defender = KUR
-+	add_defender = PRU
- 	add_defender = ZAZ
- }
- 
- 1561.1.1 = {
- 	rem_defender = LIV
-+}
-+
-+# Union of Vilnius creates Duchy of Courland under Polish protection
-+1561.11.28 = {
-+	add_defender = KUR
- }
- 
- 1569.7.1 = {
-@@ -56,7 +60,7 @@
- # Peace of Jam Zapolski
- 1582.1.15 = {
- 	rem_defender = PLC
--	rem_defender = TEU
-+	rem_defender = PRU
- 	rem_defender = KUR
- 	rem_defender = ZAZ
- }
-```
-
 ### OttomanCommonwealthWar.txt
 
 RIP SHA256: `d7e6a42ca12133c8920c4ee2342d9dc7935dcd9da82a12a74353149170458e0c`
@@ -458,51 +355,6 @@ New RIP war file (`addition`).
 RIP SHA256: `e15da182a2b792eb106c2bbc48a00dfe5cfd2bcd554db2bf3c4190eb52203200`
 
 New RIP war file (`addition`).
-
-### PolishMuscoviteWar.txt
-
-RIP SHA256: `4730b98b174c942fa34725f106b647241f973980fbd317e516a8ddf539e50387`
-
-Vanilla SHA256: `2e4c075727f2cd84e3db74f29819a903d7b34f5d3c3fe64d3f13bdf139ab7dbd`
-
-```diff
---- vanilla/PolishMuscoviteWar.txt
-+++ RIP/PolishMuscoviteWar.txt
-@@ -7,7 +7,7 @@
- 
- 1605.1.1 = {
- 	add_attacker = PLC
--	add_attacker = TEU
-+	add_attacker = PRU
- 	add_attacker = KUR
- 	add_attacker = ZAZ
- 	add_defender = RUS
-@@ -42,7 +42,7 @@
- 		name = "Klushino"
- 		location = 293
- 		attacker = {
--			commander = "Fyodor Mstislavsky"	# Stanislaw Zolkiewski
-+			commander = "Stanislaw Zolkiewski"	# Stanislaw Zolkiewski
- 			infantry = 1000
- 			cavalry = 6000
- 			artillery = 30
-@@ -83,10 +83,14 @@
- 	}
- }
- 
-+# Prussia passes to Brandenburg personal union
-+1618.8.28 = {
-+	rem_attacker = PRU
-+}
-+
- # Treaty of Dywilino
- 1618.12.11 = {
- 	rem_attacker = PLC
--	rem_attacker = TEU
- 	rem_attacker = KUR
- 	rem_attacker = ZAZ
- 	rem_defender = RUS
-```
 
 ### PolishOttomanWar1620.txt
 
@@ -609,35 +461,6 @@ Vanilla SHA256: `ad7bf4ad317a585bb8c26bbd9ee0bde112419923cabc5e57394798ee8cf6039
  	rem_defender = LIT
  	rem_defender = POL
  }
-```
-
-### SecondOttomanHungarianWar.txt.txt
-
-RIP SHA256: `991e749ac363112e3ff1c2d46ae3deb83656ed35e3390bde1bbeb665895c22e1`
-
-Vanilla SHA256: `ce4ceb74aecb29c2afdbacaba75cbeaed46db51da377da2bd0b00f1fdb3b1002`
-
-```diff
---- vanilla/SecondOttomanHungarianWar.txt.txt
-+++ RIP/SecondOttomanHungarianWar.txt.txt
-@@ -2,7 +2,7 @@
- war_goal = {
- 	type = take_claim
- 	casus_belli = cb_conquest
--	province = 152 # Belovar
-+	province = 153 # Pest / Buda
- }
- 
- 1521.5.18 = {
-@@ -10,7 +10,7 @@
- 	add_attacker = MOL
- 	add_attacker = WAL
- 	add_attacker = CRI
--	add_defender = HUN	
-+	add_defender = HUN
- }
- 
- 1526.8.30 = {
 ```
 
 ### SecondRussuTurkishWar.txt
@@ -902,235 +725,5 @@ Vanilla SHA256: `42ea37f978f9c6fb5388182db75bfd3fe0954cf71401463b4d87af5238cb984
 +	rem_defender = HET
 +	rem_defender = ZAZ
  }
-```
-
-### WarOfThePolishSuccession.txt
-
-RIP SHA256: `270aa7eb14d0ee6073c695c9cc43bd27944cfe0016f83a076af9936ac415b31b`
-
-Vanilla SHA256: `203ea8f9710229bb3679820da29ebd0867ec227ca8f476b66d90301ee22bdba5`
-
-```diff
---- vanilla/WarOfThePolishSuccession.txt
-+++ RIP/WarOfThePolishSuccession.txt
-@@ -15,7 +15,7 @@
- 
- 1733.10.10 = {
- 	add_defender = FRA
--	add_defender = SAV
-+	add_defender = SPI
- }
- 
- 1733.11.7 = {
-@@ -25,7 +25,7 @@
- # Peace of Vienna
- 1735.10.3 = {
- 	rem_defender = FRA
--	rem_defender = SAV
-+	rem_defender = SPI
- 	rem_defender = SPA
- 	rem_defender = PLC
- 	rem_attacker = RUS
-```
-
-### WarOfTheSixthCoalition.txt
-
-RIP SHA256: `be1d448940de319811f5cc6f7d53c98ce56e54639484d7e54463ed5152f716fd`
-
-Vanilla SHA256: `70654047c059e82de5c910241d8473022053a84f1c732932f93fb13f422fb496`
-
-```diff
---- vanilla/WarOfTheSixthCoalition.txt
-+++ RIP/WarOfTheSixthCoalition.txt
-@@ -14,7 +14,6 @@
- 	add_attacker = BAV
- 	add_attacker = SAX
- 	add_attacker = BAD
--	add_attacker = HES
- 	add_attacker = ANH
- 	add_attacker = WUR
- 	add_attacker = WBG
-@@ -70,7 +69,7 @@
- 		name = "Smolensk"
- 		location = 293
- 		attacker = {
--			commander = "Napoléon Bonaparte"	# Napoléon Bonaparte
-+			commander = "Napoleon Bonaparte"	# Napoleon Bonaparte
- 			infantry = 175000
- 			losses = 5	# percent
- 			country = FRA
-@@ -132,7 +131,7 @@
- 		name = "Borodino"
- 		location = 276
- 		attacker = {
--			commander = "Napoléon Bonaparte"	# Napoléon Bonaparte
-+			commander = "Napoleon Bonaparte"	# Napoleon Bonaparte
- 			infantry = 82500
- 			cavalry = 27000
- 			artillery = 590
-@@ -196,7 +195,7 @@
- 		name = "Maloyaroslavets"
- 		location = 296
- 		attacker = {
--			commander = "Eugène de Beauharnais"	# Eugène de Beauharnais
-+			commander = "Eugene de Beauharnais"	# Eugene de Beauharnais
- 			infantry = 20000
- 			losses = 25	# percent
- 			country = FRA
-@@ -278,7 +277,7 @@
- 		name = "Krasnoi"
- 		location = 293
- 		attacker = {
--			commander = "Napoléon Bonaparte"	# Napoléon Bonaparte
-+			commander = "Napoleon Bonaparte"	# Napoleon Bonaparte
- 			infantry = 81000
- 			losses = 12	# percent
- 			country = FRA
-@@ -298,7 +297,7 @@
- 		name = "Berezina"
- 		location = 276
- 		attacker = {
--			commander = "Napoléon Bonaparte"	# Napoléon Bonaparte
-+			commander = "Napoleon Bonaparte"	# Napoleon Bonaparte
- 			infantry = 75000
- 			losses = 47	# percent
- 			country = FRA
-@@ -313,7 +312,7 @@
- 	}
- }
- 
--# Treaty of Örebro, Sweden joins the sixth coalition
-+# Treaty of Orebro, Sweden joins the sixth coalition
- 1813.3.3 = {
- 	add_defender = SWE
- }
-@@ -327,13 +326,13 @@
- 		name = "Bautzen"
- 		location = 61
- 		attacker = {
--			commander = "Napoléon Bonaparte"	# Napoléon Bonaparte
-+			commander = "Napoleon Bonaparte"	# Napoleon Bonaparte
- 			infantry = 115000
- 			losses = 17	# percent
- 			country = FRA
- 		}
- 		defender = {
--			commander = "Gebhard von Blücher"	# Gebhard von Blücher
-+			commander = "Gebhard von Blucher"	# Gebhard von Blucher
- 			infantry = 96000
- 			losses = 21	# percent
- 			country = PRU
-@@ -351,13 +350,13 @@
- 		name = "Katzbach"
- 		location = 264
- 		attacker = {
--			commander = "Étienne MacDonald"	# Étienne MacDonald
-+			commander = "Etienne MacDonald"	# Etienne MacDonald
- 			infantry = 102000
- 			losses = 15	# percent
- 			country = FRA
- 		}
- 		defender = {
--			commander = "Gebhard von Blücher"	# Gebhard von Blücher
-+			commander = "Gebhard von Blucher"	# Gebhard von Blucher
- 			infantry = 114000
- 			losses = 4	# percent
- 			country = PRU
-@@ -371,7 +370,7 @@
- 		name = "Dresden"
- 		location = 61
- 		attacker = {
--			commander = "Napoléon Bonaparte"	# Napoléon Bonaparte
-+			commander = "Napoleon Bonaparte"	# Napoleon Bonaparte
- 			infantry = 135000
- 			losses = 7	# percent
- 			country = FRA
-@@ -397,7 +396,7 @@
- 			country = FRA
- 		}
- 		defender = {
--			commander = "Gebhard von Blücher"	# Gebhard von Blücher
-+			commander = "Gebhard von Blucher"	# Gebhard von Blucher
- 			infantry = 54000
- 			losses = 20	# percent
- 			country = PRU
-@@ -421,7 +420,7 @@
- 		name = "Leipzig"
- 		location = 62
- 		attacker = {
--			commander = "Napoléon Bonaparte"	# Napoléon Bonaparte
-+			commander = "Napoleon Bonaparte"	# Napoleon Bonaparte
- 			infantry = 191000
- 			losses = 20	# percent
- 			country = FRA
-@@ -444,12 +443,10 @@
- 	add_defender = ANH
- }
- 
--# Baden and Hesse switch side
-+# Baden switches side (Hesse was dissolved into Westphalia)
- 1813.10.20 = {
- 	rem_attacker = BAD
- 	add_defender = BAD
--	rem_attacker = HES
--	add_defender = HES
- }
- 
- # Wurzburg switches side
-@@ -463,7 +460,7 @@
- 		name = "Hanau"
- 		location = 81
- 		attacker = {
--			commander = "Napoléon Bonaparte"	# Napoléon Bonaparte
-+			commander = "Napoleon Bonaparte"	# Napoleon Bonaparte
- 			infantry = 17000
- 			losses = 26	# percent
- 			country = FRA
-@@ -478,7 +475,7 @@
- 	}
- }
- 
--# Württemberg switches side
-+# Wurttemberg switches side
- 1813.11.2 = {
- 	rem_attacker = WUR
- 	add_defender = WUR
-@@ -496,16 +493,16 @@
- 
- 1814.2.1 = {
- 	battle = {
--		name = "La Rothière"
-+		name = "La Rothiere"
- 		location = 187
- 		attacker = {
--			commander = "Napoléon Bonaparte"	# Napoléon Bonaparte
-+			commander = "Napoleon Bonaparte"	# Napoleon Bonaparte
- 			infantry = 40000
- 			losses = 15	# percent
- 			country = FRA
- 		}
- 		defender = {
--			commander = "Gebhard von Blücher"	# Gebhard von Blücher
-+			commander = "Gebhard von Blucher"	# Gebhard von Blucher
- 			infantry = 110000
- 			losses = 5	# percent
- 			country = PRU
-@@ -519,7 +516,7 @@
- 		name = "Arcis-sur-Aube"
- 		location = 186
- 		attacker = {
--			commander = "Napoléon Bonaparte"	# Napoléon Bonaparte
-+			commander = "Napoleon Bonaparte"	# Napoleon Bonaparte
- 			infantry = 25000
- 			losses = 12	# percent
- 			country = FRA
-@@ -564,7 +561,6 @@
- 	rem_defender = SWE
- 	rem_defender = RUS
- 	rem_defender = HAB
--	rem_defender = HES
- 	rem_defender = WUR
- 	rem_defender = BAD
- 	rem_defender = PRU
 ```
 
