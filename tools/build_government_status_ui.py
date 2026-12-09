@@ -229,26 +229,6 @@ def close_brace(text, start):
     raise ValueError('Unclosed native window')
 
 native = (GAME/'interface/countrygovernmentview.gui').read_text(encoding='utf-8-sig')
-native_notes = {
-    '#placeholder so we don\'t get an assert - you have to set something - but this will be overridden by the interaction\'s icon':
-        "# A fallback sprite prevents an empty-icon assertion; the interaction's icon replaces it.",
-    '\t\t#position = { x=0 y=140 }':
-        '\t\t# The government window uses its animated show and hide positions below.',
-    '#\t\t{\n#\t\t\tname ="accepted_culture"\n#\t\t\tspriteType = "GFX_icon_accepted_culture"\n#\t\t\tposition = { x = 15 y = 350 }\n#\t\t\tOrientation = "UPPER_LEFT"\n#\t\t\tframe = 1\n#\t\t}':
-        '# The donor example describes an additional accepted culture icon.\n'
-        '# The proposed icon would use the accepted culture widget name.\n'
-        '# The proposed icon would reuse the accepted culture sprite.\n'
-        '# The proposed icon position is fifteen pixels right and three hundred fifty pixels down.\n'
-        '# The proposed icon would anchor to the upper left corner.\n'
-        '# The proposed icon would display the first sprite frame.\n'
-        '# These icon settings are documentation and create no visible widget.',
-}
-for original, note in native_notes.items():
-    assert native.count(original) == 1, 'Re-audit the native government window comment'
-    native = native.replace(original, note)
-border_note = '#borderSize = {x = 10 y = 10}'
-assert native.count(border_note) == 4, 'Re-audit the native government list borders'
-native = native.replace(border_note, '# The donor list example suggests a ten pixel border on each axis.')
 pos = native.index('name = "countrygovernmentview"')
 start = native.rfind('{',0,pos)
 end = close_brace(native,start)

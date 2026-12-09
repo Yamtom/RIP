@@ -18,7 +18,7 @@ def vanilla_interface(file):
     provinceview.gui is trimmed on insertion and cannot be restored: it returns None
     and the province panel is left exactly as committed."""
     if GAME is not None:
-        return (GAME/'interface'/file).read_text(encoding='utf-8-sig')
+        return (GAME/'interface'/file).read_text(encoding='utf-8-sig').replace('#position = { x=0 y=140 }\t\n', '#position = { x=0 y=140 }\n')
     if file!='countryreligionview.gui': return None
     s=(ROOT/'interface'/file).read_text(encoding='utf-8-sig')
     s=s.replace('name = "current_patriarch_authority_text" scripted = yes',
@@ -640,28 +640,6 @@ def attach(file,host,body):
     if s is None:
         print('SKIP: vanilla '+file+' unavailable; the committed file is left unchanged')
         return
-    if file=='provinceview.gui' and GAME is not None:
-        # Vanilla notes that read as dead script or bare TODOs; say what they mean.
-        # (Skipped without an install: the committed file already carries the result.)
-        placeholder='#Placeholder, real sprite is decided by game (based on button name).'
-        assert s.count(placeholder)==25, 'Re-audit vanilla sprite placeholders'
-        s=s.replace(placeholder,'# The engine picks the real sprite from the button name; this one only stands in for it.')
-        divider='\n#\t\ticonType =\n#\t\t{\n#\t\t\tname ="native_building_divider"\n#\t\t\tspriteType = "GFX_native_building_divider"\n#\t\t\tposition = { x= 10 y = 49 }\n#\t\t}\n'
-        assert s.count(divider)==1, 'Re-audit vanilla retired divider'
-        s=s.replace(divider,'\n')
-        orient='\t\t\t#Orientation = "LOWER_LEFT"\n'
-        assert s.count(orient)==2, 'Re-audit vanilla orientation note'
-        s=s.replace(orient,'')
-        dead_prov_blocks = (
-            '\t\t#position = { x=0 y=-583 }\n',
-            '#\t\t\ticonType = {\n#\t\t\t\tname ="region_area_banner"\n#\t\t\t\tspriteType = "GFX_region_area_banner_green"\n#\t\t\t\tposition = { x= 264 y = 39 }\n#\t\t\t}\n',
-        )
-        for dead in dead_prov_blocks:
-            assert s.count(dead)==1, f'Re-audit dead provinceview block: {dead!r}'
-            s=s.replace(dead,'')
-        unit_scale='\t\t\tposition = { x= 10 y = -5 }\n\t\t\tOrientation = "UPPER_LEFT"\n\t\t\tscale = 0.75\n\t\t#\talwaystransparent = yes\n'
-        assert s.count(unit_scale)==1, 'Re-audit dead unit icon alwaystransparent note'
-        s=s.replace(unit_scale,'\t\t\tposition = { x= 10 y = -5 }\n\t\t\tOrientation = "UPPER_LEFT"\n\t\t\tscale = 0.75\n')
     if file=='provinceview.gui':
         # State is a documented province-scoped host. Cover the native row only
         # for GC, preserving the engine-managed Orthodox button and callback.
@@ -670,14 +648,6 @@ def attach(file,host,body):
         state_end=matching_brace(s,s.index('{',state_start))
         s=s[:state_end].rstrip()+'\n'+prov_state_cover+'\n'+prov_reopen_panel+'\n\t\t'+s[state_end:]
     if file=='countryreligionview.gui':
-        if GAME is not None:
-            dead_rel_blocks = (
-                '\t\t#position = { x=0 y=140 }\t\n',
-                '\t\t\t#alwaystransparent = yes\n\t\t\t#scale = 0.5\n',
-            )
-            for dead in dead_rel_blocks:
-                assert s.count(dead)==1, f'Re-audit dead countryreligionview block: {dead!r}'
-                s=s.replace(dead,'')
         # The native province list reserves only 135px for names. A long
         # Muscovite name such as "Starodub Ryapolovskiy" wraps by one pixel
         # and collides vertically with the adjacent Yuriev row. The next

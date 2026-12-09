@@ -233,16 +233,6 @@ if GAME is not None:
     restricted = policy
     for gate in ('potential', 'can_select', 'can_maintain'):
         restricted = restricted.replace(gate + ' = {', gate + ' = {' + guard, 1)
-    inactive_gates = (
-        '\t\t\t\t#OR = {\n'
-        '\t\t\t\t#\thas_country_flag = can_use_propagate_religion\n'
-        '\t\t\t\t#\thas_government_attribute = can_propogate_religion\n'
-        '\t\t\t\t#}\n',
-        '\t\t\t\t\t#has_government_attribute = can_spread_the_reformation\n',
-    )
-    for example in inactive_gates:
-        assert restricted.count(example) == 2, 'Re-audit the native Propagate Religion policy comments'
-        restricted = restricted.replace(example, '')
     output('common/trading_policies/00_trading_policies.txt',
            '# RIP - Shared vanilla policies for all countries.\n'
            '# Keep this vanilla filename to override the complete native file.\n'
@@ -271,13 +261,6 @@ if GAME is not None:
     new_weights = new_weights.replace('NOT = { has_country_flag = can_propagate_religion_in_abrahamic_provinces }',
                                     'NOT = { has_country_flag = can_propagate_religion_in_abrahamic_provinces }\n                NOT = { religion = russian_orthodox }')
     conversions = conversions.replace(profile, profile.replace(weights, new_weights), 1)
-    # The active gates use reformer_state_reform in both Catholic weight modifiers.
-    conversions, removed = re.subn(
-        r'(?m)^[ \t]*#(?:NOT = \{ has_government_attribute = can_spread_the_reformation \}'
-        r'|has_government_attribute = can_spread_the_reformation)[ \t]*\n',
-        '', conversions,
-    )
-    assert removed == 2, 'Re-audit the two native propagation examples'
     # Comment-only localization of the province name keeps the repository's ID audit precise.
     conversions = re.sub(r'(province_id\s*=\s*118)\s*#.*', r'\1 # Roma', conversions)
     output('common/religious_conversions/00_religious_conversions.txt', conversions)
