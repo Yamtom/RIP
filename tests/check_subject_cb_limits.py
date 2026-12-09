@@ -1,8 +1,7 @@
 """Regression contract for mission/event-granted subject casus belli.
 
 Run from the mod root: ``python tests/check_subject_cb_limits.py``.
-The two Austrian PU grants are an exact vanilla 1.37.5 carry-over and are the
-only allowed subject-CB blocks without an explicit duration.
+RIP subject-CB grants require an explicit duration.
 """
 
 from __future__ import annotations
@@ -22,8 +21,6 @@ SUBJECT_CBS = {
     "cb_force_tributary_mission": 120,
     "cb_force_tributary": 0,
 }
-VANILLA_PU_FILE = Path("common/scripted_effects/03_scripted_effects_for_mission_rewards.txt")
-VANILLA_PU_TARGETS = {"POL", "PLC"}
 # Whole-file vanilla overrides carry vanilla's own grants. The cap governs CBs
 # that RIP writes, not vanilla content RIP has to copy to change something
 # else in the same file. Each entry is (file, CB type, target, months) and must
@@ -79,11 +76,6 @@ def scan_all_grants(failures: list[str]) -> None:
                 target = value(block, "target")
                 months_text = value(block, "months")
                 location = f"{relative}:{line_number(text, offset)}"
-                vanilla_exception = (
-                    relative == VANILLA_PU_FILE
-                    and cb_type == "cb_restore_personal_union"
-                    and target in VANILLA_PU_TARGETS
-                )
 
                 if cb_type == "cb_force_tributary":
                     failures.append(
@@ -91,8 +83,7 @@ def scan_all_grants(failures: list[str]) -> None:
                     )
 
                 if months_text is None:
-                    if not vanilla_exception:
-                        failures.append(f"{location}: RIP subject CB needs explicit months")
+                    failures.append(f"{location}: RIP subject CB needs explicit months")
                     continue
 
                 try:

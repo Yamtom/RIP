@@ -29,7 +29,7 @@ numbers are read here.
             that holds them without the crown authority and moves an older save's permanent
             ordinances onto the ten-year term; the sweep is made of look-ups only.
   * ON_ACTION  the settlement hook is one definition of a key that 00_on_actions.txt
-            also defines, the mod's copy keeps the five vanilla handlers, and the
+            also defines, the inherited file supplies the five vanilla handlers, and the
             measured merge rule is on record.
   * LOYALTY  the settlement gift goes to the nobles only, below a ceiling, once a year
             by a hidden timer, and only while the settlement modifier stands.
@@ -377,7 +377,7 @@ def check_cleanup(reform, effects, on_actions):
     return problems
 
 
-def check_on_action(west, mod_00, vanilla_00):
+def check_on_action(west, vanilla_00):
     problems = []
     if "hlc_settlement_ordinance_conversion_effect = yes" not in normalized(block_or_empty(west, "on_province_culture_converted")):
         problems.append("RIP_HLC_on_actions.txt no longer hangs the settlement effect on on_province_culture_converted")
@@ -385,14 +385,11 @@ def check_on_action(west, mod_00, vanilla_00):
         problems.append("the settlement effect is hooked a number of times other than once")
     if "MERGES" not in west or "on_action_merge_probe.txt" not in west:
         problems.append("RIP_HLC_on_actions.txt does not record the measured merge rule")
-    # The mod's copy of vanilla's file replaces it by name, so it has to keep every vanilla handler.
-    ours = normalized(block_or_empty(mod_00, "on_province_culture_converted"))
-    for handler in VANILLA_CONVERTED_HANDLERS:
-        if not re.search(rf"(?<!\w){re.escape(handler)} = yes", ours):
-            problems.append(f"the mod's 00_on_actions.txt lost the vanilla handler {handler}")
     if vanilla_00 is not None:
-        if ours != normalized(block_or_empty(vanilla_00, "on_province_culture_converted")):
-            problems.append("the mod's on_province_culture_converted differs from vanilla's")
+        inherited = normalized(block_or_empty(vanilla_00, "on_province_culture_converted"))
+        for handler in VANILLA_CONVERTED_HANDLERS:
+            if not re.search(rf"(?<!\w){re.escape(handler)} = yes", inherited):
+                problems.append(f"vanilla lost its conversion handler {handler}")
         if not re.search(r"#\s*province, manually conversion\s*\n\s*on_province_culture_converted\s*=", vanilla_00):
             problems.append("vanilla no longer marks on_province_culture_converted as manual conversion: re-read the tooltips")
     return problems
@@ -636,7 +633,6 @@ def load():
         "effects": read("common/scripted_effects/rip_hlc_ordinance_effects.txt"),
         "estate_effects": read("common/scripted_effects/rip_estate_effects.txt"),
         "west": read("common/on_actions/RIP_HLC_on_actions.txt"),
-        "mod_00": read("common/on_actions/00_on_actions.txt"),
         "modifiers": read("common/event_modifiers/west_ukraine_modifiers.txt"),
         "reform": read("common/government_reforms/RIP_HLC_government_reforms.txt"),
         "action": read("common/new_diplomatic_actions/RIP_HLC_diplomatic_actions.txt"),
@@ -664,7 +660,7 @@ def run_checks(s, texts, vanilla):
     problems += check_cooldown(s["mech"])
     problems += check_ai(s["mech"], s["triggers"], vanilla_knows())
     problems += check_cleanup(s["reform"], s["effects"], s["west"])
-    problems += check_on_action(s["west"], s["mod_00"], vanilla_00)
+    problems += check_on_action(s["west"], vanilla_00)
     problems += check_evidence(s["evidence"])
     problems += check_loyalty(s["estate_effects"], s["modifiers"])
     problems += check_modifiers(s["modifiers"])
@@ -693,8 +689,8 @@ def planted_cases(s, texts, vanilla):
     def cleanup(reform=None, effects=None, west=None):
         return check_cleanup(reform or s["reform"], effects or s["effects"], west or s["west"])
 
-    def on_action(west=None, mod_00=None, vanilla_00_=vanilla_00):
-        return check_on_action(west or s["west"], mod_00 or s["mod_00"], vanilla_00_)
+    def on_action(west=None, vanilla_00_=vanilla_00):
+        return check_on_action(west or s["west"], vanilla_00_)
 
     def text(vanilla_=vanilla, mech_=mech, **overrides):
         return check_text({**texts, **overrides}, mech_, action, privilege, vanilla_)
@@ -772,8 +768,7 @@ def planted_cases(s, texts, vanilla):
         "settlement hook dropped": on_action(west=s["west"].replace("hlc_settlement_ordinance_conversion_effect = yes", "# nothing")),
         "settlement hook doubled": on_action(west=s["west"] + "\non_province_culture_converted = { hlc_settlement_ordinance_conversion_effect = yes }\n"),
         "merge rule no longer on record": on_action(west=s["west"].replace("MERGES", "replaces")),
-        "vanilla handler lost from the mod's copy": on_action(mod_00=s["mod_00"].replace("\ton_province_culture_converted_effect = yes", "\t# gone", 1)),
-        "mod's copy that drifts from vanilla": on_action(mod_00=s["mod_00"].replace("on_province_culture_change_effect = yes", "on_province_culture_change_effect = yes\n\tpdl_reconcile_base_reform_effect = yes", 1)) if vanilla_00 is not None else ["skipped"],
+        "inherited conversion handler missing": on_action(vanilla_00_="on_province_culture_converted = { }"),
         "merge evidence missing": check_evidence(None),
         "merge evidence with a silent file": check_evidence((s["evidence"] or "").replace("PROBE_STARTUP_Z: 674", "PROBE_STARTUP_Z: 0")),
         # loyalty loop

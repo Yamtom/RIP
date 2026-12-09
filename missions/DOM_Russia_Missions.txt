@@ -279,23 +279,15 @@ mos_rus_conquer_west = {
 				limit = {
 					has_dlc = "Lions of the North"
 				}
-				custom_tooltip = mos_rus_subjugate_scandinavia_at
-				if = {
-					limit = { FIN = { exists = yes is_subject_of = ROOT } }
-					custom_tooltip = BONUS_REWARD_YES
-				}
-				else = { custom_tooltip = BONUS_REWARD_NO }
-				tooltip = {
+				simple_dynamic_effect = {
+					first_custom_tooltip = mos_rus_subjugate_scandinavia_at
+					first_limit = "FIN = { exists = yes is_subject_of = ROOT }"
+					first_effect = "
 					custom_tooltip = mos_rus_subjugate_scandinavia_bt
-				}
-				custom_tooltip = mission_alternatively_tt
-				custom_tooltip = mos_rus_subjugate_scandinavia_ct
-				if = {
-					limit = { NOT = { FIN = { exists = yes is_subject_of = ROOT } } }
-					custom_tooltip = BONUS_REWARD_YES
-				}
-				else = { custom_tooltip = BONUS_REWARD_NO }
-				tooltip = {
+					hidden_effect = { FIN = { set_country_flag = rus_can_complete_missions_as_subject }	 }"
+					second_custom_tooltip = mos_rus_subjugate_scandinavia_ct
+					second_limit = "NOT = { FIN = { exists = yes is_subject_of = ROOT } }"
+					second_effect = "
 					capital_scope = {
 						carolean_infantry = ROOT
 						carolean_infantry = ROOT
@@ -308,26 +300,7 @@ mos_rus_conquer_west = {
 						carolean_infantry = ROOT
 						carolean_infantry = ROOT
 					}
-				}
-				hidden_effect = {
-					if = {
-						limit = { FIN = { exists = yes is_subject_of = ROOT } }
-						FIN = { set_country_flag = rus_can_complete_missions_as_subject }
-					}
-					else = {
-						capital_scope = {
-							carolean_infantry = ROOT
-							carolean_infantry = ROOT
-							carolean_infantry = ROOT
-							carolean_infantry = ROOT
-							carolean_infantry = ROOT
-							carolean_infantry = ROOT
-							carolean_infantry = ROOT
-							carolean_infantry = ROOT
-							carolean_infantry = ROOT
-							carolean_infantry = ROOT
-						}
-					}
+					"
 				}
 			}
 			else = {
@@ -3976,8 +3949,10 @@ rus_russian_streltsy = {
 		icon = mission_serfdom
 		required_missions = { rus_the_vodka_monopoly }
 		position = 11
-		provinces_to_highlight = { }
+		provinces_to_highlight = {
+		}
 		trigger = {
+			#Exception case if the player - somehow - crushes the peasants and liberates them at the same time and vice versa for nobles...
 			if = {
 				limit = { RUS_has_none_of_the_serfdom_privileges = yes }
 				RUS_has_none_of_the_serfdom_privileges = yes
@@ -4023,7 +3998,7 @@ rus_russian_streltsy = {
 				OR = {
 					AND = {
 						custom_trigger_tooltip = {
-							tooltip = rus_enacted_early_serfdom_tt #Give serfdom related privilege
+							tooltip = rus_enacted_early_serfdom_tt	#Give serfdom related privilege
 							OR = {
 								has_country_flag = rus_enacted_early_serfdom_flag
 								has_country_flag = enserfed_peasants
@@ -4037,7 +4012,7 @@ rus_russian_streltsy = {
 					}
 					AND = {
 						custom_trigger_tooltip = {
-							tooltip = rus_enacted_early_disconnection_tt #Give serfdom related privilege
+							tooltip = rus_enacted_early_disconnection_tt	#Give serfdom related privilege
 							OR = {
 								has_country_flag = liberated_peasants
 								has_country_flag = rus_enacted_early_disconnection_flag
@@ -4063,35 +4038,13 @@ rus_russian_streltsy = {
 					add_mil_power = 100
 					custom_tooltip = " "
 				}
-				custom_tooltip = rus_solidify_serfdom_ct
-				if = {
-					limit = { RUS_rus_solidify_serfdom_serfdom = yes }
-					custom_tooltip = BONUS_REWARD_YES
-				}
-				else = { custom_tooltip = BONUS_REWARD_NO }
-				tooltip = {
-					custom_tooltip = rus_solidify_serfdom_dt
-					set_country_flag = rus_buffed_serfdom_privileges
-				}
-				custom_tooltip = mission_alternatively_tt
-				custom_tooltip = rus_solidify_serfdom_et
-				if = {
-					limit = { RUS_rus_solidify_serfdom_free_peasants = yes }
-					custom_tooltip = BONUS_REWARD_YES
-				}
-				else = { custom_tooltip = BONUS_REWARD_NO }
-				tooltip = {
-					custom_tooltip = rus_solidify_serfdom_ft
-					set_country_flag = rus_buffed_free_peasantry_privileges
-				}
-				hidden_effect = {
-					if = {
-						limit = { RUS_rus_solidify_serfdom_serfdom = yes }
-						set_country_flag = rus_buffed_serfdom_privileges
-					}
-					else = {
-						set_country_flag = rus_buffed_free_peasantry_privileges
-					}
+				simple_dynamic_effect = {
+					first_custom_tooltip = rus_solidify_serfdom_ct
+					first_limit = "RUS_rus_solidify_serfdom_serfdom = yes"
+					first_effect = "custom_tooltip = rus_solidify_serfdom_dt set_country_flag = rus_buffed_serfdom_privileges"
+					second_custom_tooltip = rus_solidify_serfdom_et
+					second_limit = "RUS_rus_solidify_serfdom_free_peasants = yes"
+					second_effect = "custom_tooltip = rus_solidify_serfdom_ft set_country_flag = rus_buffed_free_peasantry_privileges"
 				}
 			}
 			else = {
@@ -4873,86 +4826,17 @@ rus_russian_religion_serfdom = {
 			}
 		}
 		effect = {
-			custom_tooltip = rus_early_industrialization_at
-			random_owned_province = {
-				limit = {
-					NOT = { has_province_flag = rus_manu }
-					has_manufactory_trigger = yes
-					development = 20
-				}
-				set_province_flag = rus_manu
-			}
-			random_owned_province = {
-				limit = {
-					NOT = { has_province_flag = rus_manu }
-					has_manufactory_trigger = yes
-					development = 20
-				}
-				set_province_flag = rus_manu
-			}
-			random_owned_province = {
-				limit = {
-					NOT = { has_province_flag = rus_manu }
-					has_manufactory_trigger = yes
-					development = 20
-				}
-				set_province_flag = rus_manu
-			}
-			random_owned_province = {
-				limit = {
-					NOT = { has_province_flag = rus_manu }
-					has_manufactory_trigger = yes
-					development = 20
-				}
-				set_province_flag = rus_manu
-			}
-			random_owned_province = {
-				limit = {
-					NOT = { has_province_flag = rus_manu }
-					has_manufactory_trigger = yes
-					development = 20
-				}
-				set_province_flag = rus_manu
-			}
-			random_owned_province = {
-				limit = {
-					NOT = { has_province_flag = rus_manu }
-					has_manufactory_trigger = yes
-					development = 20
-				}
-				set_province_flag = rus_manu
-			}
-			random_owned_province = {
-				limit = {
-					NOT = { has_province_flag = rus_manu }
-					has_manufactory_trigger = yes
-					development = 20
-				}
-				set_province_flag = rus_manu
-			}
-			random_owned_province = {
-				limit = {
-					NOT = { has_province_flag = rus_manu }
-					has_manufactory_trigger = yes
-					development = 20
-				}
-				set_province_flag = rus_manu
-			}
-			random_owned_province = {
-				limit = {
-					NOT = { has_province_flag = rus_manu }
-					has_manufactory_trigger = yes
-					development = 20
-				}
-				set_province_flag = rus_manu
-			}
-			random_owned_province = {
-				limit = {
-					NOT = { has_province_flag = rus_manu }
-					has_manufactory_trigger = yes
-					development = 20
-				}
-				set_province_flag = rus_manu
+			for = {
+				custom_tooltip = rus_early_industrialization_at
+				effect = "random_owned_province = {
+					limit = {
+						NOT = { has_province_flag = rus_manu }
+						has_manufactory_trigger = yes
+						development = 20
+					}
+					set_province_flag = rus_manu
+				}"
+				amount = 10
 			}
 			tooltip = {
 				add_province_modifier = {
@@ -5043,7 +4927,8 @@ rus_russian_military = {
 		icon = mission_handle_the_streltsy
 		required_missions = { rus_the_empire_of_russia }
 		position = 14
-		provinces_to_highlight = { }
+		provinces_to_highlight = {
+		}
 		trigger = {
 			OR = {
 				AND = {
@@ -5065,61 +4950,31 @@ rus_russian_military = {
 			}
 		}
 		effect = {
-			custom_tooltip = rus_dissolve_the_streltsy_at
-			if = {
-				limit = {
-					has_reform = streltsy_reform
-					num_of_streltsy = 50
-					has_leader_with = {
-						total_pips = 15
-					}
-				}
-				custom_tooltip = BONUS_REWARD_YES
-			}
-			else = { custom_tooltip = BONUS_REWARD_NO }
-			tooltip = {
+			simple_dynamic_effect = {
+				first_custom_tooltip = rus_dissolve_the_streltsy_at
+				first_limit = "
+				has_reform = streltsy_reform
+				num_of_streltsy = 50
+				has_leader_with = {
+					total_pips = 15
+				}"
+				first_effect = "
 				add_country_modifier = {
 					name = rus_institutionalized_streltsy
 					duration = -1
-				}
-			}
-			custom_tooltip = mission_alternatively_tt
-			custom_tooltip = rus_dissolve_the_streltsy_bt
-			if = {
-				limit = {
-					NOT = { has_reform = streltsy_reform }
-					army_tradition = 50
-					monthly_mil = 12
-				}
-				custom_tooltip = BONUS_REWARD_YES
-			}
-			else = { custom_tooltip = BONUS_REWARD_NO }
-			tooltip = {
+				}"
+				second_custom_tooltip = rus_dissolve_the_streltsy_bt
+				second_limit = "
+				NOT = { has_reform = streltsy_reform }
+				army_tradition = 50
+				monthly_mil = 12"
+				second_effect = "
 				add_country_modifier = {
 					name = rus_standarized_military
 					duration = -1
-				}
+				}"
 			}
 			hidden_effect = {
-				if = {
-					limit = {
-						has_reform = streltsy_reform
-						num_of_streltsy = 50
-						has_leader_with = {
-							total_pips = 15
-						}
-					}
-					add_country_modifier = {
-						name = rus_institutionalized_streltsy
-						duration = -1
-					}
-				}
-				else = {
-					add_country_modifier = {
-						name = rus_standarized_military
-						duration = -1
-					}
-				}
 				set_country_flag = has_rus_kill_counter
 				set_variable = {
 					which = num_won_battles
