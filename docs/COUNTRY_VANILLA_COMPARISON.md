@@ -1,5 +1,7 @@
 # Country history comparison
 
+Historical snapshot. The later ZAZ succession correction is recorded in [the follow-up](RUNTIME_AND_HISTORY_FOLLOWUP.uk.md).
+
 Installed baseline: **EU4 v1.37.5.0 Inca (491d)**
 
 Path: `D:\Programs Files(x86)\Steam\steamapps\common\Europa Universalis IV`
