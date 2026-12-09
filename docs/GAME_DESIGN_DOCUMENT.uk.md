@@ -424,13 +424,15 @@ localisation використовує style guide.
 
 ### Реєстр файлових перекриттів EU4 1.37.5.0
 
-У [переліку шляхів](data/vanilla_override_paths.txt) зафіксовано 155 збігів відстежуваних шляхів ігрових даних з інсталяцією 1.37.5.0. Для семи пріоритетних файлів нижче наведено призначення та команду перевірки. Для порівняння кожного запишіть відповідний шлях у `$rel` і виконайте з кореня мода `git diff --no-index -- "$env:EU4_DIR/$rel" "$rel"`, де `EU4_DIR` вказує на каталог цієї версії гри. Код виходу 1 означає, що файли відрізняються.
+У [переліку шляхів](data/vanilla_override_paths.txt) зафіксовано 131 збіг відстежуваних шляхів ігрових даних з інсталяцією 1.37.5.0. Для семи пріоритетних файлів нижче наведено призначення та команду перевірки. Для порівняння кожного запишіть відповідний шлях у `$rel` і виконайте з кореня мода `git diff --no-index -- "$env:EU4_DIR/$rel" "$rel"`, де `EU4_DIR` вказує на каталог цієї версії гри. Код виходу 1 означає, що файли відрізняються.
+
+Рішення щодо кожного з 153 вихідних файлів і підстави для вилучення або збереження наведено в [аудиті ванільних перекриттів](VANILLA_OVERRIDE_SCOPE_20261208.uk.md).
 
 | Шлях | Причина перекриття | Перевірка |
 |---|---|---|
 | `common/governments/00_governments.txt` | Додати реформи RIP до рівнів ванільних форм правління | `python -B tests/check_government_reforms.py` |
 | `common/cultures/00_cultures.txt` | Визначити культурні групи та імена мода зі збереженням ванільних ключів | `python -B tests/check_culture_key_compatibility.py` |
-| `common/on_actions/00_on_actions.txt` | Виправити контекст обробника зміни торгового товару | `python -B tests/check_runtime_scope_fixes.py` |
+| `common/scripted_effects/01_scripted_effects_for_on_actions.txt` | Оновити провінційні модифікатори Чернігова й Гетьманату при зміні власника або товару | `python -B tests/check_government_names.py` |
 | `interface/countrygovernmentview.gui` | Приєднати панель стану уряду до ванільного вікна | `python -B tests/check_government_status_ui.py` |
 | `interface/countryreligionview.gui` | Вбудувати церковні панелі та кнопку Унії | `python -B tools/build_church_gui.py --check` |
 | `interface/parliament.gui` | Відображати назви парламентів мода | `python -B tests/check_parliament_names.py` |
