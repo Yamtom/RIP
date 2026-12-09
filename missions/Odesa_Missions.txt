@@ -1,0 +1,149 @@
+ods_port_charter_missions = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		tag = ODS
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	rip_ods_open_quays = {
+		icon = mission_dominate_home_trade_node
+		required_missions = { }
+		position = 1
+		trigger = {
+			282 = { owned_by = ROOT OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange } }
+			has_reform = odesa_trade_republic_reform
+		}
+		effect = {
+			add_republican_tradition = 5
+			add_country_modifier = { name = rip_ods_free_quays duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rip_ods_grain_accounts = {
+		icon = mission_dominate_home_trade_node
+		required_missions = { rip_ods_open_quays }
+		position = 2
+		trigger = {
+			OR = {
+				has_country_modifier = rip_rg_ods_freight_active
+				AND = { trade_income_percentage = 0.30 282 = { owned_by = ROOT OR = { has_building = workshop has_building = counting_house } } }
+			}
+		}
+		effect = {
+			add_country_modifier = { name = rip_ods_grain_exchange duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rip_ods_grain_exchange_mission = {
+		icon = mission_dominate_home_trade_node
+		required_missions = { rip_ods_grain_accounts }
+		position = 3
+		trigger = {
+			mercantilism = 15
+			282 = { owned_by = ROOT development = 25 }
+		}
+		effect = {
+			add_mercantilism = 2
+			add_country_modifier = { name = rip_ods_shipbrokers duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+}
+
+ods_harbor_defense_missions = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		tag = ODS
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	rip_ods_harbor_battery = {
+		icon = mission_build_up_to_force_limit
+		required_missions = { }
+		position = 1
+		trigger = {
+			282 = { owned_by = ROOT fort_level = 2 }
+		}
+		effect = {
+			282 = { add_province_modifier = { name = rip_ods_harbor_battery_mod duration = 7300 } }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rip_ods_quay_patrol = {
+		icon = mission_build_up_to_force_limit
+		required_missions = { rip_ods_harbor_battery }
+		position = 2
+		trigger = {
+			OR = { has_country_modifier = rip_rg_ods_corsairs_active navy_size = 8 }
+		}
+		effect = {
+			add_country_modifier = { name = rip_ods_convoy_watch duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rip_ods_safe_anchorage = {
+		icon = mission_dominate_home_trade_node
+		required_missions = { rip_ods_quay_patrol }
+		position = 3
+		trigger = {
+			is_at_war = no
+			282 = { owned_by = ROOT province_has_center_of_trade_of_level = 2 }
+		}
+		effect = {
+			add_dip_power = 50
+			add_country_modifier = { name = rip_ods_safe_anchorage_mod duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+}
+
+ods_municipal_missions = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		tag = ODS
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	rip_ods_harbor_court = {
+		icon = mission_early_game_buildings
+		required_missions = { }
+		position = 1
+		trigger = {
+			stability = 1
+			282 = { owned_by = ROOT OR = { has_building = courthouse has_building = town_hall } }
+		}
+		effect = {
+			add_adm_power = 25
+			add_country_modifier = { name = rip_ods_port_court duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rip_ods_open_register = {
+		icon = mission_early_game_buildings
+		required_missions = { rip_ods_harbor_court }
+		position = 2
+		trigger = {
+			republican_tradition = 65
+			282 = { owned_by = ROOT has_institution = global_trade }
+		}
+		effect = {
+			add_prestige = 15
+			add_country_modifier = { name = rip_ods_register duration = 9125 }
+		}
+		ai_weight = { factor = 500 }
+	}
+}

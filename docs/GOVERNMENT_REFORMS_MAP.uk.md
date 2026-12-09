@@ -137,6 +137,7 @@ flowchart LR
 - `kyivan_rus_reform`;
 - `kyivan_shogunate_reform` — локалізований як Kyivan Seniorate;
 - `kyivan_cesarstvo_reform`;
+- `rip_rut_tsardom_reform` — перший рівень монархії для `RUT` після рішення про тризуб;
 - `ruthenian_factional_empire_reform`;
 - `ruthenian_factional_empire_princes_hetmans_reform`;
 - `ruthenian_factional_empire_boyars_hetmans_reform`;
@@ -652,7 +653,7 @@ flowchart LR
 
 ## Перевірені інваріанти
 
-- 134 унікальних definition-ID; дублів немає.
+- 135 унікальних definition-ID; дублів немає.
 - Кожен definition-ID присутній у government registration; навмисні
   багатотипові реформи — сумісні UZH-форми та CHR Grain Directorate.
 - `assembly_houses_reform` більше не є source-unreachable.

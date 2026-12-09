@@ -295,6 +295,31 @@ country_decisions = {
 		}
 	}
 
+	rip_seat_become_trv = {
+		potential = {
+			rip_namesake_seat_lost_long = yes
+			NOT = { tag = TRV }
+			NOT = { exists = TRV }
+			owns = 1941
+		}
+		provinces_to_highlight = {
+			province_id = 1941
+		}
+		allow = {
+			always = yes
+		}
+		effect = {
+			clr_country_flag = rip_namesake_seat_lost
+			change_tag = TRV
+			set_capital = 1941
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
 	# Polotsk
 	rip_seat_become_plt = {
 		potential = {

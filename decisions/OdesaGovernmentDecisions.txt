@@ -18,7 +18,13 @@ country_decisions = {
 			OR = {
 				NOT = { development = 20 }
 				NOT = { province_has_center_of_trade_of_level = 1 }
-				NOT = { has_building = marketplace }
+				NOT = {
+					OR = {
+						has_building = marketplace
+						has_building = trade_depot
+						has_building = stock_exchange
+					}
+				}
 			}
 		}
 		allow = {
@@ -32,7 +38,11 @@ country_decisions = {
 				is_capital = yes
 				development = 20
 				province_has_center_of_trade_of_level = 1
+			OR = {
 				has_building = marketplace
+				has_building = trade_depot
+				has_building = stock_exchange
+			}
 			}
 		}
 			effect = {

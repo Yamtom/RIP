@@ -4,6 +4,7 @@ country_decisions = {
 		major = yes
 		potential = {
 			tag = UKR
+			NOT = { exists = RUT }
 		}
 		allow = {
 			has_reform = ruthenian_tsardom
@@ -13,7 +14,12 @@ country_decisions = {
 		effect = {
 			change_tag = RUT
 			on_change_tag_effect = yes
+			add_government_reform = rip_rut_tsardom_reform
 			swap_non_generic_missions = yes
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 }
+			}
 			set_country_flag = rip_adopted_the_trident_flag
 			add_prestige = 25
 		}

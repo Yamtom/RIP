@@ -1,0 +1,123 @@
+# These series stack beneath the inherited successor missions in slots 1 and 5.
+rut_tsardom_civic_missions = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		tag = RUT
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	rip_rut_seal_register = {
+		icon = mission_early_game_buildings
+		required_missions = { }
+		position = 1
+		trigger = {
+			OR = {
+				has_reform = rip_rut_tsardom_reform
+				has_reform = ruthenian_tsardom
+			}
+			stability = 1
+			capital_scope = { OR = { has_building = courthouse has_building = town_hall } }
+		}
+		effect = {
+			add_adm_power = 40
+			add_country_modifier = { name = rip_rut_chancery_rolls duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rip_rut_regional_audits = {
+		icon = mission_early_game_buildings
+		required_missions = { rip_rut_seal_register }
+		position = 2
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 4
+				OR = { has_building = courthouse has_building = town_hall }
+			}
+		}
+		effect = {
+			add_country_modifier = { name = rip_rut_circuit_courts duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rip_rut_obligations = {
+		icon = mission_early_game_buildings
+		required_missions = { rip_rut_regional_audits }
+		position = 3
+		trigger = {
+			stability = 2
+			legitimacy = 75
+			is_at_war = no
+		}
+		effect = {
+			add_country_modifier = { name = rip_rut_chartered_service duration = 9125 }
+		}
+		ai_weight = { factor = 500 }
+	}
+}
+
+rut_tsardom_network_missions = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		tag = RUT
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	rip_rut_royal_post = {
+		icon = mission_dominate_home_trade_node
+		required_missions = { }
+		position = 1
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 3
+				OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange }
+			}
+		}
+		effect = {
+			add_country_modifier = { name = rip_rut_post_roads duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rip_rut_scholarly_network = {
+		icon = mission_early_game_buildings
+		required_missions = { rip_rut_royal_post }
+		position = 2
+		trigger = {
+			has_institution = printing_press
+			num_of_owned_provinces_with = {
+				value = 3
+				OR = { has_building = temple has_building = cathedral }
+			}
+		}
+		effect = {
+			add_country_modifier = { name = rip_rut_scholarly_circuit duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rip_rut_common_seal = {
+		icon = mission_early_game_buildings
+		required_missions = { rip_rut_scholarly_network }
+		position = 3
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = rip_rut_proclaimed_empire_tt
+				has_country_flag = rip_proclaimed_ruthenian_empire_flag
+			}
+			prestige = 50
+		}
+		effect = {
+			add_dip_power = 50
+			add_country_modifier = { name = rip_rut_imperial_seal duration = 9125 }
+		}
+		ai_weight = { factor = 500 }
+	}
+}

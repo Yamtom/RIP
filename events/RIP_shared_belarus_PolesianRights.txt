@@ -1,0 +1,58 @@
+namespace = rip_pls_rights
+
+country_event = {
+	id = rip_pls_rights.1
+	title = rip_pls_rights.1.t
+	desc = rip_pls_rights.1.d
+	picture = RELIGION_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		tag = TRV
+		NOT = { has_country_flag = rip_trv_see_elected }
+		NOT = { has_country_flag = rip_trv_see_named }
+	}
+	option = {
+		name = rip_pls_rights.1.a
+		set_country_flag = rip_trv_see_elected
+		rip_estate_mood_effect = { ESTATE = estate_church LOYALTY = 10 }
+		rip_estate_mood_effect = { ESTATE = estate_nobles LOYALTY = -5 }
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = rip_pls_rights.1.b
+		set_country_flag = rip_trv_see_named
+		add_legitimacy_equivalent = 5
+		rip_estate_mood_effect = { ESTATE = estate_church LOYALTY = -10 }
+		rip_estate_mood_effect = { ESTATE = estate_nobles LOYALTY = 5 }
+		ai_chance = { factor = 50 }
+	}
+}
+
+country_event = {
+	id = rip_pls_rights.2
+	title = rip_pls_rights.2.t
+	desc = rip_pls_rights.2.d
+	picture = TRADEGOODS_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		tag = RPS
+		NOT = { has_country_flag = rip_rps_survey }
+		NOT = { has_country_flag = rip_rps_custom }
+	}
+	option = {
+		name = rip_pls_rights.2.a
+		trigger = { adm_power = 25 }
+		set_country_flag = rip_rps_survey
+		add_adm_power = -25
+		add_years_of_income = 0.5
+		rip_estate_mood_effect = { ESTATE = estate_nobles LOYALTY = 5 }
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = rip_pls_rights.2.b
+		set_country_flag = rip_rps_custom
+		add_prestige = 5
+		rip_estate_mood_effect = { ESTATE = estate_nobles LOYALTY = -5 }
+		ai_chance = { factor = 50 }
+	}
+}

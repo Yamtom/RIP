@@ -15,6 +15,12 @@ ruthenian_ideas = {
 		# Ruthenian culture-group set so it can never resolve to two sets.
 		NOT = { tag = CHR }
 		NOT = { tag = KIE }
+		NOT = { tag = RPS }
+		NOT = { tag = TRV }
+		NOT = { tag = ODS }
+		NOT = { tag = RUT }
+		NOT = { tag = ZLK }
+		NOT = { tag = SRK }
 		OR = {
 			# All four, as vanilla has it. 03_scripted_effects_for_mission_rewards.txt
 			# does change_primary_culture = ruthenian_new as a mission reward, so dropping
@@ -70,6 +76,12 @@ cossack_ideas = {
 		# This set replaces the vanilla one, so it must still answer to the
 		# vanilla reform for anyone who reached it by a vanilla route.
 		NOT = { tag = KIE }
+		NOT = { tag = RPS }
+		NOT = { tag = TRV }
+		NOT = { tag = ODS }
+		NOT = { tag = RUT }
+		NOT = { tag = ZLK }
+		NOT = { tag = SRK }
 		OR = {
 			OR = { has_reform = rip_cossacks_reform has_reform = rip_hetman_cossacks_reform }
 			has_reform = cossacks_reform

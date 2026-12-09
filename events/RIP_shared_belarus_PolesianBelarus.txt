@@ -172,11 +172,12 @@ country_event = {
 					culture = byelorussian_west_ruthenian
 					culture = byelorussian_west_slavic
 				}
-				NOT = {
-					owned_by = ROOT
-				}
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+				NOT = { is_claim = ROOT }
+				any_neighbor_province = { owned_by = ROOT }
 			}
-			add_permanent_claim = ROOT
+			add_claim = ROOT
 		}
 	}
 	option = {

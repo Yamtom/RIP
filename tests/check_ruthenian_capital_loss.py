@@ -57,7 +57,7 @@ for key, row in block(TRIGGERS['rip_namesake_seat_missing'], 'OR'):
     seat = block(block(row, 'NOT'), 'owns')
     assert tag not in table, 'a tag has one row'
     table[tag] = int(seat)
-assert len(table) == 12 and len(set(table.values())) == 12, 'one seat per realm, one realm per seat'
+assert len(table) == 13 and len(set(table.values())) == 13, 'one seat per realm, one realm per seat'
 
 # The mod inherits most country and province history from vanilla, so a tag or a
 # province is real if either the mod or the installed game defines it.
@@ -78,7 +78,7 @@ for tag, seat in table.items():
         assert re.search(rf'^{tag}\s*=', tag_files, re.M), tag + ' is not a known tag'
         assert defined('history/countries', rf'{tag} - '), tag + ' has no country history'
         assert defined('history/provinces', rf'{seat}[ -]'), f'{tag}: province {seat} has no history file'
-assert 'TRV' not in table, 'TRV is also vanilla Travancore; the table must not offer it'
+assert table['TRV'] == 1941, 'TRV is Turov in the supported tag registry'
 cases = 1
 
 # --- 2. one decision per row, each reading the same table --------------------
@@ -188,7 +188,6 @@ prov_edge = w_edge.provinces[str(table['HLC'])]
 prov_edge['owner'] = 'NEU'
 w_edge.run('rip_namesake_seat_owner_change_effect', prov_edge, from_scope=None)
 dead_hlc = w_edge.countries.pop('HLC')
-prov_edge['owner'] = 'HLC'
 w_edge.run('rip_namesake_seat_owner_change_effect', prov_edge, from_scope=dead_hlc)
 assert 'rip_namesake_seat_lost' not in dead_hlc['flags']
 cases += 1
@@ -204,7 +203,7 @@ assert 'rip_namesake_seat_lost' not in c['flags'], 'a formed nation is outside t
 cases += 1
 
 # --- 5. taking a name ---------------------------------------------------------
-for tag in ('CHR', 'PLT'):
+for tag in ('CHR', 'PLT', 'TRV'):
     w, c = world('HLC', [table[tag]])
     c['flags']['rip_namesake_seat_lost'] = 0
     w.day = DAYS

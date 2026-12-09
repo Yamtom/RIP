@@ -13,8 +13,8 @@ from clausewitz_testlib import ROOT, keyed_blocks, named_block, normalized, read
 
 
 REFORMS_DIR = ROOT / "common/government_reforms"
-EXPECTED_REFORM_COUNT = 134
-EXPECTED_REFORM_ID_SHA256 = "82c52606206c6c0da5255eb005f924ef428c940b993c013dfc9d119de1c1cd23"
+EXPECTED_REFORM_COUNT = 135
+EXPECTED_REFORM_ID_SHA256 = "c2776ef84c4d1535f215bca0ae8195c409c1bdf6187df51905f02b242adafb22"
 ROLE_ONLY_REFORMS = (
     "kyivan_veche_reform",
     "kyivan_boyar_republic_reform",

@@ -16,11 +16,10 @@
 #   MSK  276   Minsk
 #   MSL  4246  Mstislavl
 #   PLT  275   Polotsk
+#   TRV  1941  Turov
 #
-# Left out on purpose: TRV, which vanilla also uses for Travancore; the formed
-# nations (VOL, KUY, KRU, RUT, UKR, BLR, HET), which are not principalities and
-# have no seat of their own; and the Slobidska regiments, whose capitals are
-# placeholders in other lands.
+# Left out on purpose: regions and formed nations without a namesake seat
+# (RPS, VOL, KUY, KRU, RUT, UKR, BLR, HET) and the Slobidska regiments.
 
 # Country scope. The country is one of the realms in the table and does not own
 # its namesake seat. A realm that never held it counts as having lost it.
@@ -38,6 +37,7 @@ rip_namesake_seat_missing = {
 		AND = { tag = MSK NOT = { owns = 276 } }
 		AND = { tag = MSL NOT = { owns = 4246 } }
 		AND = { tag = PLT NOT = { owns = 275 } }
+		AND = { tag = TRV NOT = { owns = 1941 } }
 	}
 }
 

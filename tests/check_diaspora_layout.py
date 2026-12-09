@@ -190,7 +190,7 @@ def main():
     failures = check_short_tags(short_tags()) + check_tall_rows()
     assert not failures, "\n".join(failures)
     assert set(short_tags()) == {
-        "KIE", "KRU", "UKR", "PDL", "HET", "KUY", "SMY", "KHK", "OKH", "IZM", "CHR", "UZH", "HLC", "PRL"
+        "KIE", "KRU", "UKR", "PDL", "HET", "KUY", "SMY", "KHK", "OKH", "IZM", "CHR", "UZH", "HLC", "PRL", "RUT", "RPS", "TRV", "ODS"
     }, short_tags()
 
     # Texts of the copy are references to the originals, in all four languages.

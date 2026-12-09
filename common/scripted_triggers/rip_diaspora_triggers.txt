@@ -15,6 +15,13 @@ rip_diaspora_eligible_culture = {
 	rip_ruthenian_or_rusyn_primary = yes
 }
 
+# The two daughter realms have local trees, even if they gain a higher rank.
+rip_diaspora_metropole = {
+	rip_diaspora_eligible_culture = yes
+	NOT = { tag = ZLK }
+	NOT = { tag = SRK }
+}
+
 # Province-scope twin of the above: checks the province's own culture, not
 # its owner's primary culture.
 rip_diaspora_eligible_culture_province = {
@@ -187,6 +194,10 @@ rip_diaspora_short_tree = {
 		tag = KIE
 		tag = KRU
 		tag = UKR
+		tag = RUT
+		tag = RPS
+		tag = TRV
+		tag = ODS
 		tag = PDL
 		tag = HET
 		tag = KUY
