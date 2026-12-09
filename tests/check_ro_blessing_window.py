@@ -84,8 +84,9 @@ for needed in ('id = rip_ro_authority.1', 'hidden = yes', 'is_triggered_only = y
     assert needed in drain, f'rip_ro_authority.1 lost {needed}'
 assert 'option = {' in drain.split('immediate =')[1], 'rip_ro_authority.1 has no option'
 
-decision = read('decisions/RIP_OrthodoxHolyCities.txt')
-assert 'rip_ro_holy_city_register' not in decision, 'the register decision is retired in favor of the UI button'
+assert not (ROOT / 'decisions/RIP_OrthodoxHolyCities.txt').exists(), 'delete the retired register decision'
+for decision_file in (ROOT / 'decisions').glob('*.txt'):
+    assert 'rip_ro_holy_city_register' not in decision_file.read_text(encoding='utf-8-sig'), decision_file.name
 assert not (ROOT / 'events/RIP_OrthodoxHolyCities.txt').exists(), 'the old event-popup route must be retired'
 
 controls = read('common/custom_gui/RIP_church_controls.txt')

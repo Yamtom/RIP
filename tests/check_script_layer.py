@@ -265,11 +265,9 @@ for path in script_files():
     # was never reported. Anything followed by another `.name` segment is a
     # localisation key, not a call - `country_event = { id = X }`, `events = {
     # X }` and `on_start = X` all end the token at the number.
-    for m in re.finditer(r"\b([a-z][a-z0-9_]*\.\d+)(\.[A-Za-z_])?\b", body):
-        if m.start() in own_ids:
+    for m in re.finditer(r"(?<![\w.\-])([A-Za-z][A-Za-z0-9_\-]*\.\d+)(?![\w.\-])", body):
+        if m.start(1) in own_ids:
             continue        # the event's own declaration
-        if m.group(2):
-            continue        # a localisation key: <id>.t, <id>.d, <id>.a
         fired_ids.add(m.group(1))
 
 for eid, (path, line) in sorted(triggered_only.items()):
@@ -306,22 +304,30 @@ for path in glob.glob("common/event_modifiers/*.txt"):
         depth += 1
 
 used_modifiers = set()
-for path in script_files():
+archived_modifier_file = "tests/dev_tools/archived_event_modifiers.txt"
+archived_modifiers = set()
+if os.path.isfile(archived_modifier_file):
+    archived_text, _ = decode(read(archived_modifier_file))
+    archived_modifiers.update(re.findall(r"(?m)^([A-Za-z0-9_]+)\s*=\s*\{", strip_comments(archived_text)))
+known_modifiers = defined_modifiers.keys() | archived_modifiers
+
+modifier_sources = list(script_files())
+for pattern in ("common/**/*.gui", "interface/**/*.gui", "interface/**/*.gfx"):
+    modifier_sources.extend(p.replace("\\", "/") for p in glob.glob(pattern, recursive=True))
+for path in modifier_sources:
+    if path.startswith("common/event_modifiers/"):
+        continue
     text, _ = decode(read(path))
-    body = uncomment(text)
-    for m in re.finditer(
-            r"add_(?:province|country|ruler|permanent_province)_modifier\s*=\s*\{"
-            r"[^{}]*?\bname\s*=\s*\"?([A-Za-z0-9_]+)\"?", body):
-        used_modifiers.add(m.group(1))
-    for m in re.finditer(
-            r"(?:remove_province_modifier|remove_country_modifier|"
-            r"has_province_modifier|has_country_modifier)\s*=\s*\"?([A-Za-z0-9_]+)\"?",
-            body):
-        used_modifiers.add(m.group(1))
+    # Count identifiers passed as scripted-effect arguments as well as literal
+    # add/remove/has calls. Localisation keys and comments alone are not usage.
+    used_modifiers.update(known_modifiers & set(re.findall(r"\b[A-Za-z0-9_]+\b", uncomment(text))))
+
+for name in sorted(archived_modifiers & used_modifiers - defined_modifiers.keys()):
+    err(f"archived modifier '{name}' is referenced by live script but has no live definition")
 
 for name in sorted(defined_modifiers):
     if name not in used_modifiers:
-        warn(f"{defined_modifiers[name]}: modifier '{name}' is defined but never used")
+        warn(f"{defined_modifiers[name]}: modifier '{name}' has no reference in live script")
     if name not in english:
         err(f"{defined_modifiers[name]}: modifier '{name}' has no localisation")
 
