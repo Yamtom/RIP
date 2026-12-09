@@ -10,7 +10,7 @@ import re
 import sys
 from collections import Counter
 
-from clausewitz_testlib import ROOT, vanilla_root
+from clausewitz_testlib import ROOT, named_block, normalized, vanilla_root
 
 installed = vanilla_root()
 directory = ROOT / "common/ideas"
@@ -43,6 +43,18 @@ for name, path in sorted(files.items()):
 for group, names in sorted(where.items()):
     if len(names) > 1:
         problems.append(f"{group} is defined in {', '.join(names)}")
+
+frontier_tags = ("PDL", "SMY", "OKH", "IZM", "KHK")
+fallbacks = (directory / "zzz_RIP_group_ideas.txt").read_text(encoding="utf-8")
+for tag in frontier_tags:
+    path = directory / f"01_{tag.lower()}_ideas.txt"
+    name = f"rip_{tag}_ideas"
+    body = named_block(path.read_text(encoding="utf-8"), name)
+    assert normalized(named_block(body, "trigger")) == f"trigger = {{ tag = {tag} }}"
+    slots = re.findall(rf"(?m)^\trip_{tag.lower()}_idea_\w+\s*=\s*\{{", body)
+    assert len(slots) == 7, name
+    for group in ("ruthenian_ideas", "cossack_ideas"):
+        assert f"NOT = {{ tag = {tag} }}" in named_block(fallbacks, group), (tag, group)
 
 if problems:
     print("IDEA SET CHECK: FAIL")
