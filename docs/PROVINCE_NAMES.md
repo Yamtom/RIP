@@ -78,10 +78,11 @@ ASCII-сумісний UTF-8 без BOM. Назви областей взято 
 називати різні міста чи регіони; жоден із цих підписів сам по собі
 не доводить, що конкретне місто лежить всередині полігона провінції.
 
-Окремий шлях зміни назви — `change_province_name` у
-`common/scripted_effects/03_scripted_effects_for_mission_rewards.txt`
-(грецькі/візантійські назви, Kustantiniya, Konstantiniyyeh) та
-`missions/DOM_Russia_Missions.txt` (Novo-Arkhangelsk).
+Окремий шлях зміни назви — `change_province_name`. Встановлена EU4
+постачає ефекти з грецькими та візантійськими назвами,
+Kustantiniya й Konstantiniyyeh зі свого файла
+`common/scripted_effects/03_scripted_effects_for_mission_rewards.txt`.
+У RIP `missions/DOM_Russia_Missions.txt` застосовує Novo-Arkhangelsk.
 Ці ефекти не посилаються на файли таблиць, а безпосередньо змінюють назву.
 Результат їх взаємодії з динамічними назвами потребує перевірки у грі.
 

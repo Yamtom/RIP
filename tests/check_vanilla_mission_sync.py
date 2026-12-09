@@ -46,7 +46,6 @@ REVIEWED_DOM_DEVIATIONS = {
     # permanent add_russian_claim (tests/check_claim_pacing.py owns the numbers).
     "mos_rus_window_on_the_west": "claim pacing",
     "mos_rus_conquer_finland": "claim pacing (staged Scandinavian areas)",
-    "mos_rus_subjugate_scandinavia": "same effect, mod keeps the tooltip inside hidden_effect",
     "mos_rus_conquer_novgorod": "claim pacing",
     "nov_rus_window_on_the_west": "claim pacing",
     "nov_rus_conquer_finland": "claim pacing (staged Scandinavian areas)",
@@ -63,11 +62,8 @@ REVIEWED_DOM_DEVIATIONS = {
     "mos_rus_build_up_army": "rip_russia_balance.1 replaces vanilla's permanent-claim flavor_rus.100",
     "mos_rus_land_of_churches": "russian_orthodox faith, church fervor and icon variables",
     "mos_rus_russian_patriarchate": "rip_faith_is_eastern_orthodox and the Byzantine gate",
-    # Same effect, written out by hand in the mod file.
-    "rus_solidify_serfdom": "macro expansion repeats the tooltip inside hidden_effect",
+    # The Sudebnik reward includes the RIP diaspora cultures.
     "rus_enact_the_sudebnik": "rip_diaspora_eligible_culture replaces the two primary_culture checks (eaba6787)",
-    "rus_early_industrialization": "ten explicit random_owned_province instead of the for-macro",
-    "rus_dissolve_the_streltsy": "kill-counter flag merged into the same hidden_effect",
 }
 
 # Missions that exist only in the mod's copy (one per tree, see tests/check_ruthenian_mission_series.py).
@@ -266,8 +262,8 @@ def expand(text: str, definitions: dict[str, str]) -> str:
 def dom_drift(mod_text: str, vanilla_text: str, definitions: dict[str, str]) -> list[str]:
     """Problems found comparing the mod's DOM Russia file with expanded vanilla."""
     problems: list[str] = []
-    mod = series_map(mod_text)
-    vanilla = series_map(expand(vanilla_text, definitions))
+    mod = series_map(expand(mod_text, definitions))
+    vanilla = series_map(expand("\n".join(line.rstrip() for line in vanilla_text.splitlines()), definitions))
     for name in sorted(set(vanilla) - set(mod)):
         problems.append(f"series {name}: in vanilla 1.37.5, missing from the mod")
     for name in sorted(set(mod) - set(vanilla)):

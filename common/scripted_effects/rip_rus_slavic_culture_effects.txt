@@ -1,0 +1,185 @@
+# Used by mos_rus_protect_south_slavs in the Domination mission tree.
+rip_create_rus_slavic_culture_group = {
+	change_primary_culture = russian_new
+	set_ruler_culture = russian_new
+	if = {
+		limit = {
+			has_heir = yes
+		}
+		set_heir_culture = russian_new
+	}
+	if = {
+		limit = {
+			has_consort = yes
+			OR = {
+				consort_culture = russian
+				consort_culture = czech
+				consort_culture = polish
+				consort_culture = schlesian
+				consort_culture = sorbian
+				consort_culture = slovak
+				consort_culture = novgorodian
+				consort_culture = ryazanian
+				consort_culture = byelorussian
+				consort_culture = ruthenian
+				consort_culture = slovene
+				consort_culture = bosnian
+				consort_culture = serbian
+				consort_culture = bulgarian
+				consort_culture = croatian
+			}
+		}
+		set_consort_culture = russian_new
+	}
+	hidden_effect = {
+		every_province = {
+			limit = {
+				OR = {
+					culture = russian
+					culture = czech
+					culture = polish
+					culture = schlesian
+					culture = sorbian
+					culture = slovak
+					culture = novgorodian
+					culture = ryazanian
+					culture = byelorussian
+					culture = ruthenian
+					culture = slovene
+					culture = bosnian
+					culture = serbian
+					culture = bulgarian
+					culture = croatian
+				}
+			}
+			if = { limit = { culture = russian } change_culture = russian_new }
+			if = { limit = { culture = czech } change_culture = czech_new }
+			if = { limit = { culture = polish } change_culture = polish_new }
+			if = { limit = { culture = schlesian } change_culture = schlesian_new }
+			if = { limit = { culture = sorbian } change_culture = sorbian_new }
+			if = { limit = { culture = slovak } change_culture = slovak_new }
+			if = { limit = { culture = novgorodian } change_culture = novgorodian_new }
+			if = { limit = { culture = ryazanian } change_culture = ryazanian_new }
+			if = { limit = { culture = byelorussian } change_culture = byelorussian_new }
+			if = { limit = { culture = ruthenian } change_culture = ruthenian_new }
+			if = { limit = { culture = slovene } change_culture = slovene_new }
+			if = { limit = { culture = bosnian } change_culture = bosnian_new }
+			if = { limit = { culture = serbian } change_culture = serbian_new }
+			if = { limit = { culture = bulgarian } change_culture = bulgarian_new }
+			if = { limit = { culture = croatian } change_culture = croatian_new }
+		}
+		every_country = {
+			limit = {
+				NOT = { tag = ROOT }
+				OR = {
+					primary_culture = russian
+					primary_culture = czech
+					primary_culture = polish
+					primary_culture = schlesian
+					primary_culture = sorbian
+					primary_culture = slovak
+					primary_culture = novgorodian
+					primary_culture = ryazanian
+					primary_culture = byelorussian
+					primary_culture = ruthenian
+					primary_culture = slovene
+					primary_culture = bosnian
+					primary_culture = serbian
+					primary_culture = bulgarian
+					primary_culture = croatian
+				}
+			}
+			if = {
+				limit = { primary_culture = russian }
+				change_primary_culture = russian_new
+				set_ruler_culture = russian_new
+				if = { limit = { has_consort = yes } set_consort_culture = russian_new }
+			}
+			if = {
+				limit = { primary_culture = czech }
+				change_primary_culture = czech_new
+				set_ruler_culture = czech_new
+				if = { limit = { has_consort = yes } set_consort_culture = czech_new }
+			}
+			if = {
+				limit = { primary_culture = polish }
+				change_primary_culture = polish_new
+				set_ruler_culture = polish_new
+				if = { limit = { has_consort = yes } set_consort_culture = polish_new }
+			}
+			if = {
+				limit = { primary_culture = schlesian }
+				change_primary_culture = schlesian_new
+				set_ruler_culture = schlesian_new
+				if = { limit = { has_consort = yes } set_consort_culture = schlesian_new }
+			}
+			if = {
+				limit = { primary_culture = sorbian }
+				change_primary_culture = sorbian_new
+				set_ruler_culture = sorbian_new
+				if = { limit = { has_consort = yes } set_consort_culture = sorbian_new }
+			}
+			if = {
+				limit = { primary_culture = slovak }
+				change_primary_culture = slovak_new
+				set_ruler_culture = slovak_new
+				if = { limit = { has_consort = yes } set_consort_culture = slovak_new }
+			}
+			if = {
+				limit = { primary_culture = novgorodian }
+				change_primary_culture = novgorodian_new
+				set_ruler_culture = novgorodian_new
+				if = { limit = { has_consort = yes } set_consort_culture = novgorodian_new }
+			}
+			if = {
+				limit = { primary_culture = ryazanian }
+				change_primary_culture = ryazanian_new
+				set_ruler_culture = ryazanian_new
+				if = { limit = { has_consort = yes } set_consort_culture = ryazanian_new }
+			}
+			if = {
+				limit = { primary_culture = byelorussian }
+				change_primary_culture = byelorussian_new
+				set_ruler_culture = byelorussian_new
+				if = { limit = { has_consort = yes } set_consort_culture = byelorussian_new }
+			}
+			if = {
+				limit = { primary_culture = ruthenian }
+				change_primary_culture = ruthenian_new
+				set_ruler_culture = ruthenian_new
+				if = { limit = { has_consort = yes } set_consort_culture = ruthenian_new }
+			}
+			if = {
+				limit = { primary_culture = slovene }
+				change_primary_culture = slovene_new
+				set_ruler_culture = slovene_new
+				if = { limit = { has_consort = yes } set_consort_culture = slovene_new }
+			}
+			if = {
+				limit = { primary_culture = bosnian }
+				change_primary_culture = bosnian_new
+				set_ruler_culture = bosnian_new
+				if = { limit = { has_consort = yes } set_consort_culture = bosnian_new }
+			}
+			if = {
+				limit = { primary_culture = serbian }
+				change_primary_culture = serbian_new
+				set_ruler_culture = serbian_new
+				if = { limit = { has_consort = yes } set_consort_culture = serbian_new }
+			}
+			if = {
+				limit = { primary_culture = bulgarian }
+				change_primary_culture = bulgarian_new
+				set_ruler_culture = bulgarian_new
+				if = { limit = { has_consort = yes } set_consort_culture = bulgarian_new }
+			}
+			if = {
+				limit = { primary_culture = croatian }
+				change_primary_culture = croatian_new
+				set_ruler_culture = croatian_new
+				if = { limit = { has_consort = yes } set_consort_culture = croatian_new }
+			}
+		}
+		set_global_flag = updated_slavic_flag
+	}
+}
