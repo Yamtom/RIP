@@ -60,7 +60,9 @@ on_monthly_pulse = {
 on_province_owner_change = {
 	if = {
 		limit = {
+			is_empty = no
 			FROM = {
+				exists = yes
 				is_trade_league_leader = yes
 				OR = {
 					has_reform = kyivan_rus_reform
@@ -68,6 +70,7 @@ on_province_owner_change = {
 				}
 			}
 			owner = {
+				exists = yes
 				is_subject = no
 			}
 		}

@@ -232,6 +232,9 @@ for hook, eff in (
     assert re.search(hook + r'\s*=\s*\{\s*' + eff + r'\s*=\s*yes\s*\}', hooks), (hook, eff)
 lost = read('common/scripted_triggers/rip_capital_loss_triggers.txt')
 assert f'days = {DAYS}' in lost, '25 years are 9125 days'
+owner_change = read('common/scripted_effects/rip_capital_loss_effects.txt')
+assert not re.search(r'\bhas_owner\s*=', owner_change), 'has_owner is not an EU4 trigger'
+assert re.search(r'limit\s*=\s*\{\s*owner\s*=\s*\{\s*exists\s*=\s*yes\s*\}', owner_change)
 for path in ('common/scripted_triggers/rip_capital_loss_triggers.txt', 'common/scripted_effects/rip_capital_loss_effects.txt',
              'common/on_actions/RIP_shared_capital_loss_on_actions.txt', 'decisions/RIP_CapitalLoss.txt'):
     text = read(path)

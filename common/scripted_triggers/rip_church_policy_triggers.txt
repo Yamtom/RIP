@@ -11,7 +11,7 @@ rip_church_at_war_with_steppe = {
 # Province scope, ROOT is the policy owner: a border with another steppe power.
 rip_church_steppe_frontier = {
 	is_city = yes
-	any_neighbor_province = { owner = { NOT = { tag = ROOT } rip_church_steppe_power = yes } }
+	any_neighbor_province = { is_empty = no owner = { NOT = { tag = ROOT } rip_church_steppe_power = yes } }
 }
 # Province scope. The eastern lands: the Volga, the Urals and Siberia.
 rip_church_eastern_land = {

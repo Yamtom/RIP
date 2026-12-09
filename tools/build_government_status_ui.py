@@ -44,7 +44,7 @@ def row(name, y, text, tip, height=22, x=18, width=434, font='vic_18', potential
     return f'''instantTextBoxType = {{ name = "{name}" scripted = yes position = {{ x={x} y={y} }} font = "{font}" text = "{name}" maxWidth = {width} maxHeight = {height} format = left }}'''
 
 def panel(name, potential, rows):
-    CONTROLS.append(f'custom_window = {{ name = {name} potential = {{ {potential} }} }}')
+    CONTROLS.append(f'custom_window = {{ name = {name} potential = {{ exists = yes {potential} }} }}')
     y, height, sprite = GEOMETRY.get(name, (12, 320, 'GFX_rip_government_status_bg'))
     return f'''windowType = {{ name = "{name}" scripted = yes position = {{ x=550 y={y} }} size = {{ x=470 y={height} }} moveable = 0
  iconType = {{ name = "background" spriteType = "{sprite}" position = {{ x=0 y=0 }} }}

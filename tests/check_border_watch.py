@@ -245,7 +245,7 @@ def check_triggers_and_effects(triggers, effects, church):
     if not mine or mine != theirs:
         problems.append("rip_watch_steppe_power differs from the church layer's rip_church_steppe_power: the two layers define a steppe power differently")
     exposed = normalized(block_of(triggers, "rip_watch_exposed_province"))
-    if exposed != "rip_watch_exposed_province = { is_city = yes any_neighbor_province = { owner = { NOT = { tag = ROOT } rip_watch_steppe_power = yes } } }":
+    if exposed != "rip_watch_exposed_province = { is_city = yes any_neighbor_province = { is_empty = no owner = { NOT = { tag = ROOT } rip_watch_steppe_power = yes } } }":
         problems.append(f"rip_watch_exposed_province is {exposed}")
     unsettled = normalized(block_of(triggers, "rip_watch_unsettled_province"))
     if unsettled != "rip_watch_unsettled_province = { rip_watch_exposed_province = yes NOT = { has_province_modifier = rip_settled_watch } }":
