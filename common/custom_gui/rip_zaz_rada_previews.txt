@@ -1,0 +1,158 @@
+# The six courses of the Great Rada, previewed from the mission screen. The window elements
+# live in interface/countrymissionsview.gui under the same names.
+custom_button = {
+	name = rip_zaz_rada_preview_1
+	potential = {
+		ai = no
+		zaz_rada_preview_open = yes
+		NOT = { has_country_flag = zaz_allied_cri }
+	}
+	trigger = { always = yes }
+	effect = {
+		hidden_effect = { zaz_rada_set_course_effect = { course = zaz_allied_cri root = ZAZ_ally_crimea } }
+	}
+	tooltip = rip_zaz_rada_preview_cri_tt
+}
+custom_button = {
+	name = rip_zaz_rada_preview_1_highlighted
+	potential = {
+		ai = no
+		zaz_rada_preview_open = yes
+		has_country_flag = zaz_allied_cri
+	}
+	trigger = { always = yes }
+	effect = {
+		hidden_effect = { zaz_rada_set_course_effect = { course = zaz_allied_cri root = ZAZ_ally_crimea } }
+	}
+	tooltip = rip_zaz_rada_preview_cri_tt
+}
+custom_button = {
+	name = rip_zaz_rada_preview_2
+	potential = {
+		ai = no
+		zaz_rada_preview_open = yes
+		NOT = { has_country_flag = zaz_allied_tur }
+	}
+	trigger = { always = yes }
+	effect = {
+		hidden_effect = { zaz_rada_set_course_effect = { course = zaz_allied_tur root = ZAZ_ally_tur } }
+	}
+	tooltip = rip_zaz_rada_preview_tur_tt
+}
+custom_button = {
+	name = rip_zaz_rada_preview_2_highlighted
+	potential = {
+		ai = no
+		zaz_rada_preview_open = yes
+		has_country_flag = zaz_allied_tur
+	}
+	trigger = { always = yes }
+	effect = {
+		hidden_effect = { zaz_rada_set_course_effect = { course = zaz_allied_tur root = ZAZ_ally_tur } }
+	}
+	tooltip = rip_zaz_rada_preview_tur_tt
+}
+custom_button = {
+	name = rip_zaz_rada_preview_3
+	potential = {
+		ai = no
+		zaz_rada_preview_open = yes
+		NOT = { has_country_flag = zaz_allied_gol }
+	}
+	trigger = { always = yes }
+	effect = {
+		hidden_effect = { zaz_rada_set_course_effect = { course = zaz_allied_gol root = ZAZ_ally_tartar } }
+	}
+	tooltip = rip_zaz_rada_preview_gol_tt
+}
+custom_button = {
+	name = rip_zaz_rada_preview_3_highlighted
+	potential = {
+		ai = no
+		zaz_rada_preview_open = yes
+		has_country_flag = zaz_allied_gol
+	}
+	trigger = { always = yes }
+	effect = {
+		hidden_effect = { zaz_rada_set_course_effect = { course = zaz_allied_gol root = ZAZ_ally_tartar } }
+	}
+	tooltip = rip_zaz_rada_preview_gol_tt
+}
+custom_button = {
+	name = rip_zaz_rada_preview_4
+	potential = {
+		ai = no
+		zaz_rada_preview_open = yes
+		NOT = { has_country_flag = zaz_allied_pol }
+	}
+	trigger = { always = yes }
+	effect = {
+		hidden_effect = { zaz_rada_set_course_effect = { course = zaz_allied_pol root = ZAZ_ally_pol } }
+	}
+	tooltip = rip_zaz_rada_preview_pol_tt
+}
+custom_button = {
+	name = rip_zaz_rada_preview_4_highlighted
+	potential = {
+		ai = no
+		zaz_rada_preview_open = yes
+		has_country_flag = zaz_allied_pol
+	}
+	trigger = { always = yes }
+	effect = {
+		hidden_effect = { zaz_rada_set_course_effect = { course = zaz_allied_pol root = ZAZ_ally_pol } }
+	}
+	tooltip = rip_zaz_rada_preview_pol_tt
+}
+custom_button = {
+	name = rip_zaz_rada_preview_5
+	potential = {
+		ai = no
+		zaz_rada_preview_open = yes
+		NOT = { has_country_flag = zaz_allied_rus }
+	}
+	trigger = { always = yes }
+	effect = {
+		hidden_effect = { zaz_rada_set_course_effect = { course = zaz_allied_rus root = ZAZ_ally_rus } }
+	}
+	tooltip = rip_zaz_rada_preview_rus_tt
+}
+custom_button = {
+	name = rip_zaz_rada_preview_5_highlighted
+	potential = {
+		ai = no
+		zaz_rada_preview_open = yes
+		has_country_flag = zaz_allied_rus
+	}
+	trigger = { always = yes }
+	effect = {
+		hidden_effect = { zaz_rada_set_course_effect = { course = zaz_allied_rus root = ZAZ_ally_rus } }
+	}
+	tooltip = rip_zaz_rada_preview_rus_tt
+}
+custom_button = {
+	name = rip_zaz_rada_preview_6
+	potential = {
+		ai = no
+		zaz_rada_preview_open = yes
+		NOT = { has_country_flag = zaz_only_zaz }
+	}
+	trigger = { always = yes }
+	effect = {
+		hidden_effect = { zaz_rada_set_course_effect = { course = zaz_only_zaz root = ZAZ_only_zaz } }
+	}
+	tooltip = rip_zaz_rada_preview_ukr_tt
+}
+custom_button = {
+	name = rip_zaz_rada_preview_6_highlighted
+	potential = {
+		ai = no
+		zaz_rada_preview_open = yes
+		has_country_flag = zaz_only_zaz
+	}
+	trigger = { always = yes }
+	effect = {
+		hidden_effect = { zaz_rada_set_course_effect = { course = zaz_only_zaz root = ZAZ_only_zaz } }
+	}
+	tooltip = rip_zaz_rada_preview_ukr_tt
+}

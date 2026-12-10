@@ -2028,7 +2028,8 @@ def check_reachability_and_scope(failures: list[str], reforms: str) -> None:
             }}
             """
         )
-        for gate_name in ("potential", "trigger"):
+        # The gate lives in potential only; a verbatim trigger copy doubled the tooltip.
+        for gate_name in ("potential",):
             gate = normalized(named_block(reform_block, gate_name))
             require(
                 failures,
@@ -2050,7 +2051,7 @@ def check_reachability_and_scope(failures: list[str], reforms: str) -> None:
         }
         """
     )
-    for gate_name in ("potential", "trigger"):
+    for gate_name in ("potential",):
         gate = normalized(named_block(fallback, gate_name))
         require(
             failures,

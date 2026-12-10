@@ -42,6 +42,13 @@ zaz_rada_course_open = {
 	}
 }
 
+# The mission-screen buttons of the six courses: from the Rada until a course's first mission is done.
+zaz_rada_preview_open = {
+	zaz_has_legacy_missions = yes
+	mission_completed = ZAZ_finally
+	NOT = { has_country_flag = zaz_rada_course_committed }
+}
+
 zaz_rada_partner = {
 	is_free_or_tributary_trigger = yes
 	exists = $partner$

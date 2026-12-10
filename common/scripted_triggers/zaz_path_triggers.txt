@@ -8,10 +8,13 @@
 # deliberately narrower than is_cossack_polity: the Last Sich is a Zaporozhian
 # survival path, not a generic reward for every Cossack host.
 zaz_lineage_country = {
-	OR = {
-		tag = ZAZ
-		was_tag = ZAZ
-		has_country_flag = rip_hetmanate_origin_zaz
+	custom_trigger_tooltip = {
+		tooltip = zaz_host_lineage_tt
+		OR = {
+			tag = ZAZ
+			was_tag = ZAZ
+			has_country_flag = rip_hetmanate_origin_zaz
+		}
 	}
 }
 
@@ -29,7 +32,8 @@ zaz_at_the_crossroads = {
 zaz_path_cantons_visible = {
 	OR = {
 		has_reform = zaz_cossack_cantons_reform
-		AND = {
+		custom_trigger_tooltip = {
+			tooltip = zaz_road_open_tt
 			zaz_at_the_crossroads = yes
 			has_country_flag = zaz_path_cantons_open
 		}
@@ -39,7 +43,8 @@ zaz_path_cantons_visible = {
 zaz_path_host_state_visible = {
 	OR = {
 		has_reform = zaz_host_and_state_reform
-		AND = {
+		custom_trigger_tooltip = {
+			tooltip = zaz_road_open_tt
 			zaz_at_the_crossroads = yes
 			has_country_flag = zaz_path_host_state_open
 		}
@@ -49,7 +54,8 @@ zaz_path_host_state_visible = {
 zaz_path_sacred_order_visible = {
 	OR = {
 		has_reform = zaz_sacred_host_order_reform
-		AND = {
+		custom_trigger_tooltip = {
+			tooltip = zaz_road_open_tt
 			zaz_at_the_crossroads = yes
 			has_country_flag = zaz_path_sacred_order_open
 		}
@@ -59,7 +65,8 @@ zaz_path_sacred_order_visible = {
 zaz_path_sacred_horde_visible = {
 	OR = {
 		has_reform = zaz_sacred_horde_reform
-		AND = {
+		custom_trigger_tooltip = {
+			tooltip = zaz_road_open_tt
 			zaz_at_the_crossroads = yes
 			has_country_flag = zaz_path_sacred_horde_open
 		}
@@ -104,22 +111,25 @@ zaz_can_take_sacred_horde_road = {
 # --- a Cossack polity that can pick its seat up and carry it
 
 is_cossack_polity = {
-	OR = {
-		has_reform = rip_hetman_cossacks_reform
-		has_reform = rip_cossacks_reform
-		has_reform = zaz_sich_brotherhood_reform
-		has_reform = zaz_kosh_elections_reform
-		has_reform = zaz_free_host_reform
-		has_reform = zaz_chaiky_trade_reform
-		has_reform = zaz_general_rada_reform
-		has_reform = zaz_last_sich_reform
-		has_reform = het_starshyna_oligarchy_reform
-		has_reform = zaz_cossack_cantons_reform
-		has_reform = zaz_host_and_state_reform
-		has_reform = zaz_sacred_host_order_reform
-		has_reform = zaz_sacred_horde_reform
-		has_reform = cossacks_reform
-		has_reform = cossacks_legacy_reform
+	custom_trigger_tooltip = {
+		tooltip = is_cossack_polity_tt
+		OR = {
+			has_reform = rip_hetman_cossacks_reform
+			has_reform = rip_cossacks_reform
+			has_reform = zaz_sich_brotherhood_reform
+			has_reform = zaz_kosh_elections_reform
+			has_reform = zaz_free_host_reform
+			has_reform = zaz_chaiky_trade_reform
+			has_reform = zaz_general_rada_reform
+			has_reform = zaz_last_sich_reform
+			has_reform = het_starshyna_oligarchy_reform
+			has_reform = zaz_cossack_cantons_reform
+			has_reform = zaz_host_and_state_reform
+			has_reform = zaz_sacred_host_order_reform
+			has_reform = zaz_sacred_horde_reform
+			has_reform = cossacks_reform
+			has_reform = cossacks_legacy_reform
+		}
 	}
 }
 

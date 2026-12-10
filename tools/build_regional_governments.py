@@ -71,7 +71,10 @@ def scripted_triggers():
             depth, i = 1, match.end()
             while depth:
                 depth += (text[i] == '{') - (text[i] == '}'); i += 1
-            found[match.group(1)] = ' '.join(text[match.end():i-1].split())
+            body = ' '.join(text[match.end():i-1].split())
+            # a tooltip wrapper only renames the check for the UI; mechanics get the conditions themselves
+            wrapped = re.fullmatch(r'custom_trigger_tooltip = \{ tooltip = \w+ (.*) \}', body)
+            found[match.group(1)] = wrapped.group(1) if wrapped else body
     return found
 
 def is_single_block(body):

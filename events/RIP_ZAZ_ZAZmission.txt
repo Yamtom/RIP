@@ -364,14 +364,7 @@ country_event = {
 		name = zaz_flavor_m_3.1.cri
 		custom_tooltip = zaz_flavor_m_3.1.cri_tt
 		hidden_effect = {
-			clr_country_flag = zaz_allied_cri
-			clr_country_flag = zaz_allied_tur
-			clr_country_flag = zaz_allied_gol
-			clr_country_flag = zaz_allied_pol
-			clr_country_flag = zaz_allied_rus
-			clr_country_flag = zaz_only_zaz
-			set_country_flag = zaz_allied_cri
-			swap_non_generic_missions = yes
+			zaz_rada_set_course_effect = { course = zaz_allied_cri root = ZAZ_ally_crimea }
 		}
 		ai_chance = {
 			factor = 30
@@ -388,14 +381,7 @@ country_event = {
 		name = zaz_flavor_m_3.1.pol
 		custom_tooltip = zaz_flavor_m_3.1.pol_tt
 		hidden_effect = {
-			clr_country_flag = zaz_allied_cri
-			clr_country_flag = zaz_allied_tur
-			clr_country_flag = zaz_allied_gol
-			clr_country_flag = zaz_allied_pol
-			clr_country_flag = zaz_allied_rus
-			clr_country_flag = zaz_only_zaz
-			set_country_flag = zaz_allied_pol
-			swap_non_generic_missions = yes
+			zaz_rada_set_course_effect = { course = zaz_allied_pol root = ZAZ_ally_pol }
 		}
 		ai_chance = {
 			factor = 30
@@ -414,14 +400,7 @@ country_event = {
 		name = zaz_flavor_m_3.1.rus
 		custom_tooltip = zaz_flavor_m_3.1.rus_tt
 		hidden_effect = {
-			clr_country_flag = zaz_allied_cri
-			clr_country_flag = zaz_allied_tur
-			clr_country_flag = zaz_allied_gol
-			clr_country_flag = zaz_allied_pol
-			clr_country_flag = zaz_allied_rus
-			clr_country_flag = zaz_only_zaz
-			set_country_flag = zaz_allied_rus
-			swap_non_generic_missions = yes
+			zaz_rada_set_course_effect = { course = zaz_allied_rus root = ZAZ_ally_rus }
 		}
 		ai_chance = {
 			factor = 30
@@ -440,14 +419,7 @@ country_event = {
 		name = zaz_flavor_m_3.1.tur
 		custom_tooltip = zaz_flavor_m_3.1.tur_tt
 		hidden_effect = {
-			clr_country_flag = zaz_allied_cri
-			clr_country_flag = zaz_allied_tur
-			clr_country_flag = zaz_allied_gol
-			clr_country_flag = zaz_allied_pol
-			clr_country_flag = zaz_allied_rus
-			clr_country_flag = zaz_only_zaz
-			set_country_flag = zaz_allied_tur
-			swap_non_generic_missions = yes
+			zaz_rada_set_course_effect = { course = zaz_allied_tur root = ZAZ_ally_tur }
 		}
 		ai_chance = {
 			factor = 20
@@ -466,14 +438,7 @@ country_event = {
 		name = zaz_flavor_m_3.1.gol
 		custom_tooltip = zaz_flavor_m_3.1.gol_tt
 		hidden_effect = {
-			clr_country_flag = zaz_allied_cri
-			clr_country_flag = zaz_allied_tur
-			clr_country_flag = zaz_allied_gol
-			clr_country_flag = zaz_allied_pol
-			clr_country_flag = zaz_allied_rus
-			clr_country_flag = zaz_only_zaz
-			set_country_flag = zaz_allied_gol
-			swap_non_generic_missions = yes
+			zaz_rada_set_course_effect = { course = zaz_allied_gol root = ZAZ_ally_tartar }
 		}
 		ai_chance = {
 			factor = 10
@@ -495,14 +460,7 @@ country_event = {
 		name = zaz_flavor_m_3.1.ukr
 		custom_tooltip = zaz_flavor_m_3.1.ukr_tt
 		hidden_effect = {
-			clr_country_flag = zaz_allied_cri
-			clr_country_flag = zaz_allied_tur
-			clr_country_flag = zaz_allied_gol
-			clr_country_flag = zaz_allied_pol
-			clr_country_flag = zaz_allied_rus
-			clr_country_flag = zaz_only_zaz
-			set_country_flag = zaz_only_zaz
-			swap_non_generic_missions = yes
+			zaz_rada_set_course_effect = { course = zaz_only_zaz root = ZAZ_only_zaz }
 		}
 		ai_chance = {
 			factor = 15
@@ -521,12 +479,7 @@ country_event = {
 		name = zaz_flavor_m_3.1.rada
 		custom_tooltip = zaz_rada_decide_later_tt
 		hidden_effect = {
-			clr_country_flag = zaz_allied_cri
-			clr_country_flag = zaz_allied_tur
-			clr_country_flag = zaz_allied_gol
-			clr_country_flag = zaz_allied_pol
-			clr_country_flag = zaz_allied_rus
-			clr_country_flag = zaz_only_zaz
+			zaz_rada_clear_course_effect = yes
 			swap_non_generic_missions = yes
 		}
 		ai_chance = { factor = 0 }

@@ -131,7 +131,8 @@ def check_reform(reform_text, governments):
     gate = f"potential = {{ OR = {{ has_reform = {REFORM} tag = UZH }} }}"
     if potential != gate:
         problems.append(f"potential must be exactly OR(has_reform self, tag = UZH), found: {potential}")
-    if trigger != f"trigger = {{ OR = {{ has_reform = {REFORM} tag = UZH }} }}":
+    # no trigger block: potential already carries the whole gate, and the hover shows it once
+    if trigger and trigger != f"trigger = {{ OR = {{ has_reform = {REFORM} tag = UZH }} }}":
         problems.append(f"trigger must be exactly OR(has_reform self, tag = UZH), found: {trigger}")
     modifiers = dict(re.findall(r"(\w+)\s*=\s*(-?[\d.]+)", body(block_of(block, "modifiers"))))
     if modifiers != PASSIVE:

@@ -78,9 +78,21 @@ assert field("ZAZ_ally_crimea", "required_missions") == "required_missions = { Z
 assert field("ZAZ_perekop_trade", "required_missions") == "required_missions = { ZAZ_ally_crimea }"
 
 rada_ev = events["zaz_flavor_m_3.1"]
-for flag in ("zaz_allied_cri", "zaz_allied_pol", "zaz_allied_rus", "zaz_allied_tur", "zaz_allied_gol", "zaz_only_zaz"):
-    assert f"set_country_flag = {flag}" in rada_ev, flag
-assert "swap_non_generic_missions = yes" in rada_ev
+course_effect = normalized(named_block(read("common/scripted_effects/zaz_rada_effects.txt"), "zaz_rada_set_course_effect"))
+assert "swap_non_generic_missions = yes" in course_effect and "set_country_flag = $course$" in course_effect
+buttons = read("common/custom_gui/rip_zaz_rada_previews.txt")
+# a save from before the branching tree rebuilds its series once
+assert "zaz_rada_tree_refresh_effect = yes" in read("common/on_actions/RIP_ZAZ_on_actions.txt")
+for flag, root in (
+    ("zaz_allied_cri", "ZAZ_ally_crimea"), ("zaz_allied_pol", "ZAZ_ally_pol"), ("zaz_allied_rus", "ZAZ_ally_rus"),
+    ("zaz_allied_tur", "ZAZ_ally_tur"), ("zaz_allied_gol", "ZAZ_ally_tartar"), ("zaz_only_zaz", "ZAZ_only_zaz"),
+):
+    call = f"zaz_rada_set_course_effect = {{ course = {flag} root = {root} }}"
+    assert call in rada_ev, flag
+    # the mission screen offers the same six courses, as a plain and a lit button
+    assert buttons.count(call) == 2, flag
+    # a root held over from the old tree cannot complete outside its course
+    assert f"has_country_flag = {flag}" in field(root, "trigger"), root
 convene = named_block(read("decisions/ZaporizhiaDecisions.txt"), "zaz_convene_great_rada")
 assert "zaz_flavor_m_3.1" in convene and "NOT = { has_country_flag = zaz_rada_course_committed }" in convene
 

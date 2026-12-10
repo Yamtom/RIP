@@ -947,9 +947,10 @@ ZAZ_missions_5_campaigns = {
 	}
 }
 
-# Great Rada locked placeholders (shown across columns 1-5 at row 8 until a course is chosen)
-ZAZ_rada_locked_1 = {
-	slot = 1
+# The branching point. One card under A Zaporozhian State holds the cell until a course is picked; every
+# course root takes the same cell (slot 3, row 8), so the pick swaps the card in place.
+ZAZ_rada_locked = {
+	slot = 3
 	generic = no
 	ai = no
 	potential = {
@@ -958,7 +959,7 @@ ZAZ_rada_locked_1 = {
 	}
 	has_country_shield = yes
 
-	ZAZ_rada_locked_1_mission = {
+	ZAZ_rada_locked_choice = {
 		icon = mission_diplomatic_relation
 		position = 8
 		required_missions = { ZAZ_finally }
@@ -969,111 +970,7 @@ ZAZ_rada_locked_1 = {
 			}
 		}
 		effect = {
-			custom_tooltip = zaz_rada_locked_branch_effect_tt
-		}
-	}
-}
-
-ZAZ_rada_locked_2 = {
-	slot = 2
-	generic = no
-	ai = no
-	potential = {
-		zaz_has_legacy_missions = yes
-		zaz_rada_course_open = yes
-	}
-	has_country_shield = yes
-
-	ZAZ_rada_locked_2_mission = {
-		icon = mission_cossack_cavalry
-		position = 8
-		required_missions = { ZAZ_finally }
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = zaz_rada_locked_branch_tt
-				always = no
-			}
-		}
-		effect = {
-			custom_tooltip = zaz_rada_locked_branch_effect_tt
-		}
-	}
-}
-
-ZAZ_rada_locked_3 = {
-	slot = 3
-	generic = no
-	ai = no
-	potential = {
-		zaz_has_legacy_missions = yes
-		zaz_rada_course_open = yes
-	}
-	has_country_shield = yes
-
-	ZAZ_rada_locked_3_mission = {
-		icon = rip_gfx_mission_cossack_rada_icon
-		position = 8
-		required_missions = { ZAZ_finally }
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = zaz_rada_locked_branch_tt
-				always = no
-			}
-		}
-		effect = {
-			custom_tooltip = zaz_rada_locked_branch_effect_tt
-		}
-	}
-}
-
-ZAZ_rada_locked_4 = {
-	slot = 4
-	generic = no
-	ai = no
-	potential = {
-		zaz_has_legacy_missions = yes
-		zaz_rada_course_open = yes
-	}
-	has_country_shield = yes
-
-	ZAZ_rada_locked_4_mission = {
-		icon = mission_unite_the_princes
-		position = 8
-		required_missions = { ZAZ_finally }
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = zaz_rada_locked_branch_tt
-				always = no
-			}
-		}
-		effect = {
-			custom_tooltip = zaz_rada_locked_branch_effect_tt
-		}
-	}
-}
-
-ZAZ_rada_locked_5 = {
-	slot = 5
-	generic = no
-	ai = no
-	potential = {
-		zaz_has_legacy_missions = yes
-		zaz_rada_course_open = yes
-	}
-	has_country_shield = yes
-
-	ZAZ_rada_locked_5_mission = {
-		icon = mission_alliances
-		position = 8
-		required_missions = { ZAZ_finally }
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = zaz_rada_locked_branch_tt
-				always = no
-			}
-		}
-		effect = {
-			custom_tooltip = zaz_rada_locked_branch_effect_tt
+			custom_tooltip = zaz_rada_locked_branch_tt
 		}
 	}
 }
@@ -1100,6 +997,7 @@ ZAZ_missions_1_1 = {
 			}
 		}
 		trigger = {
+			has_country_flag = zaz_allied_tur
 			OR = {
 				zaz_rada_partner = { partner = TUR }
 				zaz_rada_partner = { partner = RUM }
@@ -1144,6 +1042,7 @@ ZAZ_missions_2_2 = {
 			}
 		}
 		trigger = {
+			has_country_flag = zaz_allied_gol
 			OR = {
 				zaz_rada_partner = { partner = GOL }
 				zaz_rada_partner = { partner = GLH }
@@ -1195,6 +1094,7 @@ ZAZ_missions_3_2 = {
 		position = 8
 		required_missions = { ZAZ_finally }
 		trigger = {
+			has_country_flag = zaz_only_zaz
 			is_subject = no
 			army_size_percentage = 0.75
 		}
@@ -1232,6 +1132,7 @@ ZAZ_missions_4_2 = {
 			}
 		}
 		trigger = {
+			has_country_flag = zaz_allied_pol
 			OR = {
 				zaz_rada_partner = { partner = PLC }
 				zaz_rada_partner = { partner = POL }
@@ -1273,6 +1174,7 @@ ZAZ_missions_5_2 = {
 			}
 		}
 		trigger = {
+			has_country_flag = zaz_allied_rus
 			OR = {
 				zaz_rada_partner = { partner = RUS }
 				zaz_rada_partner = { partner = MOS }
@@ -1308,6 +1210,7 @@ ZAZ_crimean_diplomacy = {
 		position = 8
 		required_missions = { ZAZ_finally }
 		trigger = {
+			has_country_flag = zaz_allied_cri
 			zaz_rada_partner = { partner = CRI }
 		}
 		effect = {
