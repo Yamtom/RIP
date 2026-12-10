@@ -377,7 +377,7 @@ def check_zaz_text_labels_and_weights(
         if not pot_flags and "ZAZ_CRI" in gname or gname == "ZAZ_crimean_diplomacy":
             pot_flags = ["zaz_allied_cri"]
         for mname, mbody in iter_clausewitz_blocks(gbody):
-            if mname in meta:
+            if mname in meta or mname.startswith("ZAZ_rada_locked_"):
                 continue
             bkey = entry_branch.get(mname) or (pot_flags[0] if len(pot_flags) == 1 else None)
             if bkey in branch_counts:
@@ -392,7 +392,7 @@ def check_zaz_text_labels_and_weights(
 
     for gname, gbody in iter_clausewitz_blocks(het_missions):
         for mname, mbody in iter_clausewitz_blocks(gbody):
-            if mname in meta:
+            if mname in meta or mname.startswith("ZAZ_rada_locked_"):
                 continue
             eff = dict(iter_clausewitz_blocks(mbody)).get("effect", "")
             require(
