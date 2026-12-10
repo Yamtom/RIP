@@ -111,6 +111,12 @@ def main():
 
     token_mismatches = []
     untranslated = []
+    script_names_file = ROOT / "localisation/RIP_shared_ruthenian_script_names_l_english.yml"
+    script_names = tuple(
+        match[1]
+        for line in script_names_file.read_text(encoding="utf-8-sig").splitlines()
+        if (match := ENTRY_RE.fullmatch(line))
+    )
     for lang, lmap in lang_maps.items():
         for key, en_val in en_map.items():
             if key not in lmap:
@@ -121,7 +127,7 @@ def main():
                 l_toks = sorted(TOKEN_RE.findall(l_val))
                 if en_toks != l_toks:
                     token_mismatches.append((lang, key, en_toks, l_toks))
-        for key in CRITICAL_KEYS:
+        for key in (*CRITICAL_KEYS, *script_names):
             assert key in en_map, f"Missing EN key {key}"
             assert key in lmap, f"Missing {lang} key {key}"
             if lmap[key] == en_map[key]:
@@ -134,7 +140,8 @@ def main():
         check_church_text_fit()
     print(
         f"PLAYER LOCALISATION QA PASS: {len(en_map)} EN keys checked across FR/DE/ES; "
-        f"0 CP1252/tag/token defects; {len(CRITICAL_KEYS)} critical keys translated in all 4 languages; "
+        f"0 CP1252/tag/token defects; {len(CRITICAL_KEYS)} critical keys and "
+        f"{len(script_names)} script labels translated in all 4 languages; "
         "live FR/DE/ES EU4 playtest unverified"
     )
 
