@@ -25,6 +25,20 @@ def event_block(text: str, event_id: str) -> str:
 
 
 def check_preserved_zaz_strengths(failures: list[str], zaz_missions: str, zaz_events: str) -> None:
+    reform = read("common/government_reforms/RIP_shared_cossack_government_reforms.txt")
+    assert "\n\traze_province = yes\n" in named_block(reform, "rip_cossacks_reform")
+    eligibility = named_block(read("common/scripted_triggers/zaz_het_triggers.txt"), "zaz_can_raze_frontier")
+    assert 'has_dlc = "The Cossacks"' in eligibility and "has_government_attribute = raze_province" in eligibility
+    frontier = named_block(zaz_missions, "ZAZ_first_raze")
+    trigger = named_block(frontier, "trigger")
+    raids = normalized(named_block(trigger, "if"))
+    assert "limit = { zaz_can_raze_frontier = yes }" in raids
+    assert "check_variable = { which = HordeProvincesRazed value = 4 }" in raids
+    reserves = named_block(named_block(trigger, "else"), "num_of_owned_provinces_with")
+    assert all(term in reserves for term in ("value = 4", "is_core = ROOT", "controlled_by = ROOT", "base_manpower = 3"))
+    highlights = normalized(named_block(frontier, "provinces_to_highlight"))
+    assert "ROOT = { zaz_can_raze_frontier = yes }" in highlights and "NOT = { is_core = ROOT }" in highlights
+
     sich = named_block(zaz_missions, "ZAZ_establish_sich")
     require(failures, "283 = {" in sich and "has_building = fort_15th" in sich,
             "ZAZ_establish_sich must preserve Lower Dnieper fort requirement on 283")
