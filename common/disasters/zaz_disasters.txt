@@ -13,37 +13,40 @@ zaporozhian_sich_crisis = {
 	potential = {
 		tag = ZAZ
 		normal_or_historical_nations = yes
-	}
-	can_start = {
-		has_any_disaster = no
 		OR = {
 			current_age = age_of_reformation
 			current_age = age_of_absolutism
 			current_age = age_of_revolutions
 		}
-		OR = {
-			AND = {
-				NOT = { legitimacy_equivalent = 50 }
-				NOT = { republican_tradition = 40 }
-				average_autonomy = 30
-			}
-			AND = {
-				is_at_war = yes
-				war_exhaustion = 5
-				NOT = { manpower_percentage = 0.4 }
-			}
-			AND = {
-				is_subject = yes
-				liberty_desire = 60
-			}
-			AND = {
-				any_neighbor_country = {
-					OR = {
-						tag = CRI
-						tag = TUR
+	}
+	can_start = {
+		has_any_disaster = no
+		custom_trigger_tooltip = {
+			tooltip = zaz_crisis_start_pressure_tt
+			OR = {
+				AND = {
+					NOT = { legitimacy_equivalent = 50 }
+					NOT = { republican_tradition = 40 }
+					average_autonomy = 30
+				}
+				AND = {
+					is_at_war = yes
+					war_exhaustion = 5
+					NOT = { manpower_percentage = 0.4 }
+				}
+				AND = {
+					is_subject = yes
+					liberty_desire = 60
+				}
+				AND = {
+					any_neighbor_country = {
+						OR = {
+							tag = CRI
+							tag = TUR
+						}
+						army_size = ROOT
+						is_rival = ROOT
 					}
-					army_size = ROOT
-					is_rival = ROOT
 				}
 			}
 		}
