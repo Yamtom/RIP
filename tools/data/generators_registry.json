@@ -221,6 +221,24 @@
       "description": "Generate dated Greek Catholic eparchy history triggers, events, and English localisation from table."
     },
     {
+      "script": "tools/build_estate_icon_strips.py",
+      "category": "art",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": true,
+      "owner_test": "tests/check_estate_layer.py",
+      "inputs": [
+        "art_src/interface/estates/magnates.png"
+      ],
+      "outputs": [
+        "gfx/interface/rip_estates_icons.dds",
+        "gfx/interface/rip_estates_icons_colour-stroke.dds"
+      ],
+      "description": "Extend the estate atlases with the Magnates icon."
+    },
+    {
       "script": "tools/build_event_pictures.py",
       "category": "art",
       "check_mode": "cli_check",

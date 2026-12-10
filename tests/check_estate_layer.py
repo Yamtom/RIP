@@ -199,6 +199,28 @@ def check_registrations(failures: list[str], custom_privileges: set[str]) -> Non
 
 
 def check_magnates(failures: list[str]) -> None:
+    estate = read("common/estates/RIP_magnates.txt")
+    require(failures, re.search(r"(?m)^\s*icon\s*=\s*16\s*$", estate) is not None,
+            "Magnates must use frame 16")
+    atlas_file = "zz_RIP_shared_estate_icons.gfx"
+    atlas_gfx = read(f"interface/{atlas_file}")
+    require(failures, atlas_file > "countryestatesview.gfx",
+            "Estate sprite overrides must load after the vanilla declarations")
+    for name in ("estates_icons", "estates_icons_colour-stroke"):
+        sprites = [block for _, block in keyed_blocks(atlas_gfx, "spriteType")
+                   if f'name = "GFX_{name}"' in block]
+        texture = f"gfx/interface/rip_{name}.dds"
+        require(failures, len(sprites) == 1 and "noOfFrames = 16" in normalized(sprites[0])
+                and f'texturefile = "{texture}"' in sprites[0],
+                f"{name}: expected a dedicated 16-frame atlas")
+        data = (ROOT / texture).read_bytes()
+        require(failures, data[:4] == b"DDS " and len(data) == 128 + 704 * 44 * 4
+                and struct.unpack_from("<II", data, 12) == (44, 704),
+                f"{name}: expected 16 square 44px DDS frames")
+        alpha = data[131::4]
+        require(failures, any(alpha[y * 704 + 660:(y + 1) * 704].count(255) for y in range(44)),
+                f"{name}: no visible Magnates frame")
+
     privileges = read("common/estate_privileges/RIP_magnate_privileges.txt")
     require(failures, top_level_keys(privileges) == MAGNATE_PRIVILEGES,
             "RIP_magnate_privileges.txt: Magnates privilege ownership drifted")
