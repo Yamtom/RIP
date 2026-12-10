@@ -722,42 +722,6 @@ country_decisions = {
 
 	# ======================= SICH MECHANICS =======================
 
-	zaz_convene_great_rada = {
-		major = yes
-		potential = {
-			always = no
-		}
-		
-		allow = {
-			can_convene_rada = yes
-			adm_power = 50
-			dip_power = 50
-			mil_power = 50
-		}
-		
-		effect = {
-			add_adm_power = -50
-			add_dip_power = -50
-			add_mil_power = -50
-			
-			zaz_convene_great_rada = yes
-			
-			country_event = { id = zaz_flavor.7 }
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 0
-				NOT = { years_of_income = 0.5 }
-			}
-			modifier = {
-				factor = 2
-				legitimacy_equivalent = 90
-			}
-		}
-	}
-
 	zaz_launch_chaiky_raid = {
 		major = yes
 		potential = {

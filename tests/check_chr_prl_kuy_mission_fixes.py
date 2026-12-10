@@ -272,8 +272,7 @@ def check_prl_successor_content() -> None:
     assert "prl_has_legacy_missions = yes" in potential
     assert "AND = { tag = HET government = republic }" in potential
     reform = named_block(read("common/government_reforms/RIP_PRL_government_reforms.txt"), "prl_regimental_republic_reform")
-    for gate in ("potential", "trigger"):
-        assert "prl_has_legacy_missions = yes" in named_block(reform, gate)
+    assert "prl_has_legacy_missions = yes" in named_block(reform, "potential")
 
 
 def check_prl_slot5_and_interactive_rewards() -> None:

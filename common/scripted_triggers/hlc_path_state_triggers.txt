@@ -93,14 +93,17 @@ hlc_has_constitution_martial_outcome = {
 # The rip_vol_origin_* names are retained for existing saves. They now mark
 # lineage through both supported Ruthenian formables: VOL and UKR.
 west_ukraine_hlc_origin_country = {
-	OR = {
-		tag = HLC
-		AND = {
-			OR = {
-				tag = VOL
-				tag = UKR
+	custom_trigger_tooltip = {
+		tooltip = west_ukraine_hlc_origin_country_tt
+		OR = {
+			tag = HLC
+			AND = {
+				OR = {
+					tag = VOL
+					tag = UKR
+				}
+				has_country_flag = rip_vol_origin_hlc
 			}
-			has_country_flag = rip_vol_origin_hlc
 		}
 	}
 }

@@ -23,12 +23,6 @@ prl_ancient_principality_reform = {
 			tag = PRL
 		}
 	}
-	trigger = {
-		OR = {
-			has_reform = prl_ancient_principality_reform
-			tag = PRL
-		}
-	}
 	modifiers = {
 		legitimacy = 1
 		defensiveness = 0.1
@@ -56,15 +50,6 @@ prl_regimental_republic_reform = {
 	royal_marriage = no
 	duration = 4
 	potential = {
-		OR = {
-			has_reform = prl_regimental_republic_reform
-			AND = {
-				prl_has_legacy_missions = yes
-				has_country_flag = prl_regimental_republic_unlocked
-			}
-		}
-	}
-	trigger = {
 		OR = {
 			has_reform = prl_regimental_republic_reform
 			AND = {

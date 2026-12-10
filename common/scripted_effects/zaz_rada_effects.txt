@@ -1,0 +1,38 @@
+# =========================================================================
+# SCRIPTED EFFECTS: the course of the Great Rada
+# The six courses of the mission tree. The event (decision, AI) and the buttons
+# on the mission screen both go through these.
+# =========================================================================
+
+zaz_rada_clear_course_effect = {
+	clr_country_flag = zaz_allied_cri
+	clr_country_flag = zaz_allied_tur
+	clr_country_flag = zaz_allied_gol
+	clr_country_flag = zaz_allied_pol
+	clr_country_flag = zaz_allied_rus
+	clr_country_flag = zaz_only_zaz
+}
+
+zaz_rada_set_course_effect = {
+	zaz_rada_clear_course_effect = yes
+	set_country_flag = $course$
+	# after a reviewed pact the course picked may already be behind the Host
+	if = {
+		limit = { mission_completed = $root$ }
+		set_country_flag = zaz_rada_course_committed
+	}
+	swap_non_generic_missions = yes
+}
+
+# A save keeps the mission series it was started with until they are rebuilt,
+# so a game from before the branching tree shows every course root at once.
+zaz_rada_tree_refresh_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = zaz_rada_tree_v2 }
+			zaz_has_legacy_missions = yes
+		}
+		set_country_flag = zaz_rada_tree_v2
+		swap_non_generic_missions = yes
+	}
+}

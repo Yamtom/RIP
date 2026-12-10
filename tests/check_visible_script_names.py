@@ -28,6 +28,9 @@ from clausewitz_testlib import ROOT, vanilla_localisation_keys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 MAX_LINES = 120
+# A reform's hover is a few lines; a lineage list belongs behind custom_trigger_tooltip.
+# Religion stays at the top of both blocks here so that conversion removes the reform.
+COPIED_GATE_ALLOWED = {"lit_confessional_guarantee_reform"}
 # Requirement trees still to be summarised; remove an entry when it shrinks.
 KNOWN_LARGE = {
     "wr_attempt_west_slavic_transition_decision",
@@ -215,6 +218,19 @@ def self_test():
     return len(cases) + 2
 
 
+def copied_reform_gates():
+    """Reforms whose trigger repeats potential word for word, which prints every condition twice."""
+    found = []
+    for rel, tree in load("common/government_reforms"):
+        for name, body in tree:
+            if not isinstance(body, list) or name in COPIED_GATE_ALLOWED:
+                continue
+            potential, trigger = blocks(body, "potential"), blocks(body, "trigger")
+            if potential and trigger == potential and potential[0] != [("has_reform", name)]:
+                found.append(f"{rel}: {name} copies potential into trigger; delete the trigger")
+    return found
+
+
 def main():
     planted = self_test()
     names = localisation_names() | VANILLA_PRINTS
@@ -234,7 +250,7 @@ def main():
             if owner not in KNOWN_LARGE:
                 size_problems.append(f"{rel}: {owner} ({slot}) prints about {lines} lines (limit {MAX_LINES})")
     stale = KNOWN_LARGE - still_large
-    problems = sorted(set(raw_problems)) + size_problems
+    problems = sorted(set(raw_problems)) + size_problems + copied_reform_gates()
     problems += [f"KNOWN_LARGE still lists {name}, which now fits: remove it" for name in sorted(stale)]
     if vanilla is None and raw_problems:
         print("SKIP raw names: without the installed game a name may be localised by vanilla;",

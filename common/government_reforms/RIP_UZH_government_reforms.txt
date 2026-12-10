@@ -46,12 +46,6 @@ uzh_palanok_captaincy_reform = {
 	rulers_can_be_generals = yes
 	royal_marriage = yes
 	allow_convert = no
-	trigger = {
-		OR = {
-			has_reform = uzh_palanok_captaincy_reform
-			tag = UZH
-		}
-	}
 	modifiers = {
 		defensiveness = 0.1
 		fort_maintenance_modifier = -0.1
@@ -117,12 +111,6 @@ uzh_komitat_system_reform = {
 	rulers_can_be_generals = yes
 	royal_marriage = yes
 	allow_convert = no
-	trigger = {
-		OR = {
-			has_reform = uzh_komitat_system_reform
-			tag = UZH
-		}
-	}
 	modifiers = {
 		state_maintenance_modifier = -0.1
 		governing_capacity_modifier = 0.1
@@ -158,12 +146,6 @@ uzh_republican_komitat_system_reform = {
 	republic = yes
 	duration = 8
 	allow_convert = no
-	trigger = {
-		OR = {
-			has_reform = uzh_republican_komitat_system_reform
-			tag = UZH
-		}
-	}
 	modifiers = {
 		state_maintenance_modifier = -0.1
 		governing_capacity_modifier = 0.1
@@ -431,12 +413,6 @@ uzh_carpathian_border_commissariat_reform = {
 	allow_normal_conversion = no
 	valid_for_nation_designer = no
 	valid_for_new_country = no
-	trigger = {
-		OR = {
-			has_reform = uzh_carpathian_border_commissariat_reform
-			tag = UZH
-		}
-	}
 	modifiers = {
 		army_tradition = 0.5
 		land_forcelimit_modifier = 0.1
@@ -497,15 +473,6 @@ uzh_mukachevo_eparchy_reform = {
 	royal_marriage = no
 	rulers_can_be_generals = no
 	allow_convert = no
-	trigger = {
-		OR = {
-			has_reform = uzh_mukachevo_eparchy_reform
-			AND = {
-				tag = UZH
-				has_country_flag = uzh_eparchial_rule_established
-			}
-		}
-	}
 	modifiers = {
 		tolerance_own = 2
 		church_loyalty_modifier = 0.15
@@ -652,12 +619,6 @@ uzh_carpathian_captaincy_reform = {
 	valid_for_nation_designer = no
 	valid_for_new_country = no
 	potential = {
-		OR = {
-			has_reform = uzh_carpathian_captaincy_reform
-			tag = UZH
-		}
-	}
-	trigger = {
 		OR = {
 			has_reform = uzh_carpathian_captaincy_reform
 			tag = UZH

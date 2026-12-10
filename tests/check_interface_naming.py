@@ -11,7 +11,7 @@ from audit_diplomacy_history import province_tree
 from audit_country_history import read
 
 manifest = json.loads((ROOT / 'docs/data/interface_rename_manifest.json').read_text())
-fixed = {'countrygovernmentview.gui', 'countryreligionview.gui', 'provinceview.gui', 'parliament.gui'}
+fixed = {'countrygovernmentview.gui', 'countryreligionview.gui', 'provinceview.gui', 'parliament.gui', 'countrymissionsview.gui'}
 errors = []
 # The rename was a one-off, byte-preserving migration. Its sha256 column is the
 # snapshot of that migration: it records the bytes each file had when renamed and
@@ -55,8 +55,10 @@ def inspect(items,path):
         d=dict(val)
         if d.get('scripted')=='yes':
             name=d.get('name','').strip('"')
-            if name not in bindings:errors.append(f'{path.name}: unbound scripted control {name}')
+            # the vanilla branch buttons of the mission screen are bound by vanilla's own custom_gui
+            if path.name == 'countrymissionsview.gui' and not name.startswith('rip_'): pass
+            elif name not in bindings:errors.append(f'{path.name}: unbound scripted control {name}')
         inspect(val,path)
 for p in (ROOT/'interface').glob('*.gui'):inspect(province_tree(read(p)),p)
 if errors:raise SystemExit('\n'.join(errors))
-print(f'PASS: {len(manifest)} migrated names held, 4 native filenames, {len(sprites)} unique sprites, scripted binding coverage')
+print(f'PASS: {len(manifest)} migrated names held, 5 native filenames, {len(sprites)} unique sprites, scripted binding coverage')

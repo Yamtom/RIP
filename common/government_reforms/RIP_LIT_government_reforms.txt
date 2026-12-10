@@ -72,12 +72,6 @@ lit_pany_rada_reform = {
 			lit_ladder_visible = yes
 		}
 	}
-	trigger = {
-		OR = {
-			has_reform = lit_pany_rada_reform
-			lit_ladder_visible = yes
-		}
-	}
 	modifiers = {
 		nobles_loyalty_modifier = 0.1
 		nobles_influence_modifier = 0.1
@@ -94,12 +88,6 @@ lit_ruthenian_chancery_reform = {
 	icon = "paper_with_seal"
 	legacy_equivalent = administrative_monarchy
 	potential = {
-		OR = {
-			has_reform = lit_ruthenian_chancery_reform
-			lit_ladder_visible = yes
-		}
-	}
-	trigger = {
 		OR = {
 			has_reform = lit_ruthenian_chancery_reform
 			lit_ladder_visible = yes
@@ -159,12 +147,6 @@ lit_boyar_levy_reform = {
 			lit_ladder_visible = yes
 		}
 	}
-	trigger = {
-		OR = {
-			has_reform = lit_boyar_levy_reform
-			lit_ladder_visible = yes
-		}
-	}
 	modifiers = {
 		cavalry_power = 0.1
 		cav_to_inf_ratio = 0.2
@@ -181,12 +163,6 @@ lit_grand_diet_reform = {
 	icon = "parliament"
 	legacy_equivalent = constitutional_monarchy
 	potential = {
-		OR = {
-			has_reform = lit_grand_diet_reform
-			lit_ladder_visible = yes
-		}
-	}
-	trigger = {
 		OR = {
 			has_reform = lit_grand_diet_reform
 			lit_ladder_visible = yes
@@ -221,12 +197,6 @@ lit_statute_reform = {
 			lit_ladder_visible = yes
 		}
 	}
-	trigger = {
-		OR = {
-			has_reform = lit_statute_reform
-			lit_ladder_visible = yes
-		}
-	}
 	modifiers = {
 		global_unrest = -1
 		state_maintenance_modifier = -0.1
@@ -243,9 +213,6 @@ lit_union_of_two_nations_reform = {
 	icon = "elective_monarchy"
 	legacy_equivalent = elective_monarchy_legacy
 	potential = {
-		lit_union_of_two_nations_visible = yes
-	}
-	trigger = {
 		lit_union_of_two_nations_visible = yes
 	}
 	allow_normal_conversion = no
@@ -280,9 +247,6 @@ lit_separate_crown_reform = {
 	icon = "crown_highlighted"
 	legacy_equivalent = feudal_monarchy
 	potential = {
-		lit_separate_crown_visible = yes
-	}
-	trigger = {
 		lit_separate_crown_visible = yes
 	}
 	allow_normal_conversion = no
