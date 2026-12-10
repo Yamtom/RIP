@@ -15,12 +15,13 @@ STATUS_Y = 336       # under the 320-high status panel (12 + 320 + 4)
 TOP_Y = 12
 GAP = 4
 WIDTH = 470
-INSET = 26           # the frame's corner ornaments reach 24 px in: text starts 26 px from the left edge ...
-INSET_R = 36         # ... and right-aligned text ends 36 px from the right one
-PAD = 14             # space above the first and below the last line
+INSET = 24           # inner surface starts at x=13; text starts 24 px from the outer edge ...
+INSET_R = 24         # ... and right-aligned text ends 24 px from the right edge (inside x=457 surface)
+PAD = 16             # space above the first and below the last line
 LINE = 18            # vic_18
 HEAD_H = PAD + 2 * 20 + PAD
-CARD_TOP = PAD + 20 + 4     # the card title, then the first row
+CARD_TOP = PAD + 26         # the card title, then generous breathing room before the first row
+ROW_GAP = 14                # space between the two resolution rows (fits the divider without overlap)
 
 # group key, title, who holds it, the two resolutions (keys of RESOLUTIONS in build_government_status_ui.py)
 GROUPS = [
@@ -50,12 +51,12 @@ def lines(key):
 
 
 def row_height(key):
-    """title, the effect lines, then the cost and the state on one line; a gap of 6 before the next row."""
-    return LINE * (lines(key) + 2) + 6
+    """title, the effect lines, then the cost and the state on one line; a gap before the next row."""
+    return LINE * (lines(key) + 2) + ROW_GAP
 
 
 def card_height(keys):
-    return CARD_TOP + sum(row_height(k) for k in keys) - 6 + PAD
+    return CARD_TOP + sum(row_height(k) for k in keys) - ROW_GAP + PAD
 
 
 # every distinct card height needs its own background sprite
@@ -87,8 +88,12 @@ def build_ledger(g, status_any):
     # shared text: what the order is called, what it costs, what it does
     for key, (_, label, power, _, _) in resolutions.items():
         loc('rip_gov_rv_name_' + key, '§Y' + label + '§!')
-        loc('rip_gov_rv_cost_' + key, f'50 ducats + 50 {power}')
-        loc('rip_gov_rv_fx_' + key, EFFECTS[key])
+        loc('rip_gov_rv_cost_' + key, f'50 ¤   50 £{power.lower()}')
+        effect = EFFECTS[key]
+        if key in ('RegisterMuster', 'RegisterSettlement'):
+            benefit, drawback = effect.split(', ')
+            effect = f'§G{benefit}§!, §R{drawback}§!'
+        loc('rip_gov_rv_fx_' + key, effect)
     for title_key, _, title, _, _ in GROUPS:
         loc('rip_gov_rv_group_' + title_key, '§Y' + title + '§!')
 
@@ -117,12 +122,12 @@ def build_ledger(g, status_any):
               for _, _, power, power_test, _ in resolutions.values()}
 
     def tooltip(key):
-        _, label, power, _, _ = resolutions[key]
-        return (f'{label}: {EFFECTS[key].replace(chr(10), " ")}, for ten years.\nPaid on confirmation: 50 ducats and 50 {power} power when you confirm {label} using the mechanics box '
-                f'on the left.\nWhat the button asks:\n- Peace: {peace}\n- Stability 0 or better: {stable}\n- 50 ducats: {ducats}\n'
-                f'- 50 {power} power: {powers[power]}\n- No institutional resolution is in force: {free}\n'
-                f'- Ten years have passed since the last institutional resolution: {term}\n'
-                'The card names the first requirement that stops the button: gold stands, green is ready, red is not met.')
+        power = resolutions[key][2]
+        return (f'$rip_gov_rv_name_{key}$ · 10 years\n$rip_gov_rv_fx_{key}$\n'
+                f'Paid on confirmation in the left panel: $rip_gov_rv_cost_{key}$\n'
+                f'Peace: {peace}\nStability at least 0: {stable}\n'
+                f'50 ¤: {ducats}\n50 £{power.lower()}: {powers[power]}\n'
+                f'No order in force: {free}\nTen years since the last order: {term}')
 
     for low in (False, True):
         tag = 'l' if low else 't'
@@ -157,22 +162,22 @@ def build_ledger(g, status_any):
             clear = ' '.join(f'clr_country_flag = rip_gov_page_{i}' for i in range(len(held)))
             select = ' '.join(('if' if n == 0 else 'else_if') + f' = {{ limit = {{ {held[i]} }} set_country_flag = rip_gov_page_{i} }}' for n, i in enumerate(other))
             g['CONTROLS'].append(f'custom_button = {{ name = {button} potential = {{ {available} }} trigger = {{ {holder} {available} }} effect = {{ {clear} {select} }} }}')
-            card.append(f'guiButtonType = {{ name = "{button}" scripted = yes position = {{ x=412 y=12 }} quadTextureSprite = "GFX_arrow_right_big" }}')
+            card.append(f'guiButtonType = {{ name = "{button}" scripted = yes position = {{ x=416 y=15 }} quadTextureSprite = "GFX_arrow_right_big" }}')
             r = CARD_TOP
             for key in keys:
                 n = lines(key)
                 content = LINE * (n + 2)
                 state_name = f'rip_gov_rv_state_{key}_{suffix}'
                 card += [
-                    f'iconType = {{ name = "rip_gov_rv_icon_{key}_{suffix}" spriteType = "{ICONS[key]}" position = {{ x=14 y={r + (content - 45) // 2} }} scale = 0.55 }}',
-                    widget(f'rip_gov_rv_title_{key}_{suffix}', 'rip_gov_rv_name_' + key, 68, r, 372, LINE, False),
-                    widget(f'rip_gov_rv_effect_{key}_{suffix}', 'rip_gov_rv_fx_' + key, 68, r + LINE, 372, LINE * n, False),
-                    widget(f'rip_gov_rv_price_{key}_{suffix}', 'rip_gov_rv_cost_' + key, 68, r + LINE * (n + 1), 180, LINE, False),
-                    widget(state_name, ladders[key], 252, r + LINE * (n + 1), WIDTH - INSET_R - 252, LINE, True, fmt='right', tooltip=tooltip(key)),
+                    f'iconType = {{ name = "rip_gov_rv_icon_{key}_{suffix}" spriteType = "{ICONS[key]}" position = {{ x=20 y={r + (content - 45) // 2} }} scale = 0.55 }}',
+                    widget(f'rip_gov_rv_title_{key}_{suffix}', 'rip_gov_rv_name_' + key, 74, r, 372, LINE, False),
+                    widget(f'rip_gov_rv_effect_{key}_{suffix}', 'rip_gov_rv_fx_' + key, 74, r + LINE, 372, LINE * n, False),
+                    widget(f'rip_gov_rv_price_{key}_{suffix}', 'rip_gov_rv_cost_' + key, 74, r + LINE * (n + 1), 180, LINE, False),
+                    widget(state_name, ladders[key], 256, r + LINE * (n + 1), WIDTH - INSET_R - 256, LINE, True, fmt='right', tooltip=tooltip(key)),
                 ]
                 r += row_height(key)
                 if key == keys[0]:
-                    card.append(f'iconType = {{ name = "rip_gov_rv_rule_{suffix}" spriteType = "GFX_native_building_divider" position = {{ x=68 y={r - 6 - 2} }} }}')
+                    card.append(f'iconType = {{ name = "rip_gov_rv_rule_{suffix}" spriteType = "GFX_native_building_divider" position = {{ x=74 y={r - ROW_GAP // 2 - 1} }} }}')
             windows.append((name, gate, card))
             geometry[name] = (y0 + HEAD_H + GAP, height, card_sprite(height))
     return windows, geometry

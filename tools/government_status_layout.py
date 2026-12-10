@@ -20,7 +20,7 @@ def build_panels(g):
         return row('rip_gov_' + key, y, value, tip or value, **kwargs)
 
     def heading(key, title, purpose, tip):
-        return [text(key + '_title', 12, '§Y' + title + '§!', tip),
+        return [text(key + '_title', 16, '§Y' + title + '§!', tip),
                 text(key + '_purpose', 38, purpose, tip, font='vic_16')]
 
     def section(key, y, title, tip=''):
@@ -50,11 +50,11 @@ def build_panels(g):
         tip = (f'{title}\n{summary}\n{price}\n{detail}\n'
                f'Reuse interval: {years} years. The native action button shows the remaining cooldown and all requirements. '
                'An active effect does not mean this action can be used again.')
-        return [f'iconType = {{ name = "{key}_seal" spriteType = "{icon}" position = {{ x=18 y={y + 2} }} scale = 0.35 }}',
-                text(key + '_action', y, '§Y' + title + '§!' + active, tip, x=62, width=390, font='vic_16'),
-                text(key + '_benefit', y + 18, summary, tip, x=62, width=390, font='vic_16'),
-                text(key + '_price', y + 36, price, tip, x=62, width=390, font='vic_16'),
-                text(key + '_state', y + 54, status, tip, x=62, width=390, font='vic_16')]
+        return [f'iconType = {{ name = "{key}_seal" spriteType = "{icon}" position = {{ x=20 y={y + 2} }} scale = 0.35 }}',
+                text(key + '_action', y, '§Y' + title + '§!' + active, tip, x=64, width=384, font='vic_16'),
+                text(key + '_benefit', y + 18, summary, tip, x=64, width=384, font='vic_16'),
+                text(key + '_price', y + 36, price, tip, x=64, width=384, font='vic_16'),
+                text(key + '_state', y + 54, status, tip, x=64, width=384, font='vic_16')]
 
     # Three political actions: costs and sacrifices remain visible at all times.
     vln = heading('vln', 'Volhynia: Magnate Senate', 'Secure the lords\' consent before calling their banners.', g['vln_consent_tip'])
