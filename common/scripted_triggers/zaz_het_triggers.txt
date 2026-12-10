@@ -1,5 +1,21 @@
 # RIP - zaz het triggers.
 
+zaz_can_raze_frontier = {
+	has_dlc = "The Cossacks"
+	has_government_attribute = raze_province
+}
+
+rip_khm_crown = {
+	OR = { tag = POL tag = LIT tag = PLC }
+}
+
+rip_khm_host_country = {
+	custom_trigger_tooltip = {
+		tooltip = rip_khm_host_country_tt
+		OR = { tag = CHR tag = HET tag = KIE tag = PRL tag = VLN tag = VOL tag = HLC tag = ZAZ }
+	}
+}
+
 zaz_has_legacy_missions = {
 	OR = {
 		tag = ZAZ

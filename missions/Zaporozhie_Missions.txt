@@ -314,7 +314,8 @@ ZAZ_missions_2 = {
 		required_missions = { ZAZ_muster_manpower }
 		trigger = {
 			army_size_percentage = 1
-			cavalry_fraction = 0.4
+			num_of_infantry = 6
+			num_of_cavalry = 2
 		}
 		effect = {
 			add_country_modifier = {
@@ -354,19 +355,40 @@ ZAZ_missions_2 = {
 		required_missions = { ZAZ_rally_hordes }
 		provinces_to_highlight = {
 			owned_by = ROOT
-			NOT = {
-				has_province_modifier = province_razed
+			controlled_by = ROOT
+			if = {
+				limit = { ROOT = { zaz_can_raze_frontier = yes } }
+				is_city = yes
+				development = 4
+				has_siege = no
+				NOT = { is_core = ROOT }
+				NOT = { has_province_modifier = province_razed }
+			}
+			else = {
+				is_core = ROOT
+				NOT = { base_manpower = 3 }
 			}
 		}
 		trigger = {
-			num_of_owned_provinces_with = {
-				value = 4
-				has_province_modifier = province_razed
+			if = {
+				limit = { zaz_can_raze_frontier = yes }
+				custom_trigger_tooltip = {
+					tooltip = zaz_frontier_raze_tt
+					check_variable = { which = HordeProvincesRazed value = 4 }
+				}
+			}
+			else = {
+				num_of_owned_provinces_with = {
+					value = 4
+					is_core = ROOT
+					controlled_by = ROOT
+					base_manpower = 3
+				}
 			}
 		}
 		effect = {
 			add_country_modifier = {
-				name = zaz_successful_raid
+				name = zaz_frontier_patrols
 				duration = 3650
 			}
 			add_army_tradition = 10

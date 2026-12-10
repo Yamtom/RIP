@@ -2,6 +2,19 @@
 # Country labels identify the content family, not additional eligibility gates.
 # Whole definitions are grouped here; keep each text-branch order and random setting.
 defined_text = {
+	name = GetZAZRazeCount
+	random = no
+	text = {
+		trigger = { check_variable = { which = HordeProvincesRazed value = 1 } }
+		localisation_key = zaz_frontier_raze_count
+	}
+	text = {
+		trigger = { always = yes }
+		localisation_key = zaz_frontier_raze_zero
+	}
+}
+
+defined_text = {
 	name = GetZAZRaidTarget
 	random = no
 	text = {
