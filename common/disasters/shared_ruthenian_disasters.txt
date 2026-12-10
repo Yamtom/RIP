@@ -179,17 +179,12 @@ chernihiv_ruina = {
 	}
 }
 
-# CHR HET KIE PRL VOL ZAZ, and POL LIT PLC while they hold cores in ruthenia_region.
 khmelnytsky_uprising = {
 	ended_by_country_breaking_to_rebels = no
 	potential = {
 		OR = {
 			AND = {
-				OR = {
-					tag = POL
-					tag = LIT
-					tag = PLC
-				}
+				rip_khm_crown = yes
 				any_owned_province = {
 					OR = {
 						region = ruthenia_region
@@ -198,16 +193,7 @@ khmelnytsky_uprising = {
 					is_core = ROOT
 				}
 			}
-			OR = {
-				tag = CHR
-				tag = HET
-				tag = KIE
-				tag = PRL
-				tag = VLN
-				tag = VOL
-				tag = HLC
-				tag = ZAZ
-			}
+			rip_khm_host_country = yes
 		}
 		normal_or_historical_nations = yes
 		NOT = { has_country_flag = survived_khmelnytsky_uprising }
@@ -220,40 +206,15 @@ khmelnytsky_uprising = {
 		}
 		is_year = 1648
 		NOT = { is_year = 1660 }
-		OR = {
-			AND = {
-				OR = {
-					tag = POL
-					tag = LIT
-					tag = PLC
-				}
+		if = {
+			limit = { rip_khm_crown = yes }
+			NOT = { stability = 1 }
+			custom_trigger_tooltip = {
+				tooltip = rip_khm_crown_pressure_tt
 				any_owned_province = {
-					OR = {
-						region = ruthenia_region
-						area = red_ruthenia_area
-					}
+					OR = { region = ruthenia_region area = red_ruthenia_area }
 					is_core = ROOT
-					OR = {
-						unrest = 3
-						development = 20
-					}
-				}
-				NOT = { stability = 1 }
-			}
-			AND = {
-				OR = {
-					tag = CHR
-					tag = HET
-					tag = KIE
-					tag = PRL
-					tag = VLN
-					tag = VOL
-					tag = HLC
-					tag = ZAZ
-				}
-				OR = {
-					is_year = 1648
-					has_country_modifier = khmelnytsky_revolt_active
+					OR = { unrest = 3 development = 20 }
 				}
 			}
 		}
@@ -320,61 +281,33 @@ khmelnytsky_uprising = {
 		}
 		modifier = {
 			factor = -0.25
-			OR = {
-				tag = POL
-				tag = LIT
-				tag = PLC
-			}
+			rip_khm_crown = yes
 			army_size = 30
 		}
 		modifier = {
 			factor = -0.5
-			OR = {
-				tag = CHR
-				tag = HET
-				tag = KIE
-				tag = PRL
-				tag = VLN
-				tag = VOL
-				tag = HLC
-				tag = ZAZ
-			}
+			rip_khm_host_country = yes
 		}
 	}
 	can_end = {
 		stability = 1
 		NOT = { war_exhaustion = 2 }
-		OR = {
-			AND = {
-				OR = {
-					tag = POL
-					tag = LIT
-					tag = PLC
-				}
+		if = {
+			limit = { rip_khm_crown = yes }
+			custom_trigger_tooltip = {
+				tooltip = rip_khm_crown_order_tt
 				NOT = {
 					any_owned_province = {
-						OR = {
-							region = ruthenia_region
-							area = red_ruthenia_area
-						}
+						OR = { region = ruthenia_region area = red_ruthenia_area }
 						unrest = 2
 					}
 				}
-				NOT = { num_of_rebel_armies = 1 }
 			}
-			AND = {
-				OR = {
-					tag = CHR
-					tag = HET
-					tag = KIE
-					tag = PRL
-					tag = VLN
-					tag = VOL
-					tag = HLC
-					tag = ZAZ
-				}
-				is_subject = no
-			}
+			NOT = { num_of_rebel_armies = 1 }
+		}
+		else = {
+			rip_khm_host_country = yes
+			is_subject = no
 		}
 	}
 	modifier = {
