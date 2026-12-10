@@ -164,8 +164,10 @@ def land():
     province(305, 'has_cathedral', buildings={'temple', 'cathedral'})
     province(306, 'town', is_city=False, religion='animism', area='kazan_area', terrain='steppe')
     province(307, 'polish_border', neighbors={'401'})
+    province(309, 'empty_border', neighbors={'402'})
     province(400, 'tatar', owner=steppe, religion='sunni')
     province(401, 'polish', owner=other, religion='catholic')
+    province(402, 'unowned', is_city=False)['owner'] = None
     return w, c, places, steppe
 
 

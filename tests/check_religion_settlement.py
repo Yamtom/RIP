@@ -113,7 +113,7 @@ class World:
             return (scope['religion'] in ('orthodox', 'russian_orthodox', 'greek_catholic')) == (value == 'yes')
         if key == 'is_religion_enabled': return self.year >= (1439 if value == 'greek_catholic' else 1589)
         if key == 'exists': return value in self.countries
-        if key == 'has_owner': return (scope.get('owner') in self.countries) == (value == 'yes')
+        if key == 'is_empty': return (scope.get('owner') not in self.countries) == (value == 'yes')
         if key == 'has_dlc': return value in scope['dlcs']
         if key in ('war_with', 'alliance_with', 'truce_with'):
             other = root['id'] if value == 'ROOT' else value
