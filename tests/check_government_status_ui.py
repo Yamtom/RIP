@@ -40,8 +40,11 @@ for language in ('english','french','german','spanish'):
     assert len(resolution_tooltips)==12, (language,len(resolution_tooltips))
     for key, text in resolution_tooltips:
         assert '"' not in text, f'unescaped quote in {language}:{key}'
-        assert 'Paid on confirmation:' in text, f'missing payment detail in {language}:{key}'
-        assert 'Cost:' not in text, f'duplicate cost heading in {language}:{key}'
+        order = key.split('_')[4]
+        payment = {'english': 'Paid on confirmation', 'french': 'Paiement à la confirmation',
+                   'german': 'Zahlung bei Bestätigung', 'spanish': 'Se paga al confirmar'}[language]
+        assert payment in text and text.count(f'$rip_gov_rv_cost_{order}$') == 1, (language, key)
+        assert f'$rip_gov_rv_fx_{order}$' in text and f'$rip_gov_rv_name_{order}$' in text
 for name in re.findall(r'custom_text_box = \{ name = (\w+)', custom):
     assert f'name = "{name}" scripted = yes' in gui
     assert name in loc and name+'_tt' in loc

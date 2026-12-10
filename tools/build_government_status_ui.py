@@ -37,7 +37,7 @@ def factor(name, trigger, value, label):
         active = ('§G' if value > 0 else '§R') + f'{value:+g}§!'
     return choice(name, [(trigger, active)], '0') + ' ' + label
 
-def row(name, y, text, tip, height=22, x=18, width=434, font='vic_18', potential='always = yes'):
+def row(name, y, text, tip, height=22, x=22, width=426, font='vic_18', potential='always = yes'):
     loc(name, text)
     loc(name + '_tt', tip)
     CONTROLS.append(f'custom_text_box = {{ name = {name} potential = {{ {potential} }} tooltip = {name}_tt }}')
@@ -48,6 +48,7 @@ def panel(name, potential, rows):
     y, height, sprite = GEOMETRY.get(name, (12, 320, 'GFX_rip_government_status_bg'))
     return f'''windowType = {{ name = "{name}" scripted = yes position = {{ x=550 y={y} }} size = {{ x=470 y={height} }} moveable = 0
  iconType = {{ name = "background" spriteType = "{sprite}" position = {{ x=0 y=0 }} }}
+ iconType = {{ name = "surface" spriteType = "{sprite}_surface" position = {{ x=13 y=13 }} }}
  {chr(10).join(rows)}
 }}'''
 
@@ -249,9 +250,11 @@ while True:
     live_dynamic |= wanted
 LOC = {key: value for key, value in LOC.items() if key in used}
 DYNAMIC = [block for name, block in definitions.items() if name in live_dynamic]
+sprites_list = [('GFX_rip_government_status_bg', 320), ('GFX_rip_government_reviews_head_bg', ledger.HEAD_H)] + [(ledger.card_sprite(h), h) for h in ledger.HEIGHTS]
 backgrounds = 'spriteTypes = {\n' + '\n'.join(
-    f' corneredTileSpriteType = {{ name = {name} size = {{ x = 470 y = {height} }} texturefile = "gfx/interface/government_view/government_mechanics_bg.dds" borderSize = {{ x = 12 y = 12 }} }}'
-    for name, height in [('GFX_rip_government_status_bg', 320), ('GFX_rip_government_reviews_head_bg', ledger.HEAD_H)] + [(ledger.card_sprite(h), h) for h in ledger.HEIGHTS]
+    f' corneredTileSpriteType = {{ name = {name} size = {{ x = 470 y = {height} }} texturefile = "gfx/interface/tiles_dialog.dds" borderSize = {{ x = 32 y = 32 }} }}\n'
+    f' corneredTileSpriteType = {{ name = {name}_surface size = {{ x = 444 y = {height - 26} }} texturefile = "gfx/interface/copts_blessing_slot.dds" borderSize = {{ x = 8 y = 8 }} }}'
+    for name, height in sprites_list
 ) + '\n}\n'
 outputs = {'interface/RIP_shared_government_status.gfx': backgrounds, 'interface/countrygovernmentview.gui': gui, 'common/custom_gui/rip_government_status.txt':'\n'.join(CONTROLS)+'\n'}
 outputs.update(split_custom_localization('\n'.join(DYNAMIC)+'\n', 'government_status'))
