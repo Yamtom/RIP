@@ -1,12 +1,37 @@
 
 country_decisions = {
 
+	zaz_convene_great_rada = {
+		major = yes
+		potential = {
+			zaz_has_legacy_missions = yes
+			mission_completed = ZAZ_finally
+			NOT = { has_country_flag = zaz_rada_course_committed }
+		}
+		allow = {
+			is_at_war = no
+			is_subject = no
+		}
+		effect = {
+			custom_tooltip = zaz_convene_great_rada_effect_tt
+			country_event = { id = zaz_flavor_m_3.1 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { zaz_rada_course_open = yes }
+			}
+		}
+	}
+
 	zaz_review_rada_pact = {
 		major = yes
 		potential = {
 			zaz_has_legacy_missions = yes
 			mission_completed = ZAZ_finally
 			zaz_rada_has_foreign_course = yes
+			has_country_flag = zaz_rada_course_committed
 			NOT = { has_country_flag = zaz_rada_pact_reviewed }
 		}
 		allow = {
@@ -25,8 +50,10 @@ country_decisions = {
 				clr_country_flag = zaz_allied_gol
 				clr_country_flag = zaz_allied_pol
 				clr_country_flag = zaz_allied_rus
+				clr_country_flag = zaz_rada_course_committed
 				set_country_flag = zaz_rada_pact_reviewed
 				swap_non_generic_missions = yes
+				country_event = { id = zaz_flavor_m_3.1 }
 			}
 		}
 		ai_will_do = { factor = 0 }

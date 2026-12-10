@@ -34,14 +34,16 @@ from clausewitz_testlib import read  # noqa: E402
 
 ZAZ = "missions/Zaporozhie_Missions.txt"
 HUB = "ZAZ_finally"
-# course root -> (flag it sets, slot, tier): tier 1 sits one row under the hub, tier 2 two rows
+LOCKED = {f"ZAZ_rada_locked_{i}_mission": i for i in range(1, 6)}
+# course root -> (flag it sets, slot, tier): when chosen via Great Rada event/decision,
+# each root sits cleanly in the hub's own column one row under the hub.
 ROOTS = {
-    "ZAZ_ally_tur": ("zaz_allied_tur", 1, 1),
-    "ZAZ_ally_tartar": ("zaz_allied_gol", 2, 1),
-    "ZAZ_ally_pol": ("zaz_allied_pol", 4, 1),
-    "ZAZ_ally_rus": ("zaz_allied_rus", 5, 1),
-    "ZAZ_ally_crimea": ("zaz_allied_cri", 3, 2),
-    "ZAZ_only_zaz": ("zaz_only_zaz", 2, 2),
+    "ZAZ_ally_tur": ("zaz_allied_tur", 3, 1),
+    "ZAZ_ally_tartar": ("zaz_allied_gol", 3, 1),
+    "ZAZ_ally_pol": ("zaz_allied_pol", 3, 1),
+    "ZAZ_ally_rus": ("zaz_allied_rus", 3, 1),
+    "ZAZ_ally_crimea": ("zaz_allied_cri", 3, 1),
+    "ZAZ_only_zaz": ("zaz_only_zaz", 3, 1),
 }
 PATH_PREFIX = {
     "zaz_allied_tur": "ZAZ_TUR_", "zaz_allied_gol": "ZAZ_GOL_", "zaz_allied_pol": "ZAZ_POL_",
@@ -185,22 +187,26 @@ def check_hub_has_a_row_of_its_own() -> None:
 def check_course_roots_sit_under_the_hub_in_two_tiers() -> None:
     placed, grid, _ = layout(set())
     hub_slot, hub_row, _ = placed[HUB]
-    assert set(ROOTS) <= set(placed), set(ROOTS) - set(placed)
-    for root, (_, slot, tier) in ROOTS.items():
-        assert placed[root][:2] == (slot, hub_row + tier), (root, placed[root])
-        assert placed[root][2] == [HUB], (root, placed[root])
-    # the four tier-1 roots leave the hub's own column free, so the trunk to tier 2 is not hidden
-    assert (hub_slot, hub_row + 1) not in grid
-    # the roots of tier 2 have nothing under the cards of tier 1 except the Republic's neighbour
-    assert grid[(2, hub_row + 1)] == "ZAZ_ally_tartar" and grid[(2, hub_row + 2)] == "ZAZ_only_zaz"
+    # Opening state shows 5 symmetric locked placeholders across slots 1-5 directly below the hub,
+    # while hiding all 6 course roots and ZAZ_perekop_trade until chosen at the Great Rada.
+    for mission, slot in LOCKED.items():
+        assert mission in placed, mission
+        assert placed[mission][:2] == (slot, hub_row + 1), (mission, placed[mission])
+        assert placed[mission][2] == [HUB], (mission, placed[mission])
+    for root in ROOTS:
+        assert root not in placed, f"{root} leaked into opening state"
+    assert "ZAZ_perekop_trade" not in placed, "ZAZ_perekop_trade leaked into opening state"
 
 
 def check_a_chosen_root_keeps_its_cell() -> None:
-    opening, _, _ = layout(set())
-    for root, (flag, _, _) in ROOTS.items():
+    for root, (flag, slot, tier) in ROOTS.items():
         chosen, grid, _ = layout({flag})
-        assert chosen[root][:2] == opening[root][:2], (root, chosen[root], opening[root])
-        # nothing of the other courses is left on screen
+        hub_row = chosen[HUB][1]
+        assert chosen[root][:2] == (slot, hub_row + tier), (root, chosen[root])
+        assert chosen[root][2] == [HUB], (root, chosen[root])
+        # neither locked placeholders nor other courses appear once a course is chosen
+        for locked in LOCKED:
+            assert locked not in chosen, (root, locked)
         for other in ROOTS:
             if other != root:
                 assert other not in chosen, (root, other)

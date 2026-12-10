@@ -63,18 +63,26 @@ def cell(series, mission):
 
 rada = cell("ZAZ_missions_3", "ZAZ_finally")
 pact = cell("ZAZ_crimean_diplomacy", "ZAZ_ally_crimea")
-assert pact[0] == rada[0] and pact[1] == rada[1] + 2
-for slot, series, choice in (
-    (1, "ZAZ_missions_1_1", "ZAZ_ally_tur"),
-    (2, "ZAZ_missions_2_2", "ZAZ_ally_tartar"),
-    (4, "ZAZ_missions_4_2", "ZAZ_ally_pol"),
-    (5, "ZAZ_missions_5_2", "ZAZ_ally_rus"),
+assert pact[0] == rada[0] and pact[1] == rada[1] + 1
+for series, choice in (
+    ("ZAZ_missions_1_1", "ZAZ_ally_tur"),
+    ("ZAZ_missions_2_2", "ZAZ_ally_tartar"),
+    ("ZAZ_missions_3_2", "ZAZ_only_zaz"),
+    ("ZAZ_missions_4_2", "ZAZ_ally_pol"),
+    ("ZAZ_missions_5_2", "ZAZ_ally_rus"),
 ):
-    assert cell(series, choice) == (slot, rada[1] + 1)
+    assert cell(series, choice) == (rada[0], rada[1] + 1)
 assert cell("ZAZ_crimean_diplomacy", "ZAZ_perekop_trade") == (pact[0], pact[1] + 1)
 assert cell("ZAZ_CRI_missions_2", "ZAZ_cri_crossings_compact") == (pact[0], pact[1] + 2)
 assert field("ZAZ_ally_crimea", "required_missions") == "required_missions = { ZAZ_finally }"
 assert field("ZAZ_perekop_trade", "required_missions") == "required_missions = { ZAZ_ally_crimea }"
+
+rada_ev = events["zaz_flavor_m_3.1"]
+for flag in ("zaz_allied_cri", "zaz_allied_pol", "zaz_allied_rus", "zaz_allied_tur", "zaz_allied_gol", "zaz_only_zaz"):
+    assert f"set_country_flag = {flag}" in rada_ev, flag
+assert "swap_non_generic_missions = yes" in rada_ev
+convene = named_block(read("decisions/ZaporizhiaDecisions.txt"), "zaz_convene_great_rada")
+assert "zaz_flavor_m_3.1" in convene and "NOT = { has_country_flag = zaz_rada_course_committed }" in convene
 
 for mission in ("ZAZ_POL_politics", "ZAZ_POL_politics_2"):
     assert "OR = { alliance_with = PLC alliance_with = POL }" in field(mission, "trigger")

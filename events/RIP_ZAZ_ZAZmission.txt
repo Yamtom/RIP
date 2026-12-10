@@ -351,9 +351,185 @@ country_event = {
 	desc = zaz_flavor_m_3.1.d
 	picture = BORDER_TENSION_eventPicture
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = zaz_rada_opening_dip_given } }
+				set_country_flag = zaz_rada_opening_dip_given
+				add_dip_power = 25
+			}
+		}
+	}
+	option = {
+		name = zaz_flavor_m_3.1.cri
+		custom_tooltip = zaz_flavor_m_3.1.cri_tt
+		hidden_effect = {
+			clr_country_flag = zaz_allied_cri
+			clr_country_flag = zaz_allied_tur
+			clr_country_flag = zaz_allied_gol
+			clr_country_flag = zaz_allied_pol
+			clr_country_flag = zaz_allied_rus
+			clr_country_flag = zaz_only_zaz
+			set_country_flag = zaz_allied_cri
+			swap_non_generic_missions = yes
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 4
+				OR = {
+					alliance_with = CRI
+					zaz_rada_partner = { partner = CRI }
+				}
+			}
+		}
+	}
+	option = {
+		name = zaz_flavor_m_3.1.pol
+		custom_tooltip = zaz_flavor_m_3.1.pol_tt
+		hidden_effect = {
+			clr_country_flag = zaz_allied_cri
+			clr_country_flag = zaz_allied_tur
+			clr_country_flag = zaz_allied_gol
+			clr_country_flag = zaz_allied_pol
+			clr_country_flag = zaz_allied_rus
+			clr_country_flag = zaz_only_zaz
+			set_country_flag = zaz_allied_pol
+			swap_non_generic_missions = yes
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 4
+				OR = {
+					alliance_with = PLC
+					alliance_with = POL
+					zaz_rada_partner = { partner = PLC }
+					zaz_rada_partner = { partner = POL }
+				}
+			}
+		}
+	}
+	option = {
+		name = zaz_flavor_m_3.1.rus
+		custom_tooltip = zaz_flavor_m_3.1.rus_tt
+		hidden_effect = {
+			clr_country_flag = zaz_allied_cri
+			clr_country_flag = zaz_allied_tur
+			clr_country_flag = zaz_allied_gol
+			clr_country_flag = zaz_allied_pol
+			clr_country_flag = zaz_allied_rus
+			clr_country_flag = zaz_only_zaz
+			set_country_flag = zaz_allied_rus
+			swap_non_generic_missions = yes
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 4
+				OR = {
+					alliance_with = RUS
+					alliance_with = MOS
+					zaz_rada_partner = { partner = RUS }
+					zaz_rada_partner = { partner = MOS }
+				}
+			}
+		}
+	}
+	option = {
+		name = zaz_flavor_m_3.1.tur
+		custom_tooltip = zaz_flavor_m_3.1.tur_tt
+		hidden_effect = {
+			clr_country_flag = zaz_allied_cri
+			clr_country_flag = zaz_allied_tur
+			clr_country_flag = zaz_allied_gol
+			clr_country_flag = zaz_allied_pol
+			clr_country_flag = zaz_allied_rus
+			clr_country_flag = zaz_only_zaz
+			set_country_flag = zaz_allied_tur
+			swap_non_generic_missions = yes
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 4
+				OR = {
+					alliance_with = TUR
+					alliance_with = RUM
+					zaz_rada_partner = { partner = TUR }
+					zaz_rada_partner = { partner = RUM }
+				}
+			}
+		}
+	}
+	option = {
+		name = zaz_flavor_m_3.1.gol
+		custom_tooltip = zaz_flavor_m_3.1.gol_tt
+		hidden_effect = {
+			clr_country_flag = zaz_allied_cri
+			clr_country_flag = zaz_allied_tur
+			clr_country_flag = zaz_allied_gol
+			clr_country_flag = zaz_allied_pol
+			clr_country_flag = zaz_allied_rus
+			clr_country_flag = zaz_only_zaz
+			set_country_flag = zaz_allied_gol
+			swap_non_generic_missions = yes
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 4
+				OR = {
+					alliance_with = GOL
+					alliance_with = GLH
+					alliance_with = AST
+					alliance_with = NOG
+					alliance_with = KAZ
+					zaz_rada_partner = { partner = GOL }
+					zaz_rada_partner = { partner = GLH }
+				}
+			}
+		}
+	}
+	option = {
+		name = zaz_flavor_m_3.1.ukr
+		custom_tooltip = zaz_flavor_m_3.1.ukr_tt
+		hidden_effect = {
+			clr_country_flag = zaz_allied_cri
+			clr_country_flag = zaz_allied_tur
+			clr_country_flag = zaz_allied_gol
+			clr_country_flag = zaz_allied_pol
+			clr_country_flag = zaz_allied_rus
+			clr_country_flag = zaz_only_zaz
+			set_country_flag = zaz_only_zaz
+			swap_non_generic_missions = yes
+		}
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 3
+				is_subject = no
+				NOT = { zaz_rada_partner = { partner = CRI } }
+				NOT = { zaz_rada_partner = { partner = PLC } }
+				NOT = { zaz_rada_partner = { partner = POL } }
+				NOT = { zaz_rada_partner = { partner = RUS } }
+				NOT = { zaz_rada_partner = { partner = MOS } }
+			}
+		}
+	}
 	option = {
 		name = zaz_flavor_m_3.1.rada
-		add_dip_power = 25
+		custom_tooltip = zaz_rada_decide_later_tt
+		hidden_effect = {
+			clr_country_flag = zaz_allied_cri
+			clr_country_flag = zaz_allied_tur
+			clr_country_flag = zaz_allied_gol
+			clr_country_flag = zaz_allied_pol
+			clr_country_flag = zaz_allied_rus
+			clr_country_flag = zaz_only_zaz
+			swap_non_generic_missions = yes
+		}
+		ai_chance = { factor = 0 }
 	}
 }
 
