@@ -175,6 +175,9 @@ def check_every_state_stacks_cleanly() -> None:
 def check_hub_has_a_row_of_its_own() -> None:
     for label, flags in states().items():
         placed, grid, _ = layout(flags)
+        assert placed["ZAZ_independce"][:2] == (3, 1), (label, placed["ZAZ_independce"])
+        assert placed["ZAZ_establish_sich"][:2] == (3, 2), (label, placed["ZAZ_establish_sich"])
+        assert placed["ZAZ_establish_sich"][2] == ["ZAZ_independce"], label
         hub_slot, hub_row, _ = placed[HUB]
         others = [name for (slot, row), name in grid.items() if row == hub_row and name != HUB]
         assert not others, (label, others)

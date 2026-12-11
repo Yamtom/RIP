@@ -183,6 +183,28 @@
       "description": "Compile Core Ruthenia mission/reform/privilege icons and Vilnius Palace monument picture from art_src masters."
     },
     {
+      "script": "tools/build_diaspora_missions.py",
+      "category": "missions",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_diaspora_layout.py",
+      "inputs": [
+        "tools/data/diaspora_missions_template.txt"
+      ],
+      "outputs": [
+        "missions/zzzzzzz_RuthenianDiaspora_Missions.txt",
+        "common/scripted_effects/rip_diaspora_mission_sync_generated.txt",
+        "localisation/RIP_shared_ruthenian_diaspora_layout_l_english.yml",
+        "localisation/replace/RIP_shared_ruthenian_diaspora_layout_l_french.yml",
+        "localisation/replace/RIP_shared_ruthenian_diaspora_layout_l_german.yml",
+        "localisation/replace/RIP_shared_ruthenian_diaspora_layout_l_spanish.yml"
+      ],
+      "description": "Generate adaptive diaspora mission layouts, save-progress migration and localisation aliases."
+    },
+    {
       "script": "tools/build_disaster_art.py",
       "category": "art",
       "check_mode": "cli_check",

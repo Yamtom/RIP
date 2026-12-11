@@ -20,7 +20,7 @@ from clausewitz_testlib import matching_brace, named_block, read
 shared = read('missions/Kyiv_Shared_Missions.txt')
 successors = read('missions/Kyiv_Successors_Missions.txt')
 kyiv = read('missions/Kyiv_Missions.txt')
-diaspora = read('missions/zzzz_RuthenianDiaspora_Missions.txt')
+diaspora = read('missions/zzzzzzz_RuthenianDiaspora_Missions.txt')
 events = read('events/RIP_KIE_KyivChoices.txt')
 decisions = read('decisions/RIP_KIE_ByzantinePrimacy.txt')
 kie_modifiers = read('common/event_modifiers/RIP_KIE_modifiers.txt')
@@ -166,9 +166,8 @@ def check_byzantine_and_mohyla():
 
 
 def check_diaspora():
-    # The tree exists twice (rows 24-32 and, with the suffix _kyiv, rows 15-23);
-    # every contract holds for both copies.
-    for suffix in ('', '_kyiv'):
+    # All layout variants retain the same conditions and rewards.
+    for suffix in ('', '_kyiv', '_mid', '_compact', '_deep'):
         for mission in ('rip_diaspora_south_america', 'rip_diaspora_australia',
                         'rip_diaspora_south_america_settlers', 'rip_diaspora_australia_settlers'):
             mission += suffix

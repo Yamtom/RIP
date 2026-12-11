@@ -1,0 +1,28 @@
+namespace = rip_diaspora_mission_unlock
+
+country_event = {
+	id = rip_diaspora_mission_unlock.1
+	title = none
+	desc = none
+	picture = none
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		rip_diaspora_metropole = yes
+		government_rank = 2
+		NOT = { map_setup = map_setup_random }
+		NOT = { has_country_flag = rip_diaspora_unlocked }
+		has_institution = new_world_i
+		is_subject = no
+		any_owned_province = { has_port = yes }
+		rip_diaspora_has_route = yes
+	}
+	immediate = {
+		set_country_flag = rip_diaspora_unlocked
+		set_country_flag = rip_diaspora_layout_v2
+		rip_diaspora_select_layout_effect = yes
+		swap_non_generic_missions = yes
+		rip_diaspora_sync_missions_effect = yes
+	}
+	option = { }
+}

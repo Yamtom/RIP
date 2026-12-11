@@ -1,5 +1,4 @@
-# Gates for the Ruthenian Diaspora mission tree (missions/zzzz_RuthenianDiaspora_
-# Missions.txt) and the settler decisions it unlocks
+# Gates for the Ruthenian Diaspora mission tree and the settler decisions it unlocks
 # (decisions/RIP_RuthenianDiaspora.txt). The tree opens for any country whose
 # primary culture sits in the Ruthenian or Rusyn family - byelorussian is
 # deliberately excluded, see tools/data/rip_colonial_names.json
@@ -44,21 +43,25 @@ rip_diaspora_eligible_culture_province = {
 # still owns it directly and no colonial nation has formed yet. $REGION$ is
 # a colonial_region key, $THRESHOLD$ the opinion floor required of each
 # party that must approve.
+rip_diaspora_colonial_partner_relations = {
+	OR = {
+		AND = {
+			is_colonial_nation = yes
+			has_opinion = { who = ROOT value = $THRESHOLD$ }
+			overlord = { has_opinion = { who = ROOT value = $THRESHOLD$ } }
+		}
+		AND = {
+			NOT = { is_colonial_nation = yes }
+			NOT = { tag = ROOT }
+			has_opinion = { who = ROOT value = $THRESHOLD$ }
+		}
+	}
+}
+
 rip_diaspora_colonial_partner_trigger = {
 	any_country = {
+		rip_diaspora_colonial_partner_relations = { THRESHOLD = $THRESHOLD$ }
 		any_owned_province = { colonial_region = $REGION$ }
-		OR = {
-			AND = {
-				is_colonial_nation = yes
-				has_opinion = { who = ROOT value = $THRESHOLD$ }
-				overlord = { has_opinion = { who = ROOT value = $THRESHOLD$ } }
-			}
-			AND = {
-				NOT = { is_colonial_nation = yes }
-				NOT = { tag = ROOT }
-				has_opinion = { who = ROOT value = $THRESHOLD$ }
-			}
-		}
 	}
 }
 
@@ -183,31 +186,107 @@ rip_diaspora_mainland_convertible_faith_trigger = {
 	}
 }
 
-# Countries whose national mission tree ends above row 15 in columns 2-4, so the
-# short copy of the Diaspora tree (RIP_diaspora_kyiv_missions_*, rows 15-23 in
-# missions/zzzz_RuthenianDiaspora_Missions.txt) cannot collide with it. Every other
-# country keeps the tall copy from row 24. Add a tag only after
-# tests/check_diaspora_layout.py shows that its tree fits; the tag must gate at
-# least one of its own mission series, or that test cannot measure it.
+rip_diaspora_target_colonial_province = {
+	OR = {
+		colonial_region = colonial_canada
+		colonial_region = colonial_eastern_america
+		colonial_region = colonial_brazil
+		colonial_region = colonial_la_plata
+		colonial_region = colonial_australia
+	}
+}
+
+# A colonist, a colonial foothold, or an established friendly host makes the
+# overseas branch meaningful even when the country follows the settler route.
+rip_diaspora_has_route = {
+	OR = {
+		num_of_colonists = 1
+		has_idea_group = exploration_ideas
+		has_idea_group = expansion_ideas
+		any_subject_country = { is_colonial_nation = yes }
+		any_owned_province = { rip_diaspora_target_colonial_province = yes }
+		any_country = {
+			rip_diaspora_colonial_partner_relations = { THRESHOLD = 100 }
+			any_owned_province = { rip_diaspora_target_colonial_province = yes }
+		}
+	}
+}
+
+# Each class starts below the tallest active national column. The final class
+# is a conservative fallback for culture-switched countries and ZAZ-origin HET.
+rip_diaspora_compact_tree = {
+	OR = {
+		tag = ODS tag = RPS tag = TRV tag = BLR tag = VTB tag = MSK tag = MSL
+		tag = KUY tag = SMY tag = KHK tag = OKH tag = IZM
+	}
+}
+
 rip_diaspora_short_tree = {
 	OR = {
 		tag = KIE
+		tag = PDL
+		tag = HLC
+		tag = PRL
+		tag = VLN
+		tag = PLT
+		AND = {
+			tag = ZAZ
+			zaz_rada_course_open = yes
+		}
+		AND = {
+			tag = HET
+			NOT = { zaz_has_legacy_missions = yes }
+			NOT = { prl_has_legacy_missions = yes }
+		}
+	}
+}
+
+rip_diaspora_medium_tree = {
+	OR = {
 		tag = KRU
 		tag = UKR
 		tag = RUT
-		tag = RPS
-		tag = TRV
-		tag = ODS
-		tag = PDL
-		tag = HET
-		tag = KUY
-		tag = SMY
-		tag = KHK
-		tag = OKH
-		tag = IZM
 		tag = CHR
 		tag = UZH
-		tag = HLC
-		tag = PRL
+		AND = {
+			tag = HET
+			NOT = { zaz_has_legacy_missions = yes }
+			prl_has_legacy_missions = yes
+		}
+		AND = {
+			tag = HET
+			zaz_has_legacy_missions = yes
+			NOT = { prl_has_legacy_missions = yes }
+			zaz_rada_course_open = yes
+		}
+	}
+}
+
+rip_diaspora_regular_tree = {
+	OR = {
+		tag = VOL
+		tag = PLC
+		tag = RUS
+		AND = { tag = ZAZ NOT = { zaz_rada_course_open = yes } }
+	}
+}
+
+rip_diaspora_layout_current = {
+	OR = {
+		AND = { has_country_flag = rip_diaspora_layout_compact rip_diaspora_compact_tree = yes }
+		AND = { has_country_flag = rip_diaspora_layout_short rip_diaspora_short_tree = yes }
+		AND = { has_country_flag = rip_diaspora_layout_medium rip_diaspora_medium_tree = yes }
+		AND = { has_country_flag = rip_diaspora_layout_regular rip_diaspora_regular_tree = yes }
+		AND = {
+			has_country_flag = rip_diaspora_layout_deep
+			NOT = {
+				OR = {
+					rip_diaspora_compact_tree = yes
+					rip_diaspora_short_tree = yes
+					rip_diaspora_medium_tree = yes
+					rip_diaspora_regular_tree = yes
+				}
+			}
+		}
 	}
 }

@@ -1,0 +1,76 @@
+# The selected layout is stored so an ordinary mission-tree swap cannot lose
+# completed missions between a tag change and the next monthly migration.
+rip_diaspora_select_layout_effect = {
+	clr_country_flag = rip_diaspora_layout_compact
+	clr_country_flag = rip_diaspora_layout_short
+	clr_country_flag = rip_diaspora_layout_medium
+	clr_country_flag = rip_diaspora_layout_regular
+	clr_country_flag = rip_diaspora_layout_deep
+	if = {
+		limit = { rip_diaspora_compact_tree = yes }
+		set_country_flag = rip_diaspora_layout_compact
+	}
+	if = {
+		limit = { rip_diaspora_short_tree = yes }
+		set_country_flag = rip_diaspora_layout_short
+	}
+	if = {
+		limit = { rip_diaspora_medium_tree = yes }
+		set_country_flag = rip_diaspora_layout_medium
+	}
+	if = {
+		limit = { rip_diaspora_regular_tree = yes }
+		set_country_flag = rip_diaspora_layout_regular
+	}
+	if = {
+		limit = {
+			NOT = {
+				OR = {
+					rip_diaspora_compact_tree = yes
+					rip_diaspora_short_tree = yes
+					rip_diaspora_medium_tree = yes
+					rip_diaspora_regular_tree = yes
+				}
+			}
+		}
+		set_country_flag = rip_diaspora_layout_deep
+	}
+}
+
+rip_diaspora_refresh_missions_effect = {
+	if = {
+		limit = {
+			rip_diaspora_metropole = yes
+			government_rank = 2
+			NOT = { map_setup = map_setup_random }
+			OR = {
+				AND = {
+					NOT = { has_country_flag = rip_diaspora_layout_v2 }
+					OR = {
+						has_mission = rip_diaspora_root
+						has_mission = rip_diaspora_root_kyiv
+						has_country_flag = rip_diaspora_root_flag
+					}
+				}
+				AND = {
+					has_country_flag = rip_diaspora_unlocked
+					NOT = { rip_diaspora_layout_current = yes }
+				}
+			}
+		}
+		set_country_flag = rip_diaspora_layout_v2
+		if = {
+			limit = { has_country_flag = rip_diaspora_root_flag }
+			set_country_flag = rip_diaspora_unlocked
+		}
+		if = {
+			limit = { has_country_flag = rip_diaspora_unlocked }
+			rip_diaspora_select_layout_effect = yes
+		}
+		swap_non_generic_missions = yes
+		if = {
+			limit = { has_country_flag = rip_diaspora_unlocked }
+			rip_diaspora_sync_missions_effect = yes
+		}
+	}
+}

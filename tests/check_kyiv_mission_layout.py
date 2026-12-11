@@ -22,7 +22,7 @@ TITLE_FILES = (
     "Kyiv_Missions.txt",
     "Kyiv_Shared_Missions.txt",
     "Kyiv_Successors_Missions.txt",
-    "zzzz_RuthenianDiaspora_Missions.txt",
+    "zzzzzzz_RuthenianDiaspora_Missions.txt",
 )
 ALLOWED_ROOTS = {"KIE_true_ruler", "KIE_mohyla_academy"}
 ALLOWED_SUCCESSOR_ROOTS = {
@@ -229,6 +229,7 @@ def check_two_line_titles() -> list[str]:
         "RIP_KRU_realm_l_english.yml",
         "RIP_shared_ruthenian_accords_l_english.yml",
         "RIP_shared_ruthenian_expeditions_l_english.yml",
+        "RIP_shared_ruthenian_diaspora_layout_l_english.yml",
     ):
         for k, v in re.findall(r'^ ([A-Za-z0-9_.\-]+_title):\d+\s+"(.*)"\s*$', read(f"localisation/{loc_file}"), re.M):
             en_titles[k] = v

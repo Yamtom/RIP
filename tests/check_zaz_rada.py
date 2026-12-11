@@ -80,9 +80,13 @@ assert field("ZAZ_perekop_trade", "required_missions") == "required_missions = {
 rada_ev = events["zaz_flavor_m_3.1"]
 course_effect = normalized(named_block(read("common/scripted_effects/zaz_rada_effects.txt"), "zaz_rada_set_course_effect"))
 assert "swap_non_generic_missions = yes" in course_effect and "set_country_flag = $course$" in course_effect
+assert course_effect.index("swap_non_generic_missions = yes") < course_effect.index("rip_diaspora_refresh_missions_effect = yes")
 buttons = read("common/custom_gui/rip_zaz_rada_previews.txt")
 # a save from before the branching tree rebuilds its series once
 assert "zaz_rada_tree_refresh_effect = yes" in read("common/on_actions/RIP_ZAZ_on_actions.txt")
+refresh = normalized(named_block(read("common/scripted_effects/zaz_rada_effects.txt"), "zaz_rada_tree_refresh_effect"))
+assert "NOT = { has_country_flag = zaz_rada_tree_v3 }" in refresh
+assert "set_country_flag = zaz_rada_tree_v3" in refresh and "swap_non_generic_missions = yes" in refresh
 for flag, root in (
     ("zaz_allied_cri", "ZAZ_ally_crimea"), ("zaz_allied_pol", "ZAZ_ally_pol"), ("zaz_allied_rus", "ZAZ_ally_rus"),
     ("zaz_allied_tur", "ZAZ_ally_tur"), ("zaz_allied_gol", "ZAZ_ally_tartar"), ("zaz_only_zaz", "ZAZ_only_zaz"),
@@ -115,6 +119,7 @@ assert "zaz_rada_has_patron_alliance = no" in review_allow
 review_effect = named_block(review, "effect")
 assert "set_country_flag = zaz_rada_pact_reviewed" in review_effect
 assert "swap_non_generic_missions = yes" in review_effect
+assert "rip_diaspora_refresh_missions_effect = yes" in review_effect
 assert "fire_only_once" not in events["zaz_flavor_m_4.1"]
 
 partner_alliance = named_block(read("common/scripted_triggers/zaz_het_triggers.txt"), "zaz_rada_has_patron_alliance")

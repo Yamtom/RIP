@@ -60,6 +60,7 @@ GENERATOR_OWNED_GROUPS = {
     "RIP_shared_frontier_border_watch": "tools/build_border_mechanics_localisation.py",
     "RIP_shared_government_status": "tools/build_government_status_ui.py",
     "RIP_shared_church_redesign": "tools/build_church_localisation.py",
+    "RIP_shared_ruthenian_diaspora_layout": "tools/build_diaspora_missions.py",
 }
 
 RETIRED_GENERATED_GROUPS = {

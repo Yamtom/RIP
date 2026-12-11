@@ -12,7 +12,7 @@ from localisation_testlib import matches_localised_value
 from clausewitz_testlib import keyed_blocks, matching_brace, named_block, read
 
 
-diaspora_missions = read("missions/zzzz_RuthenianDiaspora_Missions.txt")
+diaspora_missions = read("missions/zzzzzzz_RuthenianDiaspora_Missions.txt")
 diaspora_decisions = read("decisions/RIP_RuthenianDiaspora.txt")
 diaspora_events = read("events/RIP_shared_ruthenian_RuthenianDiaspora.txt")
 diaspora_triggers = read("common/scripted_triggers/rip_diaspora_triggers.txt")
@@ -41,7 +41,7 @@ def top_level_events(text: str) -> dict[str, str]:
 def check_diaspora_missions() -> None:
     for banned_year in ("is_year = 1750", "is_year = 1800"):
         assert banned_year not in diaspora_missions, f"{banned_year} still gates diaspora"
-    for suffix in ("", "_kyiv"):
+    for suffix in ("", "_kyiv", "_mid", "_compact", "_deep"):
         root = named_block(diaspora_missions, f"rip_diaspora_root{suffix}")
         trigger = named_block(root, "trigger")
         or_block = named_block(trigger, "OR")
@@ -177,7 +177,7 @@ def check_green_wedge_geography() -> None:
         ("effects", diaspora_effects),
     ):
         assert "manchuria_region" not in text, f"diaspora {name} use all of Manchuria"
-    for suffix in ("", "_kyiv"):
+    for suffix in ("", "_kyiv", "_mid", "_compact", "_deep"):
         settled = named_block(diaspora_missions, f"rip_green_wedge{suffix}")
         assert named_block(settled, "trigger").count("rip_green_wedge_province = yes") == 2, suffix
         guests = named_block(diaspora_missions, f"rip_green_wedge_settlers{suffix}")
