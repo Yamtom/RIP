@@ -57,7 +57,11 @@ def check_zaz_branch_victory_and_russia_finale(failures: list[str], zaz_missions
             mission = named_block(zaz_missions, "ZAZ_" + route)
             assert condition in named_block(mission, "trigger")
             reward = normalized(named_block(mission, "effect"))
-            assert f"if = {{ limit = {{ {condition} }}" in reward and "else = {" in reward
+            # the collegium's institution is written at the call site (scripted triggers lose it)
+            gate = "has_institution = printing_press " if institution == "collegium" else ""
+            assert f"if = {{ limit = {{ {gate}{condition} }}" in reward and "else = {" in reward
+            if gate:
+                assert gate in normalized(named_block(mission, "trigger"))
     for name in ("ZAZ_TUR_expand_border", "ZAZ_RUS_brack_lit"):
         trigger = normalized(named_block(named_block(zaz_missions, name), "trigger"))
         assert all(token in trigger for token in ("NOT = { exists = LIT }", "NOT = { exists = PLC }", "owns = 1943", "who = PLC"))

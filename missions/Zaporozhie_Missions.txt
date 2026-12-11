@@ -2919,7 +2919,10 @@ ZAZ_TUR_missions_5 = {
 		}
 		trigger = {
 			OR = {
-				zaz_frontier_collegium = yes
+				AND = {
+					has_institution = printing_press
+					zaz_frontier_collegium = yes
+				}
 				AND = {
 					sloboda_ukraine_area = {
 						type = all
@@ -2948,7 +2951,7 @@ ZAZ_TUR_missions_5 = {
 				duration = 7300
 			}
 			if = {
-				limit = { zaz_frontier_collegium = yes }
+				limit = { has_institution = printing_press zaz_frontier_collegium = yes }
 				add_adm_power = 100
 				capital_scope = { add_base_tax = 1 }
 			}
@@ -3315,7 +3318,10 @@ ZAZ_RUS_missions_2 = {
 		}
 		trigger = {
 			OR = {
-				zaz_frontier_collegium = yes
+				AND = {
+					has_institution = printing_press
+					zaz_frontier_collegium = yes
+				}
 				AND = {
 					sloboda_ukraine_area = {
 						type = all
@@ -3344,7 +3350,7 @@ ZAZ_RUS_missions_2 = {
 				duration = 7300
 			}
 			if = {
-				limit = { zaz_frontier_collegium = yes }
+				limit = { has_institution = printing_press zaz_frontier_collegium = yes }
 				add_adm_power = 100
 				capital_scope = { add_base_tax = 1 }
 			}
@@ -5222,7 +5228,10 @@ ZAZ_UKR_missions_2 = {
 		}
 		trigger = {
 			OR = {
-				zaz_frontier_collegium = yes
+				AND = {
+					has_institution = printing_press
+					zaz_frontier_collegium = yes
+				}
 				AND = {
 					west_dniepr_area = {
 						type = all
@@ -5245,7 +5254,7 @@ ZAZ_UKR_missions_2 = {
 				duration = 7300
 			}
 			if = {
-				limit = { zaz_frontier_collegium = yes }
+				limit = { has_institution = printing_press zaz_frontier_collegium = yes }
 				add_adm_power = 100
 				capital_scope = { add_base_tax = 1 }
 			}
@@ -6781,7 +6790,10 @@ ZAZ_POL_missions_4 = {
 		}
 		trigger = {
 			OR = {
-				zaz_frontier_collegium = yes
+				AND = {
+					has_institution = printing_press
+					zaz_frontier_collegium = yes
+				}
 				AND = {
 					west_dniepr_area = {
 						type = all
@@ -6801,7 +6813,7 @@ ZAZ_POL_missions_4 = {
 				}
 			}
 			if = {
-				limit = { zaz_frontier_collegium = yes }
+				limit = { has_institution = printing_press zaz_frontier_collegium = yes }
 				add_adm_power = 100
 				capital_scope = { add_base_tax = 1 }
 			}
