@@ -1103,7 +1103,7 @@ prl_missions_5 = {
 		required_missions = { prl_military_campaigns }
 		position = 3
 		trigger = {
-			prl_regimental_era = yes
+			OR = { prl_regimental_era = yes has_institution = global_trade }
 			army_tradition = 30
 			mil_power = 100
 		}
