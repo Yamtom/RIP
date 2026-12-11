@@ -1246,13 +1246,11 @@ wr_has_rusyn_collective_mandate_stage4 = {
 # Potential and Allow Gates for Each Stage
 # ------------------------------------------------------------------------
 
+# Institution requirements live at the call sites (decisions and events): the engine cannot
+# validate has_institution inside a scripted trigger that those files instantiate.
 # Stage 1: Distinctiveness (<= 50%) - Entry of Branch A (mutually exclusive with Branch B)
 wr_potential_stage1 = {
 	wr_can_run_maneuver_base = yes
-	OR = {
-		is_year = 1515
-		has_institution = printing_press
-	}
 	OR = {
 		wr_has_primary_or_accepted_potential = yes
 		wr_has_patron_only_potential = yes
@@ -1270,7 +1268,6 @@ wr_allow_stage1 = {
 	is_at_war = no
 	stability = 1
 	adm_tech = 9
-	has_institution = renaissance
 	prestige = 20
 	legitimacy_equivalent = 80
 	is_bankrupt = no
@@ -1375,10 +1372,6 @@ wr_eligible_stage1 = {
 wr_potential_stage2 = {
 	wr_can_run_maneuver_base = yes
 	has_country_flag = wr_distinctiveness_recognized
-	OR = {
-		is_year = 1550
-		has_institution = printing_press
-	}
 	wr_has_primary_or_accepted_potential = yes
 	wr_has_convertible_west_ruthenian_base = yes
 	NOT = { has_country_flag = wr_west_ruthenian_group_formed }
@@ -1403,7 +1396,6 @@ wr_allow_stage2 = {
 	}
 	stability = 2
 	adm_tech = 12
-	has_institution = printing_press
 	prestige = 35
 	legitimacy_equivalent = 85
 	NOT = { num_of_loans = 1 }
@@ -1456,10 +1448,6 @@ wr_eligible_stage2 = {
 wr_potential_stage3 = {
 	wr_can_run_maneuver_base = yes
 	OR = {
-		is_year = 1545
-		has_institution = printing_press
-	}
-	OR = {
 		wr_has_primary_or_accepted_potential = yes
 		wr_has_patron_only_potential = yes
 	}
@@ -1477,7 +1465,6 @@ wr_allow_stage3 = {
 	is_at_war = no
 	stability = 1
 	adm_tech = 11
-	has_institution = printing_press
 	prestige = 25
 	legitimacy_equivalent = 80
 	diplomatic_reputation = 2
@@ -1580,8 +1567,6 @@ wr_allow_stage4 = {
 	}
 	stability = 2
 	adm_tech = 17
-	has_institution = printing_press
-	has_institution = global_trade
 	prestige = 50
 	legitimacy_equivalent = 90
 	religious_unity = 0.9

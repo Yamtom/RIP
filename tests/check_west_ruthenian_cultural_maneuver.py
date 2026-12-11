@@ -282,6 +282,33 @@ def check_probabilities_and_triggers() -> None:
     all4 = extract_brace_block(triggers_text, "wr_allow_stage4")
     assert all((pot1, all1, pot2, all2, pot3, all3, pot4, all4))
 
+    # Institution requirements sit beside each call (a scripted trigger loses them): read them with the gate
+    # they belong to, and hold the event path to the same list as the decision.
+    gates = {1: [pot1, all1], 2: [pot2, all2], 3: [pot3, all3], 4: [pot4, all4]}
+
+    def institution_lines(body):
+        return [line.strip() for line in body.splitlines() if "has_institution" in line]
+
+    for number, (decision, event_id) in enumerate((
+        ("wr_charter_distinctiveness_decision", "wr_cultural_maneuver.1"),
+        ("wr_codify_west_ruthenian_group_decision", "wr_cultural_maneuver.10"),
+        ("wr_proclaim_west_slavic_affinity_decision", "wr_cultural_maneuver.20"),
+        ("wr_attempt_west_slavic_transition_decision", "wr_cultural_maneuver.30"),
+    ), 1):
+        block = extract_brace_block(decisions_text, decision)[0]
+        found = []
+        for index, key in enumerate(("potential", "allow")):
+            lines = institution_lines(extract_brace_block(block, key)[0])
+            found += lines
+            text, position = gates[number][index]
+            gates[number][index] = (text + "\n" + "\n".join(lines), position)
+        start = re.search(rf"(?m)^[ \t]*id = {re.escape(event_id)}[ \t]*\r?$", events_text).start()
+        # the event's own trigger sits one tab in; the desc blocks above it carry their own
+        own = re.compile(r"(?m)^\ttrigger\s*=").search(events_text, start).start()
+        event_gate = institution_lines(extract_brace_block(events_text, "trigger", own)[0])
+        assert event_gate == found, f"stage {number}: event gate {event_gate} differs from decision {found}"
+    (pot1, all1), (pot2, all2), (pot3, all3), (pot4, all4) = (tuple(gates[n]) for n in (1, 2, 3, 4))
+
     # Stage 1 -> Stage 2 strict prerequisite
     assert "has_country_flag = wr_distinctiveness_recognized" in pot2[0]
     assert "flag = wr_distinctiveness_recognized" in all2[0] and "days = 5475" in all2[0]
