@@ -197,6 +197,12 @@ khmelnytsky_uprising = {
 		}
 		normal_or_historical_nations = yes
 		NOT = { has_country_flag = survived_khmelnytsky_uprising }
+		# The uprising belongs to the seventeenth century: not even listed outside it.
+		is_year = 1620
+		OR = {
+			NOT = { is_year = 1660 }
+			has_disaster = khmelnytsky_uprising
+		}
 	}
 	can_start = {
 		has_any_disaster = no

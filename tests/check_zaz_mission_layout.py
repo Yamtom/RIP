@@ -221,7 +221,18 @@ def check_a_chosen_root_keeps_its_cell() -> None:
         assert all(name.startswith(PATH_PREFIX[flag]) or name == "ZAZ_perekop_trade" for name in first), (root, first)
 
 
+def check_no_arrow_spans_an_empty_row() -> None:
+    # the Republic and the Ottoman course are drawn as ladders: no long or stray arrows
+    for flag, prefix in (("zaz_only_zaz", "ZAZ_UKR_"), ("zaz_allied_tur", "ZAZ_TUR_")):
+        placed, _, _ = layout({flag})
+        for name, (_, row, required) in placed.items():
+            if name.startswith(prefix) and required:
+                nearest = max(placed[parent][1] for parent in required)
+                assert row == nearest + 1, (name, row, required)
+
+
 def main() -> int:
+    check_no_arrow_spans_an_empty_row()
     check_every_state_stacks_cleanly()
     check_hub_has_a_row_of_its_own()
     check_course_roots_sit_under_the_hub_in_two_tiers()
