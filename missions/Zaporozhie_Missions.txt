@@ -56,20 +56,23 @@ ZAZ_missions_1 = {
 		required_missions = { ZAZ_muster_manpower }
 		trigger = {
 			religious_unity = 0.85
-			OR = {
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_orthodox
 				OR = {
-					has_institution = renaissance
-					current_age = age_of_reformation
-				}
-				AND = {
-					NOT = {
-						OR = {
-							has_institution = renaissance
-							current_age = age_of_reformation
-						}
+					OR = {
+						has_institution = renaissance
+						current_age = age_of_reformation
 					}
-					religious_unity = 1
-					army_size_percentage = 1
+					AND = {
+						NOT = {
+							OR = {
+								has_institution = renaissance
+								current_age = age_of_reformation
+							}
+						}
+						religious_unity = 1
+						army_size_percentage = 1
+					}
 				}
 			}
 			280 = {
@@ -128,37 +131,40 @@ ZAZ_missions_1 = {
 			}
 		}
 		trigger = {
-			OR = {
-				272 = {
-					OR = {
-						owned_by = ROOT
-						AND = {
-							owner = {
-								war_with = ROOT
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_lit
+				OR = {
+					272 = {
+						OR = {
+							owned_by = ROOT
+							AND = {
+								owner = {
+									war_with = ROOT
+								}
+								units_in_province = ROOT
 							}
-							units_in_province = ROOT
 						}
 					}
-				}
-				276 = {
-					OR = {
-						owned_by = ROOT
-						AND = {
-							owner = {
-								war_with = ROOT
+					276 = {
+						OR = {
+							owned_by = ROOT
+							AND = {
+								owner = {
+									war_with = ROOT
+								}
+								units_in_province = ROOT
 							}
-							units_in_province = ROOT
 						}
 					}
-				}
-				280 = {
-					OR = {
-						owned_by = ROOT
-						AND = {
-							owner = {
-								war_with = ROOT
+					280 = {
+						OR = {
+							owned_by = ROOT
+							AND = {
+								owner = {
+									war_with = ROOT
+								}
+								units_in_province = ROOT
 							}
-							units_in_province = ROOT
 						}
 					}
 				}
@@ -190,20 +196,23 @@ ZAZ_missions_1 = {
 					id = zaz_flavor_m_1.1
 				}
 			}
-			272 = {
-				if = {
-					limit = {
-						NOT = { owned_by = ROOT }
+			custom_tooltip = rip_zaz_mtt_claim_272_280_p
+			hidden_effect = {
+				272 = {
+					if = {
+						limit = {
+							NOT = { owned_by = ROOT }
+						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			280 = {
-				if = {
-					limit = {
-						NOT = { owned_by = ROOT }
+				280 = {
+					if = {
+						limit = {
+							NOT = { owned_by = ROOT }
+						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -781,21 +790,24 @@ ZAZ_missions_4_host = {
 				manuever = 4
 				siege = 1
 			}
-			crimea_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_claim = ROOT }
-					NOT = { is_permanent_claim = ROOT }
+			custom_tooltip = rip_zaz_mtt_claim_crimea_yedisan
+			hidden_effect = {
+				crimea_area = {
+					limit = {
+						NOT = { is_core = ROOT }
+						NOT = { is_claim = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
 				}
-				add_claim = ROOT
-			}
-			yedisan_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_claim = ROOT }
-					NOT = { is_permanent_claim = ROOT }
+				yedisan_area = {
+					limit = {
+						NOT = { is_core = ROOT }
+						NOT = { is_claim = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
 				}
-				add_claim = ROOT
 			}
 		}
 	}
@@ -836,11 +848,14 @@ ZAZ_missions_5 = {
 			}
 			add_navy_tradition = 10
 			add_prestige = 15
-			284 = {
-				add_claim = ROOT
-			}
-			285 = {
-				add_claim = ROOT
+			custom_tooltip = rip_zaz_mtt_claim_284_285
+			hidden_effect = {
+				284 = {
+					add_claim = ROOT
+				}
+				285 = {
+					add_claim = ROOT
+				}
 			}
 		}
 	}
@@ -957,22 +972,25 @@ ZAZ_missions_5_campaigns = {
 				name = "zaz_heroic_campaigns_modifier"
 				duration = 10950
 			}
-			sloboda_ukraine_area = {
-				limit = {
-					NOT = { is_core = ROOT }
-					NOT = { is_claim = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
-				add_claim = ROOT
-			}
-			4543 = {
-				if = {
+			custom_tooltip = rip_zaz_mtt_claim_sloboda_ukraine_4543
+			hidden_effect = {
+				sloboda_ukraine_area = {
 					limit = {
 						NOT = { is_core = ROOT }
 						NOT = { is_claim = ROOT }
 						NOT = { is_permanent_claim = ROOT }
 					}
 					add_claim = ROOT
+				}
+				4543 = {
+					if = {
+						limit = {
+							NOT = { is_core = ROOT }
+							NOT = { is_claim = ROOT }
+							NOT = { is_permanent_claim = ROOT }
+						}
+						add_claim = ROOT
+					}
 				}
 			}
 		}
@@ -1260,23 +1278,26 @@ ZAZ_crimean_diplomacy = {
 		position = 9
 		required_missions = { ZAZ_ally_crimea }
 		trigger = {
-			OR = {
-				AND = {
-					alliance_with = CRI
-					reverse_has_opinion = { who = CRI value = 125 }
-				}
-				CRI = { is_subject_of = ROOT }
-				AND = {
-					OR = {
-						NOT = { exists = CRI }
-						CRI = {
-							is_subject = yes
-							NOT = { is_subject_of = ROOT }
-						}
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_crimea_partner
+				OR = {
+					AND = {
+						alliance_with = CRI
+						reverse_has_opinion = { who = CRI value = 125 }
 					}
-					crimea_area = {
-						type = all
-						country_or_non_sovereign_subject_holds = ROOT
+					CRI = { is_subject_of = ROOT }
+					AND = {
+						OR = {
+							NOT = { exists = CRI }
+							CRI = {
+								is_subject = yes
+								NOT = { is_subject_of = ROOT }
+							}
+						}
+						crimea_area = {
+							type = all
+							country_or_non_sovereign_subject_holds = ROOT
+						}
 					}
 				}
 			}
@@ -1424,21 +1445,24 @@ ZAZ_CRI_missions_1 = {
 		position = 12
 		required_missions = { ZAZ_CRI_zboriv_settlement }
 		trigger = {
-			OR = {
-				red_ruthenia_area = {
-					type = all
-					country_or_non_sovereign_subject_holds = ROOT
-				}
-				AND = {
-					OR = {
-						truce_with = POL
-						truce_with = PLC
-						AND = {
-							NOT = { exists = POL }
-							NOT = { exists = PLC }
-						}
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_halych
+				OR = {
+					red_ruthenia_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
 					}
-					total_development = 200
+					AND = {
+						OR = {
+							truce_with = POL
+							truce_with = PLC
+							AND = {
+								NOT = { exists = POL }
+								NOT = { exists = PLC }
+							}
+						}
+						total_development = 200
+					}
 				}
 			}
 		}
@@ -1712,21 +1736,24 @@ ZAZ_CRI_missions_2 = {
 				name = zaz_cri_konotop_cavalry
 				duration = 9125
 			}
-			smolensk_area = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
+			custom_tooltip = rip_zaz_mtt_claim_smolensk_oka
+			hidden_effect = {
+				smolensk_area = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
 				}
-				add_claim = ROOT
-			}
-			oka_area = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
+				oka_area = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
 				}
-				add_claim = ROOT
 			}
 		}
 	}
@@ -1760,29 +1787,32 @@ ZAZ_CRI_missions_2 = {
 			add_mil_power = 75
 			add_prestige = 15
 			add_army_tradition = 10
-			moscow_area = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
+			custom_tooltip = rip_zaz_mtt_claim_moscow_ryazan_tambov
+			hidden_effect = {
+				moscow_area = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
 				}
-				add_claim = ROOT
-			}
-			ryazan_area = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
+				ryazan_area = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
 				}
-				add_claim = ROOT
-			}
-			tambov_area = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
+				tambov_area = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
 				}
-				add_claim = ROOT
 			}
 		}
 	}
@@ -1830,23 +1860,26 @@ ZAZ_CRI_missions_4 = {
 		position = 9
 		required_missions = { ZAZ_ally_crimea }
 		trigger = {
-			OR = {
-				AND = {
-					alliance_with = CRI
-					reverse_has_opinion = { who = CRI value = 125 }
-				}
-				CRI = { is_subject_of = ROOT }
-				AND = {
-					OR = {
-						NOT = { exists = CRI }
-						CRI = {
-							is_subject = yes
-							NOT = { is_subject_of = ROOT }
-						}
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_crimea_partner
+				OR = {
+					AND = {
+						alliance_with = CRI
+						reverse_has_opinion = { who = CRI value = 125 }
 					}
-					crimea_area = {
-						type = all
-						country_or_non_sovereign_subject_holds = ROOT
+					CRI = { is_subject_of = ROOT }
+					AND = {
+						OR = {
+							NOT = { exists = CRI }
+							CRI = {
+								is_subject = yes
+								NOT = { is_subject_of = ROOT }
+							}
+						}
+						crimea_area = {
+							type = all
+							country_or_non_sovereign_subject_holds = ROOT
+						}
 					}
 				}
 			}
@@ -1944,19 +1977,22 @@ ZAZ_CRI_missions_4 = {
 		required_missions = { ZAZ_CRI_black_sea_convoys }
 		trigger = {
 			alliance_with = CRI
-			OR = {
-				azov_area = {
-					type = all
-					OR = {
-						country_or_non_sovereign_subject_holds = ROOT
-						owned_by = CRI
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_azov
+				OR = {
+					azov_area = {
+						type = all
+						OR = {
+							country_or_non_sovereign_subject_holds = ROOT
+							owned_by = CRI
+						}
 					}
-				}
-				AND = {
-					owns = 283
-					num_of_owned_provinces_with = {
-						value = 2
-						has_fort_building_trigger = yes
+					AND = {
+						owns = 283
+						num_of_owned_provinces_with = {
+							value = 2
+							has_fort_building_trigger = yes
+						}
 					}
 				}
 			}
@@ -1998,20 +2034,23 @@ ZAZ_CRI_missions_5 = {
 		}
 		trigger = {
 			alliance_with = CRI
-			OR = {
-				yedisan_area = {
-					type = all
-					country_or_non_sovereign_subject_holds = ROOT
-				}
-				AND = {
-					owns = 283
-					282 = {
-						owner = {
-							OR = {
-								tag = ROOT
-								tag = CRI
-								tag = TUR
-								alliance_with = ROOT
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_ochakiv
+				OR = {
+					yedisan_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					AND = {
+						owns = 283
+						282 = {
+							owner = {
+								OR = {
+									tag = ROOT
+									tag = CRI
+									tag = TUR
+									alliance_with = ROOT
+								}
 							}
 						}
 					}
@@ -2037,16 +2076,19 @@ ZAZ_CRI_missions_5 = {
 		required_missions = { ZAZ_CRI_ochakiv_budjak }
 		trigger = {
 			alliance_with = CRI
-			OR = {
-				alliance_with = MOL
-				MOL = { is_subject_of = ROOT }
-				moldavia_area = {
-					type = all
-					country_or_non_sovereign_subject_holds = ROOT
-				}
-				268 = {
-					owner = {
-						has_opinion = { who = ROOT value = 100 }
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_danube
+				OR = {
+					alliance_with = MOL
+					MOL = { is_subject_of = ROOT }
+					moldavia_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					268 = {
+						owner = {
+							has_opinion = { who = ROOT value = 100 }
+						}
 					}
 				}
 			}
@@ -2319,27 +2361,30 @@ ZAZ_TUR_missions_2 = {
 		effect = {
 			add_army_tradition = 10
 			add_yearly_manpower = 0.5
-			zaporizhia_area = {
-				limit = {
-					NOT = {
-						owned_by = ROOT
+			custom_tooltip = rip_zaz_mtt_claim_zaporizhia_yedisan_p
+			hidden_effect = {
+				zaporizhia_area = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
 					}
-					NOT = {
-						is_core = ROOT
-					}
+					add_permanent_claim = ROOT
 				}
-				add_permanent_claim = ROOT
-			}
-			yedisan_area = {
-				limit = {
-					NOT = {
-						owned_by = ROOT
+				yedisan_area = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
 					}
-					NOT = {
-						is_core = ROOT
-					}
+					add_permanent_claim = ROOT
 				}
-				add_permanent_claim = ROOT
 			}
 		}
 	}
@@ -2383,27 +2428,30 @@ ZAZ_TUR_missions_2 = {
 				add_local_autonomy = -15
 				add_base_manpower = 1
 			}
-			crimea_area = {
-				limit = {
-					NOT = {
-						owned_by = ROOT
+			custom_tooltip = rip_zaz_mtt_claim_crimea_azov_p
+			hidden_effect = {
+				crimea_area = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
 					}
-					NOT = {
-						is_core = ROOT
-					}
+					add_permanent_claim = ROOT
 				}
-				add_permanent_claim = ROOT
-			}
-			azov_area = {
-				limit = {
-					NOT = {
-						owned_by = ROOT
+				azov_area = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
 					}
-					NOT = {
-						is_core = ROOT
-					}
+					add_permanent_claim = ROOT
 				}
-				add_permanent_claim = ROOT
 			}
 		}
 	}
@@ -2569,20 +2617,23 @@ ZAZ_TUR_missions_3 = {
 			}
 		}
 		effect = {
-			every_neighbor_country = {
-				limit = {
-					NOT = {
-						alliance_with = ROOT
+			custom_tooltip = rip_zaz_mtt_neighbour_dread
+			hidden_effect = {
+				every_neighbor_country = {
+					limit = {
+						NOT = {
+							alliance_with = ROOT
+						}
+						NOT = {
+							is_subject_of = ROOT
+						}
 					}
-					NOT = {
-						is_subject_of = ROOT
+					add_country_modifier = {
+						name = zaz_unchecked_horde
+						duration = 10950
 					}
+					add_stability = -1
 				}
-				add_country_modifier = {
-					name = zaz_unchecked_horde
-					duration = 10950
-				}
-				add_stability = -1
 			}
 			add_country_modifier = {
 				name = zaz_turkish_help
@@ -2630,26 +2681,29 @@ ZAZ_TUR_missions_4 = {
 		position = 10
 		required_missions = { ZAZ_TUR_side_tur }
 		trigger = {
-			OR = {
-				AND = {
-					exists = RUS
-					OR = {
-						is_rival = RUS
-						reverse_has_opinion_modifier = { who = RUS modifier = insulted }
-						NOT = { reverse_has_opinion = { who = RUS value = -50 } }
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_rus_hostile
+				OR = {
+					AND = {
+						exists = RUS
+						OR = {
+							is_rival = RUS
+							reverse_has_opinion_modifier = { who = RUS modifier = insulted }
+							NOT = { reverse_has_opinion = { who = RUS value = -50 } }
+						}
 					}
-				}
-				AND = {
-					exists = MOS
-					OR = {
-						is_rival = MOS
-						reverse_has_opinion_modifier = { who = MOS modifier = insulted }
-						NOT = { reverse_has_opinion = { who = MOS value = -50 } }
+					AND = {
+						exists = MOS
+						OR = {
+							is_rival = MOS
+							reverse_has_opinion_modifier = { who = MOS modifier = insulted }
+							NOT = { reverse_has_opinion = { who = MOS value = -50 } }
+						}
 					}
-				}
-				AND = {
-					NOT = { exists = MOS }
-					NOT = { exists = RUS }
+					AND = {
+						NOT = { exists = MOS }
+						NOT = { exists = RUS }
+					}
 				}
 			}
 		}
@@ -2714,7 +2768,7 @@ ZAZ_TUR_missions_4 = {
 	ZAZ_TUR_pontic_grain_fleet = {
 		icon = mission_galleys_in_port
 		position = 12
-		required_missions = { ZAZ_TUR_convert_islam ZAZ_TUR_slave_trade }
+		required_missions = { ZAZ_TUR_convert_islam }
 		trigger = {
 			OR = {
 				alliance_with = TUR
@@ -2779,43 +2833,46 @@ ZAZ_TUR_missions_5 = {
 				limit = { has_estate = estate_cossacks }
 				add_estate_loyalty = { estate = estate_cossacks loyalty = 10 }
 			}
-			1943 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+			custom_tooltip = rip_zaz_mtt_claim_1943_1944_290_p
+			hidden_effect = {
+				1943 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			1944 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				1944 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			290 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				290 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -2823,7 +2880,7 @@ ZAZ_TUR_missions_5 = {
 
 	ZAZ_TUR_settle_south = {
 		icon = mission_restore_kiev
-		position = 11
+		position = 10
 		required_missions = { ZAZ_TUR_expand_border }
 		provinces_to_highlight = {
 			OR = {
@@ -2881,49 +2938,52 @@ ZAZ_TUR_missions_5 = {
 				add_country_modifier = { name = sloboda_regimental_chancery duration = 3650 }
 			}
 			else = {
-				sloboda_ukraine_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				custom_tooltip = rip_zaz_mtt_claim_sloboda_ukraine_west_dniepr_east_dniepr_podolia_volhynia_p
+				hidden_effect = {
+					sloboda_ukraine_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				west_dniepr_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					west_dniepr_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				east_dniepr_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					east_dniepr_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				podolia_volhynia_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					podolia_volhynia_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -2931,7 +2991,7 @@ ZAZ_TUR_missions_5 = {
 
 	ZAZ_TUR_settle_north = {
 		icon = mission_break_the_tatar_yoke
-		position = 12
+		position = 11
 		required_missions = { ZAZ_TUR_settle_south }
 		provinces_to_highlight = {
 			OR = {
@@ -2950,27 +3010,30 @@ ZAZ_TUR_missions_5 = {
 			}
 		}
 		trigger = {
-			OR = {
-				AND = {
-					has_institution = printing_press
-					zaz_frontier_collegium = yes
-				}
-				AND = {
-					sloboda_ukraine_area = {
-						type = all
-						owned_by = ROOT
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_north
+				OR = {
+					AND = {
+						has_institution = printing_press
+						zaz_frontier_collegium = yes
 					}
-					west_dniepr_area = {
-						type = all
-						owned_by = ROOT
-					}
-					east_dniepr_area = {
-						type = all
-						owned_by = ROOT
-					}
-					podolia_volhynia_area = {
-						type = all
-						owned_by = ROOT
+					AND = {
+						sloboda_ukraine_area = {
+							type = all
+							owned_by = ROOT
+						}
+						west_dniepr_area = {
+							type = all
+							owned_by = ROOT
+						}
+						east_dniepr_area = {
+							type = all
+							owned_by = ROOT
+						}
+						podolia_volhynia_area = {
+							type = all
+							owned_by = ROOT
+						}
 					}
 				}
 			}
@@ -2988,49 +3051,52 @@ ZAZ_TUR_missions_5 = {
 				capital_scope = { add_base_tax = 1 }
 			}
 			else = {
-				pripyat_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				custom_tooltip = rip_zaz_mtt_claim_pripyat_minsk_white_ruthenia_smolensk_p
+				hidden_effect = {
+					pripyat_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				minsk_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					minsk_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				white_ruthenia_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					white_ruthenia_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				smolensk_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					smolensk_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -3178,43 +3244,46 @@ ZAZ_RUS_missions_2 = {
 			add_mil_power = 50
 			add_prestige = 10
 			add_yearly_manpower = 0.5
-			1943 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+			custom_tooltip = rip_zaz_mtt_claim_1943_1944_290_p
+			hidden_effect = {
+				1943 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			1944 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				1944 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			290 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				290 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -3280,49 +3349,52 @@ ZAZ_RUS_missions_2 = {
 				add_country_modifier = { name = sloboda_regimental_chancery duration = 3650 }
 			}
 			else = {
-				sloboda_ukraine_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				custom_tooltip = rip_zaz_mtt_claim_sloboda_ukraine_west_dniepr_east_dniepr_podolia_volhynia_p
+				hidden_effect = {
+					sloboda_ukraine_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				west_dniepr_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					west_dniepr_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				east_dniepr_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					east_dniepr_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				podolia_volhynia_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					podolia_volhynia_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -3349,27 +3421,30 @@ ZAZ_RUS_missions_2 = {
 			}
 		}
 		trigger = {
-			OR = {
-				AND = {
-					has_institution = printing_press
-					zaz_frontier_collegium = yes
-				}
-				AND = {
-					sloboda_ukraine_area = {
-						type = all
-						owned_by = ROOT
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_north
+				OR = {
+					AND = {
+						has_institution = printing_press
+						zaz_frontier_collegium = yes
 					}
-					west_dniepr_area = {
-						type = all
-						owned_by = ROOT
-					}
-					east_dniepr_area = {
-						type = all
-						owned_by = ROOT
-					}
-					podolia_volhynia_area = {
-						type = all
-						owned_by = ROOT
+					AND = {
+						sloboda_ukraine_area = {
+							type = all
+							owned_by = ROOT
+						}
+						west_dniepr_area = {
+							type = all
+							owned_by = ROOT
+						}
+						east_dniepr_area = {
+							type = all
+							owned_by = ROOT
+						}
+						podolia_volhynia_area = {
+							type = all
+							owned_by = ROOT
+						}
 					}
 				}
 			}
@@ -3387,49 +3462,52 @@ ZAZ_RUS_missions_2 = {
 				capital_scope = { add_base_tax = 1 }
 			}
 			else = {
-				pripyat_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				custom_tooltip = rip_zaz_mtt_claim_pripyat_minsk_white_ruthenia_smolensk_p
+				hidden_effect = {
+					pripyat_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				minsk_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					minsk_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				white_ruthenia_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					white_ruthenia_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				smolensk_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					smolensk_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -3451,26 +3529,29 @@ ZAZ_RUS_missions_3 = {
 		position = 9
 		required_missions = { ZAZ_ally_rus }
 		trigger = {
-			OR = {
-				AND = {
-					exists = TUR
-					OR = {
-						is_rival = TUR
-						reverse_has_opinion_modifier = { who = TUR modifier = insulted }
-						NOT = { reverse_has_opinion = { who = TUR value = -50 } }
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_tur_hostile
+				OR = {
+					AND = {
+						exists = TUR
+						OR = {
+							is_rival = TUR
+							reverse_has_opinion_modifier = { who = TUR modifier = insulted }
+							NOT = { reverse_has_opinion = { who = TUR value = -50 } }
+						}
 					}
-				}
-				AND = {
-					exists = RUM
-					OR = {
-						is_rival = RUM
-						reverse_has_opinion_modifier = { who = RUM modifier = insulted }
-						NOT = { reverse_has_opinion = { who = RUM value = -50 } }
+					AND = {
+						exists = RUM
+						OR = {
+							is_rival = RUM
+							reverse_has_opinion_modifier = { who = RUM modifier = insulted }
+							NOT = { reverse_has_opinion = { who = RUM value = -50 } }
+						}
 					}
-				}
-				AND = {
-					NOT = { exists = TUR }
-					NOT = { exists = RUM }
+					AND = {
+						NOT = { exists = TUR }
+						NOT = { exists = RUM }
+					}
 				}
 			}
 		}
@@ -3612,27 +3693,30 @@ ZAZ_RUS_missions_4 = {
 		effect = {
 			add_army_tradition = 10
 			add_yearly_manpower = 0.5
-			zaporizhia_area = {
-				limit = {
-					NOT = {
-						owned_by = ROOT
+			custom_tooltip = rip_zaz_mtt_claim_zaporizhia_yedisan_p
+			hidden_effect = {
+				zaporizhia_area = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
 					}
-					NOT = {
-						is_core = ROOT
-					}
+					add_permanent_claim = ROOT
 				}
-				add_permanent_claim = ROOT
-			}
-			yedisan_area = {
-				limit = {
-					NOT = {
-						owned_by = ROOT
+				yedisan_area = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
 					}
-					NOT = {
-						is_core = ROOT
-					}
+					add_permanent_claim = ROOT
 				}
-				add_permanent_claim = ROOT
 			}
 		}
 	}
@@ -3677,27 +3761,30 @@ ZAZ_RUS_missions_4 = {
 				add_base_manpower = 1
 				add_local_autonomy = -15
 			}
-			crimea_area = {
-				limit = {
-					NOT = {
-						owned_by = ROOT
+			custom_tooltip = rip_zaz_mtt_claim_crimea_azov_p
+			hidden_effect = {
+				crimea_area = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
 					}
-					NOT = {
-						is_core = ROOT
-					}
+					add_permanent_claim = ROOT
 				}
-				add_permanent_claim = ROOT
-			}
-			azov_area = {
-				limit = {
-					NOT = {
-						owned_by = ROOT
+				azov_area = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
 					}
-					NOT = {
-						is_core = ROOT
-					}
+					add_permanent_claim = ROOT
 				}
-				add_permanent_claim = ROOT
 			}
 		}
 	}
@@ -3763,20 +3850,23 @@ ZAZ_RUS_missions_4 = {
 			}
 		}
 		effect = {
-			every_neighbor_country = {
-				limit = {
-					NOT = {
-						alliance_with = ROOT
+			custom_tooltip = rip_zaz_mtt_neighbour_dread
+			hidden_effect = {
+				every_neighbor_country = {
+					limit = {
+						NOT = {
+							alliance_with = ROOT
+						}
+						NOT = {
+							is_subject_of = ROOT
+						}
 					}
-					NOT = {
-						is_subject_of = ROOT
+					add_country_modifier = {
+						name = zaz_unchecked_horde
+						duration = 10950
 					}
+					add_stability = -1
 				}
-				add_country_modifier = {
-					name = zaz_unchecked_horde
-					duration = 10950
-				}
-				add_stability = -1
 			}
 			add_country_modifier = {
 				name = zaz_russian_help
@@ -3981,40 +4071,43 @@ ZAZ_GOL_missions_1 = {
 			2410 = {
 				add_base_production = 1
 			}
-			285 = {
-				if = {
-					limit = {
-						NOT = { owned_by = ROOT }
-						owner = { NOT = { alliance_with = ROOT } }
-						NOT = {
-							is_core = ROOT
+			custom_tooltip = rip_zaz_mtt_claim_285_2447_286_p
+			hidden_effect = {
+				285 = {
+					if = {
+						limit = {
+							NOT = { owned_by = ROOT }
+							owner = { NOT = { alliance_with = ROOT } }
+							NOT = {
+								is_core = ROOT
+							}
 						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			2447 = {
-				if = {
-					limit = {
-						NOT = { owned_by = ROOT }
-						owner = { NOT = { alliance_with = ROOT } }
-						NOT = {
-							is_core = ROOT
+				2447 = {
+					if = {
+						limit = {
+							NOT = { owned_by = ROOT }
+							owner = { NOT = { alliance_with = ROOT } }
+							NOT = {
+								is_core = ROOT
+							}
 						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			286 = {
-				if = {
-					limit = {
-						NOT = { owned_by = ROOT }
-						owner = { NOT = { alliance_with = ROOT } }
-						NOT = {
-							is_core = ROOT
+				286 = {
+					if = {
+						limit = {
+							NOT = { owned_by = ROOT }
+							owner = { NOT = { alliance_with = ROOT } }
+							NOT = {
+								is_core = ROOT
+							}
 						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -4359,49 +4452,52 @@ ZAZ_GOL_missions_3 = {
 			}
 		}
 		trigger = {
-			OR = {
-				AND = {
-					alliance_with = GOL
-					GOL = {
-						has_opinion = { who = ROOT value = 150 }
-						trust = { who = ROOT value = 60 }
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_horde_friend
+				OR = {
+					AND = {
+						alliance_with = GOL
+						GOL = {
+							has_opinion = { who = ROOT value = 150 }
+							trust = { who = ROOT value = 60 }
+						}
 					}
-				}
-				AND = {
-					alliance_with = GLH
-					GLH = {
-						has_opinion = { who = ROOT value = 150 }
-						trust = { who = ROOT value = 60 }
+					AND = {
+						alliance_with = GLH
+						GLH = {
+							has_opinion = { who = ROOT value = 150 }
+							trust = { who = ROOT value = 60 }
+						}
 					}
-				}
-				AND = {
-					alliance_with = AST
-					AST = {
-						has_opinion = { who = ROOT value = 150 }
-						trust = { who = ROOT value = 60 }
+					AND = {
+						alliance_with = AST
+						AST = {
+							has_opinion = { who = ROOT value = 150 }
+							trust = { who = ROOT value = 60 }
+						}
 					}
-				}
-				AND = {
-					alliance_with = NOG
-					NOG = {
-						has_opinion = { who = ROOT value = 150 }
-						trust = { who = ROOT value = 60 }
+					AND = {
+						alliance_with = NOG
+						NOG = {
+							has_opinion = { who = ROOT value = 150 }
+							trust = { who = ROOT value = 60 }
+						}
 					}
-				}
-				AND = {
-					alliance_with = KAZ
-					KAZ = {
-						has_opinion = { who = ROOT value = 150 }
-						trust = { who = ROOT value = 60 }
+					AND = {
+						alliance_with = KAZ
+						KAZ = {
+							has_opinion = { who = ROOT value = 150 }
+							trust = { who = ROOT value = 60 }
+						}
 					}
-				}
-				AND = {
-					NOT = { exists = GOL }
-					NOT = { exists = GLH }
-					NOT = { exists = AST }
-					NOT = { exists = NOG }
-					NOT = { exists = KAZ }
-					total_development = 350
+					AND = {
+						NOT = { exists = GOL }
+						NOT = { exists = GLH }
+						NOT = { exists = AST }
+						NOT = { exists = NOG }
+						NOT = { exists = KAZ }
+						total_development = 350
+					}
 				}
 			}
 			owns = 283
@@ -4411,12 +4507,15 @@ ZAZ_GOL_missions_3 = {
 			}
 			stability = 2
 			NOT = { war_exhaustion = 2 }
-			OR = {
-				285 = { has_province_modifier = kaffa_ransom_exchange }
-				285 = { NOT = { has_province_modifier = crimean_yasyr_market } }
-				AND = {
-					diplomatic_reputation = 2
-					NOT = { has_country_modifier = zaz_slave_raiders }
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_kaffa
+				OR = {
+					285 = { has_province_modifier = kaffa_ransom_exchange }
+					285 = { NOT = { has_province_modifier = crimean_yasyr_market } }
+					AND = {
+						diplomatic_reputation = 2
+						NOT = { has_country_modifier = zaz_slave_raiders }
+					}
 				}
 			}
 		}
@@ -4458,37 +4557,40 @@ ZAZ_GOL_missions_3 = {
 			}
 		}
 		effect = {
-			pskov_area = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
+			custom_tooltip = rip_zaz_mtt_claim_pskov_tver_moscow_oka
+			hidden_effect = {
+				pskov_area = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
 				}
-				add_claim = ROOT
-			}
-			tver_area = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
+				tver_area = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
 				}
-				add_claim = ROOT
-			}
-			moscow_area = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
+				moscow_area = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
 				}
-				add_claim = ROOT
-			}
-			oka_area = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
+				oka_area = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
 				}
-				add_claim = ROOT
 			}
 			add_country_modifier = {
 				name = zaz_ruthenia
@@ -4584,36 +4686,39 @@ ZAZ_GOL_missions_4 = {
 		effect = {
 			add_army_tradition = 10
 			add_mil_power = 50
-			2410 = {
-				if = {
+			custom_tooltip = rip_zaz_mtt_claim_2410_yedisan_zaporizhia_p
+			hidden_effect = {
+				2410 = {
+					if = {
+						limit = {
+							NOT = { owned_by = ROOT }
+							NOT = { is_core = ROOT }
+						}
+						add_permanent_claim = ROOT
+					}
+				}
+				yedisan_area = {
 					limit = {
-						NOT = { owned_by = ROOT }
-						NOT = { is_core = ROOT }
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
 					}
 					add_permanent_claim = ROOT
 				}
-			}
-			yedisan_area = {
-				limit = {
-					NOT = {
-						owned_by = ROOT
+				zaporizhia_area = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
 					}
-					NOT = {
-						is_core = ROOT
-					}
+					add_permanent_claim = ROOT
 				}
-				add_permanent_claim = ROOT
-			}
-			zaporizhia_area = {
-				limit = {
-					NOT = {
-						owned_by = ROOT
-					}
-					NOT = {
-						is_core = ROOT
-					}
-				}
-				add_permanent_claim = ROOT
 			}
 			282 = {
 				if = {
@@ -4674,56 +4779,59 @@ ZAZ_GOL_missions_4 = {
 			282 = {
 				add_base_production = 1
 			}
-			284 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+			custom_tooltip = rip_zaz_mtt_claim_284_2413_2414_287_p
+			hidden_effect = {
+				284 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			2413 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				2413 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			2414 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				2414 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			287 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				287 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -4872,31 +4980,34 @@ ZAZ_GOL_missions_4 = {
 				}
 			}
 			else = {
-				422 = {
-					if = {
-						limit = {
-							NOT = { owned_by = ROOT }
-							NOT = { is_core = ROOT }
+				custom_tooltip = rip_zaz_mtt_claim_422_2198_4306
+				hidden_effect = {
+					422 = {
+						if = {
+							limit = {
+								NOT = { owned_by = ROOT }
+								NOT = { is_core = ROOT }
+							}
+							add_claim = ROOT
 						}
-						add_claim = ROOT
 					}
-				}
-				2198 = {
-					if = {
-						limit = {
-							NOT = { owned_by = ROOT }
-							NOT = { is_core = ROOT }
+					2198 = {
+						if = {
+							limit = {
+								NOT = { owned_by = ROOT }
+								NOT = { is_core = ROOT }
+							}
+							add_claim = ROOT
 						}
-						add_claim = ROOT
 					}
-				}
-				4306 = {
-					if = {
-						limit = {
-							NOT = { owned_by = ROOT }
-							NOT = { is_core = ROOT }
+					4306 = {
+						if = {
+							limit = {
+								NOT = { owned_by = ROOT }
+								NOT = { is_core = ROOT }
+							}
+							add_claim = ROOT
 						}
-						add_claim = ROOT
 					}
 				}
 			}
@@ -5075,6 +5186,195 @@ ZAZ_UKR_missions_1 = {
 			add_dip_power = 100
 		}
 	}
+
+	ZAZ_UKR_ruthenia = {
+		icon = mission_assemble_an_army
+		position = 11
+		required_missions = { ZAZ_UKR_politics_2 }
+		provinces_to_highlight = {
+			province_id = 283
+			NOT = { owned_by = ROOT }
+		}
+		trigger = {
+			is_subject = no
+			owns_core_province = 283
+			stability = 2
+			NOT = { has_disaster = zaporozhian_sich_crisis }
+			OR = {
+				republican_tradition = 80
+				legitimacy_equivalent = 90
+			}
+			army_tradition = 50
+			num_of_owned_provinces_with = {
+				value = 3
+				fort_level = 2
+			}
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_neighbours
+				calc_true_if = {
+					desc = zaz_ukr_endured_neighbors_tt
+					OR = {
+						AND = { NOT = { exists = POL } NOT = { exists = PLC } }
+						truce_with = POL
+						truce_with = PLC
+						AND = { exists = PLC army_size = PLC }
+						AND = { NOT = { exists = PLC } exists = POL army_size = POL }
+					}
+					OR = {
+						AND = { NOT = { exists = MOS } NOT = { exists = RUS } }
+						truce_with = MOS
+						truce_with = RUS
+						AND = { exists = RUS army_size = RUS }
+						AND = { NOT = { exists = RUS } exists = MOS army_size = MOS }
+					}
+					OR = {
+						AND = { NOT = { exists = TUR } NOT = { exists = RUM } }
+						truce_with = TUR
+						truce_with = RUM
+						AND = { exists = TUR army_size = TUR }
+						AND = { exists = RUM army_size = RUM }
+					}
+					OR = {
+						AND = { NOT = { exists = CRI } NOT = { exists = GOL } NOT = { exists = GLH } }
+						truce_with = CRI
+						truce_with = GOL
+						truce_with = GLH
+						AND = { exists = CRI army_size = CRI }
+						AND = { exists = GOL army_size = GOL }
+						AND = { exists = GLH army_size = GLH }
+					}
+					amount = 3
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = zaz_ukr_unbroken_liberties
+				duration = -1
+			}
+			add_prestige = 25
+			add_adm_power = 100
+			add_mil_power = 100
+			set_country_flag = zaz_ukr_liberties_preserved
+		}
+	}
+
+	ZAZ_UKR_russia = {
+		icon = mission_build_up_to_force_limit
+		position = 12
+		required_missions = { ZAZ_UKR_ruthenia }
+		provinces_to_highlight = {
+			province_id = 295
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		trigger = {
+			is_subject = no
+			army_size = 40
+			OR = {
+				war_with = MOS
+				war_with = RUS
+				295 = { country_or_non_sovereign_subject_holds = ROOT }
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 8
+					region = russia_region
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = rip_zaz_mtt_claim_pskov_tver_moscow_oka
+			hidden_effect = {
+				pskov_area = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
+				}
+				tver_area = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
+				}
+				moscow_area = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
+				}
+				oka_area = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
+				}
+			}
+			add_army_tradition = 15
+			add_mil_power = 50
+		}
+	}
+
+	ZAZ_UKR_russia_2 = {
+		icon = mission_conquer_50_development
+		position = 13
+		required_missions = { ZAZ_UKR_russia }
+		provinces_to_highlight = {
+			region = russia_region
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		trigger = {
+			295 = { country_or_non_sovereign_subject_holds = ROOT }
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				value = 23
+				region = russia_region
+			}
+		}
+		effect = {
+			russia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_claim = ROOT
+			}
+			add_prestige = 20
+			add_mil_power = 100
+		}
+	}
+
+	ZAZ_UKR_russia_3 = {
+		icon = mission_assemble_an_army
+		position = 14
+		required_missions = { ZAZ_UKR_russia_2 }
+		provinces_to_highlight = {
+			region = russia_region
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		trigger = {
+			russia_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = zaz_russia_buff
+				duration = -1
+			}
+			add_prestige = 50
+			add_adm_power = 100
+			add_dip_power = 100
+			add_mil_power = 100
+		}
+	}
 }
 
 ZAZ_UKR_missions_2 = {
@@ -5110,43 +5410,46 @@ ZAZ_UKR_missions_2 = {
 		effect = {
 			add_mil_power = 50
 			add_army_tradition = 10
-			1943 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+			custom_tooltip = rip_zaz_mtt_claim_1943_1944_290_p
+			hidden_effect = {
+				1943 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			1944 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				1944 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			290 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				290 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -5212,27 +5515,30 @@ ZAZ_UKR_missions_2 = {
 				add_country_modifier = { name = sloboda_regimental_chancery duration = 3650 }
 			}
 			else = {
-				west_dniepr_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				custom_tooltip = rip_zaz_mtt_claim_west_dniepr_east_dniepr_p
+				hidden_effect = {
+					west_dniepr_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				east_dniepr_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					east_dniepr_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -5291,27 +5597,30 @@ ZAZ_UKR_missions_2 = {
 				capital_scope = { add_base_tax = 1 }
 			}
 			else = {
-				minsk_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				custom_tooltip = rip_zaz_mtt_claim_minsk_white_ruthenia_p
+				hidden_effect = {
+					minsk_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				white_ruthenia_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					white_ruthenia_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -5350,189 +5659,6 @@ ZAZ_UKR_missions_2 = {
 				}
 				add_permanent_claim = ROOT
 			}
-		}
-	}
-
-	ZAZ_UKR_ruthenia = {
-		icon = mission_assemble_an_army
-		position = 13
-		required_missions = { ZAZ_UKR_politics_2 }
-		provinces_to_highlight = {
-			province_id = 283
-			NOT = { owned_by = ROOT }
-		}
-		trigger = {
-			is_subject = no
-			owns_core_province = 283
-			stability = 2
-			NOT = { has_disaster = zaporozhian_sich_crisis }
-			OR = {
-				republican_tradition = 80
-				legitimacy_equivalent = 90
-			}
-			army_tradition = 50
-			num_of_owned_provinces_with = {
-				value = 3
-				fort_level = 2
-			}
-			calc_true_if = {
-				desc = zaz_ukr_endured_neighbors_tt
-				OR = {
-					AND = { NOT = { exists = POL } NOT = { exists = PLC } }
-					truce_with = POL
-					truce_with = PLC
-					AND = { exists = PLC army_size = PLC }
-					AND = { NOT = { exists = PLC } exists = POL army_size = POL }
-				}
-				OR = {
-					AND = { NOT = { exists = MOS } NOT = { exists = RUS } }
-					truce_with = MOS
-					truce_with = RUS
-					AND = { exists = RUS army_size = RUS }
-					AND = { NOT = { exists = RUS } exists = MOS army_size = MOS }
-				}
-				OR = {
-					AND = { NOT = { exists = TUR } NOT = { exists = RUM } }
-					truce_with = TUR
-					truce_with = RUM
-					AND = { exists = TUR army_size = TUR }
-					AND = { exists = RUM army_size = RUM }
-				}
-				OR = {
-					AND = { NOT = { exists = CRI } NOT = { exists = GOL } NOT = { exists = GLH } }
-					truce_with = CRI
-					truce_with = GOL
-					truce_with = GLH
-					AND = { exists = CRI army_size = CRI }
-					AND = { exists = GOL army_size = GOL }
-					AND = { exists = GLH army_size = GLH }
-				}
-				amount = 3
-			}
-		}
-		effect = {
-			add_country_modifier = {
-				name = zaz_ukr_unbroken_liberties
-				duration = -1
-			}
-			add_prestige = 25
-			add_adm_power = 100
-			add_mil_power = 100
-			set_country_flag = zaz_ukr_liberties_preserved
-		}
-	}
-
-	ZAZ_UKR_russia = {
-		icon = mission_build_up_to_force_limit
-		position = 14
-		required_missions = { ZAZ_UKR_ruthenia }
-		provinces_to_highlight = {
-			province_id = 295
-			NOT = { country_or_non_sovereign_subject_holds = ROOT }
-		}
-		trigger = {
-			is_subject = no
-			army_size = 40
-			OR = {
-				war_with = MOS
-				war_with = RUS
-				295 = { country_or_non_sovereign_subject_holds = ROOT }
-				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-					value = 8
-					region = russia_region
-				}
-			}
-		}
-		effect = {
-			pskov_area = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
-				add_claim = ROOT
-			}
-			tver_area = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
-				add_claim = ROOT
-			}
-			moscow_area = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
-				add_claim = ROOT
-			}
-			oka_area = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
-				add_claim = ROOT
-			}
-			add_army_tradition = 15
-			add_mil_power = 50
-		}
-	}
-
-	ZAZ_UKR_russia_2 = {
-		icon = mission_conquer_50_development
-		position = 15
-		required_missions = { ZAZ_UKR_russia }
-		provinces_to_highlight = {
-			region = russia_region
-			NOT = { country_or_non_sovereign_subject_holds = ROOT }
-		}
-		trigger = {
-			295 = { country_or_non_sovereign_subject_holds = ROOT }
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				value = 23
-				region = russia_region
-			}
-		}
-		effect = {
-			russia_region = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
-				}
-				add_claim = ROOT
-			}
-			add_prestige = 20
-			add_mil_power = 100
-		}
-	}
-
-	ZAZ_UKR_russia_3 = {
-		icon = mission_assemble_an_army
-		position = 16
-		required_missions = { ZAZ_UKR_russia_2 }
-		provinces_to_highlight = {
-			region = russia_region
-			NOT = { country_or_non_sovereign_subject_holds = ROOT }
-		}
-		trigger = {
-			russia_region = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-		}
-		effect = {
-			add_country_modifier = {
-				name = zaz_russia_buff
-				duration = -1
-			}
-			add_prestige = 50
-			add_adm_power = 100
-			add_dip_power = 100
-			add_mil_power = 100
 		}
 	}
 }
@@ -5577,40 +5703,43 @@ ZAZ_UKR_missions_3 = {
 			2410 = {
 				add_base_production = 1
 			}
-			285 = {
-				if = {
-					limit = {
-						NOT = { owned_by = ROOT }
-						owner = { NOT = { alliance_with = ROOT } }
-						NOT = {
-							is_core = ROOT
+			custom_tooltip = rip_zaz_mtt_claim_285_2447_286_p
+			hidden_effect = {
+				285 = {
+					if = {
+						limit = {
+							NOT = { owned_by = ROOT }
+							owner = { NOT = { alliance_with = ROOT } }
+							NOT = {
+								is_core = ROOT
+							}
 						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			2447 = {
-				if = {
-					limit = {
-						NOT = { owned_by = ROOT }
-						owner = { NOT = { alliance_with = ROOT } }
-						NOT = {
-							is_core = ROOT
+				2447 = {
+					if = {
+						limit = {
+							NOT = { owned_by = ROOT }
+							owner = { NOT = { alliance_with = ROOT } }
+							NOT = {
+								is_core = ROOT
+							}
 						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			286 = {
-				if = {
-					limit = {
-						NOT = { owned_by = ROOT }
-						owner = { NOT = { alliance_with = ROOT } }
-						NOT = {
-							is_core = ROOT
+				286 = {
+					if = {
+						limit = {
+							NOT = { owned_by = ROOT }
+							owner = { NOT = { alliance_with = ROOT } }
+							NOT = {
+								is_core = ROOT
+							}
 						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -5686,30 +5815,33 @@ ZAZ_UKR_missions_3 = {
 
 	ZAZ_UKR_insult_tur = {
 		icon = mission_eastern_european_city
-		position = 15
+		position = 14
 		required_missions = { ZAZ_UKR_sieze_ports_1 }
 		trigger = {
-			OR = {
-				AND = {
-					OR = {
-						exists = TUR
-						exists = RUM
-					}
-					OR = {
-						reverse_has_opinion_modifier = {
-							who = TUR
-							modifier = insulted
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_porte_insulted
+				OR = {
+					AND = {
+						OR = {
+							exists = TUR
+							exists = RUM
 						}
-						reverse_has_opinion_modifier = {
-							who = RUM
-							modifier = insulted
+						OR = {
+							reverse_has_opinion_modifier = {
+								who = TUR
+								modifier = insulted
+							}
+							reverse_has_opinion_modifier = {
+								who = RUM
+								modifier = insulted
+							}
 						}
 					}
-				}
-				NOT = {
-					OR = {
-						exists = TUR
-						exists = RUM
+					NOT = {
+						OR = {
+							exists = TUR
+							exists = RUM
+						}
 					}
 				}
 			}
@@ -5836,27 +5968,30 @@ ZAZ_UKR_missions_4 = {
 		effect = {
 			add_army_tradition = 10
 			add_yearly_manpower = 0.5
-			zaporizhia_area = {
-				limit = {
-					NOT = {
-						owned_by = ROOT
+			custom_tooltip = rip_zaz_mtt_claim_zaporizhia_yedisan_p
+			hidden_effect = {
+				zaporizhia_area = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
 					}
-					NOT = {
-						is_core = ROOT
-					}
+					add_permanent_claim = ROOT
 				}
-				add_permanent_claim = ROOT
-			}
-			yedisan_area = {
-				limit = {
-					NOT = {
-						owned_by = ROOT
+				yedisan_area = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
 					}
-					NOT = {
-						is_core = ROOT
-					}
+					add_permanent_claim = ROOT
 				}
-				add_permanent_claim = ROOT
 			}
 		}
 	}
@@ -5900,34 +6035,37 @@ ZAZ_UKR_missions_4 = {
 				add_local_autonomy = -15
 				add_base_manpower = 1
 			}
-			crimea_area = {
-				limit = {
-					NOT = {
-						owned_by = ROOT
+			custom_tooltip = rip_zaz_mtt_claim_crimea_azov_p
+			hidden_effect = {
+				crimea_area = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
 					}
-					NOT = {
-						is_core = ROOT
-					}
+					add_permanent_claim = ROOT
 				}
-				add_permanent_claim = ROOT
-			}
-			azov_area = {
-				limit = {
-					NOT = {
-						owned_by = ROOT
+				azov_area = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
 					}
-					NOT = {
-						is_core = ROOT
-					}
+					add_permanent_claim = ROOT
 				}
-				add_permanent_claim = ROOT
 			}
 		}
 	}
 
 	ZAZ_UKR_sieze_ports = {
 		icon = mission_restore_kiev
-		position = 13
+		position = 12
 		required_missions = { ZAZ_UKR_end_crimea }
 		provinces_to_highlight = {
 			OR = {
@@ -5962,7 +6100,7 @@ ZAZ_UKR_missions_4 = {
 
 	ZAZ_UKR_sieze_ports_1 = {
 		icon = mission_have_two_subjects
-		position = 14
+		position = 13
 		required_missions = { ZAZ_UKR_sieze_ports }
 		provinces_to_highlight = {
 			culture = crimean
@@ -5993,7 +6131,7 @@ ZAZ_UKR_missions_4 = {
 
 	ZAZ_UKR_hatman = {
 		icon = mission_conquer_50_development
-		position = 15
+		position = 14
 		required_missions = { ZAZ_UKR_sieze_ports_1 }
 		provinces_to_highlight = {
 			OR = {
@@ -6005,17 +6143,20 @@ ZAZ_UKR_missions_4 = {
 			}
 		}
 		trigger = {
-			OR = {
-				NOT = {
-					OR = {
-						exists = LIT
-						exists = POL
-						exists = PLC
-					}
-				}
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_crown_matched
 				OR = {
-					army_size = POL
-					army_size = PLC
+					NOT = {
+						OR = {
+							exists = LIT
+							exists = POL
+							exists = PLC
+						}
+					}
+					OR = {
+						army_size = POL
+						army_size = PLC
+					}
 				}
 			}
 			OR = {
@@ -6040,18 +6181,21 @@ ZAZ_UKR_missions_4 = {
 			}
 		}
 		effect = {
-			every_neighbor_country = {
-				limit = {
-					NOT = {
-						alliance_with = ROOT
+			custom_tooltip = rip_zaz_mtt_neighbour_unease
+			hidden_effect = {
+				every_neighbor_country = {
+					limit = {
+						NOT = {
+							alliance_with = ROOT
+						}
+						NOT = {
+							is_subject_of = ROOT
+						}
 					}
-					NOT = {
-						is_subject_of = ROOT
+					add_country_modifier = {
+						name = zaz_unchecked_horde
+						duration = 5475
 					}
-				}
-				add_country_modifier = {
-					name = zaz_unchecked_horde
-					duration = 5475
 				}
 			}
 			add_country_modifier = {
@@ -6117,38 +6261,41 @@ ZAZ_UKR_missions_5 = {
 				add_country_modifier = { name = prl_brotherhood_schools duration = 5475 }
 			}
 			else = {
-				sloboda_ukraine_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				custom_tooltip = rip_zaz_mtt_claim_sloboda_ukraine_smolensk_chernigov_p
+				hidden_effect = {
+					sloboda_ukraine_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				smolensk_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					smolensk_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				chernigov_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					chernigov_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -6177,27 +6324,30 @@ ZAZ_POL_missions_1 = {
 			}
 		}
 		trigger = {
-			OR = {
-				AND = {
-					OR = {
-						exists = TUR
-						exists = RUM
-					}
-					OR = {
-						reverse_has_opinion_modifier = {
-							who = TUR
-							modifier = insulted
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_porte_insulted
+				OR = {
+					AND = {
+						OR = {
+							exists = TUR
+							exists = RUM
 						}
-						reverse_has_opinion_modifier = {
-							who = RUM
-							modifier = insulted
+						OR = {
+							reverse_has_opinion_modifier = {
+								who = TUR
+								modifier = insulted
+							}
+							reverse_has_opinion_modifier = {
+								who = RUM
+								modifier = insulted
+							}
 						}
 					}
-				}
-				NOT = {
-					OR = {
-						exists = TUR
-						exists = RUM
+					NOT = {
+						OR = {
+							exists = TUR
+							exists = RUM
+						}
 					}
 				}
 			}
@@ -6213,30 +6363,33 @@ ZAZ_POL_missions_1 = {
 				limit = { alliance_with = POL }
 				add_trust = { who = POL value = 5 mutual = yes }
 			}
-			1943 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+			custom_tooltip = rip_zaz_mtt_claim_1943_2405_p
+			hidden_effect = {
+				1943 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			2405 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				2405 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -6271,27 +6424,30 @@ ZAZ_POL_missions_1 = {
 			2405 = {
 				add_base_manpower = 1
 			}
-			moldavia_area = {
-				limit = {
-					NOT = {
-						owned_by = ROOT
+			custom_tooltip = rip_zaz_mtt_claim_moldavia_podolia_volhynia_p
+			hidden_effect = {
+				moldavia_area = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
 					}
-					NOT = {
-						is_core = ROOT
-					}
+					add_permanent_claim = ROOT
 				}
-				add_permanent_claim = ROOT
-			}
-			podolia_volhynia_area = {
-				limit = {
-					NOT = {
-						owned_by = ROOT
+				podolia_volhynia_area = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
 					}
-					NOT = {
-						is_core = ROOT
-					}
+					add_permanent_claim = ROOT
 				}
-				add_permanent_claim = ROOT
 			}
 		}
 	}
@@ -6417,27 +6573,30 @@ ZAZ_POL_missions_2 = {
 				add_country_modifier = { name = prl_brotherhood_schools duration = 5475 }
 			}
 			else = {
-				sloboda_ukraine_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				custom_tooltip = rip_zaz_mtt_claim_sloboda_ukraine_smolensk_p
+				hidden_effect = {
+					sloboda_ukraine_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				smolensk_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					smolensk_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -6505,28 +6664,31 @@ ZAZ_POL_missions_3 = {
 		effect = {
 			add_army_tradition = 10
 			add_mil_power = 50
-			2411 = {
-				if = {
-					limit = {
-						owned_by = CRI
+			custom_tooltip = rip_zaz_mtt_claim_2411_2412_1974_p
+			hidden_effect = {
+				2411 = {
+					if = {
+						limit = {
+							owned_by = CRI
+						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			2412 = {
-				if = {
-					limit = {
-						owned_by = CRI
+				2412 = {
+					if = {
+						limit = {
+							owned_by = CRI
+						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			1974 = {
-				if = {
-					limit = {
-						owned_by = CRI
+				1974 = {
+					if = {
+						limit = {
+							owned_by = CRI
+						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -6572,27 +6734,30 @@ ZAZ_POL_missions_3 = {
 				add_local_autonomy = -15
 				add_base_manpower = 1
 			}
-			crimea_area = {
-				limit = {
-					NOT = {
-						owned_by = ROOT
+			custom_tooltip = rip_zaz_mtt_claim_crimea_azov_p
+			hidden_effect = {
+				crimea_area = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
 					}
-					NOT = {
-						is_core = ROOT
-					}
+					add_permanent_claim = ROOT
 				}
-				add_permanent_claim = ROOT
-			}
-			azov_area = {
-				limit = {
-					NOT = {
-						owned_by = ROOT
+				azov_area = {
+					limit = {
+						NOT = {
+							owned_by = ROOT
+						}
+						NOT = {
+							is_core = ROOT
+						}
 					}
-					NOT = {
-						is_core = ROOT
-					}
+					add_permanent_claim = ROOT
 				}
-				add_permanent_claim = ROOT
 			}
 		}
 	}
@@ -6675,56 +6840,59 @@ ZAZ_POL_missions_4 = {
 		effect = {
 			add_prestige = 10
 			add_mil_power = 50
-			1756 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+			custom_tooltip = rip_zaz_mtt_claim_1756_1943_1944_290_p
+			hidden_effect = {
+				1756 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			1943 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				1943 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			1944 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				1944 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
-			}
-			290 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				290 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -6779,27 +6947,30 @@ ZAZ_POL_missions_4 = {
 				add_country_modifier = { name = sloboda_regimental_chancery duration = 3650 }
 			}
 			else = {
-				west_dniepr_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				custom_tooltip = rip_zaz_mtt_claim_west_dniepr_east_dniepr_p
+				hidden_effect = {
+					west_dniepr_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				east_dniepr_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					east_dniepr_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -6850,27 +7021,30 @@ ZAZ_POL_missions_4 = {
 				capital_scope = { add_base_tax = 1 }
 			}
 			else = {
-				minsk_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				custom_tooltip = rip_zaz_mtt_claim_minsk_white_ruthenia_p
+				hidden_effect = {
+					minsk_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
-				}
-				white_ruthenia_area = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+					white_ruthenia_area = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
+						add_permanent_claim = ROOT
 					}
-					add_permanent_claim = ROOT
 				}
 			}
 		}
@@ -6881,29 +7055,32 @@ ZAZ_POL_missions_4 = {
 		position = 12
 		required_missions = { ZAZ_POL_politics_2 }
 		trigger = {
-			OR = {
-				AND = {
-					OR = {
-						alliance_with = PLC
-						is_subject_of = PLC
+			custom_trigger_tooltip = {
+				tooltip = rip_zaz_mtt_crown_terms
+				OR = {
+					AND = {
+						OR = {
+							alliance_with = PLC
+							is_subject_of = PLC
+						}
+						PLC = {
+							has_opinion = { who = ROOT value = 150 }
+							trust = { who = ROOT value = 65 }
+						}
 					}
-					PLC = {
-						has_opinion = { who = ROOT value = 150 }
-						trust = { who = ROOT value = 65 }
+					AND = {
+						OR = {
+							alliance_with = POL
+							is_subject_of = POL
+						}
+						POL = {
+							has_opinion = { who = ROOT value = 150 }
+							trust = { who = ROOT value = 65 }
+						}
 					}
+					has_country_flag = rip_hadiach_ratified
+					has_country_modifier = rip_register_confirmed
 				}
-				AND = {
-					OR = {
-						alliance_with = POL
-						is_subject_of = POL
-					}
-					POL = {
-						has_opinion = { who = ROOT value = 150 }
-						trust = { who = ROOT value = 65 }
-					}
-				}
-				has_country_flag = rip_hadiach_ratified
-				has_country_modifier = rip_register_confirmed
 			}
 			legitimacy_equivalent = 90
 			stability = 2
@@ -6974,37 +7151,40 @@ ZAZ_POL_missions_4 = {
 			}
 		}
 		effect = {
-			pskov_area = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
+			custom_tooltip = rip_zaz_mtt_claim_pskov_tver_moscow_oka
+			hidden_effect = {
+				pskov_area = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
 				}
-				add_claim = ROOT
-			}
-			tver_area = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
+				tver_area = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
 				}
-				add_claim = ROOT
-			}
-			moscow_area = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
+				moscow_area = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
 				}
-				add_claim = ROOT
-			}
-			oka_area = {
-				limit = {
-					NOT = { owned_by = ROOT }
-					NOT = { is_core = ROOT }
-					NOT = { is_permanent_claim = ROOT }
+				oka_area = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
 				}
-				add_claim = ROOT
 			}
 			add_army_tradition = 15
 			add_mil_power = 50
@@ -7233,36 +7413,39 @@ ZAZ_POL_missions_5 = {
 		effect = {
 			add_army_tradition = 15
 			add_mil_power = 75
-			149 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+			custom_tooltip = rip_zaz_mtt_claim_149_1764
+			hidden_effect = {
+				149 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
+							NOT = {
+								is_permanent_claim = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
-						NOT = {
-							is_permanent_claim = ROOT
-						}
+						add_claim = ROOT
 					}
-					add_claim = ROOT
 				}
-			}
-			1764 = {
-				if = {
-					limit = {
-						NOT = {
-							owned_by = ROOT
+				1764 = {
+					if = {
+						limit = {
+							NOT = {
+								owned_by = ROOT
+							}
+							NOT = {
+								is_core = ROOT
+							}
+							NOT = {
+								is_permanent_claim = ROOT
+							}
 						}
-						NOT = {
-							is_core = ROOT
-						}
-						NOT = {
-							is_permanent_claim = ROOT
-						}
+						add_claim = ROOT
 					}
-					add_claim = ROOT
 				}
 			}
 		}

@@ -272,33 +272,9 @@ country_event = {
 	picture = BORDER_TENSION_eventPicture
 	trigger = {
 		tag = ZAZ
-		OR = {
-			AND = {
-				is_year = 1600
-				NOT = {
-					is_year = 1670
-				}
-			}
-			has_institution = printing_press
-			current_age = age_of_absolutism
-			AND = {
-				NOT = {
-					OR = {
-						AND = {
-							is_year = 1600
-							NOT = {
-								is_year = 1670
-							}
-						}
-						has_institution = printing_press
-						current_age = age_of_absolutism
-					}
-				}
-				republican_tradition = 80
-				army_size_percentage = 1
-				manpower_percentage = 1
-			}
-		}
+		# Historical window only: a full, republican army must not hand the Sich a master in 1450.
+		is_year = 1600
+		NOT = { is_year = 1670 }
 		any_neighbor_country = {
 			tag = POL
 		}
@@ -710,33 +686,9 @@ country_event = {
 	picture = DIPLOMACY_eventPicture
 	trigger = {
 		tag = ZAZ
-		OR = {
-			AND = {
-				is_year = 1700
-				NOT = {
-					is_year = 1775
-				}
-			}
-			has_institution = global_trade
-			current_age = age_of_absolutism
-			AND = {
-				NOT = {
-					OR = {
-						AND = {
-							is_year = 1700
-							NOT = {
-								is_year = 1775
-							}
-						}
-						has_institution = global_trade
-						current_age = age_of_absolutism
-					}
-				}
-				republican_tradition = 80
-				army_size_percentage = 1
-				manpower_percentage = 1
-			}
-		}
+		# Historical window only: a full, republican army must not hand the Sich a master in 1450.
+		is_year = 1648
+		NOT = { is_year = 1775 }
 		OR = {
 			exists = RUS
 			exists = MOS
