@@ -16,15 +16,6 @@ het_starshyna_oligarchy_reform = {
 			}
 		}
 	}
-	trigger = {
-		OR = {
-			has_reform = het_starshyna_oligarchy_reform
-			AND = {
-				tag = HET
-				is_cossack_polity = yes
-			}
-		}
-	}
 	modifiers = {
 		republican_tradition = -0.25
 		governing_capacity_modifier = 0.15
@@ -46,12 +37,6 @@ het_hetman_for_life_reform = {
 	legacy_equivalent = republican_dictatorship
 	allow_normal_conversion = yes
 	potential = {
-		OR = {
-			has_reform = het_hetman_for_life_reform
-			tag = HET
-		}
-	}
-	trigger = {
 		OR = {
 			has_reform = het_hetman_for_life_reform
 			tag = HET
@@ -189,7 +174,6 @@ het_mazepist_autocracy_reform = {
 				OR = {
 					is_year = 1687
 					AND = {
-						NOT = { is_year = 1687 }
 						OR = {
 							has_institution = printing_press
 							current_age = age_of_absolutism

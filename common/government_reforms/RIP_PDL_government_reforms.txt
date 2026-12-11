@@ -20,15 +20,6 @@ pdl_clan_assembly_reform = {
 			}
 		}
 	}
-	trigger = {
-		OR = {
-			has_reform = pdl_clan_assembly_reform
-			AND = {
-				west_ukraine_pdl_origin_country = yes
-				has_country_flag = pdl_frontier_path
-			}
-		}
-	}
 	modifiers = {
 		global_unrest = -1
 		land_forcelimit_modifier = 0.10
@@ -51,15 +42,6 @@ pdl_steppe_principality_reform = {
 	valid_for_nation_designer = no
 	valid_for_new_country = yes
 	potential = {
-		OR = {
-			has_reform = pdl_steppe_principality_reform
-			AND = {
-				west_ukraine_pdl_origin_country = yes
-				has_country_flag = pdl_carpathian_path
-			}
-		}
-	}
-	trigger = {
 		OR = {
 			has_reform = pdl_steppe_principality_reform
 			AND = {
@@ -98,15 +80,6 @@ pdl_voivodeship_kingdom_reform = {
 			}
 		}
 	}
-	trigger = {
-		OR = {
-			has_reform = pdl_voivodeship_kingdom_reform
-			AND = {
-				west_ukraine_pdl_origin_country = yes
-				has_country_flag = pdl_magnate_path
-			}
-		}
-	}
 	modifiers = {
 		governing_capacity_modifier = 0.1
 		reform_progress_growth = 0.1
@@ -127,9 +100,6 @@ pdl_palatine_court_reform = {
 	valid_for_nation_designer = no
 	valid_for_new_country = no
 	potential = {
-		pdl_carpathian_reform_visible = yes
-	}
-	trigger = {
 		pdl_carpathian_reform_visible = yes
 	}
 	modifiers = {
@@ -154,9 +124,6 @@ pdl_aristocratic_assembly_reform = {
 	potential = {
 		pdl_magnate_reforms_visible = yes
 	}
-	trigger = {
-		pdl_magnate_reforms_visible = yes
-	}
 	modifiers = {
 		nobles_influence_modifier = 0.15
 		stability_cost_modifier = -0.1
@@ -178,9 +145,6 @@ pdl_magnate_republic_reform = {
 	valid_for_nation_designer = no
 	valid_for_new_country = no
 	potential = {
-		pdl_magnate_reforms_visible = yes
-	}
-	trigger = {
 		pdl_magnate_reforms_visible = yes
 	}
 	modifiers = {
@@ -218,17 +182,6 @@ pdl_frontier_voivodeship_reform = {
 			}
 		}
 	}
-	trigger = {
-		OR = {
-			has_reform = pdl_frontier_voivodeship_reform
-			AND = {
-				west_ukraine_pdl_origin_country = yes
-				NOT = { has_country_flag = pdl_carpathian_path }
-				NOT = { has_country_flag = pdl_frontier_path }
-				NOT = { has_country_flag = pdl_magnate_path }
-			}
-		}
-	}
 	modifiers = {
 		governing_capacity_modifier = 0.1
 		reform_progress_growth = 0.1
@@ -252,9 +205,6 @@ pdl_carpathian_bastion_reform = {
 	valid_for_nation_designer = no
 	valid_for_new_country = no
 	potential = {
-		pdl_carpathian_reform_visible = yes
-	}
-	trigger = {
 		pdl_carpathian_reform_visible = yes
 	}
 	modifiers = {
@@ -287,9 +237,6 @@ pdl_frontier_republic_reform = {
 	potential = {
 		pdl_frontier_reform_visible = yes
 	}
-	trigger = {
-		pdl_frontier_reform_visible = yes
-	}
 	modifiers = {
 		cavalry_cost = -0.10
 		cavalry_flanking = 0.25
@@ -314,9 +261,6 @@ pdl_magnate_dominion_reform = {
 	valid_for_nation_designer = no
 	valid_for_new_country = no
 	potential = {
-		pdl_magnate_reforms_visible = yes
-	}
-	trigger = {
 		pdl_magnate_reforms_visible = yes
 	}
 	modifiers = {
@@ -367,9 +311,6 @@ pdl_absolute_dominion_reform = {
 	valid_for_nation_designer = no
 	valid_for_new_country = no
 	potential = {
-		pdl_magnate_reforms_visible = yes
-	}
-	trigger = {
 		pdl_magnate_reforms_visible = yes
 	}
 	modifiers = {
@@ -423,9 +364,6 @@ pdl_grand_podillia_reform = {
 	potential = {
 		pdl_grand_reform_visible = yes
 	}
-	trigger = {
-		pdl_grand_reform_visible = yes
-	}
 	modifiers = {
 		prestige = 1
 		diplomatic_reputation = 1
@@ -446,9 +384,6 @@ pdl_religious_tolerance_reform = {
 	valid_for_nation_designer = no
 	valid_for_new_country = no
 	potential = {
-		pdl_tolerance_reform_visible = yes
-	}
-	trigger = {
 		pdl_tolerance_reform_visible = yes
 	}
 	modifiers = {

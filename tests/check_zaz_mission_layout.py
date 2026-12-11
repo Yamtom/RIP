@@ -6,16 +6,19 @@ above the child's row, then across and into the child. Two things make a tree re
 an arrow that runs behind another card (it seems to leave that card) and a card that jumps
 to another row when the player's choice hides its siblings.
 
-Six course roots hang off "A Zaporozhian State" but there are only five columns, so the
-tree has two tiers: four roots directly under the hub and, one row lower, the Giray pact
-straight down the hub's own column and the Cossack Republic beside it. This check simulates
-the stacking for the opening state and for each of the six choices and pins:
+Six courses hang off "A Zaporozhian State" and every one of them takes the same cell, one row
+under the hub in the middle column: a single locked card holds it until the pick, and the pick
+swaps the card in place. This check simulates the stacking for the opening state and for each of
+the six choices and pins:
 
 * declared position == stacked row for every mission (nothing is shifted by the engine);
 * every parent is visible, above its child, and no arrow runs behind a card;
 * the hub has a row of its own and nothing else shares it;
-* each course root keeps the same cell before and after it is chosen;
+* the opening state shows one locked card and no course; a chosen course shows only its root;
 * the first missions of a chosen path sit exactly one row under their root.
+
+It reads the series as a new game builds them. A save keeps the series it started with;
+zaz_rada_tree_refresh_effect rebuilds them once (tests/check_zaz_rada.py).
 
 Source-contract check only - it does not launch EU4.
 """
@@ -34,7 +37,7 @@ from clausewitz_testlib import read  # noqa: E402
 
 ZAZ = "missions/Zaporozhie_Missions.txt"
 HUB = "ZAZ_finally"
-LOCKED = {f"ZAZ_rada_locked_{i}_mission": i for i in range(1, 6)}
+LOCKED = {"ZAZ_rada_locked_choice": 3}
 # course root -> (flag it sets, slot, tier): when chosen via Great Rada event/decision,
 # each root sits cleanly in the hub's own column one row under the hub.
 ROOTS = {
@@ -187,7 +190,7 @@ def check_hub_has_a_row_of_its_own() -> None:
 def check_course_roots_sit_under_the_hub_in_two_tiers() -> None:
     placed, grid, _ = layout(set())
     hub_slot, hub_row, _ = placed[HUB]
-    # Opening state shows 5 symmetric locked placeholders across slots 1-5 directly below the hub,
+    # Opening state shows one locked card directly below the hub,
     # while hiding all 6 course roots and ZAZ_perekop_trade until chosen at the Great Rada.
     for mission, slot in LOCKED.items():
         assert mission in placed, mission
