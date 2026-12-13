@@ -1,5 +1,7 @@
 # HET | Hetmanate missions.
-# Loaded last so Hetmanate missions stack below retained legacy trees after formation.
+# Reserve rows 1-16 for the longest inherited Rada course. EU4 1.37
+# reports overlapping non-generic series even when positions are omitted.
+# Source for tools/build_het_mission_layouts.py (native HET and PRL successor).
 het_missions_1 = {
 	slot = 1
 	generic = no
@@ -7,6 +9,7 @@ het_missions_1 = {
 	potential = {
 		AND = {
 			tag = HET
+			zaz_has_legacy_missions = yes
 			NOT = { map_setup = map_setup_random }
 		}
 	}
@@ -15,7 +18,7 @@ het_missions_1 = {
 	het_khmelnytsky_uprising = {
 		icon = mission_cossack_cavalry
 		required_missions = { }
-		position = 1
+		position = 17
 		trigger = {
 			army_size_percentage = 0.9
 			manpower_percentage = 0.5
@@ -100,7 +103,7 @@ het_missions_1 = {
 	het_orthodox_defender = {
 		icon = mission_autocephalous_archbishopric
 		required_missions = { het_khmelnytsky_uprising }
-		position = 2
+		position = 18
 		provinces_to_highlight = {
 			province_id = 280
 			NOT = { country_or_non_sovereign_subject_holds = ROOT }
@@ -206,7 +209,7 @@ het_missions_1 = {
 	het_break_polish_yoke = {
 		icon = mission_break_the_tatar_yoke
 		required_missions = { het_orthodox_defender }
-		position = 3
+		position = 19
 		provinces_to_highlight = {
 			OR = {
 				province_id = 280 # Kyiv
@@ -280,7 +283,7 @@ het_missions_1 = {
 	het_mazepa_renaissance = {
 		icon = rip_gfx_mission_mazepa_patronage_icon
 		required_missions = { het_break_polish_yoke }
-		position = 4
+		position = 20
 		provinces_to_highlight = {
 			OR = {
 				province_id = 280
@@ -336,7 +339,7 @@ het_missions_1 = {
 	het_swedish_alliance = {
 		icon = mission_alliances
 		required_missions = { het_mazepa_renaissance }
-		position = 5
+		position = 21
 		trigger = {
 			army_tradition = 40
 			OR = {
@@ -488,7 +491,7 @@ het_missions_1 = {
 	het_rozumovsky_reforms = {
 		icon = mission_monarch_in_throne_room
 		required_missions = { het_swedish_alliance }
-		position = 6
+		position = 22
 		trigger = {
 			adm_tech = 18
 			is_year = 1710
@@ -512,6 +515,7 @@ het_missions_2 = {
 	potential = {
 		AND = {
 			tag = HET
+			zaz_has_legacy_missions = yes
 			NOT = { map_setup = map_setup_random }
 		}
 	}
@@ -520,7 +524,7 @@ het_missions_2 = {
 	het_sich_stronghold = {
 		icon = mission_conquer_50_development
 		required_missions = { }
-		position = 1
+		position = 17
 		trigger = {
 			capital_scope = {
 				fort_level = 2
@@ -549,7 +553,7 @@ het_missions_2 = {
 	het_cossack_host = {
 		icon = mission_cossack_cavalry
 		required_missions = { het_sich_stronghold }
-		position = 2
+		position = 18
 		trigger = {
 			is_cossack_polity = yes
 			army_size = 30
@@ -567,7 +571,7 @@ het_missions_2 = {
 	het_raid_doctrine = {
 		icon = mission_cossack_cavalry
 		required_missions = { het_cossack_host }
-		position = 3
+		position = 19
 		trigger = {
 			has_country_flag = het_conducted_major_raid
 			army_tradition = 50
@@ -585,7 +589,7 @@ het_missions_2 = {
 	het_zaporizhian_liberty = {
 		icon = rip_gfx_mission_cossack_rada_icon
 		required_missions = { het_raid_doctrine }
-		position = 4
+		position = 20
 		trigger = {
 			is_subject = no
 			prestige = 50
@@ -606,7 +610,7 @@ het_missions_2 = {
 	het_dnieper_control = {
 		icon = rip_gfx_mission_dnieper_chaika_icon
 		required_missions = { het_zaporizhian_liberty }
-		position = 5
+		position = 21
 		provinces_to_highlight = {
 			OR = {
 				province_id = 283 # Zaporozhia
@@ -636,7 +640,7 @@ het_missions_2 = {
 	het_black_sea_ambition = {
 		icon = mission_establish_high_seas_navy
 		required_missions = { het_dnieper_control }
-		position = 6
+		position = 22
 		provinces_to_highlight = {
 			OR = {
 				area = yedisan_area
@@ -677,6 +681,7 @@ het_missions_3 = {
 	potential = {
 		AND = {
 			tag = HET
+			zaz_has_legacy_missions = yes
 			NOT = { map_setup = map_setup_random }
 		}
 	}
@@ -685,7 +690,7 @@ het_missions_3 = {
 	het_moldovan_alliance = {
 		icon = mission_unite_home_region
 		required_missions = { }
-		position = 1
+		position = 17
 		trigger = {
 			OR = {
 				alliance_with = MOL
@@ -738,7 +743,7 @@ het_missions_3 = {
 	het_absorb_moldova = {
 		icon = mission_monarch_in_throne_room
 		required_missions = { het_moldovan_alliance }
-		position = 2
+		position = 18
 		provinces_to_highlight = {
 			area = moldavia_area
 			NOT = { country_or_non_sovereign_subject_holds = ROOT }
@@ -802,7 +807,7 @@ het_missions_3 = {
 	het_danube_frontier = {
 		icon = mission_unite_home_region
 		required_missions = { het_absorb_moldova }
-		position = 3
+		position = 19
 		provinces_to_highlight = {
 			OR = {
 				area = wallachia_area
@@ -834,7 +839,7 @@ het_missions_3 = {
 	het_bulwark_christendom = {
 		icon = rip_gfx_mission_frontier_fortress_icon
 		required_missions = { het_danube_frontier }
-		position = 4
+		position = 20
 		trigger = {
 			num_of_owned_provinces_with = {
 				value = 10
@@ -865,6 +870,7 @@ het_missions_4 = {
 	potential = {
 		AND = {
 			tag = HET
+			zaz_has_legacy_missions = yes
 			NOT = { map_setup = map_setup_random }
 		}
 	}
@@ -873,7 +879,7 @@ het_missions_4 = {
 	het_sahaidachnyi_host = {
 		icon = mission_assemble_an_army
 		required_missions = { }
-		position = 1
+		position = 17
 		provinces_to_highlight = {
 			province_id = 280
 			NOT = { country_or_non_sovereign_subject_holds = ROOT }
@@ -936,7 +942,7 @@ het_missions_4 = {
 	het_age_of_heroic_campaigns = {
 		icon = mission_establish_high_seas_navy
 		required_missions = { het_sahaidachnyi_host }
-		position = 2
+		position = 18
 		provinces_to_highlight = {
 			OR = {
 				region = crimea_region
@@ -1006,7 +1012,7 @@ het_missions_4 = {
 	het_black_sea_armada = {
 		icon = mission_rb_grow_the_channel
 		required_missions = { het_age_of_heroic_campaigns }
-		position = 3
+		position = 19
 		provinces_to_highlight = {
 			province_id = 1322
 		}

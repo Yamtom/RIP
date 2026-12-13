@@ -306,6 +306,9 @@ def simulate_stacking(label: str, files: list[str], pred, ported_set: set[str]) 
             if mname in ported_set:
                 assert pos > prev, (label, sname, mname, pos, prev)
             prev = pos
+            if sname.startswith("het_missions_"):
+                # EU4 reports raw row overlap before any simulated stacking.
+                assert pos > cursors[slot], (label, sname, mname, pos, cursors[slot])
             row = max(cursors[slot] + 1, pos)
             assert (slot, row) not in grid, (label, (slot, row), grid[(slot, row)], mname)
             cursors[slot] = row
@@ -375,13 +378,32 @@ def main() -> int:
             all_ported,
         )
     simulate_stacking("PRL", ["Pereiaslav_Missions.txt"], lambda s, p: True, all_ported)
-    simulate_stacking("HET_standalone", ["zzz_Hetmanate_Missions.txt"], lambda s, p: True, all_ported)
-    simulate_stacking(
-        "HET_from_PRL",
-        ["Pereiaslav_Missions.txt", "zzz_Hetmanate_Missions.txt"],
-        lambda s, p: True,
-        all_ported,
-    )
+    canonical = parse_series_in_file("missions/zzz_Hetmanate_Missions.txt")
+    compact_file = "zzzz_Hetmanate_Compact.txt"
+    compact = parse_series_in_file("missions/" + compact_file)
+    sync = read("common/scripted_effects/rip_het_mission_sync_generated.txt")
+    assert "rip_het_restore_compact_layout_effect = yes" in read("common/on_actions/RIP_HET_on_actions.txt")
+    assert len(canonical) == 4 and len(compact) == 8
+    assert all("zaz_has_legacy_missions = yes" in p and "NOT = { zaz_has" not in p
+               for _, _, p, _ in canonical)
+    for suffix, first in (("native", 1), ("prl", 6)):
+        variants = [item for item in compact if item[0].startswith(f"het_missions_{suffix}_")]
+        assert len(variants) == 4
+        for (_, slot, _, source), (_, new_slot, pot, targets) in zip(canonical, variants):
+            assert new_slot == slot and source[0][1] == 17 and targets[0][1] == first
+            assert "NOT = { zaz_has_legacy_missions = yes }" in pot
+            assert "prl_has_legacy_missions = yes" in pot
+            assert ("NOT = { prl_has_legacy_missions = yes }" in pot) == (suffix == "native")
+            assert targets == [(f"{key}_{suffix}", pos - 17 + first,
+                                [f"{parent}_{suffix}" for parent in parents])
+                               for key, pos, parents in source]
+            for key, _, _ in source:
+                assert f"mission_completed = {key} NOT = {{ mission_completed = {key}_{suffix} }}" in sync
+                assert f"complete_mission = {key}_{suffix}" in sync
+        files = [compact_file] if suffix == "native" else ["Pereiaslav_Missions.txt", compact_file]
+        simulate_stacking(f"HET_{suffix}", files,
+                          lambda s, p: not s.startswith("het_missions_") or s.startswith(f"het_missions_{suffix}_"),
+                          {name for _, _, _, ms in variants for name, _, _ in ms})
     for bflag in ("zaz_only_zaz", "zaz_allied_tur", "zaz_allied_rus", "zaz_allied_gol", "zaz_allied_cri", "zaz_allied_pol"):
         simulate_stacking(
             f"HET_from_ZAZ_{bflag}",

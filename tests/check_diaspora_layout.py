@@ -248,9 +248,11 @@ def national_cases(variants):
             check_national_case(f"VOL {origin} {branch}", "VOL", collect(west, vol_series), variants)
 
     het = collect(["zzz_Hetmanate_Missions.txt"], lambda *_: True)
-    check_national_case("HET standalone", "HET", het, variants)
+    native = collect(["zzzz_Hetmanate_Compact.txt"], lambda _, name, p: name.startswith("het_missions_native_"))
+    successor = collect(["zzzz_Hetmanate_Compact.txt"], lambda _, name, p: name.startswith("het_missions_prl_"))
+    check_national_case("HET standalone", "HET", native, variants)
     prl = collect(["Pereiaslav_Missions.txt"], lambda *_: True)
-    check_national_case("HET from PRL", "HET", prl + het, variants, prl_origin=True)
+    check_national_case("HET from PRL", "HET", prl + successor, variants, prl_origin=True)
     for label, flags in zaz.states().items():
         zseries = [(name, slot, missions) for name, slot, potential, missions in zaz.parse()
                    if zaz.holds(potential, flags)]

@@ -165,6 +165,7 @@ on_yearly_pulse = {
 }
 
 on_monthly_pulse = {
+	rip_het_restore_compact_layout_effect = yes
 	rip_het_monthly_effect = yes
 }
 ''')

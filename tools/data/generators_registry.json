@@ -419,6 +419,24 @@
       "description": "Export reviewed monument PNG masters to EU4 great project DDS pictures."
     },
     {
+      "script": "tools/build_het_mission_layouts.py",
+      "category": "missions",
+      "check_mode": "cli_check",
+      "check_args": ["--check"],
+      "needs_game": false,
+      "owner_test": "tests/check_donor_mission_ports.py",
+      "inputs": ["missions/zzz_Hetmanate_Missions.txt"],
+      "outputs": [
+        "missions/zzzz_Hetmanate_Compact.txt",
+        "common/scripted_effects/rip_het_mission_sync_generated.txt",
+        "localisation/RIP_HET_mission_layout_l_english.yml",
+        "localisation/replace/RIP_HET_mission_layout_l_french.yml",
+        "localisation/replace/RIP_HET_mission_layout_l_german.yml",
+        "localisation/replace/RIP_HET_mission_layout_l_spanish.yml"
+      ],
+      "description": "Generate native and Pereiaslav Hetmanate grids with completion migration and localisation aliases."
+    },
+    {
       "script": "tools/build_hetman_authority.py",
       "category": "government",
       "check_mode": "cli_check",

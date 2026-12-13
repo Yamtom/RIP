@@ -54,6 +54,7 @@ ENTRY_RE = re.compile(r'^\s*([A-Za-z0-9_.\-]+):(\d*)\s*"(.*)"\s*(?:#.*)?$')
 
 GENERATOR_OWNED_GROUPS = {
     "RIP_HET_government_authority": "tools/build_hetman_authority.py",
+    "RIP_HET_mission_layout": "tools/build_het_mission_layouts.py",
     "RIP_KRU_government_rada": "tools/build_kru_rada.py",
     "RIP_shared_government_parliament_names": "tools/build_parliament_names.py",
     "RIP_shared_church_nodes": "tools/build_church_support.py",
