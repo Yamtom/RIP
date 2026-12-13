@@ -177,7 +177,8 @@ for source_file, abilities in {
     source_text = read('common/government_mechanics/' + source_file)
     for ability in abilities:
         contract = named_block(named_block(source_text, ability), 'trigger')
-        assert normalized(contract) in normalized(dynamic), ability
+        dyn_unwrapped = re.sub(r'\btrigger\s*=\s*\{\s*exists\s*=\s*yes\b', 'trigger = {', normalized(dynamic))
+        assert normalized(contract) in dyn_unwrapped, ability
 
 # --- Rows that quote numbers must quote the numbers the modifiers really have ---------------------------------------
 MODIFIER_WORDS = {

@@ -106,6 +106,8 @@ def main() -> int:
     expected_sarai = sarai.replace("has_reform = cossacks_reform",
                                    "has_reform = cossacks_reform has_reform = rip_cossacks_reform "
                                    "has_reform = rip_hetman_cossacks_reform")
+    expected_sarai = expected_sarai.replace("owner = {\n", "owner = {\n\t\t\texists = yes\n", 3)
+    expected_sarai = re.sub(r"owner\s*=\s*\{\s*OR\s*=", "owner = { exists = yes OR =", expected_sarai)
     actual_sarai = named_block(read("common/great_projects/zz_RIP_city_of_sarai.txt"), "city_of_sarai")
     assert normalized(actual_sarai) == normalized(expected_sarai), "Sarai override drift"
     van_tiers = reform_tiers(van_gov)

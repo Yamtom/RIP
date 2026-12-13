@@ -82,7 +82,7 @@ assert authority_label['text'] == 'CURRENT_PATRIARCH_AUTHORITY'
 assert 'pdx_tooltip' not in authority_label
 authority_binding = controls['custom_text_box', 'current_patriarch_authority_text']
 assert authority_binding['potential'] == parse(
-    'NOT = { religion = greek_catholic } NOT = { rip_church_ro_jurisdiction = yes }'
+    'exists = yes NOT = { religion = greek_catholic } NOT = { rip_church_ro_jurisdiction = yes }'
 )
 for language, label in (
     ('english', 'Patriarch Authority'),
@@ -174,7 +174,7 @@ for policy in ('war', 'mercy', 'building', 'mission'):
     assert control['trigger'] == [('rip_church_ro_jurisdiction', 'yes'), gate]
     assert control['effect'] == [(f'rip_church_toggle_{policy}_effect', 'yes')]
     assert not any(name.startswith(f'rip_church_ro_{policy}_access_') for kind,name in controls)
-    assert controls['custom_icon', f'rip_church_{policy}_active_frame']['potential'] == [('has_country_flag', f'rip_church_icon_{policy}')]
+    assert controls['custom_icon', f'rip_church_{policy}_active_frame']['potential'] == [('exists', 'yes'), ('has_country_flag', f'rip_church_icon_{policy}')]
     for suffix in ('label', 'benefit', 'benefit_second', 'state'):
         label, _ = widget('instantTextBoxType', f'rip_church_icon_{policy}_{suffix}', children)
         expected_font = 'vic_18'            # vic_14 is not declared by EU4 1.37.5

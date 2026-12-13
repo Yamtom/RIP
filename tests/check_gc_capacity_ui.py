@@ -53,7 +53,7 @@ for level in ("low", "high"):
         block for _, block in keyed_blocks(controls, "custom_icon")
         if f"name = rip_church_gc_capacity_{level}_icon " in block
     )
-    assert "potential = { religion = greek_catholic }" in binding
+    assert "potential = { exists = yes religion = greek_catholic }" in binding
     assert "tooltip = rip_church_gc_capacity_hover_tt" in binding
 heading_binding = next(
     block for _, block in keyed_blocks(controls, "custom_text_box")
@@ -67,7 +67,7 @@ gc_heading_binding = next(
     block for _, block in keyed_blocks(controls, "custom_text_box")
     if "name = rip_church_gc_capacity_heading " in block
 )
-assert "potential = { religion = greek_catholic }" in gc_heading_binding
+assert "potential = { exists = yes religion = greek_catholic }" in gc_heading_binding
 assert "tooltip = rip_church_authority_heading_tt" in gc_heading_binding
 
 help_text = (

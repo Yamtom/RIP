@@ -39,10 +39,11 @@ def decision_field(key):
     return adoption[opening+1:matching_brace(adoption,opening)]
 outputs['common/scripted_triggers/rip_church_gui_generated.txt']='# Generated from convert_to_greek_catholic_decision.\nrip_church_gui_can_adopt_union = {\n'+decision_field('potential')+decision_field('allow')+'\n}\n'
 outputs['common/scripted_effects/rip_church_gui_generated.txt']='# Generated guarded GUI transaction; the decision remains authoritative.\nrip_church_gui_adopt_union_effect = {\n if = { limit = { rip_church_gui_can_adopt_union = yes }\n'+decision_field('effect')+'\n }\n}\n'
-def text(name,x,y,w=440,h=42,font='vic_18',align='left',tip=True):
+def text(name,x,y,w=440,h=42,font='vic_18',align='left',tip=True,is_province=False):
     if name not in text_bindings:
         tip_clause=f' tooltip = {name}_tt' if tip else ''
-        defs.append(f'custom_text_box = {{ name = {name} potential = {{ always = yes }}{tip_clause} }}')
+        pot = 'always = yes' if is_province else 'exists = yes'
+        defs.append(f'custom_text_box = {{ name = {name} potential = {{ {pot} }}{tip_clause} }}')
         text_bindings.add(name)
         if not tip: NO_TIP.add(name)
     return f'''instantTextBoxType = {{
@@ -51,7 +52,11 @@ def text(name,x,y,w=440,h=42,font='vic_18',align='left',tip=True):
 }}'''
 # No scale parameter on purpose: EU4 1.37.5 ignores `scale` on a button whose sprite is a textSpriteType (button_type_8 and every
 # GFX_standard_button_N), so a narrowed one stays at full width. Measured in the game on 2026-10-18; choose a sprite of the width needed.
-def button(name,x,y,trigger,effect,potential='always = yes',sprite='GFX_standard_button_224',frame=None,label=True,tooltip=None):
+def button(name,x,y,trigger,effect,potential=None,sprite='GFX_standard_button_224',frame=None,label=True,tooltip=None,is_province=False):
+    if potential is None:
+        potential = 'always = yes' if is_province else 'exists = yes'
+    elif not is_province and not potential.startswith('exists = '):
+        potential = 'exists = yes ' + potential
     frame_clause='' if frame is None else f' frame = {{ number = {frame} trigger = {{ always = yes }} }}'
     tooltip_key=tooltip or name+'_tt'
     button_label=label if isinstance(label,str) else name if label else ''
@@ -67,7 +72,7 @@ def button(name,x,y,trigger,effect,potential='always = yes',sprite='GFX_standard
 def feature_button(name,x,y,trigger,effect,sprite='GFX_standard_button_71',frame=None,label=False,scale=1):
     frame_clause='' if frame is None else f' frame = {{ number = {frame} trigger = {{ always = yes }} }}'
     feature_defs.append(f'''custom_button = {{
- name = {name} potential = {{ always = yes }} trigger = {{ {trigger} }}
+ name = {name} potential = {{ exists = yes }} trigger = {{ {trigger} }}
  effect = {{ {effect} }} tooltip = {name}_tt{frame_clause}
 }}''')
     return f'''guiButtonType = {{
@@ -78,15 +83,16 @@ def feature_button(name,x,y,trigger,effect,sprite='GFX_standard_button_71',frame
 def feature_text(name,x,y,w=440,h=42,font='vic_18',align='left',tip=True):
     tip_clause=f' tooltip = {name}_tt' if tip else ''
     if not tip: NO_TIP.add(name)
-    feature_defs.append(f'custom_text_box = {{ name = {name} potential = {{ always = yes }}{tip_clause} }}')
+    feature_defs.append(f'custom_text_box = {{ name = {name} potential = {{ exists = yes }}{tip_clause} }}')
     return f'''instantTextBoxType = {{
  name = "{name}" scripted = yes position = {{ x={x} y={y} }} font = "{font}"
  text = "{name}" maxWidth = {w} maxHeight = {h} format = {align}
 }}'''
 
 def shield(name,x,y,target,potential,sprite):
+    pot = potential if potential.startswith('exists = ') else 'exists = yes ' + potential
     defs.append(f'''custom_shield = {{
- name = {name} potential = {{ {potential} }} trigger = {{ always = yes }}
+ name = {name} potential = {{ {pot} }} trigger = {{ always = yes }}
  global_event_target = {target} open_country = yes tooltip = {name}_tt
 }}''')
     return f'''guiButtonType = {{
@@ -115,9 +121,12 @@ def church_header(body,page):
             # 14px below its origin. Selected tabs cover that joined rail.
             art('rip_church_tab_rail_'+page,'GFX_macro_diplomacy_line',13,126,449/418)+gc_tabs(page))
 
-def section(body,name,y,feature=False,tip=False):
+def section(body,name,y,feature=False,tip=False,is_province=False):
     # Section titles repeat their banner, so they carry no tooltip unless asked.
-    title=(feature_text if feature else text)(name,45,y+4,w=385,h=20,font='vic_18',align='center',tip=tip)
+    if feature:
+        title=feature_text(name,45,y+4,w=385,h=20,font='vic_18',align='center',tip=tip)
+    else:
+        title=text(name,45,y+4,w=385,h=20,font='vic_18',align='center',tip=tip,is_province=is_province)
     return body+art(name+'_banner','GFX_rip_church_section_banner',71,y,0.8)+title
 
 
@@ -129,8 +138,9 @@ insets=[
  'spriteType = { name = "GFX_rip_church_window_banner" textureFile = "gfx/interface/province_history_entry_banner.dds" }',
  'spriteType = { name = "GFX_rip_church_section_banner" textureFile = "gfx/interface/copts_blessing_title_banner.dds" }'
 ]
-def panel(name,condition,body,x=540,y=8,clean=False):
-    defs.append(f'custom_window = {{ name = {name} potential = {{ {condition} }} }}')
+def panel(name,condition,body,x=540,y=8,clean=False,is_province=False):
+    pot = condition if (is_province or condition.startswith('exists = ')) else 'exists = yes ' + condition
+    defs.append(f'custom_window = {{ name = {name} potential = {{ {pot} }} }}')
     background = ('GFX_rip_church_union_frame' if clean else 'GFX_country_religion_view_bg')
     scale = '' if clean else 'scale = 0.86'
     hit_test = 'alwaystransparent = no' if clean else ''
@@ -181,7 +191,7 @@ def state_badge(name,x,y,ready,tooltip,scale=1,click_through=False):
         ('blocked','NOT = { '+ready+' }','GFX_text_no'),
     ):
         key=name+'_'+state
-        defs.append(f'custom_icon = {{ name = {key} potential = {{ {gate} }} tooltip = {tooltip} }}')
+        defs.append(f'custom_icon = {{ name = {key} potential = {{ exists = yes {gate} }} tooltip = {tooltip} }}')
         transparent=' alwaystransparent = yes' if click_through else ''
         result+=f'iconType = {{ name = "{key}" scripted = yes spriteType = "{sprite}" position = {{ x={x} y={y} }} scale = {scale}{transparent} }}'
     return result
@@ -229,7 +239,7 @@ for i,k in enumerate(('war','mercy','building','mission')):
                    f'rip_church_toggle_{k}_effect = yes',sprite='button_type_8',
                    label='rip_church_icon_toggle_label',tooltip=f'rip_church_icon_{k}_button_tt')
     policy+=art('rip_church_'+k+'_art','GFX_rip_church_policy_'+k,3,3,1)
-    defs.append(f'custom_icon = {{ name = rip_church_{k}_active_frame potential = {{ has_country_flag = rip_church_icon_{k} }} }}')
+    defs.append(f'custom_icon = {{ name = rip_church_{k}_active_frame potential = {{ exists = yes has_country_flag = rip_church_icon_{k} }} }}')
     policy+=f'iconType = {{ name = "rip_church_{k}_active_frame" scripted = yes spriteType = "GFX_rip_church_policy_active" position = {{ x=0 y=0 }} scale = 1.2 alwaystransparent = yes }}'
     policy+=text(f'rip_church_icon_{k}_label',82,2,w=140,h=18,font='vic_18',align='left',tip=False)
     # This line reports eligibility and cost; the separate frame marks an active policy.
@@ -271,7 +281,7 @@ ro+=button('rip_church_reconcile_button',HOLY_OPEN_X-6-RECONCILE_W,RO_BUTTON_Y,'
 # window. The tile is the clickable face; the cross is decoration and takes no clicks.
 ro+=f'guiButtonType = {{ name = "rip_ro_holy_cities_open" scripted = yes position = {{ x={HOLY_OPEN_X} y={HOLY_OPEN_Y} }} quadTextureSprite = "GFX_rip_church_ro_holy_tile" scale = 0.8 }}'
 ro+=f'iconType = {{ name = "rip_ro_holy_cities_open_symbol" scripted = yes spriteType = "GFX_country_icon_religion" position = {{ x={HOLY_OPEN_X+7} y={HOLY_OPEN_Y+7} }} scale = 0.5 alwaystransparent = yes }}'
-defs.append('custom_icon = { name = rip_ro_holy_cities_open_symbol potential = { always = yes } frame = { number = 30 trigger = { always = yes } } }')
+defs.append('custom_icon = { name = rip_ro_holy_cities_open_symbol potential = { exists = yes } frame = { number = 30 trigger = { always = yes } } }')
 
 # ---------------------------------------------------------------------------
 # Holy Cities Register: read-only. Owner and faith are direct province-scope
@@ -280,7 +290,7 @@ defs.append('custom_icon = { name = rip_ro_holy_cities_open_symbol potential = {
 # raises it by one a year up to 30. It is read only through check_variable (an
 # unset variable counts as 0): a direct [Root.<variable>.GetValue] prints nothing
 # until the variable is first set, and the window opens before that happens.
-defs.append('custom_button = {\n name = rip_ro_holy_cities_open potential = { rip_church_ro_jurisdiction = yes } trigger = { rip_church_ro_jurisdiction = yes }\n effect = {\n  if = {\n   limit = { has_country_flag = rip_ro_holy_city_register_open }\n   clr_country_flag = rip_ro_holy_city_register_open\n  }\n  else = {\n   set_country_flag = rip_ro_holy_city_register_open\n  }\n }\n tooltip = rip_ro_holy_cities_open_tt\n}')
+defs.append('custom_button = {\n name = rip_ro_holy_cities_open potential = { exists = yes rip_church_ro_jurisdiction = yes } trigger = { rip_church_ro_jurisdiction = yes }\n effect = {\n  if = {\n   limit = { has_country_flag = rip_ro_holy_city_register_open }\n   clr_country_flag = rip_ro_holy_city_register_open\n  }\n  else = {\n   set_country_flag = rip_ro_holy_city_register_open\n  }\n }\n tooltip = rip_ro_holy_cities_open_tt\n}')
 
 # The frame of a faith in the 32-frame religion strips is its `icon = N` in common/religions.
 # The register used to carry a hand-typed table that was off by one or two places: Orthodox
@@ -354,7 +364,7 @@ def holy_city_row(i,key,province,effects):
     # Faith of the province, by religion frame; the slot behind it is decoration.
     row+=f'iconType = {{ name = "{n("faith_icon")}" scripted = yes spriteType = "GFX_icon_religion" position = {{ x=7 y=7 }} scale = 0.7 alwaystransparent = yes }}'
     frames=''.join(f' frame = {{ number = {frame} trigger = {{ {province} = {{ religion = {religion} }} }} }}\n' for religion,frame in RELIGION_FRAMES)
-    defs.append(f'custom_icon = {{\n name = {n("faith_icon")} potential = {{ always = yes }}\n{frames}}}')
+    defs.append(f'custom_icon = {{\n name = {n("faith_icon")} potential = {{ exists = yes }}\n{frames}}}')
     row+=text(n('name'),HC_TEXT_X,2,w=HC_TEXT_W,h=18,font='vic_18',tip=False)
     row+=text(n('owner'),HC_TEXT_X,20,w=HC_TEXT_W,h=18,font='vic_18',tip=False)
     row+=text(n('faith'),HC_TEXT_X,38,w=HC_TEXT_W,h=18,font='vic_18',tip=False)
@@ -366,19 +376,19 @@ def holy_city_row(i,key,province,effects):
     bar_frames=''.join(f' frame = {{ number = {years+1} trigger = {{ check_variable = {{ which = rip_ro_myth_years_{key} value = {years} }} }} }}\n'
                        for years in range(MYTH_YEARS,0,-1))+' frame = { number = 1 trigger = { always = yes } }\n'
     row+=f'iconType = {{ name = "{n("myth_bar")}" scripted = yes spriteType = "GFX_rip_church_ro_myth_bar" position = {{ x={HC_BAR_X} y={HC_BAR_Y} }} alwaystransparent = no }}'
-    defs.append(f'custom_icon = {{\n name = {n("myth_bar")} potential = {{ always = yes }} tooltip = {n("myth_progress_tt")}\n{bar_frames}}}')
+    defs.append(f'custom_icon = {{\n name = {n("myth_bar")} potential = {{ exists = yes }} tooltip = {n("myth_progress_tt")}\n{bar_frames}}}')
     # Blessing: the two modifier icons of the myth, each in a 36px slot. A veil dims them until the
     # myth matures; then a glow takes the veil's place. The slots and the veil never take the mouse.
     for slot,effect in enumerate(effects):
         x=HC_BONUS_X+slot*HC_BONUS_SLOT
         row+=art(n(f'bonus_slot_{slot}'),'GFX_rip_church_policy_slot',x,HC_BONUS_Y,HC_SLOT_SCALE)
         row+=f'iconType = {{ name = "{n(f"bonus_{slot}")}" scripted = yes spriteType = "{effect_sprite(effect)}" position = {{ x={x+HC_ICON_INSET} y={HC_BONUS_Y+HC_ICON_INSET} }} scale = {HC_ICON_SCALE} alwaystransparent = no }}'
-        defs.append(f'custom_icon = {{ name = {n(f"bonus_{slot}")} potential = {{ always = yes }} tooltip = {n("bonus_tt")} }}')
+        defs.append(f'custom_icon = {{ name = {n(f"bonus_{slot}")} potential = {{ exists = yes }} tooltip = {n("bonus_tt")} }}')
     row+=f'iconType = {{ name = "{n("bonus_pending")}" scripted = yes spriteType = "GFX_rip_church_ro_myth_veil" position = {{ x={HC_BONUS_X} y={HC_BONUS_Y} }} alwaystransparent = yes }}'
-    defs.append(f'custom_icon = {{ name = {n("bonus_pending")} potential = {{ NOT = {{ {done} }} }} }}')
+    defs.append(f'custom_icon = {{ name = {n("bonus_pending")} potential = {{ exists = yes NOT = {{ {done} }} }} }}')
     for slot in range(2):
         row+=f'iconType = {{ name = "{n(f"bonus_active_{slot}")}" scripted = yes spriteType = "GFX_rip_church_policy_active" position = {{ x={HC_BONUS_X+slot*HC_BONUS_SLOT} y={HC_BONUS_Y} }} scale = {HC_SLOT_SCALE} alwaystransparent = yes }}'
-        defs.append(f'custom_icon = {{ name = {n(f"bonus_active_{slot}")} potential = {{ {done} }} }}')
+        defs.append(f'custom_icon = {{ name = {n(f"bonus_active_{slot}")} potential = {{ exists = yes {done} }} }}')
     return card(n('row'),34,HC_TOP+i*HC_PITCH,407,HC_ROW_H,row)
 
 holy_cities=art('rip_ro_holy_cities_header','GFX_rip_church_window_banner',18,19,0.94)
@@ -438,7 +448,7 @@ gc=section(gc,'rip_church_gui_institutions_title',y,tip=False); y+=BODY_DY
 SLOT_X,LABEL_X,LABEL_W=17,97,84
 synod=framed('rip_church_synod_symbol','GFX_rip_church_gc_privileges',SLOT_X,0)
 synod+=text('rip_church_gui_slot_state',LABEL_X,11,w=LABEL_W,h=36,align='left')
-defs.append('custom_icon = { name = rip_church_synod_active_frame potential = { rip_church_gc_has_privilege = yes } tooltip = rip_church_gui_synod_active_tt }')
+defs.append('custom_icon = { name = rip_church_synod_active_frame potential = { exists = yes rip_church_gc_has_privilege = yes } tooltip = rip_church_gui_synod_active_tt }')
 synod+='iconType = { name = "rip_church_synod_active_frame" scripted = yes spriteType = "GFX_rip_church_policy_active" position = { x='+str(SLOT_X)+' y=0 } scale = 1.2 alwaystransparent = yes }'
 synod+=button('rip_church_gc_native_privileges_button',BTN_COL_X,74,'religion = greek_catholic','rip_church_gc_open_synod_effect = yes',sprite=BTN)
 synod+=text('rip_church_gui_synod_active',0,109,w=COL_W,h=36,align='center')
@@ -459,7 +469,7 @@ for i,(key,sprite) in enumerate((
     ('charity','GFX_rip_church_gc_icon_charity'),
 )):
     x=42+i*126
-    feature_defs.append(f'custom_icon = {{ name = rip_church_gc_icon_{key}_active_frame potential = {{ has_country_modifier = rip_church_gc_icon_{key} }} tooltip = rip_church_gc_icon_{key}_button_tt frame = {{ number = 1 trigger = {{ always = yes }} }} }}')
+    feature_defs.append(f'custom_icon = {{ name = rip_church_gc_icon_{key}_active_frame potential = {{ exists = yes has_country_modifier = rip_church_gc_icon_{key} }} tooltip = rip_church_gc_icon_{key}_button_tt frame = {{ number = 1 trigger = {{ always = yes }} }} }}')
     icons+=art(f'rip_church_gc_icon_{key}_slot','GFX_rip_church_policy_slot',x,0,1.2)
     icons+=feature_button(f'rip_church_gc_icon_{key}_button',x,0,
         f'rip_church_gc_can_activate_icon_{key} = yes',
@@ -467,7 +477,7 @@ for i,(key,sprite) in enumerate((
     icons+=art(f'rip_church_gc_icon_{key}_art',sprite,x+3,3,1)
     icons+=f'iconType = {{ name = "rip_church_gc_icon_{key}_active_frame" scripted = yes spriteType = "GFX_rip_church_policy_active" position = {{ x={x} y=0 }} scale = 1.2 alwaystransparent = yes }}'
     blocked_name=f'rip_church_gc_icon_{key}_blocked'
-    feature_defs.append(f'custom_icon = {{ name = {blocked_name} potential = {{ NOT = {{ has_country_modifier = rip_church_gc_icon_{key} }} NOT = {{ rip_church_gc_can_activate_icon_{key} = yes }} }} tooltip = rip_church_gc_icon_{key}_button_tt }}')
+    feature_defs.append(f'custom_icon = {{ name = {blocked_name} potential = {{ exists = yes NOT = {{ has_country_modifier = rip_church_gc_icon_{key} }} NOT = {{ rip_church_gc_can_activate_icon_{key} = yes }} }} tooltip = rip_church_gc_icon_{key}_button_tt }}')
     icons+=f'iconType = {{ name = "{blocked_name}" scripted = yes spriteType = "GFX_text_no" position = {{ x={x+51} y=51 }} scale = 0.9 }}'
     icons+=feature_text(f'rip_church_gc_icon_{key}_state',x-25,73,w=120,h=40,font='vic_18',align='center')
 gc+=card('rip_church_devotional_card',CX,y,CW,121,icons)
@@ -559,20 +569,20 @@ outputs['interface/RIP_shared_church_panels.gfx']='spriteTypes = {\n'+'\n'.join(
 '''
 # Province ROOT, clicking country FROM. Never allow buttons on somebody else's land.
 province=art('rip_church_rite_window_banner','GFX_rip_church_window_banner',18,19,0.94)
-province+=text('rip_church_rite_heading',58,35,w=359,h=24,font='vic_22',align='center')
+province+=text('rip_church_rite_heading',58,35,w=359,h=24,font='vic_22',align='center',is_province=True)
 province+=button('rip_church_rite_panel_hide_button',436,2,'owned_by = FROM',
                  'set_province_flag = rip_church_rite_panel_hidden',
-                 sprite='GFX_closebutton2',label=False)
+                 sprite='GFX_closebutton2',label=False,is_province=True)
 province+=card('rip_church_rite_header',34,73,407,30,
-               text('rip_church_rite_state',8,8,w=391,h=22,font='vic_18',align='center'))
-province=section(province,'rip_church_rite_effects_title',112)
-province+=text('rip_church_rite_effects',34,154,w=407,h=54,font='vic_18',align='center')
-province+=button('rip_church_recognize_rite_button',125,223,'owned_by = FROM rip_church_can_recognize_rite = yes','rip_church_recognize_rite_effect = yes',potential='NOT = { has_province_flag = rip_church_rite_recognized }')
-province+=button('rip_church_revoke_rite_button',125,223,'owned_by = FROM rip_church_can_revoke_rite = yes','rip_church_revoke_rite_effect = yes',potential='has_province_flag = rip_church_rite_recognized')
-province+=text('rip_church_rite_note',34,263,w=407,h=54,font='vic_18',align='center')
+               text('rip_church_rite_state',8,8,w=391,h=22,font='vic_18',align='center',is_province=True))
+province=section(province,'rip_church_rite_effects_title',112,is_province=True)
+province+=text('rip_church_rite_effects',34,154,w=407,h=54,font='vic_18',align='center',is_province=True)
+province+=button('rip_church_recognize_rite_button',125,223,'owned_by = FROM rip_church_can_recognize_rite = yes','rip_church_recognize_rite_effect = yes',potential='NOT = { has_province_flag = rip_church_rite_recognized }',is_province=True)
+province+=button('rip_church_revoke_rite_button',125,223,'owned_by = FROM rip_church_can_revoke_rite = yes','rip_church_revoke_rite_effect = yes',potential='has_province_flag = rip_church_rite_recognized',is_province=True)
+province+=text('rip_church_rite_note',34,263,w=407,h=54,font='vic_18',align='center',is_province=True)
 # Shown only where the action applies or is already in force, not on every owned province.
 province_gate='owned_by = FROM FROM = { religion = greek_catholic } OR = { has_province_flag = rip_church_rite_recognized AND = { is_city = yes controlled_by = owner OR = { religion = orthodox religion = russian_orthodox religion = catholic } } }'
-prov_panel=panel('rip_church_rite_panel',province_gate+' NOT = { has_province_flag = rip_church_rite_panel_hidden }',province,x=480,y=0)
+prov_panel=panel('rip_church_rite_panel',province_gate+' NOT = { has_province_flag = rip_church_rite_panel_hidden }',province,x=480,y=0,is_province=True)
 # Hide state belongs to the selected province. The reopen button sits in the
 # state window at the native metropolitan action's position.
 defs.append(f'custom_window = {{ name = rip_church_rite_reopen_panel potential = {{ {province_gate} has_province_flag = rip_church_rite_panel_hidden }} }}')
@@ -584,7 +594,7 @@ prov_state_cover='''windowType = {
 }'''
 prov_reopen_button=button('rip_church_rite_panel_show_button',0,0,'owned_by = FROM',
                           'clr_province_flag = rip_church_rite_panel_hidden',
-                          sprite='button_type_8')
+                          sprite='button_type_8',is_province=True)
 prov_reopen_panel=f'''windowType = {{
  name = "rip_church_rite_reopen_panel" scripted = yes position = {{ x=156 y=423 }} size = {{ x=189 y=31 }}
  backGround = "" moveable = 0
@@ -594,22 +604,22 @@ prov_reopen_panel=f'''windowType = {{
 # Retain native widget names and parents for the engine and old saves.
 # GC retains the native HC engine widgets. The obsolete Orthodox icon selector
 # is covered, while the Synod menu now opens from its institution card.
-defs.append('custom_window = { name = rip_church_gc_native_controls potential = { religion = greek_catholic } }')
+defs.append('custom_window = { name = rip_church_gc_native_controls potential = { exists = yes religion = greek_catholic } }')
 for level in ('low','high'):
     # Preserve the native sprite/name for Orthodox countries; only GC substitutes art.
-    defs.append(f'custom_icon = {{ name = {level}_patriarch_authority potential = {{ NOT = {{ religion = greek_catholic }} }} }}')
-    defs.append(f'custom_icon = {{ name = rip_church_gc_capacity_{level}_icon potential = {{ religion = greek_catholic }} tooltip = rip_church_gc_capacity_hover_tt }}')
+    defs.append(f'custom_icon = {{ name = {level}_patriarch_authority potential = {{ exists = yes NOT = {{ religion = greek_catholic }} }} }}')
+    defs.append(f'custom_icon = {{ name = rip_church_gc_capacity_{level}_icon potential = {{ exists = yes religion = greek_catholic }} tooltip = rip_church_gc_capacity_hover_tt }}')
 # The native bar, moving marker and value retain their engine callbacks and tooltip.
 # Only the static heading is gated; each custom faith owns a separate heading.
-defs.append('custom_text_box = { name = current_patriarch_authority_text potential = { NOT = { religion = greek_catholic } NOT = { rip_church_ro_jurisdiction = yes } } }')
+defs.append('custom_text_box = { name = current_patriarch_authority_text potential = { exists = yes NOT = { religion = greek_catholic } NOT = { rip_church_ro_jurisdiction = yes } } }')
 # The native percentage rides the moving marker for both faiths. Only the heading needs a
 # Greek Catholic copy: the shared one sits 3px left of the bar centre.
-defs.append('custom_text_box = { name = rip_church_gc_capacity_heading potential = { religion = greek_catholic } tooltip = rip_church_authority_heading_tt }')
-defs.append('custom_icon = { name = rip_church_ro_selector_symbol potential = { rip_church_ro_jurisdiction = yes } frame = { number = 30 trigger = { always = yes } } }')
-defs.append('custom_icon = { name = rip_church_gc_union_symbol potential = { NOT = { has_country_modifier = rip_church_gc_infrastructure } NOT = { has_country_modifier = rip_church_gc_coexistence } } frame = { number = 31 trigger = { always = yes } } }')
+defs.append('custom_text_box = { name = rip_church_gc_capacity_heading potential = { exists = yes religion = greek_catholic } tooltip = rip_church_authority_heading_tt }')
+defs.append('custom_icon = { name = rip_church_ro_selector_symbol potential = { exists = yes rip_church_ro_jurisdiction = yes } frame = { number = 30 trigger = { always = yes } } }')
+defs.append('custom_icon = { name = rip_church_gc_union_symbol potential = { exists = yes NOT = { has_country_modifier = rip_church_gc_infrastructure } NOT = { has_country_modifier = rip_church_gc_coexistence } } frame = { number = 31 trigger = { always = yes } } }')
 for key in ('infrastructure','coexistence'):
-    defs.append(f'custom_icon = {{ name = rip_church_gc_synod_{key}_symbol potential = {{ has_country_modifier = rip_church_gc_{key} }} frame = {{ number = 1 trigger = {{ always = yes }} }} }}')
-defs.append('custom_button = {\n name = rip_church_gc_window_toggle potential = { religion = greek_catholic } trigger = { religion = greek_catholic }\n effect = { if = { limit = { has_country_flag = rip_church_gc_window_open } clr_country_flag = rip_church_gc_window_open } else = { set_country_flag = rip_church_gc_window_open } } tooltip = rip_church_gc_window_toggle_tt\n}')
+    defs.append(f'custom_icon = {{ name = rip_church_gc_synod_{key}_symbol potential = {{ exists = yes has_country_modifier = rip_church_gc_{key} }} frame = {{ number = 1 trigger = {{ always = yes }} }} }}')
+defs.append('custom_button = {\n name = rip_church_gc_window_toggle potential = { exists = yes religion = greek_catholic } trigger = { religion = greek_catholic }\n effect = { if = { limit = { has_country_flag = rip_church_gc_window_open } clr_country_flag = rip_church_gc_window_open } else = { set_country_flag = rip_church_gc_window_open } } tooltip = rip_church_gc_window_toggle_tt\n}')
 native_controls='''windowType = {
  name = "rip_church_gc_native_controls" scripted = yes
  position = { x=0 y=0 } size = { x=280 y=50 } moveable = 0
@@ -624,8 +634,8 @@ native_controls='''windowType = {
 
 # Replace the empty native selector with a working route to the policy pane.
 # Keep the engine-owned controls underneath, just as for the Union selector.
-defs.append('custom_window = { name = rip_church_ro_native_controls potential = { rip_church_ro_jurisdiction = yes } }')
-defs.append('custom_text_box = { name = rip_church_ro_authority_label potential = { rip_church_ro_jurisdiction = yes } tooltip = rip_church_ro_authority_label_tt }')
+defs.append('custom_window = { name = rip_church_ro_native_controls potential = { exists = yes rip_church_ro_jurisdiction = yes } }')
+defs.append('custom_text_box = { name = rip_church_ro_authority_label potential = { exists = yes rip_church_ro_jurisdiction = yes } tooltip = rip_church_ro_authority_label_tt }')
 ro_native_controls='''windowType = {
  name = "rip_church_ro_native_controls" scripted = yes
  position = { x=0 y=0 } size = { x=280 y=50 } moveable = 0

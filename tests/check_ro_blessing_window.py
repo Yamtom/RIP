@@ -100,8 +100,8 @@ modifiers = read('common/event_modifiers/RIP_faith_modifiers.txt')
 pulse_effects = read('common/scripted_effects/rip_ro_holy_cities_effects.txt')
 hooks = read('common/on_actions/RIP_religion_russian_orthodox_on_actions.txt')
 
-assert 'custom_window = { name = rip_ro_holy_cities_panel potential = { rip_church_ro_jurisdiction = yes has_country_flag = rip_ro_holy_city_register_open } }' in controls
-assert 'custom_window = { name = rip_church_ro_panel potential = { rip_church_ro_jurisdiction = yes NOT = { has_country_flag = rip_church_ro_window_hidden } NOT = { has_country_flag = rip_ro_holy_city_register_open } } }' in controls
+assert 'custom_window = { name = rip_ro_holy_cities_panel potential = { exists = yes rip_church_ro_jurisdiction = yes has_country_flag = rip_ro_holy_city_register_open } }' in controls
+assert 'custom_window = { name = rip_church_ro_panel potential = { exists = yes rip_church_ro_jurisdiction = yes NOT = { has_country_flag = rip_church_ro_window_hidden } NOT = { has_country_flag = rip_ro_holy_city_register_open } } }' in controls
 
 open_button = next(
     block for _, block in keyed_blocks(controls, 'custom_button')

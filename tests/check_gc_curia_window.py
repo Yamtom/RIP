@@ -98,8 +98,8 @@ from clausewitz_testlib import ROOT
 for level in ('low', 'high'):
     assert f'name ="{level}_patriarch_authority" scripted = yes' in interface
     assert f'spriteType = "GFX_icon_{level}_patriarch_authority"' in interface
-    assert f'name = {level}_patriarch_authority potential = {{ NOT = {{ religion = greek_catholic }} }}' in controls
-    assert f'name = rip_church_gc_capacity_{level}_icon potential = {{ religion = greek_catholic }}' in controls
+    assert f'name = {level}_patriarch_authority potential = {{ exists = yes NOT = {{ religion = greek_catholic }} }}' in controls
+    assert f'name = rip_church_gc_capacity_{level}_icon potential = {{ exists = yes religion = greek_catholic }}' in controls
     data = (ROOT / f'gfx/interface/rip_church/gc_archbishop_{level}.dds').read_bytes()
     assert data[:4] == b'DDS ' and struct.unpack_from('<II', data, 12) == (38, 38)
 assert 'grants +25 opinion in both directions, decaying by 2 per year' in localisation_generator
@@ -179,7 +179,7 @@ assert 'name = "current_patriarch_authority_text" scripted = yes' in interface
 assert interface.count('spriteType = "GFX_rip_church_section_banner"') >= 6
 assert 'rip_church_gc_holy_see_gift_button' in pages['curia']
 toggle = button(controls, 'rip_church_gc_window_toggle')
-assert 'potential = { religion = greek_catholic }' in toggle
+assert 'potential = { exists = yes religion = greek_catholic }' in toggle
 assert 'has_country_flag = rip_church_gc_window_open' in toggle
 assert 'clr_country_flag = rip_church_gc_window_open' in toggle
 assert 'set_country_flag = rip_church_gc_window_open' in toggle
@@ -302,8 +302,8 @@ for stem, gate in (('rip_church_deputation_status', 'rip_church_gc_can_depute_to
                    ('rip_church_gift_status', 'rip_church_gc_can_offer_gift_to_holy_see')):
     icon_bindings = {dict(payload)['name']: dict(payload)
                      for kind, payload in parse(controls) if kind == 'custom_icon'}
-    assert icon_bindings[stem+'_ready']['potential'] == [(gate, 'yes')]
-    assert icon_bindings[stem+'_blocked']['potential'] == [('NOT', [(gate, 'yes')])]
+    assert icon_bindings[stem+'_ready']['potential'] == [('exists', 'yes'), (gate, 'yes')]
+    assert icon_bindings[stem+'_blocked']['potential'] == [('exists', 'yes'), ('NOT', [(gate, 'yes')])]
     for suffix in ('ready', 'blocked'):
         assert stem+'_'+suffix not in binding_types or 'custom_button' not in binding_types[stem+'_'+suffix]
 assert 'name = "rip_church_gui_parish_empty_state"' in interface

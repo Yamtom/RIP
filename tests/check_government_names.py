@@ -171,7 +171,7 @@ def check_triggers_and_mappings(failures: list[str], text: str) -> None:
     veche = normalized(named_block(text, "kyivan_veche_reform"))
     require(
         failures,
-        "trigger = { has_reform = kyivan_boyar_republic_reform }" in boyar,
+        "trigger = { exists = yes has_reform = kyivan_boyar_republic_reform }" in boyar,
         "Boyar Republic of Rus' name block must match only its own reform",
     )
     require(
