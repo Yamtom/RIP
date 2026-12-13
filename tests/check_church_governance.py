@@ -100,8 +100,30 @@ w.day=3651
 w.run('rip_church_refresh_relations_effect',c)
 assert (c['id'],'rip_church_opinion_broken_charter') not in other['opinion_modifiers']
 
+# A province event must punish the owner after transfer, not use the province
+# as ROOT while rebuilding the owner's relations.
+w=GovernanceWorld(); previous=w.country('MOS','orthodox')
+owner=w.country('RUT','catholic'); neighbor=w.country('POL','orthodox')
+p=w.province(280,previous,'orthodox')
+p['owner']=owner['id']
+p['flags']['rip_church_compact']=w.day
+w.run('rip_church_breach_compact_effect',p)
+assert 'rip_church_broken_promises' in owner['modifiers']
+assert 'rip_church_broken_promises' not in previous['modifiers']
+assert (owner['id'],'rip_church_opinion_broken_charter') in neighbor['opinion_modifiers']
+assert (previous['id'],'rip_church_opinion_broken_charter') not in neighbor['opinion_modifiers']
+w.run('rip_church_refresh_relations_for_current_country_effect',owner)
+assert (owner['id'],'rip_church_opinion_broken_charter') in neighbor['opinion_modifiers']
+
 # Monthly governance upkeep gates its province loop behind country-level flags/modifiers.
 from clausewitz_testlib import named_block
+relations = dict(parse(read('common/scripted_effects/rip_church_diplomacy_effects.txt')))
+assert relations['rip_church_refresh_relations_effect'] == [
+    ('save_event_target_as', 'rip_church_rel_actor'),
+    ('rip_church_refresh_relations_core_effect', 'yes')]
+assert relations['rip_church_refresh_relations_for_current_country_effect'] == [
+    ('save_event_target_as', 'rip_church_rel_actor'),
+    ('rip_church_refresh_relations_core_effect', 'yes')]
 upkeep_src = named_block(read('common/scripted_effects/rip_church_governance_effects.txt'), 'rip_church_governance_upkeep_effect')
 outer_if = named_block(upkeep_src, 'hidden_effect')
 assert 'has_country_flag = rip_church_has_compact_province' in outer_if
@@ -123,4 +145,14 @@ assert 'rip_church_has_compact_province' in c['flags']
 p['flags'].pop('rip_church_compact')
 w.run('rip_church_governance_upkeep_effect', c)
 assert 'rip_church_has_compact_province' not in c['flags']
+# Breaking a promise from province scope (e.g. rip_church_compact.2.b) must
+# bind the country actor via event_target rather than leaking province ROOT.
+w=GovernanceWorld(); c=w.country('POL','catholic'); other=w.country('RUT','orthodox')
+p=w.province(280,c,'orthodox')
+p['flags']['rip_church_compact'] = w.day
+w.run('rip_church_breach_compact_effect',p)
+assert 'rip_church_broken_promises' in c['modifiers']
+assert w.targets.get('rip_church_rel_actor') is c
+assert (c['id'],'rip_church_opinion_broken_charter') in other['opinion_modifiers']
+
 print('PASS: governance cost/cooldown, confessional cleanup, both charter paths, breach idempotence, majority preservation, Mission usefulness and non-circular network gates.')

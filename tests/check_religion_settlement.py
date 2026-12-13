@@ -647,7 +647,7 @@ def _scoped_values(nodes, wanted, under_root=False, found=None):
         if key == wanted:
             found[under_root].add(value)
         elif isinstance(value, list):
-            _scoped_values(value, wanted, under_root or key == 'ROOT', found)
+            _scoped_values(value, wanted, under_root or key in ('ROOT', 'event_target:rip_church_rel_actor'), found)
     return found
 
 
@@ -685,8 +685,8 @@ def relation_ecumenical_problems(effect_text):
             continue
         if any(child_key in ('if', 'else_if', 'else') for child_key, _ in value):
             problems.append('the ecumenical opinion sits under a second conditional inside its own `if`')
-        if not grants(value, 'ROOT') or not any(
-                child_key == 'ROOT' and grants(child, 'PREV') for child_key, child in value):
+        if not (grants(value, 'ROOT') or grants(value, 'event_target:rip_church_rel_actor')) or not any(
+                child_key in ('ROOT', 'event_target:rip_church_rel_actor') and grants(child, 'PREV') for child_key, child in value):
             problems.append('the ecumenical opinion is not granted in both directions, directly inside its `if`')
         if any(later[0] in ('else_if', 'else') for later in body[index + 1:]):
             problems.append('the ecumenical `if` is not placed after the whole if / else_if chain')
@@ -723,7 +723,7 @@ def _trigger(key, value, scope, root):
     if key == 'AND': return _holds(value, scope, root)
     if key == 'OR': return any(_trigger(k, v, scope, root) for k, v in value)
     if key == 'NOT': return not _holds(value, scope, root)
-    if key == 'ROOT': return _holds(value, root, root)
+    if key in ('ROOT', 'event_target:rip_church_rel_actor'): return _holds(value, root, root)
     raise ValueError('trigger outside the relation model: ' + key)
 
 
@@ -748,9 +748,9 @@ def _apply(nodes, scope, root, prev, opinions, dropped=False):
             if key == 'add_opinion' and dropped:
                 continue
             fields = dict(value)
-            triple = (scope['id'], {'ROOT': root, 'PREV': prev}[fields['who']]['id'], fields['modifier'])
+            triple = (scope['id'], {'ROOT': root, 'event_target:rip_church_rel_actor': root, 'PREV': prev}[fields['who']]['id'], fields['modifier'])
             (opinions.add if key == 'add_opinion' else opinions.discard)(triple)
-        elif key == 'ROOT':
+        elif key in ('ROOT', 'event_target:rip_church_rel_actor'):
             _apply(value, root, root, scope, opinions, dropped)
         else:
             raise ValueError('effect outside the relation model: ' + key)
@@ -1114,7 +1114,12 @@ def ecumenism_documentation_problems(text):
             for phrase in required if phrase not in lower]
 def guarantee_of_rights_contracts():
     modifiers = read('common/event_modifiers/RIP_church_redesign_modifiers.txt')
-    relations = read('common/scripted_effects/rip_church_diplomacy_effects.txt')
+    relations_source = read('common/scripted_effects/rip_church_diplomacy_effects.txt')
+    for wrapper in ('rip_church_refresh_relations_effect', 'rip_church_refresh_relations_for_current_country_effect'):
+        assert 'save_event_target_as = rip_church_rel_actor' in named_block(relations_source, wrapper, occurrence=1), wrapper
+    relations = named_block(relations_source, 'rip_church_refresh_relations_core_effect', occurrence=1)
+    assert 'ROOT' not in relations and 'PREV' in relations
+    relations = relations.replace('rip_church_refresh_relations_core_effect', RELATIONS_EFFECT, 1)
     facts = ecumenism_facts(modifiers, read('common/opinion_modifiers/RIP_church_relations.txt'))
     generator = read('tools/build_church_localisation.py')
     english = read_church_redesign_loc('english')
