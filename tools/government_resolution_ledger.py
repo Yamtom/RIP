@@ -79,7 +79,7 @@ def build_ledger(g, status_any):
         if scripted:
             loc(name, content)
             loc(name + '_tt', tooltip)
-            g['CONTROLS'].append(f'custom_text_box = {{ name = {name} potential = {{ always = yes }} tooltip = {name}_tt }}')
+            g['CONTROLS'].append(f'custom_text_box = {{ name = {name} potential = {{ exists = yes }} tooltip = {name}_tt }}')
             return (f'instantTextBoxType = {{ name = "{name}" scripted = yes position = {{ x={x} y={y} }} font = "vic_18" '
                     f'text = "{name}" maxWidth = {width} maxHeight = {height} format = {fmt} }}')
         return (f'instantTextBoxType = {{ name = "{name}" position = {{ x={x} y={y} }} font = "vic_18" '
@@ -161,7 +161,7 @@ def build_ledger(g, status_any):
             button = 'rip_gov_rv_next_' + suffix
             clear = ' '.join(f'clr_country_flag = rip_gov_page_{i}' for i in range(len(held)))
             select = ' '.join(('if' if n == 0 else 'else_if') + f' = {{ limit = {{ {held[i]} }} set_country_flag = rip_gov_page_{i} }}' for n, i in enumerate(other))
-            g['CONTROLS'].append(f'custom_button = {{ name = {button} potential = {{ {available} }} trigger = {{ {holder} {available} }} effect = {{ {clear} {select} }} }}')
+            g['CONTROLS'].append(f'custom_button = {{ name = {button} potential = {{ exists = yes {available} }} trigger = {{ exists = yes {holder} {available} }} effect = {{ {clear} {select} }} }}')
             card.append(f'guiButtonType = {{ name = "{button}" scripted = yes position = {{ x=416 y=15 }} quadTextureSprite = "GFX_arrow_right_big" }}')
             r = CARD_TOP
             for key in keys:

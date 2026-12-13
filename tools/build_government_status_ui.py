@@ -24,7 +24,11 @@ def loc(key, value):
 
 def choice(name, branches, fallback='None'):
     lines = ['defined_text = {', f' name = {name}', ' random = no']
-    for i, (trigger, value) in enumerate(branches + [('always = yes', fallback)]):
+    guarded = [
+        (trigger if trigger == 'always = yes' or trigger.startswith('exists = ') else f'exists = yes {trigger}', value)
+        for trigger, value in branches
+    ]
+    for i, (trigger, value) in enumerate(guarded + [('always = yes', fallback)]):
         key = loc(f'rip_gov_{name}_{i}', value)
         lines.append(f' text = {{ trigger = {{ {trigger} }} localisation_key = {key} }}')
     DYNAMIC.append('\n'.join(lines + ['}']))
@@ -37,7 +41,9 @@ def factor(name, trigger, value, label):
         active = ('§G' if value > 0 else '§R') + f'{value:+g}§!'
     return choice(name, [(trigger, active)], '0') + ' ' + label
 
-def row(name, y, text, tip, height=22, x=22, width=426, font='vic_18', potential='always = yes'):
+def row(name, y, text, tip, height=22, x=22, width=426, font='vic_18', potential='exists = yes'):
+    if potential != 'exists = yes' and not potential.startswith('exists = '):
+        potential = 'exists = yes ' if potential == 'always = yes' else f'exists = yes {potential}'
     loc(name, text)
     loc(name + '_tt', tip)
     CONTROLS.append(f'custom_text_box = {{ name = {name} potential = {{ {potential} }} tooltip = {name}_tt }}')

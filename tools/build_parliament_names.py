@@ -244,8 +244,9 @@ def custom_loc():
              '# the tag row below its reform\'s own. With `random = no` 30 of 30 gave the first row.',
              'defined_text = {', '\tname = GetRIPParliamentTitle', '\trandom = no']
     for rule_id, title, trigger, why in RULES:
+        guarded = trigger if trigger == 'always = yes' or trigger.startswith('exists = ') else 'exists = yes ' + trigger
         lines.append('\ttext = {')
-        lines.append('\t\ttrigger = { ' + trigger + ' }')
+        lines.append('\t\ttrigger = { ' + guarded + ' }')
         lines.append(f'\t\tlocalisation_key = {leaf_key(rule_id)}')
         lines.append('\t}')
     lines.append('}')
@@ -289,6 +290,8 @@ def evaluate(text, country):
                 results.append((country['culture'] in ruthenian_rusyn) == (value == 'yes'))
             elif key == 'primary_culture':
                 results.append(value == country['culture'])
+            elif key == 'exists':
+                results.append(country.get('exists', True) == (value == 'yes'))
             elif key == 'always':
                 results.append(value == 'yes')
             else:
@@ -367,7 +370,7 @@ def doc_text(current):
     return current[:start] + doc_block() + current[end:]
 
 
-GUI_BINDING = 'custom_text_box = { name = rip_parliament_title potential = { always = yes } }\n'
+GUI_BINDING = 'custom_text_box = { name = rip_parliament_title potential = { exists = yes } }\n'
 OVERLAY = (' instantTextBoxType = {\n'
            '  name = "rip_parliament_title" scripted = yes position = { x=0 y=45 } Orientation = "UPPER_LEFT"\n'
            '  font = "vic_29s" borderSize = { x=0 y=0 } text = "rip_parliament_title" maxWidth = 548 maxHeight = 24 format = center\n'

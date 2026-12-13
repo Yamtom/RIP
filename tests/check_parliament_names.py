@@ -72,6 +72,8 @@ def evaluate(text, country):
                 result.append((country['culture'] in ruthenian_rusyn) == (value == 'yes'))
             elif key == 'primary_culture':
                 result.append(value == country['culture'])
+            elif key == 'exists':
+                result.append(country.get('exists', True) == (value == 'yes'))
             elif key == 'always':
                 result.append(value == 'yes')
             else:
@@ -274,7 +276,9 @@ assert 'scripted = yes' in overlay and 'text = "rip_parliament_title"' in overla
 assert window.index('rip_parliament_title') < window.rindex('select_new_issue_window'), 'the overlay belongs to the window, not the issue list'
 parked = re.search(r'position = \{ x=(-?\d+) y=45 \}', gui)
 assert parked and int(parked[1]) <= -1000, 'the native title must be parked outside the window'
-assert re.search(r'custom_text_box = \{ name = rip_parliament_title potential = \{ always = yes \} \}', read('common/custom_gui/rip_parliament_title.txt'))
+assert re.search(r'custom_text_box = \{ name = rip_parliament_title potential = \{ exists = yes \} \}', read('common/custom_gui/rip_parliament_title.txt'))
+observer_key = next(key for trigger, key in choices if evaluate(trigger, dict(tag='---', government='monarchy', culture='ruthenian', reforms={'zaz_general_rada_reform'}, exists=False)))
+assert observer_key == 'rip_parliament_title_vanilla', observer_key
 assert english['rip_parliament_title'] == '[Root.GetRIPParliamentTitle]'
 assert not (ROOT / 'interface/parliament.gui').read_bytes().startswith(b'\xef\xbb\xbf'), 'a BOM breaks a .gui file'
 
