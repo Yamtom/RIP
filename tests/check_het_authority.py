@@ -63,6 +63,27 @@ def run(nodes,s):
 
 def effect(name,s): run(FX[name],s)
 
+# Tooltip expansion visits both sides of an if, even before the reform is enacted.
+def check_reform_callback(nodes, path=()):
+    for key, value in nodes:
+        assert key not in ('add_government_reform', 'remove_government_reform'), (path, key)
+        if key in FX:
+            assert key not in path, (path, key)
+            check_reform_callback(FX[key], path + (key,))
+        elif isinstance(value, list):
+            check_reform_callback(value, path)
+
+reform = read('common/government_reforms/RIP_HET_authority_reform.txt')
+callback = parse(named_block(reform, 'effect'))['effect']
+check_reform_callback(callback)
+fresh = state(0)
+fresh['flags'].clear()
+run(callback, fresh)
+assert fresh['vars']['rip_het_position'] == 500
+established = state(730)
+run(callback, established)
+assert established['vars']['rip_het_position'] == 730
+
 for n in range(1001):
     s=state(n); effect('rip_het_sync_effect',s)
     assert abs(s['power']-n/10)<1e-8, (n,s)

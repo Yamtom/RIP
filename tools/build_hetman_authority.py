@@ -84,6 +84,12 @@ rip_het_migrate_effect = {
         add_government_reform = rip_hetman_cossacks_reform
         clr_country_flag = rip_het_migrating
     }
+    rip_het_initialize_authority_effect = yes
+}
+
+# EU4 also expands reform effects for tooltips, including inactive branches.
+# The enactment callback must never add the reform that owns it.
+rip_het_initialize_authority_effect = {
     if = {
         limit = { has_reform = rip_hetman_cossacks_reform NOT = { has_country_flag = rip_het_position_initialized } }
         set_country_flag = rip_het_position_initialized
@@ -293,7 +299,7 @@ base = base[:start] + '\tpotential = { OR = { has_reform = rip_hetman_cossacks_r
 base = base.replace('cossacks_mechanic', MECHANIC)
 base = re.sub(r'\s*legacy_equivalent = cossacks_legacy_reform', '', base)
 base = base.replace('valid_for_nation_designer = yes', 'valid_for_nation_designer = no').replace('valid_for_new_country = yes', 'valid_for_new_country = no')
-base = base[:base.rfind('}')] + '    effect = { rip_het_migrate_effect = yes }\n' + base[base.rfind('}'):]
+base = base[:base.rfind('}')] + '    effect = { rip_het_initialize_authority_effect = yes }\n' + base[base.rfind('}'):]
 put('common/government_reforms/RIP_HET_authority_reform.txt', base)
 
 def main():
