@@ -583,10 +583,51 @@ VLN_alt_history_independence_arch = {
 		}
 	}
 
-	VLN_unite_galicia = {
-		icon = mission_conquer_50_development
+	VLN_hold_the_border = {
+		icon = mission_assemble_an_army
 		required_missions = { VLN_declare_independence }
 		position = 2
+		provinces_to_highlight = {
+			OR = {
+				area = volhynia_area
+				area = podolia_volhynia_area
+			}
+			owned_by = ROOT
+			NOT = { fort_level = 2 }
+		}
+		trigger = {
+			is_subject = no
+			army_size_percentage = 0.75
+			capital_scope = { fort_level = 2 }
+			custom_trigger_tooltip = {
+				tooltip = vln_hold_the_border_forts_tt
+				num_of_owned_provinces_with = {
+					value = 2
+					OR = {
+						area = volhynia_area
+						area = podolia_volhynia_area
+					}
+					fort_level = 2
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = vln_border_levies
+				duration = 5475
+			}
+			add_army_tradition = 10
+			add_stability = 1
+		}
+		ai_weight = {
+			factor = 500
+		}
+	}
+
+	VLN_unite_galicia = {
+		icon = mission_conquer_50_development
+		required_missions = { VLN_hold_the_border }
+		position = 3
 		provinces_to_highlight = {
 			OR = {
 				area = podolia_volhynia_area
@@ -627,7 +668,7 @@ VLN_alt_history_independence_arch = {
 	VLN_integrate_north = {
 		icon = mission_assemble_an_army
 		required_missions = { VLN_unite_galicia }
-		position = 3
+		position = 4
 		provinces_to_highlight = {
 			OR = {
 				area = minsk_area
@@ -658,7 +699,7 @@ VLN_alt_history_independence_arch = {
 	VLN_restore_ruthenia = {
 		icon = mission_eastern_european_city
 		required_missions = { VLN_integrate_north }
-		position = 4
+		position = 5
 		trigger = {
 			west_dniepr_area = {
 				type = all
