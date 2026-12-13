@@ -96,7 +96,7 @@ country_event = {
 		add_country_modifier = { name = rip_zaz_kosh_elections duration = 3650 }
 		if = {
 			limit = { rip_het_authority_active = yes }
-			subtract_variable = { which = rip_het_position value = 50 }
+			hidden_effect = { subtract_variable = { which = rip_het_position value = 50 } }
 			rip_het_sync_effect = yes
 		}
 	}
@@ -106,7 +106,7 @@ country_event = {
 		add_country_modifier = { name = rip_zaz_hetman_register duration = 3650 }
 		if = {
 			limit = { rip_het_authority_active = yes }
-			change_variable = { which = rip_het_position value = 50 }
+			hidden_effect = { change_variable = { which = rip_het_position value = 50 } }
 			rip_het_sync_effect = yes
 		}
 	}
