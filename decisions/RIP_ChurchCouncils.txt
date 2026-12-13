@@ -30,7 +30,7 @@ country_decisions = {
 		allow = { rip_faith_can_fund_mission_trigger = yes }
 		effect = {
 			custom_tooltip = rip_fund_a_parish_mission_effect_tt
-			rip_faith_fund_mission_effect = yes
+			hidden_effect = { rip_faith_fund_mission_effect = yes }
 		}
 		ai_will_do = { factor = 1 modifier = { factor = 0 NOT = { treasury = 300 } } }
 	}
