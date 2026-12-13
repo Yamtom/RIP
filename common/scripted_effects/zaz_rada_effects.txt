@@ -25,14 +25,14 @@ zaz_rada_set_course_effect = {
 	rip_diaspora_refresh_missions_effect = yes
 }
 
-# Rebuild older saves once after moving the opening mission into the centre.
+# Rebuild cached series once for the three frontier missions.
 zaz_rada_tree_refresh_effect = {
 	if = {
 		limit = {
-			NOT = { has_country_flag = zaz_rada_tree_v3 }
+			NOT = { has_country_flag = zaz_rada_tree_v5 }
 			zaz_has_legacy_missions = yes
 		}
-		set_country_flag = zaz_rada_tree_v3
+		set_country_flag = zaz_rada_tree_v5
 		swap_non_generic_missions = yes
 	}
 }

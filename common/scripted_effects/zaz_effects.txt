@@ -126,15 +126,22 @@ zaz_relocate_sich_effect = {
 				name = zaporozhian_sich_capital
 				duration = -1
 			}
-			add_base_manpower = 2
-			add_base_production = 1
+			if = {
+				limit = { NOT = { has_province_flag = rip_zaz_former_seat } }
+				set_province_flag = rip_zaz_former_seat
+				add_base_manpower = 1
+			}
 			if = {
 				limit = { NOT = { fort_level = 1 } }
 				add_building = fort_15th
 			}
 		}
-		add_prestige = 10
-		add_stability_or_adm_power = yes
+		set_country_flag = sich_recently_relocated
+		add_country_modifier = { name = zich_relocated duration = 1825 }
+		if = {
+			limit = { rip_zaz_crossing = yes }
+			add_prestige = 5
+		}
 		custom_tooltip = zaz_relocate_sich_monument_tt
 	}
 }

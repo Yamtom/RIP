@@ -193,17 +193,52 @@ is_wild_fields = {
 
 is_sich_location = {
 	OR = {
-		area = zaporizhia_area
-		area = yedisan_area
-		area = azov_area
+		province_id = 283
+		province_id = 2406
+		province_id = 1974
+		province_id = 2411
 	}
-	rip_is_steppe_or_grasslands = yes
+	is_city = yes
+	is_core = owner
+	has_siege = no
 	controlled_by = owner
 	owner = {
 		OR = {
 			tag = ZAZ
 			culture_group = east_slavic
 		}
+	}
+}
+
+# Province scope throughout. Both the highlighted land and the benefit use this filter.
+rip_zaz_district = {
+	owned_by = ROOT
+	controlled_by = ROOT
+	is_core = ROOT
+	is_city = yes
+	OR = {
+		area = zaporizhia_area
+		area = yedisan_area
+		area = azov_area
+		area = crimea_area
+		area = nogai_area
+	}
+}
+
+rip_zaz_pasture = {
+	rip_zaz_district = yes
+	OR = {
+		culture = crimean
+		culture = nogaybak
+		area = nogai_area
+		province_id = 2414
+	}
+}
+
+rip_zaz_crossing = {
+	OR = {
+		AND = { owns_core_province = 283 controls = 283 owns_core_province = 2411 controls = 2411 }
+		AND = { owns_core_province = 2406 controls = 2406 owns_core_province = 1974 controls = 1974 }
 	}
 }
 

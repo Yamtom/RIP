@@ -85,8 +85,8 @@ buttons = read("common/custom_gui/rip_zaz_rada_previews.txt")
 # a save from before the branching tree rebuilds its series once
 assert "zaz_rada_tree_refresh_effect = yes" in read("common/on_actions/RIP_ZAZ_on_actions.txt")
 refresh = normalized(named_block(read("common/scripted_effects/zaz_rada_effects.txt"), "zaz_rada_tree_refresh_effect"))
-assert "NOT = { has_country_flag = zaz_rada_tree_v3 }" in refresh
-assert "set_country_flag = zaz_rada_tree_v3" in refresh and "swap_non_generic_missions = yes" in refresh
+assert "NOT = { has_country_flag = zaz_rada_tree_v5 }" in refresh
+assert "set_country_flag = zaz_rada_tree_v5" in refresh and "swap_non_generic_missions = yes" in refresh
 for flag, root in (
     ("zaz_allied_cri", "ZAZ_ally_crimea"), ("zaz_allied_pol", "ZAZ_ally_pol"), ("zaz_allied_rus", "ZAZ_ally_rus"),
     ("zaz_allied_tur", "ZAZ_ally_tur"), ("zaz_allied_gol", "ZAZ_ally_tartar"), ("zaz_only_zaz", "ZAZ_only_zaz"),

@@ -445,6 +445,8 @@ country_event = {
 	option = {
 		name = "zaz_flavor.8.b"
 		trigger = {
+			adm_power = 50
+			NOT = { has_country_flag = sich_recently_relocated }
 			any_owned_province = {
 				is_sich_location = yes
 				NOT = {

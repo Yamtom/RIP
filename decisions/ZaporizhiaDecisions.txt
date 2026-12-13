@@ -60,6 +60,26 @@ country_decisions = {
 		ai_will_do = { factor = 0 }
 	}
 
+	rip_zaz_kosh_articles = {
+		potential = {
+			tag = HET
+			zaz_has_legacy_missions = yes
+			NOT = { has_country_modifier = rip_zaz_kosh_elections }
+			NOT = { has_country_modifier = rip_zaz_hetman_register }
+		}
+		allow = {
+			is_at_war = no
+			owns_core_province = 283
+			controls = 283
+			adm_power = 25
+		}
+		effect = {
+			add_adm_power = -25
+			country_event = { id = zaz_fixes.12 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
 	zaz_relocate_sich = {
 		major = yes
 		potential = {
@@ -71,6 +91,7 @@ country_decisions = {
 			}
 		}
 		provinces_to_highlight = {
+			owned_by = ROOT
 			is_sich_location = yes
 			NOT = { province_id = capital }
 		}
@@ -86,11 +107,6 @@ country_decisions = {
 		effect = {
 			add_adm_power = -100
 			zaz_relocate_sich_effect = yes
-			set_country_flag = sich_recently_relocated
-			add_country_modifier = {
-				name = zich_relocated
-				duration = 1825
-			}
 		}
 		ai_will_do = {
 			factor = 1

@@ -52,6 +52,67 @@ country_event = {
 }
 
 country_event = {
+	id = zaz_fixes.11
+	title = zaz_fixes.11.t
+	desc = zaz_fixes.11.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = zaz_fixes.11.a
+		ai_chance = { factor = 2 }
+		every_owned_province = {
+			limit = { rip_zaz_pasture = yes }
+			add_province_modifier = { name = rip_zaz_grazing_rights duration = 3650 }
+		}
+		if = {
+			limit = { exists = CRI NOT = { war_with = CRI } }
+			CRI = { add_opinion = { who = ROOT modifier = rip_zaz_pasture_peace } }
+		}
+		if = {
+			limit = { exists = NOG NOT = { war_with = NOG } }
+			NOG = { add_opinion = { who = ROOT modifier = rip_zaz_pasture_peace } }
+		}
+	}
+	option = {
+		name = zaz_fixes.11.b
+		ai_chance = { factor = 1 }
+		every_owned_province = {
+			limit = { rip_zaz_pasture = yes }
+			add_local_autonomy = -10
+			add_province_modifier = { name = rip_zaz_market_tolls duration = 3650 }
+		}
+	}
+}
+
+country_event = {
+	id = zaz_fixes.12
+	title = zaz_fixes.12.t
+	desc = zaz_fixes.12.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = zaz_fixes.12.a
+		ai_chance = { factor = 1 }
+		add_country_modifier = { name = rip_zaz_kosh_elections duration = 3650 }
+		if = {
+			limit = { rip_het_authority_active = yes }
+			subtract_variable = { which = rip_het_position value = 50 }
+			rip_het_sync_effect = yes
+		}
+	}
+	option = {
+		name = zaz_fixes.12.b
+		ai_chance = { factor = 1 }
+		add_country_modifier = { name = rip_zaz_hetman_register duration = 3650 }
+		if = {
+			limit = { rip_het_authority_active = yes }
+			change_variable = { which = rip_het_position value = 50 }
+			rip_het_sync_effect = yes
+		}
+	}
+}
+
+country_event = {
 	id = zaz_fixes.2
 	title = "zaz_fixes.2.t"
 	desc = "zaz_fixes.2.d"

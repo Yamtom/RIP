@@ -410,7 +410,7 @@ ZAZ_missions_2 = {
 				name = zaz_frontier_patrols
 				duration = 3650
 			}
-			add_army_tradition = 10
+			add_army_tradition = 5
 			every_owned_province = {
 				limit = {
 					is_core = ROOT
@@ -513,7 +513,7 @@ ZAZ_missions_3 = {
 					duration = -1
 				}
 			}
-			add_army_tradition = 15
+			add_army_tradition = 5
 			add_prestige = 10
 		}
 	}
@@ -580,13 +580,9 @@ ZAZ_missions_3 = {
 			}
 		}
 		effect = {
-			add_country_modifier = {
-				name = "zaporozhian_sich_founded"
-				duration = -1
-			}
 			add_prestige = 20
-			add_legitimacy = 15
 			add_republican_tradition = 10
+			custom_tooltip = rip_zaz_course_guide_tt
 			country_event = {
 				id = zaz_flavor_m_3.1
 			}
@@ -999,6 +995,88 @@ ZAZ_missions_5_campaigns = {
 
 # The branching point. One card under A Zaporozhian State holds the cell until a course is picked; every
 # course root takes the same cell (slot 3, row 8), so the pick swaps the card in place.
+# Three independent tasks sit beside the course card. No patron is compulsory.
+ZAZ_fords = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		zaz_has_legacy_missions = yes
+	}
+	has_country_shield = yes
+	ZAZ_keep_the_fords = {
+		icon = mission_unite_home_region
+		position = 8
+		required_missions = { ZAZ_finally }
+		provinces_to_highlight = {
+			OR = { province_id = 283 province_id = 2411 province_id = 2406 province_id = 1974 }
+			NOT = { AND = { owned_by = ROOT controlled_by = ROOT is_core = ROOT } }
+		}
+		trigger = {
+			rip_zaz_crossing = yes
+			is_at_war = no
+		}
+		effect = {
+			add_country_modifier = { name = rip_zaz_ferry_dues duration = 3650 }
+		}
+	}
+}
+
+ZAZ_districts = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		zaz_has_legacy_missions = yes
+	}
+	has_country_shield = yes
+	ZAZ_charter_palankas = {
+		icon = mission_rule_ruthenia
+		position = 8
+		required_missions = { ZAZ_finally }
+		provinces_to_highlight = { rip_zaz_district = yes }
+		trigger = {
+			num_of_owned_provinces_with = { value = 4 rip_zaz_district = yes }
+			stability = 1
+			is_at_war = no
+			adm_power = 50
+		}
+		effect = {
+			add_adm_power = -50
+			every_owned_province = {
+				limit = { rip_zaz_district = yes }
+				add_local_autonomy = -10
+				add_province_modifier = { name = rip_zaz_district_court duration = 3650 }
+			}
+		}
+	}
+}
+
+ZAZ_pastures = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		zaz_has_legacy_missions = yes
+	}
+	has_country_shield = yes
+	ZAZ_pasture_compact = {
+		icon = mission_alliances
+		position = 8
+		required_missions = { ZAZ_finally }
+		provinces_to_highlight = { rip_zaz_pasture = yes }
+		trigger = {
+			any_owned_province = { rip_zaz_pasture = yes }
+			is_at_war = no
+			dip_power = 40
+		}
+		effect = {
+			add_dip_power = -40
+			country_event = { id = zaz_fixes.11 }
+		}
+	}
+}
+
 ZAZ_rada_locked = {
 	slot = 3
 	generic = no

@@ -43,4 +43,12 @@ on_siege_won_country = {
 # EU4 merges one on_action key defined in several files (measured).
 on_monthly_pulse = {
 	zaz_rada_tree_refresh_effect = yes
+	if = {
+		limit = {
+			tag = ZAZ
+			had_country_flag = { flag = sich_recently_relocated days = 1825 }
+			NOT = { has_country_modifier = zich_relocated }
+		}
+		clr_country_flag = sich_recently_relocated
+	}
 }
