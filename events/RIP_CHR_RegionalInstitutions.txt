@@ -1,0 +1,251 @@
+namespace = rip_chr_regional
+
+# Province-anchored Chernihiv-Sivershchyna historical institutions tied to
+# Chernihiv (289) and chernigov_area so Magdeburg charters, the Chernihiv
+# Voivodeship (1635), and the Cossack regimental order (1648+) still unfold
+# under later owners even if CHR no longer exists. Shared per-province flags
+# prevent duplicate firing alongside chr_history.4/.5/.6.
+
+# 1. Magdeburg Charters of Chernihiv (1623) and Nizhyn (1625)
+country_event = {
+	id = rip_chr_regional.1
+	title = rip_chr_regional.1.t
+	desc = rip_chr_regional.1.d
+	picture = MERCHANTS_TALKING_eventPicture
+
+	trigger = {
+		NOT = { tag = CHR }
+		NOT = { chr_on_a_path = yes }
+		religion_group = christian
+		is_year = 1618
+		NOT = { is_year = 1690 }
+		owns_core_province = 289
+		289 = {
+			NOT = { has_province_flag = rip_chr_magdeburg_charter_settled }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 48
+	}
+
+	immediate = {
+		hidden_effect = {
+			289 = {
+				set_province_flag = rip_chr_magdeburg_charter_settled
+			}
+		}
+	}
+
+	option = {
+		name = rip_chr_regional.1.a
+		ai_chance = {
+			factor = 65
+		}
+		add_adm_power = -50
+		289 = {
+			add_base_production = 1
+		}
+		every_owned_province = {
+			limit = {
+				area = chernigov_area
+			}
+			add_province_modifier = {
+				name = rip_chr_magdeburg_towns
+				duration = -1
+			}
+		}
+	}
+
+	option = {
+		name = rip_chr_regional.1.b
+		ai_chance = {
+			factor = 35
+		}
+		add_treasury = 60
+		every_owned_province = {
+			limit = {
+				area = chernigov_area
+			}
+			add_province_modifier = {
+				name = rip_chr_starosta_dues
+				duration = 5475
+			}
+		}
+	}
+}
+
+# 2. Chernihiv Voivodeship and Post-Deulino Settlement (1635)
+country_event = {
+	id = rip_chr_regional.2
+	title = rip_chr_regional.2.t
+	desc = rip_chr_regional.2.d
+	picture = SEJM_eventPicture
+
+	trigger = {
+		NOT = { tag = CHR }
+		NOT = { chr_on_a_path = yes }
+		OR = {
+			tag = POL
+			tag = PLC
+			tag = LIT
+			religion = catholic
+		}
+		is_year = 1625
+		NOT = { is_year = 1700 }
+		owns_core_province = 289
+		num_of_owned_provinces_with = {
+			value = 2
+			area = chernigov_area
+		}
+		289 = {
+			NOT = { has_province_flag = rip_chr_voivodeship_settled }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 48
+		modifier = {
+			factor = 0.5
+			is_year = 1635
+		}
+	}
+
+	immediate = {
+		hidden_effect = {
+			289 = {
+				set_province_flag = rip_chr_voivodeship_settled
+			}
+		}
+	}
+
+	option = {
+		name = rip_chr_regional.2.a
+		ai_chance = {
+			factor = 60
+		}
+		if = {
+			limit = { has_estate = estate_nobles }
+			add_estate_loyalty = {
+				estate = estate_nobles
+				loyalty = 10
+			}
+		}
+		every_owned_province = {
+			limit = {
+				area = chernigov_area
+			}
+			add_province_modifier = {
+				name = rip_chr_voivodeship_seat
+				duration = -1
+			}
+		}
+	}
+
+	option = {
+		name = rip_chr_regional.2.b
+		ai_chance = {
+			factor = 40
+		}
+		if = {
+			limit = { has_estate = estate_burghers }
+			add_estate_loyalty = {
+				estate = estate_burghers
+				loyalty = 10
+			}
+		}
+		every_owned_province = {
+			limit = {
+				area = chernigov_area
+			}
+			add_province_modifier = {
+				name = rip_chr_voivodeship_burghers
+				duration = -1
+			}
+		}
+	}
+}
+
+# 3. Chernihiv, Nizhyn, and Starodub Cossack Regimental Order (1648+)
+country_event = {
+	id = rip_chr_regional.3
+	title = rip_chr_regional.3.t
+	desc = rip_chr_regional.3.d
+	picture = LAND_MILITARY_eventPicture
+
+	trigger = {
+		NOT = { tag = CHR }
+		NOT = { chr_on_a_path = yes }
+		OR = {
+			tag = HET
+			tag = ZAZ
+			tag = KIE
+			tag = KRU
+			tag = UKR
+			tag = RUS
+			tag = MOS
+			is_cossack_polity = yes
+			culture_group = east_slavic
+		}
+		is_year = 1648
+		NOT = { is_year = 1740 }
+		owns_core_province = 289
+		289 = {
+			NOT = { has_province_flag = rip_chr_regimental_order_settled }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 42
+		modifier = {
+			factor = 0.5
+			OR = {
+				tag = HET
+				tag = ZAZ
+				is_cossack_polity = yes
+			}
+		}
+	}
+
+	immediate = {
+		hidden_effect = {
+			289 = {
+				set_province_flag = rip_chr_regimental_order_settled
+			}
+		}
+	}
+
+	option = {
+		name = rip_chr_regional.3.a
+		ai_chance = {
+			factor = 65
+		}
+		add_army_tradition = 5
+		every_owned_province = {
+			limit = {
+				area = chernigov_area
+			}
+			add_province_modifier = {
+				name = rip_chr_cossack_regiments
+				duration = -1
+			}
+		}
+	}
+
+	option = {
+		name = rip_chr_regional.3.b
+		ai_chance = {
+			factor = 35
+		}
+		add_adm_power = 35
+		every_owned_province = {
+			limit = {
+				area = chernigov_area
+			}
+			add_province_modifier = {
+				name = rip_chr_regimental_magistrats
+				duration = -1
+			}
+		}
+	}
+}

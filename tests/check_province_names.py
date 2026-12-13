@@ -240,6 +240,10 @@ def audit(eu4: str | Path | None) -> list[str]:
     for alias, base in TRANSITION_FILES.items():
         if base in parsed and parsed.get(alias) != parsed[base]:
             failures.append(f"common/province_names/{alias}: transition culture must retain the complete {base} name map")
+    # Poland and the Commonwealth both used the old ASCII spelling "Luck".
+    for tag in ("POL.txt", "PLC.txt"):
+        if parsed.get(tag, {}).get(279) != "Lutsk":
+            failures.append(f"{tag}: province 279 must be named Lutsk")
     # A valid province ID can still land on the opposite bank. Check the
     # effective label, including the fallback after forming the Hetmanate.
     for tag in ("ZAZ.txt", "HET.txt"):

@@ -530,6 +530,7 @@ VLN_alt_history_galician_synergy = {
 		}
 		effect = {
 			2962 = {
+				set_province_flag = rip_ostroh_academy_established
 				if = {
 					limit = { NOT = { has_building = university } }
 					add_building = university
@@ -583,10 +584,136 @@ VLN_alt_history_independence_arch = {
 		}
 	}
 
-	VLN_unite_galicia = {
-		icon = mission_conquer_50_development
+	VLN_defend_lutsk_crossings = {
+		icon = mission_build_up_to_force_limit
 		required_missions = { VLN_declare_independence }
 		position = 2
+		provinces_to_highlight = {
+			OR = {
+				province_id = 279
+				area = volhynia_area
+			}
+			NOT = { owned_by = ROOT }
+		}
+		trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = vln_defend_lutsk_primary_tt
+					AND = {
+						279 = {
+							owned_by = ROOT
+							controlled_by = ROOT
+							OR = {
+								has_fort_building_trigger = yes
+								development = 14
+							}
+						}
+						army_size_percentage = 0.75
+						OR = {
+							num_of_allies = 1
+							manpower_percentage = 0.6
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = vln_defend_lutsk_fallback_tt
+					AND = {
+						NOT = { owns_core_province = 279 }
+						any_owned_province = {
+							OR = {
+								area = volhynia_area
+								is_capital = yes
+							}
+							controlled_by = ROOT
+						}
+						army_size_percentage = 0.75
+						OR = {
+							num_of_allies = 1
+							any_owned_province = { has_fort_building_trigger = yes }
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			add_yearly_manpower = 0.75
+			add_country_modifier = {
+				name = vln_lutsk_crossings_defense
+				duration = 5475
+			}
+			if = {
+				limit = {
+					exists = HLC
+					alliance_with = HLC
+				}
+				add_trust = {
+					who = HLC
+					value = 10
+				}
+				add_favors = {
+					who = HLC
+					amount = 5
+				}
+				HLC = {
+					add_trust = {
+						who = ROOT
+						value = 10
+					}
+					add_country_modifier = {
+						name = vln_lutsk_crossings_aid
+						duration = 1825
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					any_ally = { always = yes }
+				}
+				random_ally = {
+					add_trust = {
+						who = ROOT
+						value = 10
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = { owns_core_province = 279 }
+				}
+				279 = {
+					if = {
+						limit = {
+							NOT = { is_permanent_claim = ROOT }
+							NOT = { is_core = ROOT }
+						}
+						add_permanent_claim = ROOT
+					}
+				}
+				capital_scope = {
+					add_province_modifier = {
+						name = vln_rallied_seat_defense
+						duration = 3650
+					}
+				}
+			}
+			else = {
+				279 = {
+					add_province_modifier = {
+						name = vln_lutsk_garrison_works
+						duration = 5475
+					}
+				}
+			}
+		}
+		ai_weight = {
+			factor = 400
+		}
+	}
+
+	VLN_unite_galicia = {
+		icon = mission_conquer_50_development
+		required_missions = { VLN_defend_lutsk_crossings }
+		position = 3
 		provinces_to_highlight = {
 			OR = {
 				area = podolia_volhynia_area
@@ -627,7 +754,7 @@ VLN_alt_history_independence_arch = {
 	VLN_integrate_north = {
 		icon = mission_assemble_an_army
 		required_missions = { VLN_unite_galicia }
-		position = 3
+		position = 4
 		provinces_to_highlight = {
 			OR = {
 				area = minsk_area
@@ -658,7 +785,7 @@ VLN_alt_history_independence_arch = {
 	VLN_restore_ruthenia = {
 		icon = mission_eastern_european_city
 		required_missions = { VLN_integrate_north }
-		position = 4
+		position = 5
 		trigger = {
 			west_dniepr_area = {
 				type = all

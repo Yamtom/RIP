@@ -41,8 +41,8 @@ for file in FILES:
 
 
 def may_shift(file):
-    """Only the heritage file and the zzz_ legacy file are allowed to land below their declared row."""
-    return file.startswith("zzz_") or file == "Volhynia_Heritage_Missions"
+    """Only the zzz_ legacy transition file may shift below VOL/HLC trunks."""
+    return file.startswith("zzz_")
 
 
 def check_eu4_layout(label, active_trees, *, allow_legacy_shift=False, max_allowed_row=None):
@@ -106,32 +106,34 @@ HLC_HERITAGE = "west_ukraine_hlc_heritage_missions"
 VLN_HERITAGE = "west_ukraine_vln_heritage_missions"
 VLN_ALT = "west_ukraine_vln_alt_paths"
 
-# 1. HLC standalone: five rows, no empty row, the Galician series hangs directly under the trunk.
+# 1. HLC standalone: eight rows, no empty row, explicit non-overlapping heritage cells.
 hlc_placed = check_eu4_layout(
     "HLC",
     select(lambda f, s, p: any(k in p for k in (
         "west_ukraine_shared_starter", "west_ukraine_hlc_vol_starter", HLC_HERITAGE
     ))),
-    max_allowed_row=5,
+    max_allowed_row=8,
 )
 assert {n: hlc_placed[n][:2] for n in (
-    "hlc_carpathian_bulwark", "hlc_confessional_compact", "hlc_constitutional_settlement", "hlc_halych_sejm_mission"
+    "hlc_carpathian_bulwark", "hlc_confessional_compact", "hlc_constitutional_settlement", "hlc_halych_sejm_mission", "hlc_lviv_magdeburg_charters"
 )} == {
-    "hlc_carpathian_bulwark": (4, 3),
-    "hlc_confessional_compact": (4, 4),
-    "hlc_constitutional_settlement": (4, 5),
-    "hlc_halych_sejm_mission": (3, 5),
-}, "HLC: Galician series must sit at column 4 rows 3-5 and the Compact at column 3 row 5"
+    "hlc_carpathian_bulwark": (4, 5),
+    "hlc_confessional_compact": (4, 6),
+    "hlc_constitutional_settlement": (4, 7),
+    "hlc_halych_sejm_mission": (3, 8),
+    "hlc_lviv_magdeburg_charters": (5, 8),
+}, "HLC: Galician heritage series must occupy exact non-overlapping cells"
 assert "has_country_shield = yes" in tree_meta["VOL_missions_HLC"][3]
 assert "has_country_shield = yes" in tree_meta["VOL_missions_4_HLC"][3]
 
 # 2. VLN standalone (both with HLC alive and with HLC gone).
 vln_placed = check_eu4_layout(
     "VLN_with_HLC",
-    select(lambda f, s, p: any(k in p for k in (VLN_ALT, VLN_HERITAGE))),
-    max_allowed_row=4,
+    select(lambda f, s, p: any(k in p for k in (VLN_ALT, VLN_HERITAGE, "tag = VLN exists = HLC"))),
+    max_allowed_row=7,
 )
-assert vln_placed["VLN_carpathian_bulwark"][:2] == (5, 1) and vln_placed["VLN_conquer_crimea"][:2] == (5, 2)
+assert vln_placed["VLN_defend_lutsk_crossings"][:2] == (4, 2) and vln_placed["VLN_unite_galicia"][:2] == (4, 3)
+assert vln_placed["VLN_carpathian_bulwark"][:2] == (5, 6) and vln_placed["VLN_conquer_crimea"][:2] == (5, 7)
 check_eu4_layout(
     "VLN_no_HLC",
     select(lambda f, s, p: any(k in p for k in ("west_ukraine_shared_starter", VLN_ALT, VLN_HERITAGE))),
@@ -140,8 +142,8 @@ check_eu4_layout(
 )
 
 # 3. Halych-Volhynia. Both heritage halves are open to every VOL; a Volhynian origin adds the
-#    alt-history chains, which stack below. The heritage series must land in the gaps of the
-#    VOL grid and must not push a single VOL series loaded after them.
+#    alt-history chains, which stack below. The heritage series must land at their exact declared
+#    non-overlapping cells in VOL without shifting.
 VOL_HERITAGE_CELLS = {
     "hlc_carpathian_bulwark": (4, 5),
     "hlc_confessional_compact": (4, 6),
@@ -149,6 +151,7 @@ VOL_HERITAGE_CELLS = {
     "hlc_halych_sejm_mission": (3, 8),
     "VLN_carpathian_bulwark": (5, 6),
     "VLN_conquer_crimea": (5, 7),
+    "hlc_lviv_magdeburg_charters": (5, 8),
 }
 for branch, excl in (("austrian", "constitutional"), ("constitutional", "austrian")):
     vol_core = lambda f, s, p, ex=excl: (
@@ -156,11 +159,11 @@ for branch, excl in (("austrian", "constitutional"), ("constitutional", "austria
         or ("tag = VOL" in p and ex not in p)
     )
     with_heritage = lambda f, s, p: vol_core(f, s, p) or HLC_HERITAGE in p or VLN_HERITAGE in p
-    for label, pred, cap in (
-        (f"VOL_from_HLC_{branch}", with_heritage, 13),
-        (f"VOL_from_VLN_{branch}", lambda f, s, p: with_heritage(f, s, p) or VLN_ALT in p, 17),
+    for label, pred, shift, cap in (
+        (f"VOL_from_HLC_{branch}", with_heritage, False, 13),
+        (f"VOL_from_VLN_{branch}", lambda f, s, p: with_heritage(f, s, p) or VLN_ALT in p, True, 18),
     ):
-        placed = check_eu4_layout(label, select(pred), allow_legacy_shift=True, max_allowed_row=cap)
+        placed = check_eu4_layout(label, select(pred), allow_legacy_shift=shift, max_allowed_row=cap)
         for name, cell in VOL_HERITAGE_CELLS.items():
             assert placed[name][:2] == cell, f"{label}: {name} at {placed[name][:2]}, expected {cell}"
         assert placed["VOL_far_north"][:2] == (4, 8), f"{label}: far_north moved to {placed['VOL_far_north'][:2]}"

@@ -1,21 +1,13 @@
 # HLC, VOL, VLN | Galician and Volhynian heritage missions.
 #
-# This file sorts between Volhynia_Conquest_Missions.txt and
-# Volhynia_Missions.txt on purpose. The engine places the series of one column
-# one after another in load order, each mission on its declared row or just
-# below the previous one (whichever is lower). Declared rows here are therefore
-# only minimums:
-#   * HLC alone has nothing above these series, so they sit at the top of their
-#     columns, directly under the trunk (column 4 rows 3-5, column 3 row 5).
-#   * A VOL loads the conquest series first, so the same series drop into the
-#     gaps the VOL tree leaves: Frontier Crown, Confessional Settlement and
-#     Statutes at column 4 rows 5-7 (between VOL_restore_ruthenia and
-#     VOL_far_north), the Halych Compact at column 3 row 8, Provision the
-#     Frontier and Conquer Crimea at column 5 rows 6-7 (between
-#     VOL_invest_in_eastern_rus_mission and VOL_choose_development_path).
-# Do not move VOL series that load before this file without rechecking
-# tests/check_volhynia_missions.py: a later row shifted here shifts every row
-# loaded after it in that column.
+# Each series declares explicit non-overlapping (slot, position) coordinates
+# compatible with HLC standalone, VLN standalone, and formed VOL trees so EU4
+# never needs to shift overlapping series at load time.
+#   * hlc_halych_sejm_mission at slot 3 row 8;
+#   * hlc_carpathian_bulwark .. hlc_constitutional_settlement at slot 4 rows 5-7;
+#   * VLN_carpathian_bulwark .. VLN_conquer_crimea at slot 5 rows 6-7;
+#   * hlc_lviv_magdeburg_charters at slot 5 row 8.
+# Do not move VOL series without rechecking tests/check_volhynia_missions.py.
 #
 # Both halves of the frontier are open to every VOL whatever its origin: the
 # Galician series reads fortresses, the Volhynian series reads the hinterland.
@@ -30,7 +22,7 @@ VOL_missions_HLC = {
 	hlc_halych_sejm_mission = {
 		icon = mission_assemble_an_army
 		required_missions = { }
-		position = 5
+		position = 8
 		trigger = {
 			OR = {
 				custom_trigger_tooltip = {
@@ -64,7 +56,7 @@ VOL_missions_4_HLC = {
 	hlc_carpathian_bulwark = {
 		icon = mission_conquer_50_development
 		required_missions = { }
-		position = 3
+		position = 5
 		provinces_to_highlight = {
 			# Fixed Carpathian approaches: Halych, Peremyshl, Drohobych.
 			OR = { province_id = 261 province_id = 2424 province_id = 4541 }
@@ -99,7 +91,7 @@ VOL_missions_4_HLC = {
 	hlc_confessional_compact = {
 		icon = mission_build_up_to_force_limit
 		required_missions = { hlc_carpathian_bulwark }
-		position = 4
+		position = 6
 		trigger = {
 			OR = {
 				custom_trigger_tooltip = {
@@ -167,7 +159,7 @@ VOL_missions_4_HLC = {
 	hlc_constitutional_settlement = {
 		icon = mission_have_two_subjects
 		required_missions = { hlc_confessional_compact }
-		position = 5
+		position = 7
 		trigger = {
 			OR = {
 				custom_trigger_tooltip = {
@@ -244,7 +236,7 @@ VLN_carpathian_prestige = {
 	VLN_carpathian_bulwark = {
 		icon = mission_non-western_soldiers
 		required_missions = { }
-		position = 1
+		position = 6
 
 		provinces_to_highlight = {
 			OR = {
@@ -292,7 +284,7 @@ VLN_carpathian_prestige = {
 	VLN_conquer_crimea = {
 		icon = mission_sca_lit_conquer_crimea
 		required_missions = { VLN_carpathian_bulwark }
-		position = 2
+		position = 7
 
 		provinces_to_highlight = {
 			region = crimea_region
@@ -359,7 +351,7 @@ VOL_missions_5_HLC = {
 	hlc_lviv_magdeburg_charters = {
 		icon = mission_ukr_magdeburg_laws
 		required_missions = { }
-		position = 5
+		position = 8
 		provinces_to_highlight = {
 			OR = {
 				area = red_ruthenia_area

@@ -1,0 +1,206 @@
+"""Static regression checks for 2026-12-13 CHR & VLN campaign fixes."""
+
+from __future__ import annotations
+
+import re
+
+from clausewitz_testlib import keyed_blocks, named_block, normalized, read
+
+
+def check_vln_defend_lutsk_mission() -> None:
+    legacy = read("missions/zzz_VOL_VLN_Legacy_Transition.txt")
+    arch = named_block(legacy, "VLN_alt_history_independence_arch")
+    assert "slot = 4" in arch
+
+    decl = named_block(arch, "VLN_declare_independence")
+    defend = named_block(arch, "VLN_defend_lutsk_crossings")
+    unite = named_block(arch, "VLN_unite_galicia")
+    north = named_block(arch, "VLN_integrate_north")
+    restore = named_block(arch, "VLN_restore_ruthenia")
+
+    assert "position = 1" in decl
+    assert "position = 2" in defend and "required_missions = { VLN_declare_independence }" in normalized(defend)
+    assert "position = 3" in unite and "required_missions = { VLN_defend_lutsk_crossings }" in normalized(unite)
+    assert "position = 4" in north and "position = 5" in restore
+
+    defend_trig = normalized(named_block(defend, "trigger"))
+    assert "vln_defend_lutsk_primary_tt" in defend_trig
+    assert "vln_defend_lutsk_fallback_tt" in defend_trig
+    assert "279 = {" in defend_trig
+    assert "NOT = { owns_core_province = 279 }" in defend_trig
+
+    defend_eff = normalized(named_block(defend, "effect"))
+    assert "vln_lutsk_crossings_defense" in defend_eff
+    assert "vln_lutsk_crossings_aid" in defend_eff
+    assert "vln_lutsk_garrison_works" in defend_eff
+    assert "vln_rallied_seat_defense" in defend_eff
+
+
+def check_chr_1508_recovery_path() -> None:
+    chr_missions = read("missions/Chernihiv_Missions.txt")
+    expand = named_block(chr_missions, "chr_expand_country_mission")
+    manpower = named_block(chr_missions, "chr_Manpower")
+
+    expand_trig = normalized(named_block(expand, "trigger"))
+    assert "grown_by_development = 50" in expand_trig
+    for tt in (
+        "chr_1508_defend_crossings_tt",
+        "chr_1508_pereiaslav_admin_tt",
+        "chr_1508_frontier_compact_tt",
+    ):
+        assert tt in expand_trig, tt
+    assert "2407 = {" in expand_trig
+    assert "NOT = { owns_core_province = 289 }" in expand_trig
+
+    expand_eff = normalized(named_block(expand, "effect"))
+    assert "chr_pereiaslav_recovery" in expand_eff
+    assert "add_permanent_claim = ROOT" in expand_eff
+
+    manpower_trig = normalized(named_block(manpower, "trigger"))
+    assert "manpower_percentage = 1" in manpower_trig
+    assert "chr_manpower_exile_tt" in manpower_trig
+    assert "manpower_percentage = 0.65" in manpower_trig
+
+
+def check_regional_institutions_and_shared_flags() -> None:
+    # Volhynia regional continuity (courts, church brotherhoods, Ostroh Academy)
+    vln_reg = read("events/RIP_VLN_RegionalInstitutions.txt")
+    vln_events = {
+        re.search(r"\bid\s*=\s*(rip_vln_regional\.\d+)", b).group(1): normalized(b)
+        for _, b in keyed_blocks(vln_reg, "country_event")
+    }
+    assert set(vln_events) == {
+        "rip_vln_regional.1",
+        "rip_vln_regional.2",
+        "rip_vln_regional.3",
+    }
+    assert "NOT = { tag = VLN }" in vln_events["rip_vln_regional.1"]
+    assert "NOT = { tag = VOL }" in vln_events["rip_vln_regional.1"]
+    assert "rip_vln_courts_settled" in vln_events["rip_vln_regional.1"]
+    assert "rip_vln_local_courts" in vln_events["rip_vln_regional.1"]
+    assert "rip_vln_church_communities_settled" in vln_events["rip_vln_regional.2"]
+    assert "rip_vln_church_brotherhoods" in vln_events["rip_vln_regional.2"]
+    assert "rip_ostroh_academy_established" in vln_events["rip_vln_regional.3"]
+    assert "rip_ostroh_academy_seat" in vln_events["rip_vln_regional.3"]
+
+    legacy = read("missions/zzz_VOL_VLN_Legacy_Transition.txt")
+    vol_m = read("missions/Volhynia_Missions.txt")
+    assert "set_province_flag = rip_ostroh_academy_established" in normalized(named_block(legacy, "VLN_ostrozkyi_patrons"))
+    assert "set_province_flag = rip_ostroh_academy_established" in normalized(named_block(vol_m, "VOL_university_expansion"))
+
+    # Chernihiv-Sivershchyna regional processes + sync with chr_history.4..6
+    chr_hist = read("events/RIP_CHR_ChernihivHistorical.txt")
+    chr_hist_events = {
+        re.search(r"\bid\s*=\s*(chr_history\.\d+)", b).group(1): normalized(b)
+        for _, b in keyed_blocks(chr_hist, "country_event")
+    }
+    for eid, flag in (
+        ("chr_history.4", "rip_chr_magdeburg_charter_settled"),
+        ("chr_history.5", "rip_chr_voivodeship_settled"),
+        ("chr_history.6", "rip_chr_regimental_order_settled"),
+    ):
+        assert f"NOT = {{ has_province_flag = {flag} }}" in chr_hist_events[eid]
+        assert f"set_province_flag = {flag}" in chr_hist_events[eid]
+
+    chr_reg = read("events/RIP_CHR_RegionalInstitutions.txt")
+    chr_events = {
+        re.search(r"\bid\s*=\s*(rip_chr_regional\.\d+)", b).group(1): normalized(b)
+        for _, b in keyed_blocks(chr_reg, "country_event")
+    }
+    assert set(chr_events) == {
+        "rip_chr_regional.1",
+        "rip_chr_regional.2",
+        "rip_chr_regional.3",
+    }
+    assert "rip_chr_magdeburg_charter_settled" in chr_events["rip_chr_regional.1"]
+    assert "rip_chr_magdeburg_towns" in chr_events["rip_chr_regional.1"]
+    assert "rip_chr_voivodeship_settled" in chr_events["rip_chr_regional.2"]
+    assert "rip_chr_voivodeship_seat" in chr_events["rip_chr_regional.2"]
+    assert "rip_chr_regimental_order_settled" in chr_events["rip_chr_regional.3"]
+    assert "rip_chr_cossack_regiments" in chr_events["rip_chr_regional.3"]
+
+
+def check_modifiers_and_efigs() -> None:
+    vln_mods = read("common/event_modifiers/VLN_government_modifiers.txt")
+    for mod in (
+        "vln_lutsk_crossings_defense",
+        "vln_lutsk_crossings_aid",
+        "vln_lutsk_garrison_works",
+        "vln_rallied_seat_defense",
+        "rip_vln_local_courts",
+        "rip_vln_crown_courts_tension",
+        "rip_vln_church_brotherhoods",
+        "rip_vln_confessional_pressure",
+        "rip_ostroh_academy_seat",
+        "rip_ostroh_magnate_patronage",
+    ):
+        assert re.search(rf"(?m)^{re.escape(mod)}\s*=\s*\{{", vln_mods), mod
+
+    chr_mods = read("common/event_modifiers/RIP_CHR_modifiers.txt")
+    for mod in (
+        "chr_pereiaslav_recovery",
+        "rip_chr_magdeburg_towns",
+        "rip_chr_starosta_dues",
+        "rip_chr_voivodeship_seat",
+        "rip_chr_voivodeship_burghers",
+        "rip_chr_cossack_regiments",
+        "rip_chr_regimental_magistrats",
+    ):
+        assert re.search(rf"(?m)^{re.escape(mod)}\s*=\s*\{{", chr_mods), mod
+
+    vln_keys = (
+        "VLN_defend_lutsk_crossings_title",
+        "VLN_defend_lutsk_crossings_desc",
+        "vln_defend_lutsk_primary_tt",
+        "vln_defend_lutsk_fallback_tt",
+        "rip_vln_regional.1.t",
+        "rip_vln_regional.2.t",
+        "rip_vln_regional.3.t",
+        "rip_vln_local_courts",
+        "rip_vln_church_brotherhoods",
+        "rip_ostroh_academy_seat",
+    )
+    for lang, path in (
+        ("english", "localisation/RIP_VLN_realm_l_english.yml"),
+        ("french", "localisation/replace/RIP_VLN_content_l_french.yml"),
+        ("german", "localisation/replace/RIP_VLN_content_l_german.yml"),
+        ("spanish", "localisation/replace/RIP_VLN_content_l_spanish.yml"),
+    ):
+        text = read(path)
+        for key in vln_keys:
+            assert f" {key}:0 " in text, (lang, key)
+
+    chr_keys = (
+        "chr_1508_defend_crossings_tt",
+        "chr_1508_pereiaslav_admin_tt",
+        "chr_1508_frontier_compact_tt",
+        "chr_manpower_exile_tt",
+        "chr_pereiaslav_recovery",
+        "rip_chr_regional.1.t",
+        "rip_chr_regional.2.t",
+        "rip_chr_regional.3.t",
+        "rip_chr_magdeburg_towns",
+        "rip_chr_voivodeship_seat",
+        "rip_chr_cossack_regiments",
+    )
+    for lang, path in (
+        ("english", "localisation/RIP_CHR_realm_l_english.yml"),
+        ("french", "localisation/replace/RIP_CHR_content_l_french.yml"),
+        ("german", "localisation/replace/RIP_CHR_content_l_german.yml"),
+        ("spanish", "localisation/replace/RIP_CHR_content_l_spanish.yml"),
+    ):
+        text = read(path)
+        for key in chr_keys:
+            assert f" {key}:0 " in text, (lang, key)
+
+
+def main() -> None:
+    check_vln_defend_lutsk_mission()
+    check_chr_1508_recovery_path()
+    check_regional_institutions_and_shared_flags()
+    check_modifiers_and_efigs()
+    print("CHR/VLN CAMPAIGN FIXES PASS: Lutsk crossings mission, 1508 CHR path, shared regional institution events & EFIGS")
+
+
+if __name__ == "__main__":
+    main()
