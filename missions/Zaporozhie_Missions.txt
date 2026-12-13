@@ -274,50 +274,6 @@ ZAZ_missions_1 = {
 	}
 }
 
-ZAZ_missions_center = {
-	slot = 3
-	generic = no
-	ai = yes
-	potential = {
-		zaz_has_legacy_missions = yes
-	}
-	has_country_shield = yes
-
-	ZAZ_independce = {
-		icon = mission_cossack_cavalry
-		position = 1
-		trigger = {
-			OR = {
-				is_subject = no
-				liberty_desire = 50
-			}
-			stability = 0
-			army_size = 10
-		}
-		effect = {
-			add_country_modifier = {
-				name = "het_independence_struggle"
-				duration = 3650
-			}
-			add_prestige = 10
-			add_legitimacy = 10
-			if = {
-				limit = {
-					is_subject = yes
-				}
-				overlord = {
-					ROOT = {
-						declare_war_with_cb = {
-							who = PREV
-							casus_belli = cb_independence_war
-						}
-					}
-				}
-			}
-		}
-	}
-}
-
 ZAZ_missions_2 = {
 	slot = 2
 	generic = no
@@ -484,6 +440,40 @@ ZAZ_missions_3 = {
 		zaz_has_legacy_missions = yes
 	}
 	has_country_shield = yes
+
+	ZAZ_independce = {
+		icon = mission_cossack_cavalry
+		position = 1
+		trigger = {
+			OR = {
+				is_subject = no
+				liberty_desire = 50
+			}
+			stability = 0
+			army_size = 10
+		}
+		effect = {
+			add_country_modifier = {
+				name = "het_independence_struggle"
+				duration = 3650
+			}
+			add_prestige = 10
+			add_legitimacy = 10
+			if = {
+				limit = {
+					is_subject = yes
+				}
+				overlord = {
+					ROOT = {
+						declare_war_with_cb = {
+							who = PREV
+							casus_belli = cb_independence_war
+						}
+					}
+				}
+			}
+		}
+	}
 
 	ZAZ_establish_sich = {
 		icon = mission_cossack_cavalry

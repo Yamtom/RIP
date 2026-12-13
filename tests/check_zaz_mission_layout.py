@@ -67,6 +67,9 @@ def parse() -> list[tuple[str, int, str, list[tuple[str, int, list[str]]]]]:
             required = re.search(r"required_missions = \{([^}]*)\}", mission[2])
             missions.append((mission[1], position, required[1].split() if required else []))
         out.append((series[1], slot, potential[1] if potential else "", missions))
+    # Pre-v3 saves only know this central series, even before the first pulse.
+    center = next(missions for name, _, _, missions in out if name == "ZAZ_missions_3")
+    assert [m[0] for m in center[:2]] == ["ZAZ_independce", "ZAZ_establish_sich"]
     return out
 
 
