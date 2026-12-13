@@ -240,6 +240,19 @@ def audit(eu4: str | Path | None) -> list[str]:
     for alias, base in TRANSITION_FILES.items():
         if base in parsed and parsed.get(alias) != parsed[base]:
             failures.append(f"common/province_names/{alias}: transition culture must retain the complete {base} name map")
+    # A valid province ID can still land on the opposite bank. Check the
+    # effective label, including the fallback after forming the Hetmanate.
+    for tag in ("ZAZ.txt", "HET.txt"):
+        if tag not in parsed:
+            continue
+        effective = {**parsed.get(FALLBACK[tag], {}), **parsed[tag]}
+        expected = {2406: "Inhul", 2411: "Samar", 2412: "Kalmius", 287: "Kuban",
+                    2195: "Adyghe", 2413: "Tyn", 2414: "Azaraba", 284: "Krym"}
+        if tag == "ZAZ.txt":
+            expected.update({283: "Zaporizhia", 1974: "Oleshky"})
+        for pid, label in expected.items():
+            if effective.get(pid) != label:
+                failures.append(f"{tag}: expected {label} at {pid}, got {effective.get(pid)!r}")
     return failures
 
 

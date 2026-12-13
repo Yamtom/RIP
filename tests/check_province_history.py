@@ -125,15 +125,23 @@ def verify_live_provinces(vanilla: Path) -> None:
     req(
         by_id["1974"]["rip_1444"]["capital"] == "Islam-Kermen"
         and by_id["1974"]["rip_1444"]["dev"] == 8
-        and by_id["1974"]["rip_1821"]["capital"] == "Kherson"
+        and by_id["1974"]["rip_1821"]["capital"] == "Kakhovka"
         and by_id["1974"]["rip_1821"]["culture"] == "ruthenian",
         "1974 Yedishkul must fix anachronistic 1444 Kherson capital and post-1783 state",
     )
+    for pid, year, before, after in (
+        ("2406", 1784, "Kyzy-Kermen", "Beryslav"),
+        ("1974", 1791, "Islam-Kermen", "Kakhovka"),
+    ):
+        tree = province_tree(by_id[pid]["rip_text"])
+        req(simulate_province(tree, dt.date(year - 1, 12, 31))["capital"] == before
+            and simulate_province(tree, dt.date(year, 1, 1))["capital"] == after,
+            f"{pid} must keep its own bank of the Dnieper when the seat changes in {year}")
     s_2411_1739 = simulate_province(province_tree(by_id["2411"]["rip_text"]), dt.date(1739, 9, 29))
     req(
-        s_2411_1739["owner"] == "ZAZ" and s_2411_1739["capital"] == "Kodak"
+        s_2411_1739["owner"] == "ZAZ" and s_2411_1739["capital"] == "Samar"
         and by_id["2411"]["rip_1821"]["capital"] == "Ekaterinoslav",
-        "2411 Mansur must track Kodak/Nova Sich before 1775 liquidation and 1776 Ekaterinoslav",
+        "2411 Mansur must track Samar/Nova Sich before 1775 liquidation and 1776 Ekaterinoslav",
     )
     req(
         by_id["2412"]["rip_1444"]["dev"] == 8
