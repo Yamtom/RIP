@@ -3,7 +3,7 @@ This is not a native EU4 test or an AI campaign simulation.
 """
 from copy import deepcopy
 from church_testlib import World, EFFECTS, TRIGGERS, parse
-from clausewitz_testlib import read
+from clausewitz_testlib import ROOT, read, named_block
 
 class GovernanceWorld(World):
     def condition(self, key, value, scope, root, prev):
@@ -100,11 +100,20 @@ w.day=3651
 w.run('rip_church_refresh_relations_effect',c)
 assert (c['id'],'rip_church_opinion_broken_charter') not in other['opinion_modifiers']
 
+# A normal country-root caller binds its own actor through the standard wrapper.
+w=GovernanceWorld(); root_country=w.country('POL','catholic')
+neighbor=w.country('RUT','orthodox')
+root_country['modifiers']['rip_church_broken_promises']=3650
+w.run('rip_church_refresh_relations_effect',root_country)
+assert w.targets.get('rip_church_rel_actor') is root_country
+assert (root_country['id'],'rip_church_opinion_broken_charter') in neighbor['opinion_modifiers']
+
 # A province event must punish the owner after transfer, not use the province
 # as ROOT while rebuilding the owner's relations.
 w=GovernanceWorld(); previous=w.country('MOS','orthodox')
 owner=w.country('RUT','catholic'); neighbor=w.country('POL','orthodox')
 p=w.province(280,previous,'orthodox')
+# Model conquest before the province event: its current owner is not its former owner.
 p['owner']=owner['id']
 p['flags']['rip_church_compact']=w.day
 w.run('rip_church_breach_compact_effect',p)
@@ -116,7 +125,6 @@ w.run('rip_church_refresh_relations_for_current_country_effect',owner)
 assert (owner['id'],'rip_church_opinion_broken_charter') in neighbor['opinion_modifiers']
 
 # Monthly governance upkeep gates its province loop behind country-level flags/modifiers.
-from clausewitz_testlib import named_block
 relations = dict(parse(read('common/scripted_effects/rip_church_diplomacy_effects.txt')))
 assert relations['rip_church_refresh_relations_effect'] == [
     ('save_event_target_as', 'rip_church_rel_actor'),
@@ -124,6 +132,43 @@ assert relations['rip_church_refresh_relations_effect'] == [
 assert relations['rip_church_refresh_relations_for_current_country_effect'] == [
     ('save_event_target_as', 'rip_church_rel_actor'),
     ('rip_church_refresh_relations_core_effect', 'yes')]
+core = named_block(
+    read('common/scripted_effects/rip_church_diplomacy_effects.txt'),
+    'rip_church_refresh_relations_core_effect',
+)
+# PREV is only the reciprocal opinion target after entering the saved actor's
+# scope; it must never identify the actor itself. ROOT/INITIATOR are forbidden.
+core_without_reciprocal_targets = core.replace('who = PREV', '')
+assert 'event_target:rip_church_rel_actor' in core
+assert 'ROOT' not in core_without_reciprocal_targets
+assert 'PREV' not in core_without_reciprocal_targets
+assert 'INITIATOR' not in core
+
+governance_source = read('common/scripted_effects/rip_church_governance_effects.txt')
+breach = named_block(governance_source, 'rip_church_breach_compact_effect')
+assert 'rip_church_refresh_relations_for_current_country_effect = yes' in breach
+assert 'rip_church_refresh_relations_effect = yes' not in breach
+compact_event = named_block(
+    read('events/RIP_shared_greek_catholic_ChurchCompact.txt'),
+    'province_event',
+    occurrence=2,
+)
+breach_option = named_block(compact_event, 'option', occurrence=2)
+assert 'rip_church_breach_compact_effect = yes' in breach_option
+
+# The separate current-country wrapper is reserved for the province-scope
+# breach; ordinary callers keep the standard country wrapper.
+current_country_calls = []
+standard_calls = 0
+for folder in ('common', 'events', 'decisions', 'missions'):
+    for path in (ROOT / folder).rglob('*.txt'):
+        source = path.read_bytes()
+        if b'rip_church_refresh_relations_for_current_country_effect = yes' in source:
+            current_country_calls.append(path.relative_to(ROOT).as_posix())
+        standard_calls += source.count(b'rip_church_refresh_relations_effect = yes')
+assert current_country_calls == ['common/scripted_effects/rip_church_governance_effects.txt']
+assert standard_calls > 1, 'ordinary callers must remain on the standard wrapper'
+
 upkeep_src = named_block(read('common/scripted_effects/rip_church_governance_effects.txt'), 'rip_church_governance_upkeep_effect')
 outer_if = named_block(upkeep_src, 'hidden_effect')
 assert 'has_country_flag = rip_church_has_compact_province' in outer_if
