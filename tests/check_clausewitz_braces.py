@@ -26,8 +26,9 @@ DESCRIPTOR_FILES = ("descriptor.mod",)
 def script_error(raw: bytes) -> str | None:
     try:
         return brace_error(raw.decode("utf-8"))
-    except UnicodeDecodeError as exc:
-        return f"invalid UTF-8 at byte {exc.start}"
+    except UnicodeDecodeError:
+        # EU4 reads engine script as Windows-1252; vanilla-derived names keep their bytes.
+        return brace_error(raw.decode("cp1252", errors="replace"))
 
 
 def main() -> int:

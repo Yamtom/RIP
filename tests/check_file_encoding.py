@@ -45,9 +45,15 @@ def error(path: str, raw: bytes) -> str | None:
     if rule == "required" and raw.startswith(BOM + BOM):
         return "duplicate UTF-8 BOM"
     try:
-        raw.decode("utf-8")
+        text = raw.decode("utf-8")
     except UnicodeDecodeError as exc:
+        if rule == "forbidden" and Path(path).suffix.lower() == ".txt":
+            return None  # Windows-1252, the encoding EU4 reads script in (vanilla-derived names)
         return f"invalid UTF-8 at byte {exc.start}"
+    if rule == "forbidden" and Path(path).suffix.lower() == ".txt":
+        for line in text.splitlines():
+            if any(ord(c) > 127 for c in line.split("#", 1)[0]):
+                return "UTF-8 letters outside a comment show as mojibake: EU4 reads script as Windows-1252"
     return None
 
 

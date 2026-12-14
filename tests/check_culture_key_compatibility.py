@@ -36,7 +36,7 @@ RYAZANIAN_KEPT_PROVINCES = (
 
 def main() -> int:
     failures: list[str] = []
-    cultures = CULTURES.read_text(encoding="utf-8")
+    cultures = CULTURES.read_text(encoding="cp1252")
 
     for key in ("ryazanian", "ryazanian_new"):
         count = len(re.findall(rf"(?m)^\s*{key}\s*=\s*\{{", cultures))

@@ -13,8 +13,14 @@ def main():
         assert guard.error(path, b"name = ok") is None
         assert guard.error(path, guard.BOM + b"name = ok")
         assert guard.error(path, b"\xff\xfeN\x00")
-        assert guard.error(path, b'name = "Tarn\xf3w"')
-        assert guard.error(path, 'name = "Tarnów"'.encode("utf-8")) is None
+        if path.endswith(".txt"):
+            # EU4 reads script as Windows-1252: those bytes are right, UTF-8 letters show as mojibake.
+            assert guard.error(path, b'name = "Tarn\xf3w"') is None
+            assert guard.error(path, 'name = "Tarnów"'.encode("utf-8"))
+            assert guard.error(path, 'name = "x" # Tarnów'.encode("utf-8")) is None
+        else:
+            assert guard.error(path, b'name = "Tarn\xf3w"')
+            assert guard.error(path, 'name = "Tarnów"'.encode("utf-8")) is None
     assert guard.error("localisation/replace/a.yml", guard.BOM + b"l_english:\n") is None
     assert guard.error("localisation/a.yml", b"l_english:\n")
     assert guard.error("localisation/a.yml", guard.BOM * 2 + b"l_english:\n")
@@ -23,13 +29,12 @@ def main():
     assert guard.error("docs/a.md", guard.BOM + b"documentation") is None
     assert guard.error("diagnostics/old/descriptor.mod", guard.BOM + b"name = old") is None
     assert guard.error(".claude/worktrees/old/descriptor.mod", guard.BOM + b"name = old") is None
-    # No engine file has an encoding exception.
-    assert guard.error("common/countries/a.txt", b'name = "Dob\xf3"')
+    assert guard.error("common/countries/a.txt", b'name = "Dob\xf3"') is None
     assert guard.error("localisation/a_l_english.yml", guard.BOM + b"\xf3")
     for donor in ("common/cultures/00_cultures.txt",
                   "history/advisors/PolandRussia.txt",
                   "history/provinces/2959 - Tarnow.txt"):
-        assert guard.error(donor, b'name = "Tarn\xf3w"'), donor
+        assert guard.error(donor, b'name = "Tarn\xf3w"') is None, donor
     calls = []
     def staged(*args):
         calls.append(args)

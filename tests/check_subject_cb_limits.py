@@ -67,7 +67,11 @@ def scan_all_grants(failures: list[str]) -> None:
     for directory in ("common", "decisions", "events", "missions"):
         for path in sorted((ROOT / directory).rglob("*.txt")):
             relative = path.relative_to(ROOT)
-            text = path.read_text(encoding="utf-8")
+            raw = path.read_bytes()
+            try:
+                text = raw.decode("utf-8")
+            except UnicodeDecodeError:
+                text = raw.decode("cp1252")  # EU4 script encoding (vanilla-derived names)
             for offset, block in keyed_blocks(text, "add_casus_belli"):
                 cb_type = value(block, "type")
                 if cb_type not in SUBJECT_CBS:

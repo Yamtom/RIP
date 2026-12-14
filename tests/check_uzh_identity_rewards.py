@@ -34,7 +34,7 @@ def top_level_clauses(block):
 effects = read('common/scripted_effects/uzh_effects.txt')
 events = read('events/RIP_UZH_Uzh.txt')
 # Only ASCII identifiers and braces are inspected here.
-cultures = (ROOT / 'common/cultures/00_cultures.txt').read_text(encoding='utf-8')
+cultures = (ROOT / 'common/cultures/00_cultures.txt').read_text(encoding='cp1252')
 monument = named_block(read('common/great_projects/RIP_UZH_great_projects.txt'), 'palanok_fortress')
 setter = named_block(effects, 'uzh_set_identity_culture')
 top = top_level_clauses(setter)

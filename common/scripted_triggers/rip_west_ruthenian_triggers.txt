@@ -1285,78 +1285,81 @@ wr_allow_stage1 = {
 			wr_is_carrier_country = yes
 		}
 	}
-	OR = {
-		AND = {
-			wr_is_carrier_country = yes
-			OR = {
-				AND = {
-					wr_is_byelorussian_country = yes
-					development_in_provinces = {
-						value = 35
-						wr_is_byelorussian_province = yes
+	custom_trigger_tooltip = {
+		tooltip = wr_allow_stage1_circles_tt
+		OR = {
+			AND = {
+				wr_is_carrier_country = yes
+				OR = {
+					AND = {
+						wr_is_byelorussian_country = yes
+						development_in_provinces = {
+							value = 35
+							wr_is_byelorussian_province = yes
+						}
 					}
-				}
-				AND = {
-					wr_is_ruthenian_country = yes
-					development_in_provinces = {
-						value = 50
-						wr_is_ruthenian_province = yes
+					AND = {
+						wr_is_ruthenian_country = yes
+						development_in_provinces = {
+							value = 50
+							wr_is_ruthenian_province = yes
+						}
 					}
-				}
-				AND = {
-					wr_is_rusyn_country = yes
-					development_in_provinces = {
-						value = 20
-						wr_is_rusyn_province = yes
+					AND = {
+						wr_is_rusyn_country = yes
+						development_in_provinces = {
+							value = 20
+							wr_is_rusyn_province = yes
+						}
 					}
 				}
 			}
-		}
-		AND = {
-			wr_has_accepted_target_culture = yes
-			OR = {
-				AND = {
-					wr_has_accepted_byelorussian = yes
-					development_in_provinces = {
-						value = 55
-						wr_is_byelorussian_province = yes
+			AND = {
+				wr_has_accepted_target_culture = yes
+				OR = {
+					AND = {
+						wr_has_accepted_byelorussian = yes
+						development_in_provinces = {
+							value = 55
+							wr_is_byelorussian_province = yes
+						}
+					}
+					AND = {
+						wr_has_accepted_ruthenian = yes
+						development_in_provinces = {
+							value = 75
+							wr_is_ruthenian_province = yes
+						}
+					}
+					AND = {
+						wr_has_accepted_rusyn = yes
+						development_in_provinces = {
+							value = 25
+							wr_is_rusyn_province = yes
+						}
 					}
 				}
-				AND = {
-					wr_has_accepted_ruthenian = yes
+			}
+			AND = {
+				wr_has_unaccepted_target_provinces = yes
+				stability = 2
+				OR = {
+					has_idea_group = humanist_ideas
+					full_idea_group = diplomatic_ideas
+				}
+				OR = {
 					development_in_provinces = {
 						value = 75
+						wr_is_byelorussian_province = yes
+					}
+					development_in_provinces = {
+						value = 100
 						wr_is_ruthenian_province = yes
 					}
-				}
-				AND = {
-					wr_has_accepted_rusyn = yes
 					development_in_provinces = {
 						value = 25
 						wr_is_rusyn_province = yes
 					}
-				}
-			}
-		}
-		AND = {
-			wr_has_unaccepted_target_provinces = yes
-			stability = 2
-			OR = {
-				has_idea_group = humanist_ideas
-				full_idea_group = diplomatic_ideas
-			}
-			OR = {
-				development_in_provinces = {
-					value = 75
-					wr_is_byelorussian_province = yes
-				}
-				development_in_provinces = {
-					value = 100
-					wr_is_ruthenian_province = yes
-				}
-				development_in_provinces = {
-					value = 25
-					wr_is_rusyn_province = yes
 				}
 			}
 		}

@@ -147,7 +147,10 @@ def generator_problems(data: dict, actual: dict[str, bytes]) -> list[str]:
             try:
                 raw.decode('utf-8')
             except UnicodeDecodeError:
-                problems.append(f'{relative}: not UTF-8')
+                try:
+                    raw.decode('cp1252')  # EU4 script encoding
+                except UnicodeDecodeError:
+                    problems.append(f'{relative}: neither UTF-8 nor Windows-1252')
     return problems
 
 
