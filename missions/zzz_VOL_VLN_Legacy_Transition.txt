@@ -529,16 +529,19 @@ VLN_alt_history_galician_synergy = {
 			}
 		}
 		effect = {
-			2962 = {
-				set_province_flag = rip_ostroh_academy_established
-				if = {
-					limit = { NOT = { has_building = university } }
-					add_building = university
+			if = {
+				limit = { 2962 = { NOT = { has_province_flag = rip_ostroh_academy_established } } }
+				2962 = {
+					set_province_flag = rip_ostroh_academy_established
+					if = {
+						limit = { NOT = { has_building = university } }
+						add_building = university
+					}
+					else = {
+						add_base_production = 2
+					}
+					add_base_tax = 1
 				}
-				else = {
-					add_base_production = 2
-				}
-				add_base_tax = 1
 			}
 			add_prestige_or_monarch_power = { amount = 15 }
 			add_country_modifier = {

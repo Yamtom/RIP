@@ -18,6 +18,7 @@ country_event = {
 		religion_group = christian
 		is_year = 1460
 		owns_core_province = 279
+		controls = 279
 		num_of_owned_provinces_with = {
 			value = 2
 			area = volhynia_area
@@ -91,6 +92,7 @@ country_event = {
 		religion_group = christian
 		is_year = 1520
 		owns_core_province = 279
+		controls = 279
 		OR = {
 			is_year = 1569
 			NOT = { religion = orthodox }
@@ -165,6 +167,7 @@ country_event = {
 		is_year = 1576
 		NOT = { is_year = 1650 }
 		owns_core_province = 2962
+		controls = 2962
 		2962 = {
 			NOT = { has_province_flag = rip_ostroh_academy_established }
 		}
@@ -183,16 +186,12 @@ country_event = {
 		}
 	}
 
-	immediate = {
-		hidden_effect = {
-			2962 = {
-				set_province_flag = rip_ostroh_academy_established
-			}
-		}
-	}
-
 	option = {
 		name = rip_vln_regional.3.a
+		trigger = {
+			treasury = 75
+			adm_power = 35
+		}
 		ai_chance = {
 			factor = 65
 		}
@@ -200,6 +199,7 @@ country_event = {
 		add_adm_power = -35
 		add_prestige = 10
 		2962 = {
+			set_province_flag = rip_ostroh_academy_established
 			if = {
 				limit = {
 					NOT = { has_building = university }
@@ -224,10 +224,109 @@ country_event = {
 		}
 		add_dip_power = 25
 		2962 = {
+			set_province_flag = rip_ostroh_academy_established
+			if = {
+				limit = { NOT = { has_building = university } }
+				add_building = university
+			}
 			add_province_modifier = {
 				name = rip_ostroh_magnate_patronage
 				duration = 9125
 			}
 		}
+	}
+}
+
+country_event = {
+	id = rip_vln_regional.4
+	title = rip_vln_regional.4.t
+	desc = rip_vln_regional.4.d
+	picture = COURT_eventPicture
+	fire_only_once = yes
+	trigger = {
+		tag = VLN
+		is_year = 1452
+		NOT = { is_year = 1465 }
+		is_at_war = no
+		is_subject = no
+		owns_core_province = 279
+		exists = LIT
+		alliance_with = LIT
+		LIT = {
+			is_subject = no
+			is_at_war = no
+			has_opinion = { who = ROOT value = 75 }
+		}
+	}
+	mean_time_to_happen = { months = 18 }
+	option = {
+		name = rip_vln_regional.4.a
+		trigger = {
+			is_at_war = no
+			is_subject = no
+			owns_core_province = 279
+			alliance_with = LIT
+			LIT = { is_subject = no is_at_war = no }
+		}
+		ai_chance = { factor = 35 }
+		LIT = { vassalize = ROOT }
+		add_legitimacy = 10
+		279 = {
+			add_province_modifier = { name = rip_vln_local_courts duration = 9125 }
+		}
+	}
+	option = {
+		name = rip_vln_regional.4.b
+		ai_chance = { factor = 65 }
+		add_prestige = 5
+	}
+}
+
+# Academic patronage and printing are separate steps. The press survives conquest.
+country_event = {
+	id = rip_vln_regional.5
+	title = rip_vln_regional.5.t
+	desc = rip_vln_regional.5.d
+	picture = BIG_BOOK_eventPicture
+	trigger = {
+		religion_group = christian
+		NOT = { tag = VOL }
+		is_year = 1581
+		NOT = { is_year = 1650 }
+		owns_core_province = 2962
+		controls = 2962
+		has_institution = printing_press
+		treasury = 50
+		OR = {
+			NOT = { has_country_flag = rip_ostroh_bible_declined }
+			had_country_flag = { flag = rip_ostroh_bible_declined days = 3650 }
+		}
+		2962 = {
+			has_province_flag = rip_ostroh_academy_established
+			NOT = { has_province_modifier = vol_ostroh_printing_house }
+		}
+	}
+	mean_time_to_happen = { months = 48 }
+	option = {
+		name = rip_vln_regional.5.a
+		trigger = {
+			treasury = 50
+		}
+		ai_chance = {
+			factor = 80
+		}
+		clr_country_flag = rip_ostroh_bible_declined
+		add_treasury = -50
+		2962 = {
+			add_province_modifier = { name = vol_ostroh_printing_house duration = -1 }
+		}
+		country_event = { id = vol_path_events.9 }
+	}
+	option = {
+		name = rip_vln_regional.5.b
+		ai_chance = {
+			factor = 20
+		}
+		set_country_flag = rip_ostroh_bible_declined
 	}
 }

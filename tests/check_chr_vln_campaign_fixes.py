@@ -63,30 +63,86 @@ def check_chr_1508_recovery_path() -> None:
 
 
 def check_regional_institutions_and_shared_flags() -> None:
+    for prov_path in (
+        "history/provinces/279 - Volhynia.txt",
+        "history/provinces/2962 - Rowne.txt",
+        "history/provinces/4539 - Kremenets.txt",
+    ):
+        prov_text = normalized(read(prov_path))
+        assert "religion = orthodox" in prov_text, prov_path
+        assert "religion = catholic" not in prov_text, prov_path
+
     # Volhynia regional continuity (courts, church brotherhoods, Ostroh Academy)
     vln_reg = read("events/RIP_VLN_RegionalInstitutions.txt")
-    vln_events = {
-        re.search(r"\bid\s*=\s*(rip_vln_regional\.\d+)", b).group(1): normalized(b)
+    vln_event_blocks = {
+        match.group(1): b
         for _, b in keyed_blocks(vln_reg, "country_event")
+        if (match := re.search(r"\bid\s*=\s*(rip_vln_regional\.\d+)", b))
     }
+    vln_events = {eid: normalized(b) for eid, b in vln_event_blocks.items()}
     assert set(vln_events) == {
         "rip_vln_regional.1",
         "rip_vln_regional.2",
         "rip_vln_regional.3",
+        "rip_vln_regional.4",
+        "rip_vln_regional.5",
     }
     assert "NOT = { tag = VLN }" in vln_events["rip_vln_regional.1"]
     assert "NOT = { tag = VOL }" in vln_events["rip_vln_regional.1"]
+    assert "owns_core_province = 279" in vln_events["rip_vln_regional.1"]
+    assert "controls = 279" in vln_events["rip_vln_regional.1"]
     assert "rip_vln_courts_settled" in vln_events["rip_vln_regional.1"]
     assert "rip_vln_local_courts" in vln_events["rip_vln_regional.1"]
+    assert "owns_core_province = 279" in vln_events["rip_vln_regional.2"]
+    assert "controls = 279" in vln_events["rip_vln_regional.2"]
     assert "rip_vln_church_communities_settled" in vln_events["rip_vln_regional.2"]
     assert "rip_vln_church_brotherhoods" in vln_events["rip_vln_regional.2"]
     assert "rip_ostroh_academy_established" in vln_events["rip_vln_regional.3"]
     assert "rip_ostroh_academy_seat" in vln_events["rip_vln_regional.3"]
+    academy_opts = {
+        re.search(r"\bname\s*=\s*(rip_vln_regional\.3\.[ab])", opt).group(1): normalized(opt)
+        for _, opt in keyed_blocks(vln_event_blocks["rip_vln_regional.3"], "option")
+    }
+    assert set(academy_opts) == {"rip_vln_regional.3.a", "rip_vln_regional.3.b"}
+    for opt_name, opt_body in academy_opts.items():
+        assert "set_province_flag = rip_ostroh_academy_established" in opt_body, opt_name
+        assert "add_building = university" in opt_body, opt_name
+
+    lutsk_succ = vln_events["rip_vln_regional.4"]
+    assert "is_year = 1452" in lutsk_succ and "NOT = { is_year = 1465 }" in lutsk_succ
+    assert "is_at_war = no" in lutsk_succ and "is_subject = no" in lutsk_succ
+    assert "owns_core_province = 279" in lutsk_succ and "alliance_with = LIT" in lutsk_succ
+    assert "has_opinion = { who = ROOT value = 75 }" in lutsk_succ
+    assert "LIT = { vassalize = ROOT }" in lutsk_succ
+    assert "name = rip_vln_local_courts duration = 9125" in lutsk_succ
+    assert "rip_vln_regional.4.b" in lutsk_succ
+
+    press_event = vln_events["rip_vln_regional.5"]
+    assert "is_year = 1581" in press_event and "controls = 2962" in press_event
+    assert "has_institution = printing_press" in press_event and "treasury = 50" in press_event
+    assert "has_province_flag = rip_ostroh_academy_established" in press_event
+    assert "NOT = { has_province_modifier = vol_ostroh_printing_house }" in press_event
+    assert "name = vol_ostroh_printing_house duration = -1" in press_event
+    assert "country_event = { id = vol_path_events.9 }" in press_event
+    press_opts = {
+        re.search(r"\bname\s*=\s*(rip_vln_regional\.5\.[ab])", opt).group(1): normalized(opt)
+        for _, opt in keyed_blocks(vln_event_blocks["rip_vln_regional.5"], "option")
+    }
+    assert set(press_opts) == {"rip_vln_regional.5.a", "rip_vln_regional.5.b"}
+    assert "treasury = 50" in press_opts["rip_vln_regional.5.a"]
+    assert "set_country_flag = rip_ostroh_bible_declined" in press_opts["rip_vln_regional.5.b"]
 
     legacy = read("missions/zzz_VOL_VLN_Legacy_Transition.txt")
     vol_m = read("missions/Volhynia_Missions.txt")
+    vol_uni = named_block(vol_m, "VOL_university_expansion")
+    vol_court = named_block(vol_m, "VOL_renaissance_court")
     assert "set_province_flag = rip_ostroh_academy_established" in normalized(named_block(legacy, "VLN_ostrozkyi_patrons"))
-    assert "set_province_flag = rip_ostroh_academy_established" in normalized(named_block(vol_m, "VOL_university_expansion"))
+    assert "set_province_flag = rip_ostroh_academy_established" in normalized(vol_uni)
+    assert "has_province_flag = rip_ostroh_academy_established" in normalized(named_block(vol_uni, "trigger"))
+    assert "NOT = { has_province_modifier = vol_ostroh_printing_house }" in normalized(named_block(vol_court, "effect"))
+    for source, mission in ((legacy, "VLN_ostrozkyi_patrons"), (vol_m, "VOL_university_expansion")):
+        effect = named_block(named_block(source, mission), "effect")
+        assert "NOT = { has_province_flag = rip_ostroh_academy_established }" in normalized(effect)
 
     # Chernihiv-Sivershchyna regional processes + sync with chr_history.4..6
     chr_hist = read("events/RIP_CHR_ChernihivHistorical.txt")
@@ -168,6 +224,14 @@ def check_modifiers_and_efigs() -> None:
         "rip_vln_regional.1.t",
         "rip_vln_regional.2.t",
         "rip_vln_regional.3.t",
+        "rip_vln_regional.4.t",
+        "rip_vln_regional.4.d",
+        "rip_vln_regional.4.a",
+        "rip_vln_regional.4.b",
+        "rip_vln_regional.5.t",
+        "rip_vln_regional.5.d",
+        "rip_vln_regional.5.a",
+        "rip_vln_regional.5.b",
         "rip_vln_local_courts",
         "rip_vln_church_brotherhoods",
         "rip_ostroh_academy_seat",

@@ -602,31 +602,37 @@ VOL_ostroh_learning_slot4 = {
 				has_institution = printing_press
 				2962 = { has_building = university }
 			}
-			treasury = 100
+			OR = {
+				treasury = 100
+				hidden_trigger = { 2962 = { has_province_flag = rip_ostroh_academy_established } }
+			}
 			if = { limit = { has_dlc = "Rule Britannia" } innovativeness = 5 }
 		}
 		effect = {
-			add_treasury = -100
 			set_country_flag = vol_ostroh_academy_founded
-			2962 = {
-				set_province_flag = rip_ostroh_academy_established
-				if = {
-					limit = { NOT = { has_building = university } }
-					add_building = university
+			if = {
+				limit = { 2962 = { NOT = { has_province_flag = rip_ostroh_academy_established } } }
+				add_treasury = -100
+				2962 = {
+					set_province_flag = rip_ostroh_academy_established
+					if = {
+						limit = { NOT = { has_building = university } }
+						add_building = university
+					}
+					else = {
+						add_base_tax = 2
+					}
+					add_province_modifier = {
+						name = vol_center_of_learning
+						duration = -1
+					}
 				}
-				else = {
-					add_base_tax = 2
+				add_country_modifier = {
+					name = vol_educational_reform
+					duration = 9125
 				}
-				add_province_modifier = {
-					name = vol_center_of_learning
-					duration = -1
-				}
+				country_event = { id = vol_path_events.8 }
 			}
-			add_country_modifier = {
-				name = vol_educational_reform
-				duration = 9125
-			}
-			country_event = { id = vol_path_events.8 }
 		}
 	}
 
@@ -659,23 +665,26 @@ VOL_ostroh_learning_slot4 = {
 		}
 		effect = {
 			set_country_flag = vol_ostroh_bible_printed
-			2962 = {
-				add_base_tax = 2
-				add_base_production = 2
-				add_province_modifier = {
-					name = vol_ostroh_printing_house
+			if = {
+				limit = { 2962 = { NOT = { has_province_modifier = vol_ostroh_printing_house } } }
+				2962 = {
+					add_base_tax = 2
+					add_base_production = 2
+					add_province_modifier = {
+						name = vol_ostroh_printing_house
+						duration = -1
+					}
+				}
+				add_country_modifier = {
+					name = vol_cultural_flowering
+					duration = 10950
+				}
+				add_country_modifier = {
+					name = vol_ostroh_bible_legacy
 					duration = -1
 				}
+				country_event = { id = vol_path_events.9 }
 			}
-			add_country_modifier = {
-				name = vol_cultural_flowering
-				duration = 10950
-			}
-			add_country_modifier = {
-				name = vol_ostroh_bible_legacy
-				duration = -1
-			}
-			country_event = { id = vol_path_events.9 }
 		}
 	}
 
