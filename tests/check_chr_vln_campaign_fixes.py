@@ -114,10 +114,22 @@ def check_regional_institutions_and_shared_flags() -> None:
     }
     assert "rip_chr_magdeburg_charter_settled" in chr_events["rip_chr_regional.1"]
     assert "rip_chr_magdeburg_towns" in chr_events["rip_chr_regional.1"]
+    assert "is_year = 1623" in chr_events["rip_chr_regional.1"]
+    assert "has_estate = estate_burghers" in chr_events["rip_chr_regional.1"]
     assert "rip_chr_voivodeship_settled" in chr_events["rip_chr_regional.2"]
     assert "rip_chr_voivodeship_seat" in chr_events["rip_chr_regional.2"]
+    assert "is_year = 1635" in chr_events["rip_chr_regional.2"]
+    assert "has_province_modifier = rip_chr_magdeburg_towns" in chr_events["rip_chr_regional.2"]
     assert "rip_chr_regimental_order_settled" in chr_events["rip_chr_regional.3"]
     assert "rip_chr_cossack_regiments" in chr_events["rip_chr_regional.3"]
+    assert "is_year = 1648" in chr_events["rip_chr_regional.3"]
+    assert "has_estate = estate_cossacks" in chr_events["rip_chr_regional.3"]
+    for regional in chr_events.values():
+        assert "owns_core_province = 289" in regional and "controls = 289" in regional
+    deulino = read("events/RIP_MOS_RUS_TimeOfTroubles.txt")
+    signatory = "rip_chr_deulino_signatory"
+    assert f"set_country_flag = {signatory}" in deulino
+    assert f"has_country_flag = {signatory}" in chr_events["rip_chr_regional.2"]
 
 
 def check_modifiers_and_efigs() -> None:

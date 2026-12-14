@@ -17,9 +17,17 @@ country_event = {
 		NOT = { tag = CHR }
 		NOT = { chr_on_a_path = yes }
 		religion_group = christian
-		is_year = 1618
+		is_year = 1623
+		is_at_war = no
 		NOT = { is_year = 1690 }
 		owns_core_province = 289
+		controls = 289
+		OR = {
+			tag = PLC
+			tag = POL
+			has_country_flag = rip_chr_deulino_signatory
+			has_estate = estate_burghers
+		}
 		289 = {
 			NOT = { has_province_flag = rip_chr_magdeburg_charter_settled }
 		}
@@ -27,6 +35,10 @@ country_event = {
 
 	mean_time_to_happen = {
 		months = 48
+		modifier = {
+			factor = 0.5
+			has_country_flag = rip_chr_deulino_signatory
+		}
 	}
 
 	immediate = {
@@ -39,6 +51,7 @@ country_event = {
 
 	option = {
 		name = rip_chr_regional.1.a
+		trigger = { adm_power = 50 }
 		ai_chance = {
 			factor = 65
 		}
@@ -88,15 +101,23 @@ country_event = {
 		OR = {
 			tag = POL
 			tag = PLC
-			tag = LIT
-			religion = catholic
+			has_country_flag = rip_chr_deulino_signatory
+			AND = {
+				religion_group = christian
+				has_estate = estate_nobles
+				289 = { has_province_modifier = rip_chr_magdeburg_towns }
+			}
 		}
-		is_year = 1625
+		is_year = 1635
+		is_at_war = no
 		NOT = { is_year = 1700 }
 		owns_core_province = 289
+		controls = 289
 		num_of_owned_provinces_with = {
 			value = 2
 			area = chernigov_area
+			controlled_by = ROOT
+			is_core = ROOT
 		}
 		289 = {
 			NOT = { has_province_flag = rip_chr_voivodeship_settled }
@@ -107,7 +128,7 @@ country_event = {
 		months = 48
 		modifier = {
 			factor = 0.5
-			is_year = 1635
+			has_country_flag = rip_chr_deulino_signatory
 		}
 	}
 
@@ -182,14 +203,19 @@ country_event = {
 			tag = KIE
 			tag = KRU
 			tag = UKR
-			tag = RUS
-			tag = MOS
 			is_cossack_polity = yes
-			culture_group = east_slavic
+			AND = {
+				has_estate = estate_cossacks
+				OR = {
+					is_at_war = yes
+					289 = { unrest = 2 }
+				}
+			}
 		}
 		is_year = 1648
 		NOT = { is_year = 1740 }
 		owns_core_province = 289
+		controls = 289
 		289 = {
 			NOT = { has_province_flag = rip_chr_regimental_order_settled }
 		}
