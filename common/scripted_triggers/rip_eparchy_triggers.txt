@@ -79,7 +79,10 @@ rip_eparchy_lutsk_union_ready = {
 	province_id = 279
 	is_city = yes
 	controlled_by = owner
-	religion = catholic
+	OR = {
+		religion = orthodox
+		religion = catholic
+	}
 	owner = {
 		religion = catholic
 		NOT = { has_country_flag = rip_church_opposes_union }

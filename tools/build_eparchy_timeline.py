@@ -110,6 +110,12 @@ def validate(data: dict) -> list[str]:
             bad(f'{where}: province_id')
         if row.get('kind') not in KINDS:
             bad(f'{where}: kind must be one of {KINDS}')
+        if 'province_religions' in row:
+            religions = row['province_religions']
+            if (row.get('kind') != 'union_modifier_only' or not isinstance(religions, list)
+                    or not religions or any(r not in ('orthodox', 'catholic') for r in religions)
+                    or len(set(religions)) != len(religions)):
+                bad(f'{where}: province_religions needs distinct Orthodox or Catholic faiths on a modifier-only union')
         year, month = row.get('year'), row.get('month')
         if not isinstance(year, int) or not 1444 <= year <= 1821:
             bad(f'{where}: year must be an integer within the game (1444-1821)')
@@ -292,13 +298,16 @@ def render_triggers(data: dict, harness: bool = False) -> str:
         out.append(f"{n['late_window']} = {{")
         out += indent(['always = no'] if harness else late_window_lines(row), 1)
         out.append('}')
-        religion = {'union_convert': 'orthodox', 'union_modifier_only': 'catholic', 'development': 'greek_catholic'}[row['kind']]
+        religions = province_religions(row)
+        faith_gate = [f'religion = {religion}' for religion in religions]
+        if len(faith_gate) > 1:
+            faith_gate = ['OR = {', *indent(faith_gate, 1), '}']
         out.append(f"{n['ready']} = {{")
         out += indent([
             f"province_id = {row['province_id']}",
             'is_city = yes',
             'controlled_by = owner',
-            f'religion = {religion}',
+            *faith_gate,
             'owner = {',
             '\treligion = catholic',
             '\tNOT = { has_country_flag = rip_church_opposes_union }',
@@ -309,6 +318,11 @@ def render_triggers(data: dict, harness: bool = False) -> str:
         out += indent([f"{n['ready']} = yes", f"NOT = {{ has_province_flag = {n['answered']} }}"], 1)
         out.append('}')
     return '\n'.join(out) + '\n'
+
+
+def province_religions(row: dict) -> list[str]:
+    default = {'union_convert': 'orthodox', 'union_modifier_only': 'catholic', 'development': 'greek_catholic'}
+    return row.get('province_religions', [default[row['kind']]])
 
 
 def modifier_lines(modifiers: list[dict]) -> list[str]:

@@ -699,12 +699,11 @@ def reachability(data: dict) -> list[dict]:
             entry['verdict'] = 'unknown'
         else:
             catholic = all(f == 'catholic' for f in faiths)
-            want = {'union_convert': 'orthodox', 'union_modifier_only': 'catholic', 'development': None}[row['kind']]
             if row['kind'] == 'development':
                 ok = catholic and row['requires_row'] in direct
                 entry['verdict'] = 'chain' if ok else 'unreachable'
             else:
-                ok = catholic and all(p == want for p in provinces)
+                ok = catholic and all(p in gen.province_religions(row) for p in provinces)
                 entry['verdict'] = 'direct' if ok else 'unreachable'
             if entry['verdict'] == 'direct':
                 direct[row['id']] = entry
