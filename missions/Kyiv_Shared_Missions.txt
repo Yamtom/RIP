@@ -157,6 +157,63 @@ KIE_missions_3 = {
 					add_claim = ROOT
 				}
 			}
+			custom_tooltip = " "
+			complex_dynamic_effect = {
+				first_custom_tooltip = KIE_true_ruler_mil_tt
+				first_limit = "
+					monthly_mil = 10
+					army_size_percentage = 1
+				"
+				first_effect = "
+					add_army_tradition = 10
+					add_country_modifier = {
+						name = KIE_true_ruler_martial
+						duration = 7300
+					}
+				"
+				second_custom_tooltip = KIE_true_ruler_dip_tt
+				second_limit = "
+					monthly_dip = 10
+					treasury = 150
+					NOT = {
+						AND = {
+							monthly_mil = 10
+							army_size_percentage = 1
+						}
+					}
+				"
+				second_effect = "
+					add_dip_power = 50
+					add_country_modifier = {
+						name = KIE_true_ruler_diplomatic
+						duration = 7300
+					}
+				"
+				third_custom_tooltip = KIE_true_ruler_adm_tt
+				third_limit = "
+					monthly_adm = 10
+					stability = 1
+					NOT = {
+						AND = {
+							monthly_mil = 10
+							army_size_percentage = 1
+						}
+					}
+					NOT = {
+						AND = {
+							monthly_dip = 10
+							treasury = 150
+						}
+					}
+				"
+				third_effect = "
+					add_adm_power = 50
+					add_country_modifier = {
+						name = KIE_true_ruler_administrative
+						duration = 7300
+					}
+				"
+			}
 		}
 	}
 
@@ -224,8 +281,14 @@ KIE_missions_3 = {
 		trigger = {
 			if = {
 				limit = { tag = KIE }
-				mission_completed = KIE_byzantine_relations
-				mission_completed = KIE_subjugate_white_ruthenia
+				custom_trigger_tooltip = {
+					tooltip = rip_kie_friend_white_tt
+					mission_completed = KIE_subjugate_white_ruthenia
+				}
+				custom_trigger_tooltip = {
+					tooltip = rip_kie_friend_florence_tt
+					mission_completed = KIE_byzantine_relations
+				}
 			}
 			if = {
 				limit = {
@@ -545,7 +608,7 @@ KIE_missions_5 = {
 							OR = { has_building = temple has_building = cathedral }
 						}
 						num_of_owned_provinces_with = {
-							value = 3
+							value = 4
 							OR = { has_building = temple has_building = cathedral }
 						}
 					}
@@ -582,6 +645,50 @@ KIE_missions_5 = {
 			add_adm_power = 100
 			280 = {
 				add_base_tax = 1
+			}
+			complex_dynamic_effect = {
+				first_custom_tooltip = KIE_brotherhood_parish_network_reward_tt
+				first_limit = "
+					OR = {
+						religion = orthodox
+						religion = russian_orthodox
+					}
+					280 = {
+						OR = { has_building = temple has_building = cathedral }
+					}
+					num_of_owned_provinces_with = {
+						value = 4
+						OR = { has_building = temple has_building = cathedral }
+					}
+				"
+				first_effect = "
+					add_adm_power = 50
+					add_innovativeness = 1
+				"
+				second_custom_tooltip = KIE_brotherhood_patronage_reward_tt
+				second_limit = "
+					NOT = { religion = orthodox }
+					NOT = { religion = russian_orthodox }
+					280 = {
+						religion = orthodox
+						OR = { has_building = temple has_building = cathedral }
+					}
+					OR = {
+						AND = {
+							has_estate = estate_burghers
+							estate_influence = {
+								estate = estate_burghers
+								influence = 40
+							}
+						}
+						mission_completed = KIE_cossack
+						alliance_with = ZAZ
+					}
+				"
+				second_effect = "
+					add_dip_power = 50
+					add_prestige = 10
+				"
 			}
 		}
 	}

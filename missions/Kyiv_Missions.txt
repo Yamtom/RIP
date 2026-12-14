@@ -486,13 +486,61 @@ KIE_missions_4 = {
 			}
 		}
 		effect = {
-			add_dip_power = 50
-			add_adm_power = 50
-			if = {
-				limit = {
+			complex_dynamic_effect = {
+				first_custom_tooltip = KIE_byzantine_relations_ally_tt
+				first_limit = "
+					exists = BYZ
 					alliance_with = BYZ
-				}
-				add_historical_friend = BYZ
+				"
+				first_effect = "
+					add_dip_power = 75
+					add_historical_friend = BYZ
+					add_trust = {
+						who = BYZ
+						value = 10
+						mutual = yes
+					}
+					add_country_modifier = {
+						name = KIE_byzantine_concord
+						duration = 7300
+					}
+				"
+				second_custom_tooltip = KIE_byzantine_relations_primacy_tt
+				second_limit = "
+					exists = BYZ
+					NOT = { alliance_with = BYZ }
+					BYZ = {
+						OR = {
+							is_rival = ROOT
+							ROOT = { is_rival = PREV }
+						}
+					}
+					has_country_flag = rip_kie_byz_primacy_declared
+				"
+				second_effect = "
+					add_adm_power = 50
+					add_prestige = 15
+					add_legitimacy_equivalent = {
+						amount = 10
+						republican_tradition = 5
+					}
+					add_country_modifier = {
+						name = KIE_kyivan_primacy_claim
+						duration = 7300
+					}
+				"
+				third_custom_tooltip = KIE_byzantine_relations_fallen_tt
+				third_limit = "
+					NOT = { exists = BYZ }
+				"
+				third_effect = "
+					add_adm_power = 75
+					280 = { add_base_tax = 1 }
+					add_country_modifier = {
+						name = KIE_keeper_of_the_rite
+						duration = 7300
+					}
+				"
 			}
 		}
 	}

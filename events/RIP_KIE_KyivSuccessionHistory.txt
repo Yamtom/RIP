@@ -60,13 +60,15 @@ country_event = {
 		months = 36
 	}
 	immediate = {
-		set_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 0
-		}
-		set_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 0
+		hidden_effect = {
+			set_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 0
+			}
+			set_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 0
+			}
 		}
 	}
 	option = {
@@ -74,37 +76,55 @@ country_event = {
 		ai_chance = {
 			factor = 40
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 25
+		add_dip_power = 15
+		add_legitimacy_equivalent = {
+			amount = -5
+			republican_tradition = -3
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 25
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
+		}
 	}
 	option = {
 		name = kyiv_succession_history.1.b
 		ai_chance = {
 			factor = 40
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 25
+		add_legitimacy_equivalent = {
+			amount = 5
+			republican_tradition = 3
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
+		add_dip_power = -15
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 25
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
+		}
 	}
 	option = {
 		name = kyiv_succession_history.1.c
 		ai_chance = {
 			factor = 20
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 10
+		add_adm_power = 15
+		add_prestige = -5
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 10
+			}
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 5
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 5
-		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 }
 # --- 2. Semen takes the table. The old prince is dead and his son sits at
@@ -145,37 +165,51 @@ country_event = {
 		ai_chance = {
 			factor = 45
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 25
+		add_yearly_manpower = 0.15
+		280 = {
+			add_local_autonomy = 10
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 25
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
+		}
 	}
 	option = {
 		name = kyiv_succession_history.2.b
 		ai_chance = {
 			factor = 35
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 25
+		add_adm_power = 15
+		add_prestige = -5
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 25
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 	option = {
 		name = kyiv_succession_history.2.c
 		ai_chance = {
 			factor = 20
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 10
+		add_years_of_income = 0.15
+		add_corruption = 0.5
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 10
+			}
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 10
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 10
-		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 }
 # --- 3. The vacant table. Semen is dead and Casimir has not said who follows
@@ -216,37 +250,51 @@ country_event = {
 		ai_chance = {
 			factor = 40
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 30
+		add_dip_power = 20
+		add_years_of_income = -0.15
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 30
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 	option = {
 		name = kyiv_succession_history.3.b
 		ai_chance = {
 			factor = 40
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 30
+		add_adm_power = 15
+		add_prestige = -10
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 30
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 	option = {
 		name = kyiv_succession_history.3.c
 		ai_chance = {
 			factor = 20
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 10
+		add_years_of_income = 0.2
+		280 = {
+			add_unrest = 3
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 10
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 10
+			}
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 10
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 }
 # --- 4. The voivodeship question. Casimir can seat another prince of the old
@@ -287,45 +335,57 @@ country_event = {
 		ai_chance = {
 			factor = 40
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 25
+		add_prestige = 10
+		add_dip_power = -20
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 25
+			}
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = -10
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = -10
-		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 	option = {
 		name = kyiv_succession_history.4.b
 		ai_chance = {
 			factor = 40
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 25
+		add_adm_power = 20
+		add_prestige = -10
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 25
+			}
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = -10
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = -10
-		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 	option = {
 		name = kyiv_succession_history.4.c
 		ai_chance = {
 			factor = 20
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 10
+		add_dip_power = 15
+		add_corruption = 0.5
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 10
+			}
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 10
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 10
-		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 }
 # --- 5. A plot among the princes. Mykhailo Olelkovych, Ivan Holshansky and
@@ -366,45 +426,63 @@ country_event = {
 		ai_chance = {
 			factor = 35
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 25
+		add_mil_power = 20
+		add_legitimacy_equivalent = {
+			amount = -5
+			republican_tradition = -3
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = -10
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 25
+			}
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = -10
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 	option = {
 		name = kyiv_succession_history.5.b
 		ai_chance = {
 			factor = 35
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 25
+		add_legitimacy_equivalent = {
+			amount = 5
+			republican_tradition = 3
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = -10
+		add_mil_power = -20
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 25
+			}
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = -10
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 	option = {
 		name = kyiv_succession_history.5.c
 		ai_chance = {
 			factor = 30
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 5
+		add_adm_power = 15
+		add_prestige = -5
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 5
+			}
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 5
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 5
-		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 }
 # --- 6. The boyars petition. Every udil wants its old grants confirmed in
@@ -445,37 +523,51 @@ country_event = {
 		ai_chance = {
 			factor = 40
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 20
+		add_yearly_manpower = 0.2
+		add_years_of_income = -0.2
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 20
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 	option = {
 		name = kyiv_succession_history.6.b
 		ai_chance = {
 			factor = 40
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 20
+		add_years_of_income = 0.2
+		280 = {
+			add_unrest = 3
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 20
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
+		}
 	}
 	option = {
 		name = kyiv_succession_history.6.c
 		ai_chance = {
 			factor = 20
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 10
+		add_dip_power = 15
+		add_corruption = 0.5
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 10
+			}
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 10
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 10
-		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 }
 # --- 7. Word of a Third Rome. A monk's letter from Moscow claims the whole
@@ -517,37 +609,52 @@ country_event = {
 		ai_chance = {
 			factor = 35
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 20
+		add_dip_power = 15
+		add_prestige = -5
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 20
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 	option = {
 		name = kyiv_succession_history.7.b
 		ai_chance = {
 			factor = 45
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 25
+		add_prestige = 10
+		add_dip_power = -20
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 25
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 	option = {
 		name = kyiv_succession_history.7.c
 		ai_chance = {
 			factor = 20
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 5
+		add_adm_power = 15
+		add_legitimacy_equivalent = {
+			amount = -5
+			republican_tradition = -3
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 5
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 5
+			}
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 5
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 }
 # --- 8. The statute committee. The grand duchy's law is being written down
@@ -589,37 +696,55 @@ country_event = {
 		ai_chance = {
 			factor = 40
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 25
+		add_country_modifier = {
+			name = KIE_rota_statute_clause
+			duration = 1825
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 25
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
+		}
 	}
 	option = {
 		name = kyiv_succession_history.8.b
 		ai_chance = {
 			factor = 40
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 25
+		add_country_modifier = {
+			name = KIE_central_statute_clause
+			duration = 1825
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 25
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
+		}
 	}
 	option = {
 		name = kyiv_succession_history.8.c
 		ai_chance = {
 			factor = 20
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 10
+		add_country_modifier = {
+			name = KIE_unwritten_custom_clause
+			duration = 1825
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 10
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 10
+			}
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 10
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 }
 # --- 9. The chancery grows. Clerks keep asking whether accounts are kept by
@@ -660,37 +785,51 @@ country_event = {
 		ai_chance = {
 			factor = 40
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 20
+		add_dip_power = 15
+		280 = {
+			add_local_autonomy = 10
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 20
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
+		}
 	}
 	option = {
 		name = kyiv_succession_history.9.b
 		ai_chance = {
 			factor = 40
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 20
+		add_years_of_income = 0.2
+		add_adm_power = -20
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 20
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 	option = {
 		name = kyiv_succession_history.9.c
 		ai_chance = {
 			factor = 20
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 10
+		add_adm_power = 15
+		add_years_of_income = -0.15
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 10
+			}
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 10
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 10
-		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 }
 # --- 10. Word from Moscow's coronation. Ivan IV has had himself crowned
@@ -731,37 +870,52 @@ country_event = {
 		ai_chance = {
 			factor = 45
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 25
+		add_prestige = 10
+		add_years_of_income = -0.2
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 25
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 	option = {
 		name = kyiv_succession_history.10.b
 		ai_chance = {
 			factor = 35
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 20
+		add_mil_power = 15
+		add_prestige = -5
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 20
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 	option = {
 		name = kyiv_succession_history.10.c
 		ai_chance = {
 			factor = 20
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 5
+		add_dip_power = 15
+		add_legitimacy_equivalent = {
+			amount = -5
+			republican_tradition = -3
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 5
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 5
+			}
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 5
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 }
 # --- 11. Magnates on the march. Families that once served the Olelkovichi
@@ -802,37 +956,53 @@ country_event = {
 		ai_chance = {
 			factor = 40
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 20
+		add_yearly_manpower = 0.2
+		add_corruption = 0.5
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 20
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 	option = {
 		name = kyiv_succession_history.11.b
 		ai_chance = {
 			factor = 40
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 20
+		add_adm_power = 20
+		280 = {
+			add_unrest = 4
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 20
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
+		}
 	}
 	option = {
 		name = kyiv_succession_history.11.c
 		ai_chance = {
 			factor = 20
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 10
+		add_years_of_income = 0.15
+		280 = {
+			add_local_autonomy = 10
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 10
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 10
+			}
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 10
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 }
 # --- 12. The ladder of thrones contested. Several houses now count
@@ -873,45 +1043,60 @@ country_event = {
 		ai_chance = {
 			factor = 40
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 25
+		add_dip_power = 20
+		add_prestige = -10
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 25
+			}
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = -10
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = -10
-		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 	option = {
 		name = kyiv_succession_history.12.b
 		ai_chance = {
 			factor = 40
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 25
+		add_legitimacy_equivalent = {
+			amount = 10
+			republican_tradition = 5
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = -10
+		add_dip_power = -20
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 25
+			}
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = -10
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 	option = {
 		name = kyiv_succession_history.12.c
 		ai_chance = {
 			factor = 20
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 10
+		add_mil_power = 15
+		add_years_of_income = -0.2
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 10
+			}
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 10
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 10
-		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 }
 # --- 13. Whispers of Lublin. The crown and the grand duchy are talking about
@@ -952,45 +1137,63 @@ country_event = {
 		ai_chance = {
 			factor = 40
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 30
+		add_country_modifier = {
+			name = KIE_princely_bench_stand
+			duration = 1825
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = -10
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 30
+			}
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = -10
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 	option = {
 		name = kyiv_succession_history.13.b
 		ai_chance = {
 			factor = 40
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 30
+		add_country_modifier = {
+			name = KIE_crown_chancery_drift
+			duration = 1825
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = -10
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 30
+			}
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = -10
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 	option = {
 		name = kyiv_succession_history.13.c
 		ai_chance = {
 			factor = 20
 		}
-		change_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 10
+		add_country_modifier = {
+			name = KIE_dual_claim_hedging
+			duration = 1825
 		}
-		change_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 10
+		hidden_effect = {
+			change_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 10
+			}
+			change_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 10
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
 	}
 }
 # --- 14. The table is settled. Lublin is close and the question cannot wait
@@ -1039,11 +1242,19 @@ country_event = {
 				}
 			}
 		}
-		set_variable = {
-			which = rip_kyiv_seniorate_lean
-			value = 100
+		add_dip_power = 25
+		add_yearly_manpower = 0.2
+		add_legitimacy_equivalent = {
+			amount = -10
+			republican_tradition = -5
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
+		hidden_effect = {
+			set_variable = {
+				which = rip_kyiv_seniorate_lean
+				value = 100
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
+		}
 	}
 	option = {
 		name = kyiv_succession_history.14.b
@@ -1057,10 +1268,21 @@ country_event = {
 				}
 			}
 		}
-		set_variable = {
-			which = rip_kyiv_cesarstvo_lean
-			value = 100
+		add_legitimacy_equivalent = {
+			amount = 10
+			republican_tradition = 5
 		}
-		rip_kyiv_succession_check_threshold_effect = yes
+		add_adm_power = 25
+		add_dip_power = -25
+		280 = {
+			add_unrest = 3
+		}
+		hidden_effect = {
+			set_variable = {
+				which = rip_kyiv_cesarstvo_lean
+				value = 100
+			}
+			rip_kyiv_succession_check_threshold_effect = yes
+		}
 	}
 }

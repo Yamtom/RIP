@@ -132,6 +132,17 @@ for key in ('rip_gov_kru_leader', 'rip_gov_kru_second', 'rip_gov_kru_opposition'
 assert 'Right (leads)' in loc['rip_gov_kru_leader'] and 'Left (second)' in loc['rip_gov_kru_second']
 assert 'tag = KRU kru_holds_rada_reform = yes' in read('common/custom_gui/rip_government_status.txt')
 assert 'falls below 15%' in loc['rip_gov_cesar_recovery_tt']
+assert loc['rip_gov_cesar_eligible'] == '[Root.RipGovIntegration]'
+for key in ('rip_gov_RipGovIntegration_1', 'rip_gov_RipGovIntegration_2', 'rip_gov_RipGovIntegration_3'):
+    assert loc[key]
+for row, family, factors in (
+    ('concord', 'CesarThroneNow', g.concord_factors),
+    ('gather', 'CesarPeoplesNow', g.gather_factors),
+):
+    for name, trigger, rate, _ in factors:
+        assert f'[Root.{family}{name}]' in loc[f'rip_gov_cesar_{row}']
+        assert trigger in next(block for block in g.DYNAMIC if f' name = {family}{name}\n' in block)
+        assert f'{rate:+g}' in loc[f'rip_gov_{family}{name}_0']
 assert 'at most three of its six ordinances' in loc['rip_gov_hlc_crown_slots_tt']
 assert 'hlc_ordinance_slot_free' not in loc['rip_gov_hlc_crown_slots_tt']
 assert 'single ten-year council session' in loc['rip_gov_hlc_purpose_tt']
@@ -163,6 +174,16 @@ for panel_name, _, rows in g.PANELS:
         if widest > width or len(expanded.split('\n')) * 18 > height or y + height > panel_height:
             overflows.append((key, widest, width, height, expanded))
 assert not overflows, overflows
+for locale in ('french', 'german', 'spanish'):
+    catalogue = read(f'localisation/replace/RIP_shared_government_status_l_{locale}.yml')
+    translated = dict(re.findall(r'(?m)^ (\w+):0 "([^"\r\n]*)"$', catalogue))
+    def expand_cesar(value):
+        return re.sub(r'\[Root\.(\w+)\]',
+                      lambda match: max((expand_cesar(translated[k]) for k in definitions[match[1]]),
+                                        key=text_width),
+                      value)
+    for row, limit in (('eligible', 426), ('concord', 393), ('gather', 393), ('purpose', 426)):
+        assert text_width(expand_cesar(translated[f'rip_gov_cesar_{row}'])) <= limit, (locale, row)
 assert 'Orders on the left' not in '\n'.join(loc.values())
 assert 'Ready for a new resolution' not in '\n'.join(loc.values())
 assert '+10% maximum manpower' not in loc['rip_gov_vln_banners_action_tt']

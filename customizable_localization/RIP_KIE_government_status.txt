@@ -2035,9 +2035,32 @@ defined_text = {
 	}
 	text = {
 		trigger = {
-			always = yes
+			exists = yes
+			NOT = {
+				num_accepted_cultures = 1
+			}
 		}
 		localisation_key = rip_gov_RipGovIntegration_1
+	}
+	text = {
+		trigger = {
+			exists = yes
+			NOT = {
+				any_owned_province = {
+					NOT = {
+						culture = ROOT
+					}
+					has_owner_accepted_culture = yes
+				}
+			}
+		}
+		localisation_key = rip_gov_RipGovIntegration_2
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_RipGovIntegration_3
 	}
 }
 
@@ -2382,5 +2405,331 @@ defined_text = {
 			always = yes
 		}
 		localisation_key = rip_gov_CesarGatherIneligible_1
+	}
+}
+
+defined_text = {
+	name = CesarThroneNowStable
+	random = no
+	text = {
+		trigger = {
+			exists = yes
+			stability = 2
+		}
+		localisation_key = rip_gov_CesarThroneNowStable_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_CesarThroneNowStable_1
+	}
+}
+
+defined_text = {
+	name = CesarThroneNowUnstable
+	random = no
+	text = {
+		trigger = {
+			exists = yes
+			NOT = {
+				stability = 0
+			}
+		}
+		localisation_key = rip_gov_CesarThroneNowUnstable_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_CesarThroneNowUnstable_1
+	}
+}
+
+defined_text = {
+	name = CesarThroneNowLegit
+	random = no
+	text = {
+		trigger = {
+			exists = yes
+			legitimacy = 80
+		}
+		localisation_key = rip_gov_CesarThroneNowLegit_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_CesarThroneNowLegit_1
+	}
+}
+
+defined_text = {
+	name = CesarThroneNowIllegit
+	random = no
+	text = {
+		trigger = {
+			exists = yes
+			NOT = {
+				legitimacy = 40
+			}
+		}
+		localisation_key = rip_gov_CesarThroneNowIllegit_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_CesarThroneNowIllegit_1
+	}
+}
+
+defined_text = {
+	name = CesarThroneNowSubjects
+	random = no
+	text = {
+		trigger = {
+			exists = yes
+			any_subject_country = {
+				liberty_desire = 50
+			}
+		}
+		localisation_key = rip_gov_CesarThroneNowSubjects_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_CesarThroneNowSubjects_1
+	}
+}
+
+defined_text = {
+	name = CesarThroneNowCompact
+	random = no
+	text = {
+		trigger = {
+			exists = yes
+			has_government_power = {
+				mechanic_type = kyivan_peoples_gathering_mechanic
+				power_type = kyivan_peoples_gathering
+				value = 60
+			}
+			rip_cesar_integration_eligible = yes
+		}
+		localisation_key = rip_gov_CesarThroneNowCompact_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_CesarThroneNowCompact_1
+	}
+}
+
+defined_text = {
+	name = CesarThroneNowExcluded
+	random = no
+	text = {
+		trigger = {
+			exists = yes
+			check_variable = {
+				which = rip_cesar_excluded_share
+				value = 0.3
+			}
+		}
+		localisation_key = rip_gov_CesarThroneNowExcluded_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_CesarThroneNowExcluded_1
+	}
+}
+
+defined_text = {
+	name = CesarPeoplesNowEligible
+	random = no
+	text = {
+		trigger = {
+			exists = yes
+			rip_cesar_integration_eligible = yes
+		}
+		localisation_key = rip_gov_CesarPeoplesNowEligible_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_CesarPeoplesNowEligible_1
+	}
+}
+
+defined_text = {
+	name = CesarPeoplesNowCultures
+	random = no
+	text = {
+		trigger = {
+			exists = yes
+			rip_cesar_integration_eligible = yes
+			num_accepted_cultures = 3
+		}
+		localisation_key = rip_gov_CesarPeoplesNowCultures_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_CesarPeoplesNowCultures_1
+	}
+}
+
+defined_text = {
+	name = CesarPeoplesNowMinority
+	random = no
+	text = {
+		trigger = {
+			exists = yes
+			rip_cesar_integration_eligible = yes
+			check_variable = {
+				which = rip_cesar_minority_share
+				value = 0.3
+			}
+		}
+		localisation_key = rip_gov_CesarPeoplesNowMinority_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_CesarPeoplesNowMinority_1
+	}
+}
+
+defined_text = {
+	name = CesarPeoplesNowThrone
+	random = no
+	text = {
+		trigger = {
+			exists = yes
+			rip_cesar_integration_eligible = yes
+			has_government_power = {
+				mechanic_type = kyivan_throne_concord_mechanic
+				power_type = kyivan_throne_concord
+				value = 60
+			}
+		}
+		localisation_key = rip_gov_CesarPeoplesNowThrone_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_CesarPeoplesNowThrone_1
+	}
+}
+
+defined_text = {
+	name = CesarPeoplesNowExcluded15
+	random = no
+	text = {
+		trigger = {
+			exists = yes
+			check_variable = {
+				which = rip_cesar_excluded_share
+				value = 0.15
+			}
+		}
+		localisation_key = rip_gov_CesarPeoplesNowExcluded15_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_CesarPeoplesNowExcluded15_1
+	}
+}
+
+defined_text = {
+	name = CesarPeoplesNowExcluded30
+	random = no
+	text = {
+		trigger = {
+			exists = yes
+			check_variable = {
+				which = rip_cesar_excluded_share
+				value = 0.3
+			}
+		}
+		localisation_key = rip_gov_CesarPeoplesNowExcluded30_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_CesarPeoplesNowExcluded30_1
+	}
+}
+
+defined_text = {
+	name = CesarPeoplesNowWeakThrone
+	random = no
+	text = {
+		trigger = {
+			exists = yes
+			NOT = {
+				has_government_power = {
+					mechanic_type = kyivan_throne_concord_mechanic
+					power_type = kyivan_throne_concord
+					value = 30
+				}
+			}
+		}
+		localisation_key = rip_gov_CesarPeoplesNowWeakThrone_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_CesarPeoplesNowWeakThrone_1
+	}
+}
+
+defined_text = {
+	name = CesarPeoplesNowExhausted
+	random = no
+	text = {
+		trigger = {
+			exists = yes
+			war_exhaustion = 5
+		}
+		localisation_key = rip_gov_CesarPeoplesNowExhausted_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_CesarPeoplesNowExhausted_1
+	}
+}
+
+defined_text = {
+	name = CesarPeoplesNowIneligible
+	random = no
+	text = {
+		trigger = {
+			exists = yes
+			NOT = {
+				rip_cesar_integration_eligible = yes
+			}
+		}
+		localisation_key = rip_gov_CesarPeoplesNowIneligible_0
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_gov_CesarPeoplesNowIneligible_1
 	}
 }

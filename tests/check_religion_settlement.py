@@ -512,7 +512,7 @@ def contracts():
     install = vanilla_root()
     if install:
         donor = (install / 'common/great_projects/01_monuments.txt').read_text(encoding='utf-8-sig')
-        actual = read('common/great_projects/zz_RIP_orthodox_monuments.txt')
+        actual = read('common/great_projects/01_monuments.txt')
         for key in ('kiev_pechersk_lavra', 'rila_monasteries'):
             old, new = named_block(donor, key), named_block(actual, key)
             for tier in range(4): assert normalized(named_block(old, f'tier_{tier}')) == normalized(named_block(new, f'tier_{tier}'))

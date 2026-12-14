@@ -134,8 +134,18 @@ def check_shared_missions():
     assert 'religion = orthodox' in named_block(patronage, '280')
     assert 'estate_burghers' in patronage and 'mission_completed = KIE_cossack' in patronage
     network = named_block(trigger, 'custom_trigger_tooltip', 1)
-    assert 'value = 3' in network and 'religion = russian_orthodox' in network
+    assert 'value = 4' in network and 'religion = russian_orthodox' in network
     assert 'adm_tech = 10' in trigger
+
+    rewards = named_block(named_block(brotherhood, 'effect'), 'complex_dynamic_effect')
+    assert 'KIE_brotherhood_parish_network_reward_tt' in rewards
+    assert 'KIE_brotherhood_patronage_reward_tt' in rewards
+    parish_reward = re.search(r'first_effect\s*=\s*"([^"]*)"', rewards, re.S)
+    patronage_reward = re.search(r'second_effect\s*=\s*"([^"]*)"', rewards, re.S)
+    assert parish_reward and 'add_adm_power = 50' in parish_reward[1]
+    assert 'add_innovativeness = 1' in parish_reward[1]
+    assert patronage_reward and 'add_dip_power = 50' in patronage_reward[1]
+    assert 'add_prestige = 10' in patronage_reward[1]
 
     magdeburg = named_block(shared, 'KIE_magdeburg_law')
     effect = named_block(magdeburg, 'effect')
@@ -156,8 +166,8 @@ def check_byzantine_and_mohyla():
     mohyla = named_block(successors, 'KIE_mohyla_academy')
     trigger = named_block(mohyla, 'trigger')
     effect = named_block(mohyla, 'effect')
-    assert 'mission_completed = KIE_brotherhood_schools' in trigger
-    assert 'required_missions = { }' in mohyla, 'a cross-column arrow would draw through other cells'
+    assert 'required_missions = { KIE_brotherhood_schools }' in mohyla
+    assert 'mission_completed = KIE_brotherhood_schools' not in trigger
     for blurred in ('define_advisor', 'change_heir', 'change_government_reform_progress',
                     'change_innovativeness', 'add_prestige_or_monarch_power'):
         assert blurred not in effect, f'the Collegium reward must stay focused: {blurred}'
@@ -208,6 +218,7 @@ def check_localisation():
         'UKR_princely_compact_title', 'UKR_princely_compact_desc',
         'UKR_merchant_commonwealth_title', 'UKR_merchant_commonwealth_desc',
         'KIE_brotherhood_parish_network_tt', 'KIE_brotherhood_patronage_tt',
+        'KIE_brotherhood_parish_network_reward_tt', 'KIE_brotherhood_patronage_reward_tt',
         'KIE_byzantine_primacy_declared_tt',
         'UKR_baltic_dominion', 'desc_UKR_baltic_dominion',
         'UKR_tsarhorod_greek_privileges', 'desc_UKR_tsarhorod_greek_privileges',
@@ -224,6 +235,20 @@ def check_localisation():
         'UKR_dniepr_desc', 'UKR_tsyisar_desc', 'UKR_baltic_title', 'UKR_baltic_desc',
         'KIE_magdeburg_law_desc', 'KIE_brotherhood_schools_desc',
         'KIE_mohyla_academy_title', 'KIE_mohyla_academy_desc', 'KIE_byzantine_relations_desc',
+        'KIE_true_ruler_mil_tt', 'KIE_true_ruler_dip_tt', 'KIE_true_ruler_adm_tt',
+        'KIE_byzantine_relations_ally_tt', 'KIE_byzantine_relations_primacy_tt', 'KIE_byzantine_relations_fallen_tt',
+        'KIE_true_ruler_martial', 'desc_KIE_true_ruler_martial',
+        'KIE_true_ruler_diplomatic', 'desc_KIE_true_ruler_diplomatic',
+        'KIE_true_ruler_administrative', 'desc_KIE_true_ruler_administrative',
+        'KIE_byzantine_concord', 'desc_KIE_byzantine_concord',
+        'KIE_kyivan_primacy_claim', 'desc_KIE_kyivan_primacy_claim',
+        'KIE_keeper_of_the_rite', 'desc_KIE_keeper_of_the_rite',
+        'KIE_rota_statute_clause', 'desc_KIE_rota_statute_clause',
+        'KIE_central_statute_clause', 'desc_KIE_central_statute_clause',
+        'KIE_unwritten_custom_clause', 'desc_KIE_unwritten_custom_clause',
+        'KIE_princely_bench_stand', 'desc_KIE_princely_bench_stand',
+        'KIE_crown_chancery_drift', 'desc_KIE_crown_chancery_drift',
+        'KIE_dual_claim_hedging', 'desc_KIE_dual_claim_hedging',
     ]
     for key in kie_keys:
         assert kie.get(key), key
@@ -234,6 +259,8 @@ def check_localisation():
     # The mission texts name what the trigger really asks for.
     assert 'Pereiaslav' in kie['UKR_dniepr_desc'] and 'fort' in kie['UKR_dniepr_desc']
     assert '1620' in kie['KIE_brotherhood_schools_desc'] and 'Sahaidachnyi' in kie['KIE_brotherhood_schools_desc']
+    assert '3 other owned provinces' in kie['KIE_brotherhood_parish_network_tt']
+    assert 'completion of the Cossack mission' in kie['KIE_brotherhood_patronage_tt']
     assert 'Collegium' in kie['KIE_mohyla_academy_title']
     assert 'insult' not in kie['KIE_byzantine_relations_desc']
 
@@ -262,10 +289,74 @@ def planted(label, mutate, check):
     raise SystemExit(f'planted regression not caught: {label}')
 
 
+def strip_named_blocks(text, block_name):
+    out = text
+    while match := re.search(rf'\b{block_name}\s*=\s*\{{', out):
+        end = matching_brace(out, match.end() - 1) + 1
+        out = out[:match.start()] + out[end:]
+    return out
+
+
+def check_true_ruler_and_byzantine_dynamic_rewards():
+    ruler_eff = named_block(named_block(shared, 'KIE_true_ruler'), 'effect')
+    dyn_ruler = named_block(ruler_eff, 'complex_dynamic_effect')
+    for field in ('first_custom_tooltip = KIE_true_ruler_mil_tt',
+                  'second_custom_tooltip = KIE_true_ruler_dip_tt',
+                  'third_custom_tooltip = KIE_true_ruler_adm_tt'):
+        assert field in dyn_ruler, field
+    assert dyn_ruler.count('NOT = {') >= 3, 'KIE_true_ruler branches must stay mutually exclusive'
+    for mod in ('KIE_true_ruler_martial', 'KIE_true_ruler_diplomatic', 'KIE_true_ruler_administrative'):
+        assert f'name = {mod}' in dyn_ruler, mod
+        named_block(kie_modifiers, mod)
+
+    byz_eff = named_block(named_block(kyiv, 'KIE_byzantine_relations'), 'effect')
+    dyn_byz = named_block(byz_eff, 'complex_dynamic_effect')
+    for field in ('first_custom_tooltip = KIE_byzantine_relations_ally_tt',
+                  'second_custom_tooltip = KIE_byzantine_relations_primacy_tt',
+                  'third_custom_tooltip = KIE_byzantine_relations_fallen_tt'):
+        assert field in dyn_byz, field
+    assert 'NOT = { alliance_with = BYZ }' in dyn_byz and 'NOT = { exists = BYZ }' in dyn_byz
+    for mod in ('KIE_byzantine_concord', 'KIE_kyivan_primacy_claim', 'KIE_keeper_of_the_rite'):
+        assert f'name = {mod}' in dyn_byz, mod
+        named_block(kie_modifiers, mod)
+
+
+def check_succession_history_hidden_math_and_tradeoffs():
+    succ = read('events/RIP_KIE_KyivSuccessionHistory.txt')
+    bodies = []
+    for match in re.finditer(r'(?m)^country_event = \{', succ):
+        bodies.append(succ[match.start(): matching_brace(succ, match.end() - 1) + 1])
+    ids = [re.search(r'\bid = (kyiv_succession_history\.\d+)', b)[1] for b in bodies]
+    assert ids == [f'kyiv_succession_history.{i}' for i in range(1, 15)], ids
+    option_count = 0
+    for body in bodies:
+        visible_event = strip_named_blocks(body, 'hidden_effect')
+        for secret in ('change_variable', 'set_variable', 'rip_kyiv_succession_check_threshold_effect'):
+            assert secret not in visible_event, (body[:80], secret)
+        for opt_match in re.finditer(r'\boption\s*=\s*\{', body):
+            opt_count_start = opt_match.end() - 1
+            opt_block = body[opt_match.start(): matching_brace(body, opt_count_start) + 1]
+            visible_opt = strip_named_blocks(strip_named_blocks(opt_block, 'hidden_effect'), 'ai_chance')
+            has_visible_effect = any(tok in visible_opt for tok in (
+                'add_dip_power', 'add_adm_power', 'add_mil_power', 'add_prestige',
+                'add_legitimacy_equivalent', 'add_yearly_manpower', 'add_years_of_income',
+                'add_corruption', 'add_local_autonomy', 'add_unrest', 'add_country_modifier',
+            ))
+            assert has_visible_effect, opt_block
+            option_count += 1
+    assert option_count == 41, option_count
+    for mod in ('KIE_rota_statute_clause', 'KIE_central_statute_clause', 'KIE_unwritten_custom_clause',
+                'KIE_princely_bench_stand', 'KIE_crown_chancery_drift', 'KIE_dual_claim_hedging'):
+        assert f'name = {mod}' in succ, mod
+        named_block(kie_modifiers, mod)
+
+
 check_baltic_and_tsarhorod()
 check_events()
 check_shared_missions()
 check_byzantine_and_mohyla()
+check_true_ruler_and_byzantine_dynamic_rewards()
+check_succession_history_hidden_math_and_tradeoffs()
 check_diaspora()
 check_localisation()
 

@@ -163,6 +163,11 @@ def check_recurring_events(failures: list[str]) -> None:
     )
     for relative, block_name in cases:
         block = event_block(read(relative), block_name)
+        if block_name == "ruina_events.4":
+            guard = "rip_ruina_intervention_candidate"
+            require(failures, block.count(f"{guard} = yes") == 4,
+                    "Ruina sponsor eligibility must match event, option and recipient")
+            block = named_block(read("common/scripted_triggers/rip_ruina_triggers.txt"), guard)
         require(failures, "has_casus_belli" in block,
                 f"{block_name}: recurring reward can refresh an active subject CB")
 

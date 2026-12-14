@@ -7,7 +7,7 @@ shared = read('missions/Kyiv_Shared_Missions.txt')
 successors = read('missions/Kyiv_Successors_Missions.txt')
 kyiv = read('missions/Kyiv_Missions.txt')
 
-for tag in ('KIE', 'KRU', 'UKR'):
+for tag in ('KIE', 'KRU', 'UKR', 'RUT'):
     missions = {}
     for source in (shared, successors, kyiv):
         for column in re.findall(r'(?m)^(\w+) = \{', source):
@@ -19,6 +19,7 @@ for tag in ('KIE', 'KRU', 'UKR'):
                     continue
                 body = named_block(block, mission)
                 if 'required_missions' in body:
+                    assert mission not in missions, (tag, mission)
                     missions[mission] = re.findall(r'\b(?:KIE|UKR)_\w+', named_block(body, 'required_missions'))
     def visit(mission, path):
         assert mission in missions, (tag, mission, 'missing prerequisite')
@@ -32,11 +33,16 @@ for tag in ('KIE', 'KRU', 'UKR'):
 for src in (shared, kyiv, successors):
     assert 'has_completed_mission' not in src, 'invalid EU4 trigger has_completed_mission'
 
+assert len(re.findall(r'(?m)^\s*KIE_friend_or_foe\s*=\s*\{', shared)) == 1
 friend = named_block(shared, 'KIE_friend_or_foe')
 gate = named_block(named_block(friend, 'trigger'), 'if')
 assert 'tag = KIE' in gate
-for prerequisite in ('KIE_byzantine_relations', 'KIE_subjugate_white_ruthenia'):
+for prerequisite, label in (
+    ('KIE_byzantine_relations', 'rip_kie_friend_florence_tt'),
+    ('KIE_subjugate_white_ruthenia', 'rip_kie_friend_white_tt'),
+):
     assert f'mission_completed = {prerequisite}' in gate
+    assert f'tooltip = {label}' in gate
 assert friend.count('exists = GLH') == friend.count('exists = GOL') == 1
 
 true_ruler = named_block(shared, 'KIE_true_ruler')

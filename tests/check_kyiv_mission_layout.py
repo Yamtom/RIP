@@ -24,11 +24,10 @@ TITLE_FILES = (
     "Kyiv_Successors_Missions.txt",
     "zzzzzzz_RuthenianDiaspora_Missions.txt",
 )
-ALLOWED_ROOTS = {"KIE_true_ruler", "KIE_mohyla_academy"}
+ALLOWED_ROOTS = {"KIE_true_ruler"}
 ALLOWED_SUCCESSOR_ROOTS = {
     "KIE_true_ruler",
     "UKR_ruthenia",
-    "KIE_mohyla_academy",
 }
 EXPECTED_CELLS = {
     "KIE_stability": (5, 2),
@@ -39,6 +38,9 @@ EXPECTED_CELLS = {
     "KIE_free_trade_cities": (4, 8),
     "KIE_cossack": (5, 5),
     "KIE_dnieper_settlement": (5, 6),
+    "KIE_mohyla_academy": (1, 5),
+    "KIE_ruthenian_baroque": (1, 6),
+    "KIE_second_jerusalem": (1, 7),
 }
 EXPECTED_SUCCESSOR_CELLS = {
     "UKR_baltic": (2, 4),
@@ -142,6 +144,8 @@ def check_kie_layout() -> list[str]:
         failures.append("KIE_dynasty must require KIE_byzantine_relations")
     if "KIE_magdeburg_law" in placed and "KIE_stability" not in placed["KIE_magdeburg_law"][2]:
         failures.append("KIE_magdeburg_law must require KIE_stability")
+    if "KIE_mohyla_academy" in placed and set(placed["KIE_mohyla_academy"][2]) != {"KIE_brotherhood_schools"}:
+        failures.append("KIE_mohyla_academy must directly require KIE_brotherhood_schools")
 
     dependents: dict[str, list[str]] = defaultdict(list)
     for mname, (_, _, reqs) in placed.items():
@@ -169,7 +173,12 @@ def check_successor_layout(tag: str) -> list[str]:
                 failures.append(f"{tag}: {mname} missing prerequisite {dep}")
                 continue
             dep_slot, dep_row, _ = placed[dep]
-            if row - dep_row != 1:
+            # KRU/UKR stack this cultural series below their earlier slot-1 missions.
+            if row - dep_row != 1 and not (
+                mname == "KIE_mohyla_academy"
+                and dep == "KIE_brotherhood_schools"
+                and row > dep_row
+            ):
                 failures.append(
                     f"{tag}: non-adjacent-row arrow {dep} ({dep_slot}, {dep_row}) -> {mname} ({slot}, {row})"
                 )

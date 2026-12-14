@@ -3,11 +3,7 @@
 # Ordered as vanilla orders a disaster: potential, can_start, can_stop,
 # progress, can_end, modifier, on_start, on_end, on_monthly.
 
-# Disasters that several countries can enter
-# chernihiv_ruina, khmelnytsky_uprising, governmental_disruption.
-# Ordered as vanilla orders a disaster: potential, can_start, can_stop,
-# progress, can_end, modifier, on_start, on_end, on_monthly.
-# CHR HET KIE PRL VOL ZAZ. The Ruin, with Crimea, Muscovy, Poland, Russia and the Porte reacting.
+# Regional Ruin. Keep the historical ID for missions, events and existing saves.
 chernihiv_ruina = {
 	ended_by_country_breaking_to_rebels = no
 	potential = {
@@ -20,6 +16,10 @@ chernihiv_ruina = {
 			tag = VOL
 			tag = HLC
 			tag = ZAZ
+			tag = PDL
+			tag = KRU
+			tag = UKR
+			tag = RUT
 		}
 		normal_or_historical_nations = yes
 		NOT = { has_country_flag = survived_the_ruina }
@@ -29,49 +29,58 @@ chernihiv_ruina = {
 	}
 	can_start = {
 		has_any_disaster = no
-		OR = {
-			current_age = age_of_reformation
-			current_age = age_of_absolutism
+		custom_trigger_tooltip = {
+			tooltip = rip_ruina_window_tt
+			OR = {
+				current_age = age_of_reformation
+				current_age = age_of_absolutism
+			}
+			is_year = 1657
+			NOT = { is_year = 1688 }
 		}
-		is_year = 1657
-		NOT = { is_year = 1688 }
-		any_owned_province = { OR = { area = east_dniepr_area area = chernigov_area } }
+		custom_trigger_tooltip = {
+			tooltip = rip_ruina_region_tt
+			any_owned_province = { rip_ruina_state_core = yes }
+		}
 		NOT = { stability = 1 }
 		if = {
 			limit = { has_government_attribute = hlc_disables_chernihiv_ruina }
 			NOT = { has_government_attribute = hlc_disables_chernihiv_ruina }
 		}
-		OR = {
-			war_exhaustion = 4
-			num_of_loans = 4
-			any_owned_province = {
-				is_state_core = ROOT
-				devastation = 15
-			}
-			AND = {
-				is_subject = yes
-				liberty_desire = 50
+		custom_trigger_tooltip = {
+			tooltip = rip_ruina_internal_pressure_tt
+			OR = {
+				war_exhaustion = 4
+				num_of_loans = 4
+				any_owned_province = {
+					rip_ruina_state_core = yes
+					devastation = 15
+				}
+				AND = {
+					is_subject = yes
+					liberty_desire = 50
+				}
 			}
 		}
-		OR = {
-			any_neighbor_country = {
-				OR = {
-					tag = POL
-					tag = PLC
-					tag = MOS
-					tag = RUS
-					tag = CRI
-					tag = TUR
+		custom_trigger_tooltip = {
+			tooltip = rip_ruina_intervention_tt
+			OR = {
+				any_neighbor_country = {
+					rip_ruina_foreign_power = yes
+					is_rival = ROOT
 				}
-				is_rival = ROOT
-			}
-			is_in_war = {
-				defenders = ROOT
+				is_in_war = {
+					defenders = ROOT
+				}
 			}
 		}
 	}
 	can_stop = {
-		has_any_disaster = yes
+		OR = {
+			has_any_disaster = yes
+			is_year = 1688
+			NOT = { any_owned_province = { rip_ruina_state_core = yes } }
+		}
 	}
 	down_progress = {
 		factor = 0
@@ -85,7 +94,10 @@ chernihiv_ruina = {
 	progress = {
 		modifier = {
 			factor = 1.5
-			always = yes
+			custom_trigger_tooltip = {
+				tooltip = rip_ruina_base_tt
+				always = yes
+			}
 		}
 		modifier = {
 			factor = 2
@@ -93,69 +105,64 @@ chernihiv_ruina = {
 		}
 		modifier = {
 			factor = 1.5
-			num_of_loans = 7
-		}
-		modifier = {
-			factor = 1.5
-			any_owned_province = {
-				is_state_core = ROOT
-				devastation = 30
+			custom_trigger_tooltip = {
+				tooltip = rip_ruina_damage_tt
+				OR = {
+					num_of_loans = 7
+					any_owned_province = {
+						rip_ruina_state_core = yes
+						devastation = 30
+					}
+				}
 			}
 		}
 		modifier = {
 			factor = 1.5
-			NOT = { manpower_percentage = 0.3 }
-		}
-		modifier = {
-			factor = 1.5
-			is_subject = yes
-			liberty_desire = 50
+			custom_trigger_tooltip = {
+				tooltip = rip_ruina_regiment_pressure_tt
+				OR = {
+					NOT = { manpower_percentage = 0.3 }
+					AND = {
+						is_subject = yes
+						liberty_desire = 50
+					}
+				}
+			}
 		}
 		modifier = {
 			factor = 1
 			num_of_rebel_armies = 1
 		}
 		modifier = {
-			factor = -0.5
+			factor = -1
 			stability = 1
 		}
 		modifier = {
-			factor = -0.75
-			stability = 2
-		}
-		modifier = {
-			factor = -1
-			stability = 3
-		}
-		modifier = {
-			factor = -0.25
-			has_country_modifier = chr_baturyn_fortifications
-		}
-		modifier = {
 			factor = -0.5
-			has_country_modifier = chr_starshyna_compromise
-		}
-		modifier = {
-			factor = -0.5
-			alliance_with = POL
-		}
-		modifier = {
-			factor = -0.5
-			alliance_with = MOS
-		}
-		modifier = {
-			factor = -0.5
-			alliance_with = RUS
+			custom_trigger_tooltip = {
+				tooltip = rip_ruina_support_tt
+				OR = {
+					has_country_modifier = chr_baturyn_fortifications
+					has_country_modifier = chr_starshyna_compromise
+					alliance_with = POL
+					alliance_with = PLC
+					alliance_with = MOS
+					alliance_with = RUS
+				}
+			}
 		}
 	}
 	can_end = {
 		stability = 1
 		NOT = { war_exhaustion = 2 }
 		NOT = { num_of_loans = 3 }
-		NOT = {
-			any_owned_province = {
-				is_state_core = ROOT
-				devastation = 10
+		custom_trigger_tooltip = {
+			tooltip = rip_ruina_recovery_tt
+			NOT = {
+				any_owned_province = {
+					rip_ruina_state_core = yes
+					devastation = 10
+				}
 			}
 		}
 		NOT = { num_of_rebel_armies = 1 }
@@ -172,6 +179,7 @@ chernihiv_ruina = {
 	on_end = ruina_events.2
 	on_monthly = {
 		random_events = {
+			350 = 0
 			100 = ruina_events.3
 			100 = ruina_events.4
 			50 = ruina_events.5

@@ -16,8 +16,7 @@ country_event = {
 	is_triggered_only = yes
 	immediate = {
 		set_country_flag = ruina_period_active
-		# CHR's own opening dilemma; its options grant the two modifiers
-		# that chernihiv_ruina's progress block already counts.
+		# CHR keeps its own opening dilemma and the path choice after recovery.
 		if = {
 			limit = { tag = CHR }
 			country_event = { id = chr_flavor.1 days = 3 }
@@ -36,11 +35,8 @@ country_event = {
 		name = "ruina_events.1.b"
 		trigger = {
 			any_neighbor_country = {
-				OR = {
-					tag = POL
-					tag = MOS
-					tag = RUS
-				}
+				rip_ruina_foreign_power = yes
+				NOT = { war_with = ROOT }
 			}
 		}
 		add_dip_power = 50
@@ -59,7 +55,7 @@ country_event = {
 		}
 		random_owned_province = {
 			limit = {
-				is_state_core = ROOT
+				rip_ruina_state_core = yes
 			}
 			spawn_rebels = {
 				type = particularist_rebels
@@ -124,7 +120,8 @@ country_event = {
 	picture = CIVIL_WAR_eventPicture
 	is_triggered_only = yes
 	trigger = {
-		has_country_flag = ruina_period_active
+		has_disaster = chernihiv_ruina
+		any_owned_province = { rip_ruina_state_core = yes }
 	}
 	option = {
 		name = "ruina_events.3.a"
@@ -132,7 +129,7 @@ country_event = {
 		add_war_exhaustion = 0.5
 		random_owned_province = {
 			limit = {
-				is_state_core = ROOT
+				rip_ruina_state_core = yes
 			}
 			spawn_rebels = {
 				type = pretender_rebels
@@ -162,46 +159,17 @@ country_event = {
 	picture = BORDER_TENSION_eventPicture
 	is_triggered_only = yes
 	trigger = {
-		has_country_flag = ruina_period_active
-		any_neighbor_country = {
-			OR = {
-				tag = POL
-				tag = MOS
-				tag = RUS
-				tag = CRI
-			}
-			NOT = {
-				alliance_with = ROOT
-			}
-			NOT = {
-				has_casus_belli = {
-					target = ROOT
-					type = cb_vassalize_mission
-				}
-			}
-		}
+		has_disaster = chernihiv_ruina
+		is_subject = no
+		any_owned_province = { rip_ruina_state_core = yes }
+		any_neighbor_country = { rip_ruina_intervention_candidate = yes }
 	}
 	option = {
 		name = "ruina_events.4.a"
+		ai_chance = { factor = 60 }
 		add_prestige = 10
 		random_neighbor_country = {
-			limit = {
-				OR = {
-					tag = POL
-					tag = MOS
-					tag = RUS
-					tag = CRI
-				}
-				NOT = {
-					alliance_with = ROOT
-				}
-				NOT = {
-					has_casus_belli = {
-						target = ROOT
-						type = cb_vassalize_mission
-					}
-				}
-			}
+			limit = { rip_ruina_intervention_candidate = yes }
 			add_casus_belli = {
 				target = ROOT
 				type = cb_vassalize_mission
@@ -213,15 +181,18 @@ country_event = {
 		name = "ruina_events.4.b"
 		trigger = {
 			is_subject = no
+			is_at_war = no
+			any_neighbor_country = {
+				rip_ruina_intervention_candidate = yes
+				is_at_war = no
+			}
 		}
+		ai_chance = { factor = 5 }
 		add_prestige = -10
 		random_neighbor_country = {
 			limit = {
-				OR = {
-					tag = POL
-					tag = MOS
-					tag = RUS
-				}
+				rip_ruina_intervention_candidate = yes
+				is_at_war = no
 			}
 			create_subject = {
 				subject_type = vassal
@@ -231,6 +202,7 @@ country_event = {
 	}
 	option = {
 		name = "ruina_events.4.c"
+		ai_chance = { factor = 35 }
 		add_treasury = -200
 		add_prestige = -5
 	}
@@ -243,12 +215,10 @@ country_event = {
 	picture = FAMINE_eventPicture
 	is_triggered_only = yes
 	trigger = {
-		has_country_flag = ruina_period_active
+		has_disaster = chernihiv_ruina
 		any_owned_province = {
-			is_state_core = ROOT
-			NOT = {
-				devastation = 50
-			}
+			rip_ruina_state_core = yes
+			devastation = 10
 		}
 	}
 	option = {
@@ -256,10 +226,8 @@ country_event = {
 		add_treasury = -50
 		random_owned_province = {
 			limit = {
-				is_state_core = ROOT
-				NOT = {
-					devastation = 50
-				}
+				rip_ruina_state_core = yes
+				devastation = 10
 			}
 			add_devastation = -10
 		}
@@ -268,10 +236,8 @@ country_event = {
 		name = "ruina_events.5.b"
 		random_owned_province = {
 			limit = {
-				is_state_core = ROOT
-				NOT = {
-					devastation = 50
-				}
+				rip_ruina_state_core = yes
+				devastation = 10
 			}
 			add_devastation = 20
 			add_local_autonomy = 10

@@ -132,16 +132,20 @@ def build_panels(g):
             text('kru_crisis', 270, 'Risk at 90 | Recedes below 75\nEnd crisis: below 60 and stability at least +1', g['crisis_tip'], height=40, font='vic_16')]
     add('kru', g['kru_potential'], kru)
 
-    cesar = heading('cesar', 'Cesarstvo: Lands and Settlement', 'Cultural recognition sustains the imperial settlement.', g['lands_tip'])
+    cesar = heading('cesar', 'Imperial Chancery', 'Crown charters and the rights of the lands', g['lands_tip'])
     for key, y, value, tip in [('minority', 66, 'Non-primary development: ~' + g['minority'], g['lands_tip']),
                               ('excluded', 90, 'Unaccepted development: ~' + g['excluded'], g['lands_tip']),
-                              ('eligible', 114, 'Integration: ' + g['eligible'], g['elig_tip']),
-                              ('concord', 164, 'Throne Concord: inspect monthly gains and losses', g['concord_tip']),
-                              ('gather', 190, 'Gathering: inspect monthly gains and losses', g['gather_tip']),
+                              ('eligible', 114, g['eligible'], g['elig_tip']),
+                              ('concord', 164, 'Throne  ' + g['concord_changes'], g['concord_tip']),
+                              ('gather', 190, 'Peoples  ' + g['gather_changes'], g['gather_tip']),
                               ('breakdown', 240, g['breakdown'], g['recovery_tip'])]:
-        cesar += [text('cesar_' + key, y, value, tip, font='vic_16')]
+        has_seal = key in ('concord', 'gather')
+        cesar += [text('cesar_' + key, y, value, tip, x=53 if has_seal else 22,
+                       width=393 if has_seal else 426)]
     cesar += [section('cesar_growth', 140, 'MONTHLY CHANGE'), section('cesar_crisis', 216, 'SETTLEMENT CRISIS'),
               text('cesar_recovery', 266, 'Recovery: unaccepted share below 15%\nand Gathering at least 40', g['recovery_tip'], height=40, font='vic_16')]
+    for name, y, sprite in [('throne', 163, 'GFX_rip_concord'), ('peoples', 189, 'GFX_rip_prosperity')]:
+        cesar += [f'iconType = {{ name = "cesar_{name}_seal" spriteType = "{sprite}" position = {{ x=21 y={y} }} scale = 0.28 }}']
     add('cesar', 'has_reform = kyivan_cesarstvo_reform', cesar)
 
     # Identity reforms normally exclude one another by tier. Explicit priority

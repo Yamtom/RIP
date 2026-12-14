@@ -23,6 +23,25 @@ assert 'id = chr_flavor.18' in bridge
 choice = event('RIP_CHR_Chernihiv.txt', 'chr_flavor.18')
 assert 'NOT = { has_country_flag = chr_ruina_path_selected }' in normalized(named_block(choice, 'trigger'))
 
+# Province-targeted damage must cover the same area when it starts, pulses and ends.
+ruina_triggers = read('common/scripted_triggers/rip_ruina_triggers.txt')
+state_core = named_block(ruina_triggers, 'rip_ruina_state_core')
+for area in ('east_dniepr_area', 'chernigov_area', 'west_dniepr_area',
+             'podolia_volhynia_area', 'zaporizhia_area'):
+    assert f'area = {area}' in state_core
+assert 'province_id = 4244' in state_core and 'is_state_core = ROOT' in state_core
+disaster = named_block(read('common/disasters/shared_ruthenian_disasters.txt'), 'chernihiv_ruina')
+for name in ('can_start', 'progress', 'can_end'):
+    assert 'rip_ruina_state_core = yes' in named_block(disaster, name)
+progress = named_block(disaster, 'progress')
+assert len(list(keyed_blocks(progress, 'modifier'))) == 7
+assert '350 = 0' in named_block(disaster, 'on_monthly')
+relief = event('RIP_HET_Ruina.txt', 'ruina_events.5')
+condition = normalized(named_block(named_block(relief, 'trigger'), 'any_owned_province').partition('{')[2])
+for _, choice_block in keyed_blocks(relief, 'option'):
+    target = named_block(choice_block, 'random_owned_province')
+    assert normalized(named_block(target, 'limit').partition('{')[2]) == condition
+
 # The disaster chooses a temporary patron. The council chooses the mission tree.
 missions = (ROOT / 'missions/Chernihiv_Missions.txt').read_text(encoding='utf-8')
 assert 'chr_ruina_path_' not in missions

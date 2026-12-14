@@ -522,6 +522,24 @@
       "description": "Compose split mission icons from vanilla mission DDS donors and register their sprite GFX."
     },
     {
+      "script": "tools/build_monument_overrides.py",
+      "category": "vanilla_override",
+      "check_mode": "cli_check_vanilla",
+      "check_args": [
+        "--check",
+        "<vanilla>"
+      ],
+      "needs_game": false,
+      "owner_test": "tests/check_monument_catalogue.py",
+      "inputs": [
+        "common/great_projects"
+      ],
+      "outputs": [
+        "common/great_projects/01_monuments.txt"
+      ],
+      "description": "Replace the vanilla catalogue at its exact path while applying only the RIP ownership and religion gates for Lavra, Rila and Sarai."
+    },
+    {
       "script": "tools/build_parliament_names.py",
       "category": "government",
       "check_mode": "cli_check",

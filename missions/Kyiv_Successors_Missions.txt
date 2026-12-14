@@ -1484,17 +1484,12 @@ KIE_missions_1_culture = {
 
 	KIE_mohyla_academy = {
 		icon = petro_mohyla
-		position = 4
-		required_missions = { }
+		position = 5
+		required_missions = { KIE_brotherhood_schools }
 		provinces_to_highlight = {
 			province_id = 280
 		}
-		# The Collegium of 1632 joined two existing schools, so it follows the
-		# Brotherhood schools. The prerequisite sits in the trigger rather than in
-		# required_missions: the Brotherhood is in column 5 and this cell is in
-		# column 1, and a long cross-column arrow would draw through other cells.
 		trigger = {
-			mission_completed = KIE_brotherhood_schools
 			has_institution = printing_press
 			280 = {
 				owned_by = ROOT
@@ -1538,7 +1533,7 @@ KIE_missions_1_culture = {
 
 	KIE_ruthenian_baroque = {
 		icon = mission_develop_kiev
-		position = 5
+		position = 6
 		required_missions = { KIE_mohyla_academy }
 		provinces_to_highlight = {
 			OR = {
@@ -1604,7 +1599,7 @@ KIE_missions_1_culture = {
 
 	KIE_second_jerusalem = {
 		icon = mission_european_church
-		position = 6
+		position = 7
 		required_missions = { KIE_ruthenian_baroque }
 		provinces_to_highlight = {
 			province_id = 280

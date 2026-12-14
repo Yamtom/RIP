@@ -110,7 +110,12 @@ def share(var, name):
     return choice(name, [(f'check_variable = {{ which = {var} value = {i/100:g} }}', f'{i}%') for i in range(100,0,-1)], '0%')
 minority = share('rip_cesar_minority_share', 'RipGovMinorityShare')
 excluded = share('rip_cesar_excluded_share', 'RipGovExcludedShare')
-eligible = choice('RipGovIntegration', [('rip_cesar_integration_eligible = yes','§GEligible§!')], '§RNot eligible§!')
+eligible = choice('RipGovIntegration', [
+    ('rip_cesar_integration_eligible = yes', '§GReady for the compact§!'),
+    ('NOT = { num_accepted_cultures = 1 }', '§YPromote a culture§!'),
+    ('NOT = { any_owned_province = { NOT = { culture = ROOT } has_owner_accepted_culture = yes } }',
+     '§YNeeds an accepted non-primary province§!'),
+], '§YNeeds 10% non-primary development§!')
 breakdown = choice('RipGovBreakdown', [('has_country_flag = rip_cesar_breakdown','§RBreakdown active§!')], 'No active breakdown')
 lands_tip = 'Shares use total development of ALL owned provinces, including territories; subjects are excluded. The census updates monthly. Displayed whole percentages are rounded down; thresholds use the exact share.\nNon-primary: provinces whose culture differs from the owner\'s primary culture. Unaccepted: the subset of those provinces whose culture the crown does not recognize as accepted. Accepted cultures within our cultural union follow imperial union standing.\nConquest, development, province loss, culture conversion and changes in accepted or primary culture alter these shares at the next census. Promoting a culture can reduce the unaccepted share without reducing the non-primary share.'
 elig_tip = 'Integration requires ALL three: at least one owned non-primary province with an owner-accepted culture; at least one accepted culture; non-primary development at least 10%. A cultural union alone does not waive the accepted-culture requirement.\nThree accepted cultures add growth only while these requirements hold. Development matters, not the number of provinces.'
@@ -120,6 +125,12 @@ concord_factors = [('Stable','stability = 2',.1,'stability at least +2'),('Unsta
 gather_factors = [('Eligible','rip_cesar_integration_eligible = yes',.3,'integration eligible'),('Cultures','rip_cesar_integration_eligible = yes num_accepted_cultures = 3',.15,'eligible and at least 3 accepted cultures'),('Minority','rip_cesar_integration_eligible = yes check_variable = { which = rip_cesar_minority_share value = 0.3 }',.15,'eligible and non-primary share at least 30%'),('Throne','rip_cesar_integration_eligible = yes '+power(concord,60),.1,'eligible and Concord at least 60'),('Excluded15','check_variable = { which = rip_cesar_excluded_share value = 0.15 }',-.25,'unaccepted share at least 15%'),('Excluded30','check_variable = { which = rip_cesar_excluded_share value = 0.3 }',-.35,'unaccepted share at least 30% (stacks with 15%)'),('WeakThrone','NOT = { '+power(concord,30)+' }',-.2,'Concord below 30'),('Exhausted','war_exhaustion = 5',-.15,'war exhaustion at least 5'),('Ineligible','NOT = { rip_cesar_integration_eligible = yes }',-.5,'integration not eligible')]
 concord_tip = 'Monthly Concord: base +0.10, plus active values below.\n'+'\n'.join(factor('CesarConcord'+n,t,v,l) for n,t,v,l in concord_factors)+'\nAt zero Concord, Throne in Disarray lasts 1825 days.'
 gather_tip = 'Monthly Gathering: base 0, plus active values below.\n'+'\n'.join(factor('CesarGather'+n,t,v,l) for n,t,v,l in gather_factors)+'\nAt 100: a 3650-day compact, +10 prestige and +10 Concord; Gathering resets to 40. This reset is not a breakdown.'
+def active_changes(name, factors):
+    return ''.join(choice(name+n, [(t, ' §'+('G' if v > 0 else 'R')+f'{v:+g}§!')], '')
+                   for n,t,v,_ in factors)
+
+concord_changes = '§G+0.10§!' + active_changes('CesarThroneNow', concord_factors)
+gather_changes = '0' + active_changes('CesarPeoplesNow', gather_factors)
 recovery_tip = 'Each month, if cultures the crown has yet to accept account for at least 30% of development and Gathering is below 20, the court loses 15 Concord and suffers Throne in Disarray for 1825 days. This loss occurs once per crisis.\nThe crisis ends once unaccepted development falls below 15% and Gathering reaches 40. Throne in Disarray lasts its full term. It can also take effect when Concord falls to zero.'
 
 # --- Institutional resolutions (Municipal, Chancery, Register) -------------------------------------------------------
