@@ -1028,12 +1028,51 @@ country_event = {
 		ai_chance = {
 			factor = 70
 		}
-		random_list = {
-			60 = {
-				modifier = {
-					factor = 0.75
-					NOT = {
-						any_known_country = {
+		custom_tooltip = raid_mechanics.42.a_tt
+		hidden_effect = {
+			random_list = {
+				60 = {
+					modifier = {
+						factor = 0.75
+						NOT = {
+							any_known_country = {
+								is_chaiky_raid_target = yes
+								NOT = {
+									alliance_with = ROOT
+								}
+								NOT = {
+									truce_with = ROOT
+								}
+								NOT = {
+									is_subject_of = ROOT
+								}
+								any_owned_province = {
+									has_port = yes
+									OR = {
+										region = crimea_region
+										province_id = 151
+										area = azov_area
+									}
+									NOT = {
+										fort_level = 1
+									}
+								}
+							}
+						}
+					}
+					add_country_modifier = {
+						name = chaiky_naval_raid_success
+						duration = 1095
+					}
+					add_country_modifier = {
+						name = recent_raid_cooldown
+						duration = 545
+					}
+					add_years_of_income = 0.35
+					add_navy_tradition = 20
+					add_prestige = 10
+					random_known_country = {
+						limit = {
 							is_chaiky_raid_target = yes
 							NOT = {
 								alliance_with = ROOT
@@ -1044,88 +1083,52 @@ country_event = {
 							NOT = {
 								is_subject_of = ROOT
 							}
-							any_owned_province = {
-								has_port = yes
+						}
+						add_opinion = {
+							who = ROOT
+							modifier = opinion_chaiky_raid
+						}
+						country_event = {
+							id = raid_mechanics.53
+						}
+						if = {
+							limit = {
+								owns = 285
+							}
+							ROOT = {
+								rip_disrupt_kaffa_market_effect = yes
+							}
+						}
+						if = {
+							limit = {
 								OR = {
-									region = crimea_region
-									province_id = 151
-									area = azov_area
+									tag = TUR
+									tag = CRI
+									is_subject_of = TUR
 								}
-								NOT = {
-									fort_level = 1
-								}
+							}
+							ROOT = {
+								rip_request_ottoman_crimean_reaction_effect = yes
 							}
 						}
 					}
 				}
-				add_country_modifier = {
-					name = chaiky_naval_raid_success
-					duration = 1095
-				}
-				add_country_modifier = {
-					name = recent_raid_cooldown
-					duration = 545
-				}
-				add_years_of_income = 0.35
-				add_navy_tradition = 20
-				add_prestige = 10
-				random_known_country = {
-					limit = {
-						is_chaiky_raid_target = yes
-						NOT = {
-							alliance_with = ROOT
-						}
-						NOT = {
-							truce_with = ROOT
-						}
-						NOT = {
-							is_subject_of = ROOT
-						}
-					}
-					add_opinion = {
-						who = ROOT
-						modifier = opinion_chaiky_raid
-					}
-					country_event = {
-						id = raid_mechanics.53
-					}
-					if = {
-						limit = {
-							owns = 285
-						}
-						ROOT = {
-							rip_disrupt_kaffa_market_effect = yes
-						}
-					}
-					if = {
-						limit = {
-							OR = {
-								tag = TUR
-								tag = CRI
-								is_subject_of = TUR
-							}
-						}
-						ROOT = {
-							rip_request_ottoman_crimean_reaction_effect = yes
-						}
+				25 = {
+					add_navy_tradition = -10
+					add_prestige = -5
+					add_country_modifier = {
+						name = recent_raid_cooldown
+						duration = 365
 					}
 				}
-			}
-			25 = {
-				add_navy_tradition = -10
-				add_prestige = -5
-				add_country_modifier = {
-					name = recent_raid_cooldown
-					duration = 365
-				}
-			}
-			15 = {
-				add_navy_tradition = -15
-				add_prestige = -10
-				add_sailors = -500
-				add_country_modifier = {
-					name = recent_raid_cooldown
-					duration = 365
+				15 = {
+					add_navy_tradition = -15
+					add_prestige = -10
+					add_sailors = -500
+					add_country_modifier = {
+						name = recent_raid_cooldown
+						duration = 365
+					}
 				}
 			}
 		}
@@ -1184,101 +1187,104 @@ country_event = {
 		ai_chance = {
 			factor = 70
 		}
-		random_list = {
-			65 = {
-				modifier = {
-					factor = 0.7
-					NOT = {
-						any_neighbor_country = {
-							rip_raid_valid_land_target_country = yes
-							NOT = {
-								rip_raid_target_border_is_fortified_or_watched = yes
+		custom_tooltip = raid_mechanics.43.a_tt
+		hidden_effect = {
+			random_list = {
+				65 = {
+					modifier = {
+						factor = 0.7
+						NOT = {
+							any_neighbor_country = {
+								rip_raid_valid_land_target_country = yes
+								NOT = {
+									rip_raid_target_border_is_fortified_or_watched = yes
+								}
 							}
 						}
 					}
-				}
-				add_country_modifier = {
-					name = marsh_raid_success
-					duration = 1095
-				}
-				add_country_modifier = {
-					name = recent_raid_cooldown
-					duration = 545
-				}
-				add_years_of_income = 0.15
-				add_army_tradition = 10
-				add_prestige = 5
-				random_neighbor_country = {
-					limit = {
-						rip_raid_valid_land_target_country = yes
+					add_country_modifier = {
+						name = marsh_raid_success
+						duration = 1095
 					}
-					add_opinion = {
-						who = ROOT
-						modifier = opinion_raided_by
+					add_country_modifier = {
+						name = recent_raid_cooldown
+						duration = 545
 					}
-					if = {
+					add_years_of_income = 0.15
+					add_army_tradition = 10
+					add_prestige = 5
+					random_neighbor_country = {
 						limit = {
-							any_owned_province = {
-								is_city = yes
-								any_neighbor_province = {
-									owned_by = ROOT
-								}
-								NOT = {
-									rip_raid_province_is_guarded = yes
-								}
-							}
+							rip_raid_valid_land_target_country = yes
 						}
-						random_owned_province = {
+						add_opinion = {
+							who = ROOT
+							modifier = opinion_raided_by
+						}
+						if = {
 							limit = {
-								is_city = yes
-								any_neighbor_province = {
-									owned_by = ROOT
-								}
-								NOT = {
-									rip_raid_province_is_guarded = yes
+								any_owned_province = {
+									is_city = yes
+									any_neighbor_province = {
+										owned_by = ROOT
+									}
+									NOT = {
+										rip_raid_province_is_guarded = yes
+									}
 								}
 							}
-							add_province_modifier = {
-								name = province_raided
-								duration = 1095
+							random_owned_province = {
+								limit = {
+									is_city = yes
+									any_neighbor_province = {
+										owned_by = ROOT
+									}
+									NOT = {
+										rip_raid_province_is_guarded = yes
+									}
+								}
+								add_province_modifier = {
+									name = province_raided
+									duration = 1095
+								}
+								add_devastation = 8
+								rip_raid_threat_scar_effect = yes
 							}
-							add_devastation = 8
-							rip_raid_threat_scar_effect = yes
 						}
-					}
-					else = {
-						random_owned_province = {
-							limit = {
-								is_city = yes
-								any_neighbor_province = {
-									owned_by = ROOT
+						else = {
+							random_owned_province = {
+								limit = {
+									is_city = yes
+									any_neighbor_province = {
+										owned_by = ROOT
+									}
 								}
+								add_province_modifier = {
+									name = province_raided
+									duration = 1095
+								}
+								add_devastation = 3
+								rip_raid_threat_scar_effect = yes
 							}
-							add_province_modifier = {
-								name = province_raided
-								duration = 1095
-							}
-							add_devastation = 3
-							rip_raid_threat_scar_effect = yes
 						}
+						rip_raid_threat_raise_effect = yes
 					}
-					rip_raid_threat_raise_effect = yes
 				}
-			}
-			25 = {
-				add_army_tradition = 5
-				add_years_of_income = 0.05
-				add_country_modifier = {
-					name = recent_raid_cooldown
-					duration = 365
+				25 = {
+					add_army_tradition = 5
+					add_years_of_income = 0.05
+					add_country_modifier = {
+						name = recent_raid_cooldown
+						duration = 365
+					}
 				}
-			}
-			10 = {
-				add_prestige = -5
-				add_manpower = -2
-				add_country_modifier = {
-					name = recent_raid_cooldown
-					duration = 365
+				10 = {
+					add_prestige = -5
+					add_manpower = -2
+					add_country_modifier = {
+						name = recent_raid_cooldown
+						duration = 365
+					}
 				}
 			}
 		}
@@ -1692,69 +1698,72 @@ country_event = {
 			name = recent_raid_cooldown
 			duration = 545
 		}
-		random_list = {
-			50 = {
-				add_prestige = 10
-				add_army_tradition = 10
-				add_years_of_income = 0.15
-				remove_country_modifier = raid_victim_retaliation
-				random_neighbor_country = {
-					limit = {
-						rip_raid_can_counter_raid_country = yes
-					}
-					add_opinion = {
-						who = ROOT
-						modifier = opinion_raided_by
-					}
-					random_owned_province = {
+		custom_tooltip = raid_mechanics.61.a_tt
+		hidden_effect = {
+			random_list = {
+				50 = {
+					add_prestige = 10
+					add_army_tradition = 10
+					add_years_of_income = 0.15
+					remove_country_modifier = raid_victim_retaliation
+					random_neighbor_country = {
 						limit = {
-							is_city = yes
-							any_neighbor_province = {
-								owned_by = ROOT
+							rip_raid_can_counter_raid_country = yes
+						}
+						add_opinion = {
+							who = ROOT
+							modifier = opinion_raided_by
+						}
+						random_owned_province = {
+							limit = {
+								is_city = yes
+								any_neighbor_province = {
+									owned_by = ROOT
+								}
+							}
+							add_province_modifier = {
+								name = cossack_raid_damage
+								duration = 1095
+							}
+							if = {
+								limit = {
+									rip_raid_province_is_guarded = yes
+								}
+								add_devastation = 4
+							}
+							else = {
+								add_devastation = 10
 							}
 						}
-						add_province_modifier = {
-							name = cossack_raid_damage
-							duration = 1095
+					}
+				}
+				30 = {
+					add_prestige = 5
+					add_army_tradition = 5
+					random_neighbor_country = {
+						limit = {
+							rip_raid_can_counter_raid_country = yes
 						}
-						if = {
+						random_owned_province = {
 							limit = {
-								rip_raid_province_is_guarded = yes
+								is_city = yes
+								any_neighbor_province = {
+									owned_by = ROOT
+								}
+							}
+							add_province_modifier = {
+								name = province_raided
+								duration = 730
 							}
 							add_devastation = 4
 						}
-						else = {
-							add_devastation = 10
-						}
 					}
 				}
-			}
-			30 = {
-				add_prestige = 5
-				add_army_tradition = 5
-				random_neighbor_country = {
-					limit = {
-						rip_raid_can_counter_raid_country = yes
-					}
-					random_owned_province = {
-						limit = {
-							is_city = yes
-							any_neighbor_province = {
-								owned_by = ROOT
-							}
-						}
-						add_province_modifier = {
-							name = province_raided
-							duration = 730
-						}
-						add_devastation = 4
-					}
+				20 = {
+					add_prestige = -5
+					add_manpower = -3
+					add_war_exhaustion = 1
 				}
-			}
-			20 = {
-				add_prestige = -5
-				add_manpower = -3
-				add_war_exhaustion = 1
 			}
 		}
 	}

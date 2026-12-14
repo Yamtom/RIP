@@ -295,7 +295,7 @@ AREA_OF = {p: a for a, ids in AREAS.items() for p in ids}
 
 def culture_groups():
     groups = {}
-    for group, body in tree((ROOT / 'common/cultures/00_cultures.txt').read_text(encoding='utf-8')):
+    for group, body in tree((ROOT / 'common/cultures/00_cultures.txt').read_text(encoding='cp1252')):
         if isinstance(body, list):
             for culture, sub in body:
                 if isinstance(sub, list):
