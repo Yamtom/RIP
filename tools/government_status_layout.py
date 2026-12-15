@@ -133,7 +133,7 @@ def build_panels(g):
     add('kru', g['kru_potential'], kru)
 
     cesar = [f'iconType = {{ name = "cesar_header_seal" spriteType = "GFX_rip_kyiv_grants" position = {{ x=20 y=16 }} scale = 0.34 }}',
-             text('cesar_title', 16, '§YKyivan Metryka§!', g['lands_tip'], x=58, width=390),
+             text('cesar_title', 16, '§YCharter Roll of the Lands§!', g['lands_tip'], x=58, width=390),
              text('cesar_purpose', 38, 'Charters of the Cesarstvo and rights of the lands', g['lands_tip'], x=58, width=390),
              f'iconType = {{ name = "cesar_culture_icon" spriteType = "GFX_primary_culture_icon" position = {{ x=20 y=60 }} scale = 0.72 }}',
              text('cesar_minority', 62, 'Non-primary dev: ~' + g['minority'] + ' (10%+ / 30%+)', g['lands_tip'], x=48, width=398),

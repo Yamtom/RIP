@@ -126,8 +126,8 @@ concord_factors = [('Stable','stability = 2',.1,'stability at least +2'),('Unsta
 gather_factors = [('Eligible','rip_cesar_integration_eligible = yes',.3,'integration eligible'),('Cultures','rip_cesar_integration_eligible = yes num_accepted_cultures = 3',.15,'eligible and at least 3 accepted cultures'),('Minority','rip_cesar_integration_eligible = yes check_variable = { which = rip_cesar_minority_share value = 0.3 }',.15,'eligible and non-primary share at least 30%'),('Throne','rip_cesar_integration_eligible = yes '+power(concord,60),.1,'eligible and Throne Concord at least 60'),('Excluded15','check_variable = { which = rip_cesar_excluded_share value = 0.15 }',-.25,'unaccepted share at least 15%'),('Excluded30','check_variable = { which = rip_cesar_excluded_share value = 0.3 }',-.35,'unaccepted share at least 30% (stacks with 15%)'),('WeakThrone','NOT = { '+power(concord,30)+' }',-.2,'Throne Concord below 30'),('Exhausted','war_exhaustion = 5',-.15,'war exhaustion at least 5'),('Ineligible','NOT = { rip_cesar_integration_eligible = yes }',-.5,'integration not eligible')]
 concord_tip = 'Monthly Throne Concord: base +0.10, plus active values below.\n'+'\n'.join(factor('CesarConcord'+n,t,v,l) for n,t,v,l in concord_factors)+'\nAt zero Throne Concord, Throne in Disarray lasts 1825 days.'
 gather_tip = 'Monthly Concord of Peoples: base 0, plus active values below.\n'+'\n'.join(factor('CesarGather'+n,t,v,l) for n,t,v,l in gather_factors)+'\nAt 100: a 3650-day compact, +10 prestige and +10 Throne Concord; Concord of Peoples resets to 40. This reset is not a breakdown.'
-concord_tags = {'Stable': 'stab', 'Unstable': 'stab', 'Legit': 'leg', 'Illegit': 'leg', 'Subjects': 'subj', 'Compact': 'peop', 'Excluded': 'unacc'}
-gather_tags = {'Eligible': 'comp', 'Cultures': '3c', 'Minority': '30%', 'Throne': 'thr', 'Excluded15': '15%', 'Excluded30': '30%', 'WeakThrone': 'thr', 'Exhausted': 'WE', 'Ineligible': 'off'}
+concord_tags = {'Stable': 'order', 'Unstable': 'unrest', 'Legit': 'legit.', 'Illegit': 'illegit.', 'Subjects': 'subjects', 'Compact': 'compact', 'Excluded': 'unaccepted'}
+gather_tags = {'Eligible': 'base', 'Cultures': 'cultures', 'Minority': 'minor', 'Throne': 'throne', 'Excluded15': 'unacc.', 'Excluded30': 'unacc.', 'WeakThrone': 'low', 'Exhausted': 'war', 'Ineligible': 'off'}
 def active_tagged(name, factors, tags, positive):
     return ''.join(choice(name+n, [(t, ' §'+('G' if v > 0 else 'R')+f'{v:+g}§! {tags[n]}')], '')
                    for n,t,v,_ in factors if (v > 0) == positive)
@@ -141,9 +141,9 @@ peoples_no_drain = choice('RipGovCesarPeoplesNoDrain', [(
 peoples_no_gain = choice('RipGovCesarPeoplesNoGain', [('rip_cesar_integration_eligible = yes', '')], ' §Y0§!')
 concord_changes = '§G+0.10§! base' + active_tagged('CesarThroneNow', concord_factors, concord_tags, True) + '\nDrains:' + active_tagged('CesarThroneNow', concord_factors, concord_tags, False) + throne_no_drain
 gather_changes = peoples_no_gain + active_tagged('CesarPeoplesNow', gather_factors, gather_tags, True) + '\nDrains:' + active_tagged('CesarPeoplesNow', gather_factors, gather_tags, False) + peoples_no_drain
-cesar_risk_unacc = choice('RipGovCesarRiskUnacc', [('check_variable = { which = rip_cesar_excluded_share value = 0.3 }', '§RUnacc 30%+§!')], '§GUnacc <30%§!')
-cesar_risk_peop = choice('RipGovCesarRiskPeop', [('NOT = { ' + power(gathering, 20) + ' }', '§RPeoples <20§!')], '§GPeoples 20+§!')
-cesar_rec_unacc = choice('RipGovCesarRecUnacc', [('check_variable = { which = rip_cesar_excluded_share value = 0.15 }', '£no£ §RUnacc >=15%§!')], '£yes£ §GUnacc <15%§!')
+cesar_risk_unacc = choice('RipGovCesarRiskUnacc', [('check_variable = { which = rip_cesar_excluded_share value = 0.3 }', '§RUnaccepted 30%+§!')], '§GUnaccepted <30%§!')
+cesar_risk_peop = choice('RipGovCesarRiskPeop', [('NOT = { ' + power(gathering, 20) + ' }', '§RPeoples below 20§!')], '§GPeoples 20+§!')
+cesar_rec_unacc = choice('RipGovCesarRecUnacc', [('check_variable = { which = rip_cesar_excluded_share value = 0.15 }', '£no£ §RUnaccepted 15%+§!')], '£yes£ §GUnaccepted <15%§!')
 cesar_rec_peop = choice('RipGovCesarRecPeop', [(power(gathering, 40), '£yes£ §GPeoples 40+§!')], '£no£ §YPeoples <40§!')
 recovery_tip = 'Each month, if cultures the crown has yet to accept account for at least 30% of development and Concord of Peoples is below 20, the court loses 15 Throne Concord and suffers Throne in Disarray for 1825 days. This loss occurs once per crisis.\nThe crisis ends once unaccepted development falls below 15% and Concord of Peoples reaches 40. Throne in Disarray lasts its full term. It can also take effect when Throne Concord falls to zero.'
 

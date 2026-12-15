@@ -184,7 +184,7 @@ for locale in ('french', 'german', 'spanish'):
                       value)
     for row, limit in (('eligible', 426), ('concord', 393), ('gather', 393), ('purpose', 390), ('recovery', 426)):
         assert max(map(text_width, expand_cesar(translated[f'rip_gov_cesar_{row}']).replace('\\n', '\n').split('\n'))) <= limit, (locale, row)
-assert 'Kyivan Metryka' in loc['rip_gov_cesar_title']
+assert 'Charter Roll' in loc['rip_gov_cesar_title']
 assert 'Imperial Chancery' not in '\n'.join(loc.values())
 assert 'Orders on the left' not in '\n'.join(loc.values())
 assert 'Ready for a new resolution' not in '\n'.join(loc.values())

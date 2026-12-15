@@ -1,4 +1,4 @@
-"""Build and verify Core Ruthenia reform icons, Jewish privilege icons, and the Vilnius Palace monument picture.
+"""Build and verify Core Ruthenia reform icons, estate privilege icons, and the Vilnius Palace monument picture.
 
 Uses existing checked-in source artwork (art_src/interface/rip_government/source/atlas.png and source/*.png),
 vanilla donor elements where available, and the procedural toolkit to replace raw vanilla placeholders
@@ -283,8 +283,8 @@ def build_privilege_icons() -> dict[str, Image.Image]:
             raise ValueError(f'No visible foreground in {source}')
         cropped = cleaned.crop(bbox)
         cw, ch = cropped.size
-        # Leave space for the shadow; the solid motif should span 45–48 pixels.
-        box_size = 47
+        # The median longest axis at alpha >= 128 across 190 vanilla DDS files is 30 px.
+        box_size = 30
         scale = min(box_size / cw, box_size / ch)
         nw, nh = max(1, int(round(cw * scale))), max(1, int(round(ch * scale)))
         obj = resize_clean(cropped, (nw, nh))
@@ -292,7 +292,7 @@ def build_privilege_icons() -> dict[str, Image.Image]:
         obj = Image.merge('RGBA', (*sharp_rgb.split(), obj.getchannel('A')))
         # Offset the down-and-right shadow to keep the visible motif centered.
         ox = (64 - nw) // 2 - 1
-        oy = (64 - nh) // 2 - 2
+        oy = (64 - nh) // 2 - 1
 
         canvas = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
         sh = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
@@ -730,8 +730,8 @@ def check_privilege_icons(problems: list[str]) -> None:
             problems.append(f'{name}: expected 64x64, got {have.size}')
             continue
         solid = have.getchannel('A').point(lambda alpha: 255 if alpha >= 128 else 0).getbbox()
-        if not solid or not 45 <= max(solid[2] - solid[0], solid[3] - solid[1]) <= 48:
-            problems.append(f'{name}: foreground must span 70–75% of the 64px frame')
+        if not solid or not 27 <= max(solid[2] - solid[0], solid[3] - solid[1]) <= 32:
+            problems.append(f'{name}: foreground must span 27–32 px on the 64px canvas')
         diff = ImageChops.difference(have, want)
         if any(diff.getchannel(band).point(threshold).getbbox() for band in 'RGBA'):
             problems.append(f'{name}: differs from generator')

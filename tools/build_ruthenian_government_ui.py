@@ -445,8 +445,8 @@ COPY.update({
  'ability_kyivan_peoples_gathering_mechanic': 'Concord of Peoples',
  'monthly_kyivan_peoples_gathering': 'Monthly Concord of Peoples',
  'kyivan_peoples_gathering_gain_modifier': 'Concord of Peoples Gain',
- 'kyivan_peoples_gathering_desc': 'Promoted cultures bind the lands to the crown. See the Kyivan Metryka for the current requirements and monthly causes.',
- 'kyivan_throne_concord_desc': 'A secure throne keeps the court and its provinces in accord. See the Kyivan Metryka for the monthly causes.',
+ 'kyivan_peoples_gathering_desc': 'Promoted cultures bind the lands to the crown. See the Charter Roll for the current requirements and monthly causes.',
+ 'kyivan_throne_concord_desc': 'A secure throne keeps the court and its provinces in accord. See the Charter Roll for the monthly causes.',
 })
 
 # Migrate existing keys out of hand-authored files and their English fallbacks.
