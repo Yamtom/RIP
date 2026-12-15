@@ -38,11 +38,11 @@ CASES = [
         ("rip_lit_kyiv_succession_classic", 1, 7, "rip_lit_princes_of_rus_classic"),
         ("rip_lit_volok_survey_classic", 3, 1, "")]),
     ("Golden Horde, Winds of Change", "GOL", None, [
-        ("rip_tat_ruthenian_yarlyks", 5, 17, "tatars_intercontinental_trade"),
-        ("rip_tatar_dnieper_tribute", 5, 18, "rip_tat_ruthenian_yarlyks")]),
+        ("rip_tat_ruthenian_yarlyks", 3, 4, "tatars_raid_ruthenia"),
+        ("rip_tatar_dnieper_tribute", 1, 5, "rip_tat_ruthenian_yarlyks")]),
     ("Crimea, Winds of Change", "CRI", None, [
-        ("rip_tat_ruthenian_yarlyks", 5, 17, "tatars_intercontinental_trade"),
-        ("rip_tatar_dnieper_tribute", 5, 18, "rip_tat_ruthenian_yarlyks")]),
+        ("rip_tat_ruthenian_yarlyks", 3, 4, "tatars_raid_ruthenia"),
+        ("rip_tatar_dnieper_tribute", 1, 5, "rip_tat_ruthenian_yarlyks")]),
     ("Crimea without Winds of Change", "CRI", "Winds of Change", [
         ("rip_tat_ruthenian_yarlyks_classic", 5, 5, "tatar_yoke_mission"),
         ("rip_tatar_dnieper_tribute_classic", 5, 6, "rip_tat_ruthenian_yarlyks_classic")]),
@@ -63,7 +63,6 @@ CASES = [
 # main series, its twin, the file, the suffix the twin's keys carry
 TWINS = [
     ("rip_russian_ruthenian_contacts", "rip_russian_ruthenian_contacts_alt", "zzz_Ruthenian_Contacts.txt", "_alt"),
-    ("rip_horde_ruthenian_contacts", "rip_horde_ruthenian_contacts_classic", "zzzz_Ruthenian_Contacts_Horde_Habsburg.txt", "_classic"),
     ("rip_lit_ruthenian_missions", "rip_lit_ruthenian_missions_classic", "zzzzz_Neighbor_Ruthenian_Missions.txt", "_classic"),
     ("rip_lit_volok_missions", "rip_lit_volok_missions_classic", "zzzzz_Neighbor_Ruthenian_Missions.txt", "_classic"),
     ("rip_tur_ruthenian_missions", "rip_tur_ruthenian_missions_classic", "zzzzz_Neighbor_Ruthenian_Missions.txt", "_classic"),
@@ -187,7 +186,12 @@ def cell_problems() -> list[str]:
                     problems.append(f"{label}: the parent {parent} of {mission} is not on screen")
                 else:
                     p_slot, p_row, *_ = placed[parent]
-                    if p_slot != slot or p_row >= actual:
+                    # The Dnieper tribute hangs in column 1 under the Yarlyks of column 3 on purpose:
+                    # the arrow runs across the empty cells between the two.
+                    if mission == "rip_tatar_dnieper_tribute":
+                        if p_row >= actual:
+                            problems.append(f"{label}: {parent} is not above {mission}")
+                    elif p_slot != slot or p_row >= actual:
                         problems.append(f"{label}: {parent} is not above {mission} in the same column")
         # one copy per country: a twin and its main mission never share a screen
         shown = {m for m in placed if m.endswith(("_alt", "_classic"))}

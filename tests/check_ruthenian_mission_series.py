@@ -9,7 +9,7 @@ from check_vanilla_mission_sync import dump, parse
 from clausewitz_testlib import ROOT, read, vanilla_root
 
 NEW_FILE = "zzzz_Ruthenian_Contacts_Horde_Habsburg.txt"
-LATEST_NEW_ROW = 18  # the lowest row the later-loading series must clear (Tatar tribute row 18)
+LATEST_NEW_ROW = 11  # the lowest row the later-loading series must clear (classic Austrian row 11; the Tatar WoC missions sit inside WoC_Tatar_Missions.txt)
 # Vanilla files that fill column 5 for Tatar or Habsburg tags (measured on 1.37.5 with the check below).
 KNOWN_COLUMN_FILES = ("zzz_WoC_Shared_Horde_Missions.txt", "WoC_Austrian_Missions.txt", "WoC_Tatar_Missions.txt")
 TATAR_TAGS = ("GOL", "CRI", "NOG", "KAZ", "SHY", "GLH", "SIB", "BSH", "AST", "QAS", "KZH", "CHG", "KAS")
@@ -117,8 +117,6 @@ def new_file_problems(text: str, files: dict[str, str], known: tuple[str, ...]) 
     series = {name: (slot, potential, missions) for name, slot, _, potential, missions in series_list(text)}
     # series -> (its missions with their rows, the parent of the first one, tags, helpers, measure against the tallest variant)
     expected = {
-        "rip_horde_ruthenian_contacts": ({"rip_tat_ruthenian_yarlyks": 17, "rip_tatar_dnieper_tribute": 18},
-                                         "tatars_intercontinental_trade", TATAR_TAGS, TAG_HELPERS, True),
         "rip_horde_ruthenian_contacts_classic": ({"rip_tat_ruthenian_yarlyks_classic": 5, "rip_tatar_dnieper_tribute_classic": 6},
                                                  "tatar_yoke_mission", TATAR_TAGS, TAG_HELPERS, False),
         "rip_austrian_ruthenian_contacts_classic": ({"rip_hab_galician_ruthenians_classic": 11}, "",
@@ -158,11 +156,6 @@ def new_file_problems(text: str, files: dict[str, str], known: tuple[str, ...]) 
         first, row = next(iter(rows.items()))
         if measure and top and row <= top:
             problems.append(f"{first}: row {row} does not clear the tallest vanilla variant (row {top})")
-    tatar = series.get("rip_horde_ruthenian_contacts", (0, "", 0))[1]
-    if "is_tatar_nation = yes" not in tatar:
-        problems.append("Tatar series: potential lost is_tatar_nation")
-    if 'has_dlc = "Winds of Change"' not in tatar:
-        problems.append("Tatar series: potential must name Winds of Change, the variant whose column it hangs from")
     classic = series.get("rip_horde_ruthenian_contacts_classic", (0, "", 0))[1]
     if 'NOT = { has_dlc = "Winds of Change" }' not in classic or "tag = KAS" not in classic:
         problems.append("Tatar classic series: potential must be the older tree's tag list without Winds of Change")
@@ -172,6 +165,42 @@ def new_file_problems(text: str, files: dict[str, str], known: tuple[str, ...]) 
     _, _, classic_missions = series.get("rip_austrian_ruthenian_contacts_classic", (0, "", {}))
     if "mission_completed = partition_poland" not in classic_missions.get("rip_hab_galician_ruthenians_classic", (0, "", ""))[2]:
         problems.append("Classic Austrian mission must require the conquest of Galicia")
+    return problems
+
+
+def woc_tatar_problems(patched: str, vanilla: str) -> list[str]:
+    """The Winds of Change Tatar missions live inside the full-file WoC_Tatar_Missions.txt override."""
+    problems = []
+    found = {m: (s, series_slot, p, r, b) for s, series_slot, _, _, ms in series_list(patched)
+             for m, (p, r, b) in ms.items() if m in ("rip_tat_ruthenian_yarlyks", "rip_tatar_dnieper_tribute")}
+    want = {"rip_tat_ruthenian_yarlyks": ("woc_tatars_3", 3, 4, "tatars_raid_ruthenia"),
+            "rip_tatar_dnieper_tribute": ("woc_tatars_1", 1, 5, "rip_tat_ruthenian_yarlyks")}
+    for mission, (series, slot, position, parent) in want.items():
+        if mission not in found:
+            problems.append(f"WoC_Tatar_Missions.txt: {mission} missing")
+            continue
+        got_series, got_slot, got_position, required, body = found[mission]
+        if (got_series, got_slot, got_position) != (series, slot, position):
+            problems.append(f"{mission}: {got_series} column {got_slot} row {got_position}, expected {series} column {slot} row {position}")
+        if required.strip() != parent:
+            problems.append(f"{mission}: required_missions {{ {required.strip()} }}, expected {{ {parent} }}")
+        if "rip_diaspora_eligible_culture" not in body:
+            problems.append(f"{mission}: no Ruthenian culture gate")
+    if "add_country_modifier" not in found.get("rip_tat_ruthenian_yarlyks", (0, 0, 0, 0, ""))[4]:
+        problems.append("rip_tat_ruthenian_yarlyks: no reward modifier")
+    # the rest of the file must stay vanilla
+    stripped = patched
+    for mission in want:
+        a = stripped.find(f"\n\t{mission} = {{\n")
+        if a < 0:
+            continue
+        a += 1
+        e = stripped.index("\n\t}\n", a) + 4
+        if stripped[e:e + 1] == "\n":
+            e += 1
+        stripped = stripped[:a] + stripped[e:]
+    if parse(stripped.replace("\r\n", "\n")) != parse(vanilla.replace("\r\n", "\n")):
+        problems.append("WoC_Tatar_Missions.txt differs from vanilla beyond the two Ruthenian missions")
     return problems
 
 
@@ -242,11 +271,12 @@ def self_test(new_text: str, dom_text: str, files: dict[str, str]) -> list[str]:
     expect("file renamed to load before the vanilla horde files",
            load_order_problems("zzz_Ruthenian_Contacts_Horde_Habsburg.txt", files, KNOWN_COLUMN_FILES))
     expect("series moved to column 1", new_file_problems(new_text.replace("slot = 5", "slot = 1", 1), files, KNOWN_COLUMN_FILES))
-    expect("Tatar mission dropped under the vanilla tree",
-           new_file_problems(new_text.replace("position = 17", "position = 3", 1), files, KNOWN_COLUMN_FILES) if len(files) > 40
-           else ["not measurable without vanilla"])
-    expect("Tatar chain loses its parent", new_file_problems(
-        new_text.replace("required_missions = { tatars_intercontinental_trade }", "required_missions = { }", 1), files, KNOWN_COLUMN_FILES))
+    if vanilla_root() is not None:
+        woc = read("missions/WoC_Tatar_Missions.txt")
+        van = (vanilla_root() / "missions" / "WoC_Tatar_Missions.txt").read_text(encoding="utf-8-sig")
+        expect("Yarlyks moved off row 4", woc_tatar_problems(woc.replace("position = 4\n\t\trequired_missions = { tatars_raid_ruthenia }", "position = 9\n\t\trequired_missions = { tatars_raid_ruthenia }", 1), van))
+        expect("Yarlyks loses its parent", woc_tatar_problems(woc.replace("required_missions = { tatars_raid_ruthenia }", "required_missions = { }", 1), van))
+        expect("vanilla Tatar mission edited", woc_tatar_problems(woc.replace("tatars_raid_ruthenia = {", "tatars_raid_ruthenia = {\n\t\tai_weight = 1", 1), van))
     expect("Austrian mission loses its parent", new_file_problems(
         new_text.replace("mission_completed = partition_poland", "always = yes", 1), files, KNOWN_COLUMN_FILES))
     expect("culture gate removed", new_file_problems(
@@ -269,6 +299,9 @@ def main() -> int:
     problems += new_file_problems(new_text, files, KNOWN_COLUMN_FILES)
     problems += dom_problems(dom_text)
     problems += loc_problems()
+    if vanilla_root() is not None:
+        problems += woc_tatar_problems(read("missions/WoC_Tatar_Missions.txt"),
+                                       (vanilla_root() / "missions" / "WoC_Tatar_Missions.txt").read_text(encoding="utf-8-sig"))
     for label in self_test(new_text, dom_text, files):
         problems.append(f"self-test: damaged variant not caught: {label}")
     if problems:
@@ -278,7 +311,7 @@ def main() -> int:
         return 1
     measured = "with the installed 1.37.x" if vanilla_root() is not None else "from recorded file names only"
     print(f"RUTHENIAN MISSION SERIES PASS: 4 missions in 4 trees, load order proved {measured}, "
-          "9 damaged variants caught")
+          "10 damaged variants caught")
     return 0
 
 

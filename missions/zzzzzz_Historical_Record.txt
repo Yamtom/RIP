@@ -501,9 +501,12 @@ rip_cri_historical_record_5 = {
 
 	rip_record_kyiv_captives = {
 		icon = mission_alliances
-		position = 19
-		required_missions = { rip_tatar_dnieper_tribute }
+		position = 17
+		# Hangs under the last vanilla mission of the column; the Dnieper tribute
+		# now sits in column 1, so it is required in the trigger instead.
+		required_missions = { tatars_intercontinental_trade }
 		trigger = {
+			mission_completed = rip_tatar_dnieper_tribute
 			is_year = 1482
 			any_owned_province = { area = crimea_area }
 			280 = { has_discovered = ROOT }

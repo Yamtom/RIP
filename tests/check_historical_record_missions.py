@@ -27,7 +27,7 @@ expected = {
     "LIT": {"volhynian_expulsion": 1495},
 }
 expected_ties = {
-    "rip_record_kyiv_captives": (5, 19, ["rip_tatar_dnieper_tribute"]),
+    "rip_record_kyiv_captives": (5, 17, ["tatars_intercontinental_trade"]),
     "rip_record_kyiv_captives_classic": (5, 7, ["rip_tatar_dnieper_tribute_classic"]),
     "rip_record_ladyzhyn": (4, 15, ["rip_tur_podillian_eyalet"]),
     "rip_record_ladyzhyn_classic": (4, 11, ["rip_tur_podillian_eyalet_classic"]),
