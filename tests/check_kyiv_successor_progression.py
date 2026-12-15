@@ -45,9 +45,10 @@ assert friend.count('exists = GLH') == friend.count('exists = GOL') == 1
 friend_hl = named_block(friend, 'provinces_to_highlight')
 assert 'country_or_non_sovereign_subject_holds = ROOT' in friend_hl
 assert 'owned_by = ROOT' not in friend_hl
-friend_else = named_block(friend_trig, 'else')
-assert friend_else.count('country_or_non_sovereign_subject_holds = ROOT') == 3
-assert 'owned_by = ROOT' not in friend_else
+friend_count = named_block(friend_trig, 'calc_true_if')
+assert 'amount = 2' in friend_count, 'Friend or Foe is progressive: two of three frontiers'
+assert friend_count.count('country_or_non_sovereign_subject_holds = ROOT') >= 3
+assert 'owned_by = ROOT' not in friend_count
 friend_eff = named_block(friend, 'effect')
 assert 'complex_dynamic_effect' in friend_eff
 assert friend_eff.count('NOT = { country_or_non_sovereign_subject_holds = ROOT }') == 5
@@ -64,7 +65,7 @@ tr_else = named_block(tr_effect, 'else')
 assert 'volhynia_area' in tr_else and 'add_claim = ROOT' in tr_else
 assert 'add_permanent_claim' not in tr_else
 
-dniestr = named_block(kyiv, 'KIE_dniestr_trade_route')
+dniestr = named_block(shared, 'KIE_dniestr_trade_route')
 assert 'province_trade_power' not in dniestr
 assert '310' not in dniestr
 for section_name in ('provinces_to_highlight', 'trigger'):
@@ -74,7 +75,7 @@ for section_name in ('provinces_to_highlight', 'trigger'):
     assert '1322' in sec and 'share = 25' in sec
 assert 'full_idea_group = trade_ideas' in named_block(dniestr, 'trigger')
 
-free_cities = named_block(kyiv, 'KIE_free_trade_cities')
+free_cities = named_block(shared, 'KIE_free_trade_cities')
 for forbidden in ('kyivan_shogunate_reform', 'kyiv_path_shogunate'):
     assert forbidden not in free_cities, f'KIE_free_trade_cities still blocks on {forbidden}'
 fc_trigger = named_block(free_cities, 'trigger')

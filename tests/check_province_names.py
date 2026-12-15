@@ -237,6 +237,17 @@ def audit(eu4: str | Path | None) -> list[str]:
                 f"common/province_names/{tag}: {len(repeats)} entries repeat "
                 f"{culture} verbatim ({sample}) - EU4 falls through per province, so "
                 f"these change nothing and hide who actually disagrees")
+        effective = {**parsed[culture], **parsed[tag]}
+        labels = {}
+        for pid, name in effective.items():
+            previous = labels.setdefault(name.casefold(), pid)
+            if previous != pid:
+                failures.append(f"{tag}: {name} is used at {previous} and {pid} after culture fallback")
+    if "KIE.txt" in parsed:
+        kyiv = {**parsed["ruthenian.txt"], **parsed["KIE.txt"]}
+        for pid, label in {290: "Poltava", 291: "Kharkiv"}.items():
+            if kyiv.get(pid) != label:
+                failures.append(f"KIE: expected {label} at {pid}")
     for alias, base in TRANSITION_FILES.items():
         if base in parsed and parsed.get(alias) != parsed[base]:
             failures.append(f"common/province_names/{alias}: transition culture must retain the complete {base} name map")

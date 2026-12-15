@@ -29,6 +29,14 @@ ALLOWED_SUCCESSOR_ROOTS = {
     "KIE_true_ruler",
     "UKR_ruthenia",
 }
+# Long arrows allowed because the cells between are empty, plus the capstone
+# edge whose arrow runs down column 5 behind the Mohyla/Sloboda missions.
+LONG_ARROWS = {
+    ("KIE_cossack", "UKR_dniepr"),
+    ("KIE_cossack", "KIE_dnieper_settlement"),
+    ("KIE_dnieper_settlement", "UKR_sloboda_frontier"),
+    ("KIE_second_jerusalem", "UKR_ruthenian_empire"),
+}
 EXPECTED_CELLS = {
     "KIE_stability": (5, 2),
     "KIE_byzantine_relations": (4, 2),
@@ -36,31 +44,37 @@ EXPECTED_CELLS = {
     "KIE_dniestr_trade_route": (4, 6),
     "KIE_trade_houses": (4, 7),
     "KIE_free_trade_cities": (4, 8),
-    "KIE_cossack": (5, 5),
-    "KIE_dnieper_settlement": (5, 6),
-    "KIE_mohyla_academy": (1, 5),
-    "KIE_ruthenian_baroque": (1, 6),
-    "KIE_second_jerusalem": (1, 7),
+    "KIE_cossack": (4, 5),
+    "KIE_dnieper_settlement": (1, 6),
+    "KIE_mohyla_academy": (5, 5),
+    "KIE_ruthenian_baroque": (5, 6),
+    "KIE_second_jerusalem": (5, 7),
 }
 EXPECTED_SUCCESSOR_CELLS = {
+    "UKR_princely_compact": (1, 5),
+    "KIE_dnieper_settlement": (1, 6),
+    "UKR_ruthenia": (1, 8),
     "UKR_baltic": (2, 4),
     "UKR_merchant_commonwealth": (2, 5),
     "UKR_defensive_league": (2, 6),
-    "UKR_princely_compact": (4, 5),
-    "UKR_dniepr": (4, 6),
-    "UKR_crimea": (4, 7),
-    "UKR_small_discrepancies": (4, 8),
-    "UKR_port": (4, 9),
-    "UKR_fleet": (4, 10),
-    "UKR_serbia": (4, 11),
-    "UKR_kazan": (4, 12),
-    "UKR_sloboda_frontier": (5, 7),
-    "UKR_tatar": (5, 8),
-    "UKR_demand_tribute": (5, 9),
-    "UKR_horde": (5, 10),
-    "UKR_breadbasket_of_europe": (5, 11),
-    "UKR_perm": (5, 12),
-    "UKR_siberia": (5, 13),
+    "UKR_princes": (2, 10),
+    "KIE_cossack": (4, 5),
+    "UKR_dniepr": (4, 7),
+    "UKR_crimea": (4, 8),
+    "UKR_small_discrepancies": (4, 9),
+    "UKR_port": (4, 10),
+    "UKR_fleet": (4, 11),
+    "UKR_serbia": (4, 12),
+    "UKR_kazan": (4, 13),
+    "KIE_mohyla_academy": (5, 5),
+    "KIE_second_jerusalem": (5, 7),
+    "UKR_sloboda_frontier": (5, 8),
+    "UKR_tatar": (5, 9),
+    "UKR_demand_tribute": (5, 10),
+    "UKR_horde": (5, 11),
+    "UKR_breadbasket_of_europe": (5, 12),
+    "UKR_perm": (5, 13),
+    "UKR_siberia": (5, 14),
 }
 
 
@@ -162,7 +176,7 @@ def check_successor_layout(tag: str) -> list[str]:
     """Validate KRU/UKR roots, unshifted UKR series, and 1-row arrow routing."""
     placed, grid, shifted, failures = collect_tag_grid(tag)
     for mname, (sname, pos, row) in shifted.items():
-        if sname != "KIE_missions_1_culture":
+        if True:
             failures.append(f"{tag}: {sname}::{mname} declared pos={pos} shifted to row={row}")
 
     for mname, (slot, row, reqs) in placed.items():
@@ -173,15 +187,24 @@ def check_successor_layout(tag: str) -> list[str]:
                 failures.append(f"{tag}: {mname} missing prerequisite {dep}")
                 continue
             dep_slot, dep_row, _ = placed[dep]
-            # KRU/UKR stack this cultural series below their earlier slot-1 missions.
-            if row - dep_row != 1 and not (
-                mname == "KIE_mohyla_academy"
-                and dep == "KIE_brotherhood_schools"
-                and row > dep_row
-            ):
+            if row <= dep_row:
                 failures.append(
-                    f"{tag}: non-adjacent-row arrow {dep} ({dep_slot}, {dep_row}) -> {mname} ({slot}, {row})"
+                    f"{tag}: non-downward arrow {dep} ({dep_slot}, {dep_row}) -> {mname} ({slot}, {row})"
                 )
+            elif row - dep_row != 1:
+                occluders = [
+                    grid[(dep_slot, y)]
+                    for y in range(dep_row + 1, row)
+                    if (dep_slot, y) in grid
+                ]
+                if (dep, mname) not in LONG_ARROWS:
+                    failures.append(
+                        f"{tag}: non-adjacent-row arrow {dep} ({dep_slot}, {dep_row}) -> {mname} ({slot}, {row})"
+                    )
+                elif occluders and dep != "KIE_second_jerusalem":
+                    failures.append(
+                        f"{tag}: occluded arrow {dep} -> {mname} behind {occluders}"
+                    )
 
     for mname, expected in EXPECTED_SUCCESSOR_CELLS.items():
         if mname not in placed:

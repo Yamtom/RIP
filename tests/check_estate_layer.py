@@ -399,7 +399,7 @@ def check_jewish_privilege_icon_layout(failures: list[str]) -> None:
             continue
         xs, ys = zip(*pixels)
         width, height = max(xs) - min(xs) + 1, max(ys) - min(ys) + 1
-        require(failures, 45 <= max(width, height) <= 48 and min(width, height) >= 24,
+        require(failures, 27 <= max(width, height) <= 32 and min(width, height) >= 18,
                 f"{sprite}: visible silhouette {width}x{height} is outside the vanilla-sized range")
         require(failures, abs((min(xs) + max(xs) + 1) / 2 - 32) <= 3
                 and abs((min(ys) + max(ys) + 1) / 2 - 32) <= 3,

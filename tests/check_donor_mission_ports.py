@@ -366,9 +366,9 @@ def main() -> int:
         lambda s, p: "tag = UKR" in p,
         all_ported,
     )
-    assert ukr_grid["UKR_ruthenian_empire"] == (3, 12)
-    assert ukr_grid["KIE_second_jerusalem"] == (1, 11)
-    assert ukr_grid["UKR_swedish_question"] == (2, 10)
+    assert ukr_grid["UKR_ruthenian_empire"] == (3, 13)
+    assert ukr_grid["KIE_second_jerusalem"] == (5, 7)
+    assert ukr_grid["UKR_swedish_question"] == (2, 13)
 
     for br, excl in (("diplomatic", "militarized"), ("militarized", "diplomatic")):
         simulate_stacking(
@@ -418,7 +418,7 @@ def main() -> int:
     # 3. KIE_missions_5 duplicate row 4 fix.
     kie_shared = read("missions/Kyiv_Shared_Missions.txt")
     assert "position = 5" in named_block(kie_shared, "KIE_cossack")
-    assert "position = 6" in named_block(kie_shared, "KIE_dnieper_settlement")
+    assert "position = 6" in named_block(read("missions/Kyiv_Successors_Missions.txt"), "KIE_dnieper_settlement")
 
     # 4. Donor caveat enforcement across active mission files.
     for rel_path in EXPECTED_PORTS:

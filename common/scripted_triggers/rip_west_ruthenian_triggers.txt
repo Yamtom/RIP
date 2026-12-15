@@ -1413,27 +1413,36 @@ wr_allow_stage2 = {
 	}
 	OR = {
 		AND = {
-			wr_byelorussian_initiator_stake = yes
-			wr_has_convertible_byelorussian_wr = yes
-			wr_has_byelorussian_collective_mandate_stage2 = yes
+			custom_trigger_tooltip = {
+				tooltip = wr_allow_stage2_byelorussian_tt
+				wr_byelorussian_initiator_stake = yes
+				wr_has_convertible_byelorussian_wr = yes
+				wr_has_byelorussian_collective_mandate_stage2 = yes
+			}
 			custom_trigger_tooltip = {
 				tooltip = wr_tt_byelorussian_s2_index
 				wr_byelorussian_stage2_index_met = yes
 			}
 		}
 		AND = {
-			wr_ruthenian_initiator_stake = yes
-			wr_has_convertible_ruthenian_wr = yes
-			wr_has_ruthenian_collective_mandate_stage2 = yes
+			custom_trigger_tooltip = {
+				tooltip = wr_allow_stage2_ruthenian_tt
+				wr_ruthenian_initiator_stake = yes
+				wr_has_convertible_ruthenian_wr = yes
+				wr_has_ruthenian_collective_mandate_stage2 = yes
+			}
 			custom_trigger_tooltip = {
 				tooltip = wr_tt_ruthenian_s2_index
 				wr_ruthenian_stage2_index_met = yes
 			}
 		}
 		AND = {
-			wr_rusyn_initiator_stake = yes
-			wr_has_convertible_rusyn_wr = yes
-			wr_has_rusyn_collective_mandate_stage2 = yes
+			custom_trigger_tooltip = {
+				tooltip = wr_allow_stage2_rusyn_tt
+				wr_rusyn_initiator_stake = yes
+				wr_has_convertible_rusyn_wr = yes
+				wr_has_rusyn_collective_mandate_stage2 = yes
+			}
 			custom_trigger_tooltip = {
 				tooltip = wr_tt_rusyn_s2_index
 				wr_rusyn_stage2_index_met = yes
