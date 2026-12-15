@@ -132,19 +132,20 @@ def build_panels(g):
             text('kru_crisis', 270, 'Risk at 90 | Recedes below 75\nEnd crisis: below 60 and stability at least +1', g['crisis_tip'], height=40, font='vic_16')]
     add('kru', g['kru_potential'], kru)
 
-    cesar = heading('cesar', 'Imperial Chancery', 'Crown charters and the rights of the lands', g['lands_tip'])
-    for key, y, value, tip in [('minority', 66, 'Non-primary development: ~' + g['minority'], g['lands_tip']),
-                              ('excluded', 90, 'Unaccepted development: ~' + g['excluded'], g['lands_tip']),
-                              ('eligible', 114, g['eligible'], g['elig_tip']),
-                              ('concord', 164, 'Throne  ' + g['concord_changes'], g['concord_tip']),
-                              ('gather', 190, 'Peoples  ' + g['gather_changes'], g['gather_tip']),
-                              ('breakdown', 240, g['breakdown'], g['recovery_tip'])]:
-        has_seal = key in ('concord', 'gather')
-        cesar += [text('cesar_' + key, y, value, tip, x=53 if has_seal else 22,
-                       width=393 if has_seal else 426)]
-    cesar += [section('cesar_growth', 140, 'MONTHLY CHANGE'), section('cesar_crisis', 216, 'SETTLEMENT CRISIS'),
-              text('cesar_recovery', 266, 'Recovery: unaccepted share below 15%\nand Gathering at least 40', g['recovery_tip'], height=40, font='vic_16')]
-    for name, y, sprite in [('throne', 163, 'GFX_rip_concord'), ('peoples', 189, 'GFX_rip_prosperity')]:
+    cesar = [f'iconType = {{ name = "cesar_header_seal" spriteType = "GFX_rip_kyiv_grants" position = {{ x=20 y=16 }} scale = 0.34 }}',
+             text('cesar_title', 16, '§YKyivan Metryka§!', g['lands_tip'], x=58, width=390),
+             text('cesar_purpose', 38, 'Charters of the Cesarstvo and rights of the lands', g['lands_tip'], x=58, width=390),
+             f'iconType = {{ name = "cesar_culture_icon" spriteType = "GFX_primary_culture_icon" position = {{ x=20 y=60 }} scale = 0.72 }}',
+             text('cesar_minority', 62, 'Non-primary dev: ~' + g['minority'] + ' (10%+ / 30%+)', g['lands_tip'], x=48, width=398),
+             text('cesar_excluded', 84, g['excluded_mark'] + ' Unaccepted dev: ~' + g['excluded'] + ' (<15% / 30%+)', g['lands_tip']),
+             text('cesar_eligible', 106, g['eligible'], g['elig_tip']),
+             section('cesar_growth', 130, 'MONTHLY CHANGE'),
+             text('cesar_concord', 152, 'Throne: ' + g['concord_changes'], g['concord_tip'], x=53, width=393, height=36),
+             text('cesar_gather', 190, 'Peoples:' + g['gather_changes'], g['gather_tip'], x=53, width=393, height=36),
+             section('cesar_crisis', 230, 'SETTLEMENT CRISIS'),
+             text('cesar_breakdown', 252, g['breakdown'], g['recovery_tip']),
+             text('cesar_recovery', 274, 'Risk (30%+ & <20): ' + g['cesar_risk_unacc'] + ', ' + g['cesar_risk_peop'] + '\nEnd: ' + g['cesar_rec_unacc'] + '  ' + g['cesar_rec_peop'], g['recovery_tip'], height=36)]
+    for name, y, sprite in [('throne', 154, 'GFX_rip_concord'), ('peoples', 192, 'GFX_rip_prosperity')]:
         cesar += [f'iconType = {{ name = "cesar_{name}_seal" spriteType = "{sprite}" position = {{ x=21 y={y} }} scale = 0.28 }}']
     add('cesar', 'has_reform = kyivan_cesarstvo_reform', cesar)
 

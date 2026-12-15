@@ -6,7 +6,25 @@ country_decisions = {
 			normal_or_historical_nations = yes
 			was_never_end_game_tag_trigger = yes
 			NOT = { tag = KRU }
+			NOT = { tag = KIE }
+			NOT = { tag = UKR }
+			NOT = { tag = RUT }
+			NOT = { tag = VOL }
+			NOT = { tag = HLC }
+			NOT = { tag = VLN }
+			NOT = { tag = CHR }
+			NOT = { tag = PLT }
+			NOT = { tag = ZAZ }
+			NOT = { tag = HET }
+			NOT = { tag = SMK }
 			NOT = { has_country_flag = rus_flag }
+			OR = {
+				tag = TRV
+				AND = {
+					NOT = { government_rank = 2 }
+					NOT = { num_of_cities = 10 }
+				}
+			}
 			is_colonial_nation = no
 			NOT = { has_country_flag = formed_polesian_nation_flag }
 			NOT = { has_country_flag = formed_belarus_nation_flag }
@@ -278,6 +296,12 @@ country_decisions = {
 			was_never_end_game_tag_trigger = yes
 			NOT = { tag = KRU }
 			NOT = { has_country_flag = rus_flag }
+			OR = {
+				tag = PLT
+				tag = MSK
+				tag = VTB
+				tag = MSL
+			}
 			is_colonial_nation = no
 			NOT = { has_country_flag = formed_belarus_nation_flag }
 			NOT = { tag = PAP }
@@ -292,13 +316,7 @@ country_decisions = {
 				primary_culture = ruthenian_west_ruthenian
 				primary_culture = ruthenian_west_slavic
 			}
-			OR = {
-				ai = no
-				AND = {
-					ai = yes
-					num_of_cities = 8
-				}
-			}
+			num_of_cities = 8
 			OR = {
 				ai = no
 				is_playing_custom_nation = no

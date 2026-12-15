@@ -101,7 +101,7 @@ def check_entry_points():
     trigger_file = read("common/scripted_triggers/rip_diaspora_triggers.txt")
     metropole = named_block(trigger_file, "rip_diaspora_metropole")
     tree = read("missions/zzzzzzz_RuthenianDiaspora_Missions.txt")
-    assert tree.count("rip_diaspora_metropole = yes") == 15
+    assert tree.count("rip_diaspora_metropole = yes") == 35
     diaspora_events = read("events/RIP_shared_ruthenian_RuthenianDiaspora.txt")
     for tag, zone in (("ZLK", "rip_green_wedge_province"), ("SRK", "rip_grey_wedge_province")):
         assert f"NOT = {{ tag = {tag} }}" in metropole

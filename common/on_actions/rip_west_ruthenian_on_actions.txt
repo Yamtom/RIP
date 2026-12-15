@@ -3,6 +3,10 @@
 
 on_startup = {
 	if = {
+		limit = { culture_group = west_ruthenian }
+		wr_sync_owned_conversion_support_effect = yes
+	}
+	if = {
 		limit = {
 			wr_is_maneuver_relevant_country = yes
 		}
@@ -21,7 +25,12 @@ on_yearly_pulse = {
 	}
 }
 
+on_primary_culture_changed = {
+	wr_sync_owned_conversion_support_effect = yes
+}
+
 on_province_owner_change = {
+	wr_sync_province_conversion_support_effect = yes
 	if = {
 		limit = {
 			wr_is_target_province = yes
@@ -48,6 +57,7 @@ on_province_owner_change = {
 }
 
 on_province_culture_converted = {
+	wr_sync_province_conversion_support_effect = yes
 	wr_sync_single_province_charter_effect = yes
 	owner = {
 		if = {
@@ -60,5 +70,6 @@ on_province_culture_converted = {
 }
 
 on_province_culture_changed = {
+	wr_sync_province_conversion_support_effect = yes
 	wr_sync_single_province_charter_effect = yes
 }

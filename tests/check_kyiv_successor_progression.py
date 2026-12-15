@@ -35,15 +35,23 @@ for src in (shared, kyiv, successors):
 
 assert len(re.findall(r'(?m)^\s*KIE_friend_or_foe\s*=\s*\{', shared)) == 1
 friend = named_block(shared, 'KIE_friend_or_foe')
-gate = named_block(named_block(friend, 'trigger'), 'if')
-assert 'tag = KIE' in gate
-for prerequisite, label in (
-    ('KIE_byzantine_relations', 'rip_kie_friend_florence_tt'),
-    ('KIE_subjugate_white_ruthenia', 'rip_kie_friend_white_tt'),
-):
+friend_trig = named_block(friend, 'trigger')
+assert 'rip_kie_friend_white_tt' not in friend_trig and 'rip_kie_friend_florence_tt' not in friend_trig
+gate = named_block(friend_trig, 'OR')
+assert 'NOT = { tag = KIE }' in gate
+for prerequisite in ('KIE_byzantine_relations', 'KIE_subjugate_white_ruthenia'):
     assert f'mission_completed = {prerequisite}' in gate
-    assert f'tooltip = {label}' in gate
 assert friend.count('exists = GLH') == friend.count('exists = GOL') == 1
+friend_hl = named_block(friend, 'provinces_to_highlight')
+assert 'country_or_non_sovereign_subject_holds = ROOT' in friend_hl
+assert 'owned_by = ROOT' not in friend_hl
+friend_else = named_block(friend_trig, 'else')
+assert friend_else.count('country_or_non_sovereign_subject_holds = ROOT') == 3
+assert 'owned_by = ROOT' not in friend_else
+friend_eff = named_block(friend, 'effect')
+assert 'complex_dynamic_effect' in friend_eff
+assert friend_eff.count('NOT = { country_or_non_sovereign_subject_holds = ROOT }') == 5
+assert 'zaporizhia_area' in friend_eff and 'crimea_area' in friend_eff
 
 true_ruler = named_block(shared, 'KIE_true_ruler')
 tr_trigger = named_block(true_ruler, 'trigger')

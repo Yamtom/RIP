@@ -233,6 +233,35 @@ wr_apply_stage3_affinity_to_province_effect = {
 	}
 }
 
+# Local modifiers are read before a culture is chosen in the province UI.
+# Only owners with a primary culture in the new group receive this support.
+wr_sync_province_conversion_support_effect = {
+	if = {
+		limit = {
+			NOT = { culture_group = west_ruthenian }
+			owner = { culture_group = west_ruthenian }
+		}
+		if = {
+			limit = { NOT = { has_province_modifier = wr_west_ruthenian_conversion_support } }
+			add_province_modifier = {
+				name = wr_west_ruthenian_conversion_support
+				duration = -1
+				hidden = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { has_province_modifier = wr_west_ruthenian_conversion_support }
+		remove_province_modifier = wr_west_ruthenian_conversion_support
+	}
+}
+
+wr_sync_owned_conversion_support_effect = {
+	every_owned_province = {
+		wr_sync_province_conversion_support_effect = yes
+	}
+}
+
 # Runs in province scope on owner / culture change / conversion
 wr_sync_single_province_charter_effect = {
 	if = {

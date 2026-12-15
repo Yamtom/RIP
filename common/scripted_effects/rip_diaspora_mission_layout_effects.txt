@@ -37,6 +37,36 @@ rip_diaspora_select_layout_effect = {
 	}
 }
 
+rip_diaspora_set_visibility_flags_effect = {
+	if = {
+		limit = { has_country_flag = rip_diaspora_root_flag }
+		if = {
+			limit = { NOT = { has_country_flag = rip_diaspora_vis_overseas_direct } rip_diaspora_should_show_overseas_direct = yes }
+			set_country_flag = rip_diaspora_vis_overseas_direct
+		}
+		if = {
+			limit = { NOT = { has_country_flag = rip_diaspora_vis_overseas_settlers } rip_diaspora_should_show_overseas_settlers = yes }
+			set_country_flag = rip_diaspora_vis_overseas_settlers
+		}
+		if = {
+			limit = { NOT = { has_country_flag = rip_diaspora_vis_mainland_direct } rip_diaspora_should_show_mainland_direct = yes }
+			set_country_flag = rip_diaspora_vis_mainland_direct
+		}
+		if = {
+			limit = { NOT = { has_country_flag = rip_diaspora_vis_mainland_settlers } rip_diaspora_should_show_mainland_settlers = yes }
+			set_country_flag = rip_diaspora_vis_mainland_settlers
+		}
+		if = {
+			limit = { NOT = { has_country_flag = rip_diaspora_vis_lysianskyi } rip_diaspora_should_show_lysianskyi = yes }
+			set_country_flag = rip_diaspora_vis_lysianskyi
+		}
+		if = {
+			limit = { NOT = { has_country_flag = rip_diaspora_vis_finale } rip_diaspora_should_show_finale = yes }
+			set_country_flag = rip_diaspora_vis_finale
+		}
+	}
+}
+
 rip_diaspora_refresh_missions_effect = {
 	if = {
 		limit = {
@@ -56,6 +86,10 @@ rip_diaspora_refresh_missions_effect = {
 					has_country_flag = rip_diaspora_unlocked
 					NOT = { rip_diaspora_layout_current = yes }
 				}
+				AND = {
+					has_country_flag = rip_diaspora_unlocked
+					rip_diaspora_visibility_needs_update = yes
+				}
 			}
 		}
 		set_country_flag = rip_diaspora_layout_v2
@@ -66,6 +100,7 @@ rip_diaspora_refresh_missions_effect = {
 		if = {
 			limit = { has_country_flag = rip_diaspora_unlocked }
 			rip_diaspora_select_layout_effect = yes
+			rip_diaspora_set_visibility_flags_effect = yes
 		}
 		swap_non_generic_missions = yes
 		if = {

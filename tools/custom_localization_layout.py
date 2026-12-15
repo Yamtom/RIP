@@ -83,8 +83,8 @@ def owner(family, name):
             "RipGovAutonomy", "RipGovLegitimacy", "RipGovStabGood", "RipGovPeace",
         }:
             return "KRU"
-        if name.startswith("Cesar") or name in {
-            "RipGovMinorityShare", "RipGovExcludedShare", "RipGovIntegration", "RipGovBreakdown",
+        if name.startswith(("Cesar", "RipGovCesar")) or name in {
+            "RipGovMinorityShare", "RipGovExcludedShare", "RipGovExcludedMark", "RipGovIntegration", "RipGovBreakdown",
         }:
             return "KIE"
         if name.startswith(("RipGovHlc", "RipGovOrd")):

@@ -1,7 +1,7 @@
 """Export and verify RIP disaster strips. Python 3.10+, Pillow 11.3.
 
 python -B tools/build_disaster_art.py [--check]
-Vanilla donors are copied byte-for-byte. Generated strips are only resized.
+Vanilla donors are copied byte-for-byte. Custom emblems can share a vanilla plate.
 """
 from pathlib import Path
 import argparse
@@ -9,7 +9,7 @@ import json
 import re
 import shutil
 import sys
-from PIL import Image
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tests'))
@@ -30,8 +30,38 @@ def sprite_text() -> str:
     return '\n'.join(lines + ['}', ''])
 
 
+def composite_master(name: str, emblem: Image.Image) -> Image.Image:
+    entry = MANIFEST[name]
+    with Image.open(SOURCE / entry['plate']) as plate:
+        out = plate.convert('RGBA')
+    with Image.open(SOURCE / entry['rim_reference']) as donor:
+        rim = donor.convert('RGBA')
+    if out.size != (132, 44) or rim.size != out.size:
+        raise ValueError(f'{name}: expected a 132x44 vanilla plate and donor')
+
+    emblem = emblem.convert('RGBA')
+    bounds = emblem.getchannel('A').point(lambda alpha: 255 if alpha >= 85 else 0).getbbox()
+    if bounds is None:
+        raise ValueError(f'{name}: missing emblem silhouette')
+    emblem = emblem.crop(bounds)
+    emblem.thumbnail((34, 34), Image.Resampling.LANCZOS)
+    inactive = ImageOps.grayscale(emblem).convert('RGBA')
+    inactive.putalpha(emblem.getchannel('A'))
+
+    for frame, image in enumerate((emblem, emblem, inactive)):
+        left = 44 * frame
+        out.alpha_composite(image, (left + (44 - image.width) // 2, (44 - image.height) // 2))
+        for box in ((left, 0, left + 44, 5), (left, 39, left + 44, 44),
+                    (left, 5, left + 5, 39), (left + 39, 5, left + 44, 39)):
+            if out.crop(box).tobytes() != rim.crop(box).tobytes():
+                raise ValueError(f'{name}: frame {frame} no longer matches the vanilla rim')
+    return out
+
+
 def master(name: str) -> Image.Image:
     with Image.open(SOURCE / MANIFEST[name]['source']) as im:
+        if MANIFEST[name]['kind'] == 'composite':
+            return composite_master(name, im)
         if im.width != im.height * 3:
             raise ValueError(f'{name}: expected a 3:1 source strip, got {im.size}')
         # Resize each state separately: no filtering across frame boundaries.

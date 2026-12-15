@@ -284,3 +284,102 @@ rip_diaspora_layout_current = {
 		}
 	}
 }
+
+rip_diaspora_should_show_overseas_direct = {
+	OR = {
+		num_of_colonists = 1
+		has_idea_group = exploration_ideas
+		has_idea_group = expansion_ideas
+		any_subject_country = { is_colonial_nation = yes }
+		any_owned_province = { rip_diaspora_target_colonial_province = yes }
+		has_country_flag = rip_colonize_canada_flag
+		has_country_flag = rip_diaspora_usa_flag
+		has_country_flag = rip_diaspora_south_america_flag
+		has_country_flag = rip_diaspora_australia_flag
+	}
+}
+
+rip_diaspora_should_show_overseas_settlers = {
+	OR = {
+		any_country = {
+			rip_diaspora_colonial_partner_relations = { THRESHOLD = 100 }
+			any_owned_province = { rip_diaspora_target_colonial_province = yes }
+		}
+		has_country_flag = rip_colonize_canada_settlers_flag
+		has_country_flag = rip_diaspora_usa_settlers_flag
+		has_country_flag = rip_diaspora_south_america_settlers_flag
+		has_country_flag = rip_diaspora_australia_settlers_flag
+	}
+}
+
+rip_diaspora_should_show_mainland_direct = {
+	OR = {
+		any_owned_province = {
+			OR = {
+				region = central_asia_region
+				rip_green_wedge_province = yes
+			}
+		}
+		total_development = 500
+		has_country_flag = rip_grey_wedge_flag
+		has_country_flag = rip_green_wedge_flag
+	}
+}
+
+rip_diaspora_should_show_mainland_settlers = {
+	OR = {
+		AND = {
+			total_development = 300
+			OR = {
+				rip_diaspora_mainland_partner_trigger = { WEDGE = rip_grey_wedge_province THRESHOLD = 100 }
+				rip_diaspora_mainland_partner_trigger = { WEDGE = rip_green_wedge_province THRESHOLD = 100 }
+			}
+		}
+		has_country_flag = rip_grey_wedge_settlers_flag
+		has_country_flag = rip_green_wedge_settlers_flag
+	}
+}
+
+rip_diaspora_should_show_lysianskyi = {
+	OR = {
+		is_year = 1800
+		has_country_flag = circumnavigation_done
+		has_country_flag = rip_lysianskyi_circumnavigation_flag
+	}
+}
+
+rip_diaspora_should_show_finale = {
+	OR = {
+		has_country_flag = rip_diaspora_of_rus_completed_flag
+		AND = {
+			OR = {
+				has_country_flag = rip_colonize_canada_flag
+				has_country_flag = rip_colonize_canada_settlers_flag
+				has_country_flag = rip_diaspora_usa_flag
+				has_country_flag = rip_diaspora_usa_settlers_flag
+				has_country_flag = rip_diaspora_south_america_flag
+				has_country_flag = rip_diaspora_south_america_settlers_flag
+				has_country_flag = rip_diaspora_australia_flag
+				has_country_flag = rip_diaspora_australia_settlers_flag
+			}
+			OR = {
+				has_country_flag = rip_grey_wedge_flag
+				has_country_flag = rip_grey_wedge_settlers_flag
+				has_country_flag = rip_green_wedge_flag
+				has_country_flag = rip_green_wedge_settlers_flag
+			}
+		}
+	}
+}
+
+rip_diaspora_visibility_needs_update = {
+	has_country_flag = rip_diaspora_root_flag
+	OR = {
+		AND = { NOT = { has_country_flag = rip_diaspora_vis_overseas_direct } rip_diaspora_should_show_overseas_direct = yes }
+		AND = { NOT = { has_country_flag = rip_diaspora_vis_overseas_settlers } rip_diaspora_should_show_overseas_settlers = yes }
+		AND = { NOT = { has_country_flag = rip_diaspora_vis_mainland_direct } rip_diaspora_should_show_mainland_direct = yes }
+		AND = { NOT = { has_country_flag = rip_diaspora_vis_mainland_settlers } rip_diaspora_should_show_mainland_settlers = yes }
+		AND = { NOT = { has_country_flag = rip_diaspora_vis_lysianskyi } rip_diaspora_should_show_lysianskyi = yes }
+		AND = { NOT = { has_country_flag = rip_diaspora_vis_finale } rip_diaspora_should_show_finale = yes }
+	}
+}

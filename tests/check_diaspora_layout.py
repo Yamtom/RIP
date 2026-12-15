@@ -27,8 +27,8 @@ PAIRS = (
     ("rip_diaspora_usa", "rip_diaspora_usa_settlers"),
     ("rip_diaspora_south_america", "rip_diaspora_south_america_settlers"),
     ("rip_diaspora_australia", "rip_diaspora_australia_settlers"),
-    ("rip_green_wedge", "rip_green_wedge_settlers"),
     ("rip_grey_wedge", "rip_grey_wedge_settlers"),
+    ("rip_green_wedge", "rip_green_wedge_settlers"),
 )
 TRIGGERS = read("common/scripted_triggers/rip_diaspora_triggers.txt")
 
@@ -102,7 +102,7 @@ def selected_variants():
         assert "rip_diaspora_metropole = yes" in potential and "government_rank = 2" in potential
         variants[layout].append((name, slot, missions))
     assert set(variants) == set(LAYOUTS)
-    assert all(len(series) == 3 for series in variants.values())
+    assert all(len(series) == 7 for series in variants.values())
     return variants
 
 
@@ -126,15 +126,31 @@ def check_variant_geometry(variants):
         assert len(placed) == len(grid) == 15
         root = "rip_diaspora_root" + suffix
         assert placed[root] == (3, root_row, [])
-        assert placed["rip_diaspora_of_rus" + suffix][:2] == (3, root_row + 8)
-        assert placed["rip_lysianskyi_circumnavigation" + suffix][:2] == (2, root_row + 7)
+        assert placed["rip_diaspora_of_rus" + suffix][:2] == (3, root_row + 7)
+        assert placed["rip_lysianskyi_circumnavigation" + suffix][:2] == (3, root_row + 1)
         for offset, (direct, settlers) in enumerate(PAIRS, 1):
             assert placed[direct + suffix][:2] == (2, root_row + offset)
             assert placed[settlers + suffix][:2] == (4, root_row + offset)
         check_arrows(placed, grid)
+        expected_required = {
+            "rip_diaspora_root" + suffix: [],
+            "rip_lysianskyi_circumnavigation" + suffix: [root],
+            "rip_diaspora_of_rus" + suffix: [],
+            "rip_colonize_canada" + suffix: [root],
+            "rip_diaspora_usa" + suffix: ["rip_colonize_canada" + suffix],
+            "rip_diaspora_south_america" + suffix: ["rip_diaspora_usa" + suffix],
+            "rip_diaspora_australia" + suffix: ["rip_diaspora_south_america" + suffix],
+            "rip_grey_wedge" + suffix: [],
+            "rip_green_wedge" + suffix: ["rip_grey_wedge" + suffix],
+            "rip_colonize_canada_settlers" + suffix: [root],
+            "rip_diaspora_usa_settlers" + suffix: ["rip_colonize_canada_settlers" + suffix],
+            "rip_diaspora_south_america_settlers" + suffix: ["rip_diaspora_usa_settlers" + suffix],
+            "rip_diaspora_australia_settlers" + suffix: ["rip_diaspora_south_america_settlers" + suffix],
+            "rip_grey_wedge_settlers" + suffix: [],
+            "rip_green_wedge_settlers" + suffix: ["rip_grey_wedge_settlers" + suffix],
+        }
         for mission, (_, _, required) in placed.items():
-            if mission != root:
-                assert required == [root], (layout, mission, required)
+            assert required == expected_required[mission], (layout, mission, required)
             base = mission.removesuffix(suffix) if suffix else mission
             block = named_block(text, mission).replace(suffix, "") if suffix else named_block(text, mission)
             block = re.sub(r"\bposition = \d+", "position = N", block)
@@ -309,7 +325,9 @@ def check_localisation(variants):
                 for mission, _, _ in missions:
                     base = mission.removesuffix(suffix)
                     for part in ("title", "desc"):
-                        assert entries[f"{mission}_{part}"] == f"${base}_{part}$", (language, mission, part)
+                        val = entries[f"{mission}_{part}"]
+                        assert val and "$" not in val, (language, mission, part, val)
+                        assert val == entries[f"{base}_{part}"], (language, mission, part)
 
 
 def main():

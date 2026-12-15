@@ -4391,6 +4391,377 @@ defined_text = {
 }
 
 defined_text = {
+	name = GetChurchCheckFaith
+	random = no
+	text = {
+		trigger = {
+			religion = greek_catholic
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
+	name = GetChurchCheckSettlementOpen
+	random = no
+	text = {
+		trigger = {
+			NOT = {
+				has_country_flag = rip_church_ecumenical
+			}
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
+	name = GetChurchCheckUnionYears
+	random = no
+	text = {
+		trigger = {
+			had_country_flag = {
+				flag = rip_church_union_founded
+				days = 7300
+			}
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
+	name = GetChurchCheckIntegration
+	random = no
+	text = {
+		trigger = {
+			OR = {
+				NOT = {
+					has_country_flag = rip_church_forced_integration
+				}
+				had_country_flag = {
+					flag = rip_church_forced_integration
+					days = 3650
+				}
+			}
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
+	name = GetChurchCheckStability
+	random = no
+	text = {
+		trigger = {
+			stability = 2
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
+	name = GetChurchCheckPeace
+	random = no
+	text = {
+		trigger = {
+			is_at_war = no
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
+	name = GetChurchCheckOrthodoxRights
+	random = no
+	text = {
+		trigger = {
+			any_owned_province = {
+				religion = orthodox
+				has_province_flag = rip_church_rite_recognized
+			}
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
+	name = GetChurchCheckCatholicRights
+	random = no
+	text = {
+		trigger = {
+			any_owned_province = {
+				religion = catholic
+				has_province_flag = rip_church_rite_recognized
+			}
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
+	name = GetChurchCheckOrthodoxAlly
+	random = no
+	text = {
+		trigger = {
+			any_country = {
+				religion = orthodox
+				alliance_with = ROOT
+				has_opinion = {
+					who = ROOT
+					value = 100
+				}
+			}
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
+	name = GetChurchCheckCapacity
+	random = no
+	text = {
+		trigger = {
+			patriarch_authority = 0.07
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
+	name = GetChurchCheckIconFree
+	random = no
+	text = {
+		trigger = {
+			NOT = {
+				rip_church_gc_has_active_icon = yes
+			}
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
+	name = GetChurchCheckSynodFree
+	random = no
+	text = {
+		trigger = {
+			NOT = {
+				rip_church_gc_has_privilege = yes
+			}
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
+	name = GetChurchCheckTreasury50
+	random = no
+	text = {
+		trigger = {
+			treasury = 50
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
+	name = GetChurchCheckTreasury75
+	random = no
+	text = {
+		trigger = {
+			treasury = 75
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
+	name = GetChurchCheckTreasury100
+	random = no
+	text = {
+		trigger = {
+			treasury = 100
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
+	name = GetChurchCheckSynodCommunity
+	random = no
+	text = {
+		trigger = {
+			any_owned_province = {
+				rip_church_gc_synod_community = yes
+			}
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
+	name = GetChurchCheckRome
+	random = no
+	text = {
+		trigger = {
+			rip_church_gc_rome_present = yes
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
+	name = GetChurchCheckDeputationCooldown
+	random = no
+	text = {
+		trigger = {
+			OR = {
+				NOT = {
+					has_country_flag = rip_church_gc_deputation_sent
+				}
+				had_country_flag = {
+					flag = rip_church_gc_deputation_sent
+					days = 1825
+				}
+			}
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
+	name = GetChurchCheckGiftCooldown
+	random = no
+	text = {
+		trigger = {
+			OR = {
+				NOT = {
+					has_country_flag = rip_church_gc_holy_see_gift_sent
+				}
+				had_country_flag = {
+					flag = rip_church_gc_holy_see_gift_sent
+					days = 1825
+				}
+			}
+		}
+		localisation_key = rip_church_requirement_met
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localisation_key = rip_church_requirement_missing
+	}
+}
+
+defined_text = {
 	name = GetChurchRecognitionReason
 	random = no
 	text = {

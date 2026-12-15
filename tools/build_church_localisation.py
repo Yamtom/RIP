@@ -925,7 +925,7 @@ STATE_UNION_ALT=('When an Orthodox realm holds no Catholic overlord, the soverei
 REGIONAL_UNION_NOTE=('Communion with Rome embraces several distinct Ruthenian and Carpathian Eastern Catholic union traditions. '
  'The bishops of Brest, Uzhhorod, Peremyshl, Lviv and Lutsk each answer for their own flocks and customs.')
 DATA.update({
- 'convert_to_greek_catholic_decision_title':'Accept a local church union',
+ 'convert_to_greek_catholic_decision_title':'Proclaim the Church Union',
  'rip_dec_union_parishes_tt':'Own at least three Orthodox provinces of Ruthenian, Belarusian or Rusyn culture, including their regional variants.',
  'convert_to_greek_catholic_decision_desc':STATE_UNION_ALT+' Bring our local hierarchy into communion with Rome while retaining its Byzantine rite. '+REGIONAL_UNION_NOTE,
  'rip_church_gui_paths_title':'Local routes to communion',
@@ -1306,6 +1306,31 @@ ui_readout('GetChurchGiftReason',[
  ('had_country_flag = { flag = rip_church_gc_holy_see_gift_sent days = 730 }','§RAvailable again in 2-3 years§!'),
  ('had_country_flag = { flag = rip_church_gc_holy_see_gift_sent days = 365 }','§RAvailable again in 3-4 years§!'),
  ('always = yes','§RAvailable again in 4-5 years§!')])
+# Each condition is independent, so tooltips can show every unmet requirement.
+DATA['rip_church_requirement_met']='£yes£ §GMet§!'
+DATA['rip_church_requirement_missing']='£no£ §RMissing§!'
+for name,gate in (
+ ('Faith','religion = greek_catholic'),
+ ('SettlementOpen','NOT = { has_country_flag = rip_church_ecumenical }'),
+ ('UnionYears','had_country_flag = { flag = rip_church_union_founded days = 7300 }'),
+ ('Integration','OR = { NOT = { has_country_flag = rip_church_forced_integration } had_country_flag = { flag = rip_church_forced_integration days = 3650 } }'),
+ ('Stability','stability = 2'),
+ ('Peace','is_at_war = no'),
+ ('OrthodoxRights','any_owned_province = { religion = orthodox has_province_flag = rip_church_rite_recognized }'),
+ ('CatholicRights','any_owned_province = { religion = catholic has_province_flag = rip_church_rite_recognized }'),
+ ('OrthodoxAlly','any_country = { religion = orthodox alliance_with = ROOT has_opinion = { who = ROOT value = 100 } }'),
+ ('Capacity','patriarch_authority = 0.07'),
+ ('IconFree','NOT = { rip_church_gc_has_active_icon = yes }'),
+ ('SynodFree','NOT = { rip_church_gc_has_privilege = yes }'),
+ ('Treasury50','treasury = 50'),
+ ('Treasury75','treasury = 75'),
+ ('Treasury100','treasury = 100'),
+ ('SynodCommunity','any_owned_province = { rip_church_gc_synod_community = yes }'),
+ ('Rome','rip_church_gc_rome_present = yes'),
+ ('DeputationCooldown','OR = { NOT = { has_country_flag = rip_church_gc_deputation_sent } had_country_flag = { flag = rip_church_gc_deputation_sent days = 1825 } }'),
+ ('GiftCooldown','OR = { NOT = { has_country_flag = rip_church_gc_holy_see_gift_sent } had_country_flag = { flag = rip_church_gc_holy_see_gift_sent days = 1825 } }'),
+):
+ custom+=defined('GetChurchCheck'+name,[(gate,'rip_church_requirement_met'),('always = yes','rip_church_requirement_missing')])
 ui_readout('GetChurchRecognitionReason',[
  ('NOT = { religion = greek_catholic }','§RRequires Greek Catholic faith§!'),
  ('NOT = { any_owned_province = { is_city = yes controlled_by = owner OR = { religion = orthodox religion = russian_orthodox religion = catholic } NOT = { has_province_flag = rip_church_rite_recognized } } }','§RNo eligible controlled community§!'),
@@ -1586,6 +1611,27 @@ UX_COPY={
  'rip_church_gc_coexistence_button_tt': 'The local synod\'s coexistence compact costs §Y7 HC§! and §Y100 ducats§!, requires a province with guaranteed community rights, and lasts §Y10 years§! (occupies the single synod slot).',
 }
 DATA.update(UX_COPY)
+# These lists mirror the action triggers; opening the synod itself remains free.
+CHECKLISTS = {
+ 'ecumenism': [('Faith','Greek Catholic'),('SettlementOpen','Settlement not yet concluded'),('UnionYears','20 years in the Union'),('Integration','10 years without forced integration'),('Stability','Stability +2'),('Peace','Peace'),('OrthodoxRights','Orthodox community rights'),('CatholicRights','Catholic community rights'),('OrthodoxAlly','Orthodox ally: +100 opinion')],
+ 'icon': [('Faith','Greek Catholic'),('Capacity','7 HC'),('IconFree','No active icon')],
+ 'synod': [('Faith','Greek Catholic'),('Peace','Peace to enact'),('SynodFree','Synod slot free'),('Capacity','7 HC'),('Treasury75','75 ducats: foundations'),('Treasury100','100 ducats: coexistence'),('SynodCommunity','Controlled community with guaranteed rights: coexistence')],
+ 'deputation': [('Faith','Greek Catholic'),('Peace','Peace'),('Rome','Catholic Papal State'),('Treasury50','50 ducats'),('DeputationCooldown','Five-year cooldown')],
+ 'gift': [('Faith','Greek Catholic'),('Peace','Peace'),('Rome','Catholic Papal State'),('Treasury100','100 ducats'),('GiftCooldown','Five-year cooldown')],
+}
+CHECKLIST_TARGETS = {
+ 'ecumenism': ('rip_church_gui_ecumenism_tt','rip_church_gui_ecumenism_reason_tt','rip_church_gui_ecumenism_state_tt'),
+ 'icon': tuple('rip_church_gc_icon_'+key+'_'+kind+'_tt' for key in ('liturgy','learning','charity') for kind in ('button','state')),
+ 'synod': ('rip_church_gc_native_privileges_button_tt',),
+ 'deputation': ('rip_church_gc_deputation_button_tt',)+tuple('rip_church_gui_contact_'+key+'_tt' for key in ('cost','peace','rome','cooldown','history')),
+ 'gift': ('rip_church_gc_holy_see_gift_button_tt','rip_church_gc_holy_see_gift_state_tt','rip_church_gc_holy_see_gift_summary_tt'),
+}
+CHECKLIST_LABELS = {
+ 'french': ('Conditions actuelles', 'Foi grecque-catholique', "20 ans dans l'Union", '10 ans sans intégration forcée', 'Stabilité +2', 'Paix', 'Droits orthodoxes garantis', 'Droits catholiques garantis', 'Allié orthodoxe : opinion +100', '7 HC', "Aucune icône active", 'Place au synode libre', '50 ducats', '75 ducats : fondations', '100 ducats : coexistence', 'Communauté contrôlée aux droits garantis : coexistence', 'État pontifical catholique', 'Délai de cinq ans'),
+ 'german': ('Aktuelle Voraussetzungen', 'Griechisch-katholisch', '20 Jahre in der Union', '10 Jahre ohne Zwangseingliederung', 'Stabilität +2', 'Frieden', 'Orthodoxe Rechte garantiert', 'Katholische Rechte garantiert', 'Orthodoxer Verbündeter: Meinung +100', '7 HC', 'Keine aktive Ikone', 'Synodenplatz frei', '50 Dukaten', '75 Dukaten: Grundlagen', '100 Dukaten: Koexistenz', 'Kontrollierte Gemeinschaft mit garantierten Rechten: Koexistenz', 'Katholischer Kirchenstaat', 'Fünfjährige Wartezeit'),
+ 'spanish': ('Requisitos actuales', 'Fe greco-católica', '20 años en la Unión', '10 años sin integración forzada', 'Estabilidad +2', 'Paz', 'Derechos ortodoxos garantizados', 'Derechos católicos garantizados', 'Aliado ortodoxo: opinión +100', '7 HC', 'Ningún icono activo', 'Puesto sinodal libre', '50 ducados', '75 ducados: fundamentos', '100 ducados: coexistencia', 'Comunidad controlada con derechos garantizados: coexistencia', 'Estado Pontificio católico', 'Espera de cinco años'),
+}
+CHECKLIST_LABEL_KEYS = ('Faith','UnionYears','Integration','Stability','Peace','OrthodoxRights','CatholicRights','OrthodoxAlly','Capacity','IconFree','SynodFree','Treasury50','Treasury75','Treasury100','SynodCommunity','Rome','DeputationCooldown')
 # derived tooltips that were copied from keys changed above, before this block ran
 for key in ('liturgy','learning','charity'):
     DATA['rip_church_gc_icon_'+key+'_state_tt']=DATA['rip_church_gc_icon_'+key+'_button_tt']
@@ -1633,7 +1679,23 @@ for lang in ('english','french','german','spanish'):
     language_data['current_patriarch_authority_text'] = authority_labels[lang]
     language_data['rip_church_gc_window_toggle'] = union_labels[lang]
     rows = '\ufeffl_'+lang+':\n'+''.join(f' {k}:0 "{v.replace(chr(34),chr(39))}"\n' for k,v in sorted(language_data.items()))
-    outputs[f'localisation/replace/RIP_shared_church_redesign_l_{lang}.yml'] = render_localisation(lang, rows)
+    rows = render_localisation(lang, rows)
+    translations = dict(zip(CHECKLIST_LABEL_KEYS, CHECKLIST_LABELS.get(lang, ())[1:]))
+    translations['GiftCooldown'] = translations.get('DeputationCooldown', 'Five-year cooldown')
+    translations['SettlementOpen'] = {'french': 'Accord non encore conclu', 'german': 'Einigung noch nicht geschlossen', 'spanish': 'Acuerdo aún no concluido'}.get(lang, 'Settlement not yet concluded')
+    heading = CHECKLIST_LABELS[lang][0] if lang in CHECKLIST_LABELS else 'Current requirements'
+    for checklist,keys in CHECKLIST_TARGETS.items():
+        suffix='\\n\\n§Y'+heading+'§!'+''.join('\\n'+translations.get(name,label)+': [Root.GetChurchCheck'+name+']' for name,label in CHECKLISTS[checklist])
+        for key in keys:
+            pattern = re.compile(r'(?m)^( '+re.escape(key)+r':0 ")([^"\r\n]*)(")$')
+            rows, count = pattern.subn(lambda match: match[1]+match[2]+suffix+match[3], rows)
+            if count != 1:
+                raise ValueError(f'{lang}: expected one tooltip {key}, found {count}')
+    if lang != 'english':
+        met, missing = {'french': ('Rempli','Manquant'), 'german': ('Erfüllt','Fehlt'), 'spanish': ('Cumplido','Falta')}[lang]
+        rows = rows.replace('rip_church_requirement_met:0 "£yes£ §GMet§!"', 'rip_church_requirement_met:0 "£yes£ §G'+met+'§!"')
+        rows = rows.replace('rip_church_requirement_missing:0 "£no£ §RMissing§!"', 'rip_church_requirement_missing:0 "£no£ §R'+missing+'§!"')
+    outputs[f'localisation/replace/RIP_shared_church_redesign_l_{lang}.yml'] = rows
 # Regression guard: the province action is a guarantee of community rights, never the
 # recognition of a parish or a rite. Patriarchate recognition (rip_church.3, ro_recognized)
 # is a different mechanic and does not match.

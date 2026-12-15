@@ -635,6 +635,35 @@ def check_probabilities_and_triggers() -> None:
         assert trig_b and "wr_distinctiveness_recognized" in trig_b[0]
 
 
+def check_conversion_support() -> None:
+    modifier = "wr_west_ruthenian_conversion_support"
+    modifiers = (ROOT / "common/event_modifiers/rip_west_ruthenian_modifiers.txt").read_text(encoding="utf-8")
+    assert extract_brace_block(modifiers, modifier)[0].split() == [
+        "local_culture_conversion_cost", "=", "-0.15",
+        "local_culture_conversion_time", "=", "-0.2",
+    ]
+
+    effects = (ROOT / "common/scripted_effects/rip_west_ruthenian_effects.txt").read_text(encoding="utf-8")
+    province, _ = extract_brace_block(effects, "wr_sync_province_conversion_support_effect")
+    eligible, _ = extract_brace_block(province, "if")
+    limit, _ = extract_brace_block(eligible, "limit")
+    assert " ".join(limit.split()) == "NOT = { culture_group = west_ruthenian } owner = { culture_group = west_ruthenian }"
+    addition, _ = extract_brace_block(eligible, "add_province_modifier")
+    assert " ".join(addition.split()) == f"name = {modifier} duration = -1 hidden = yes"
+    cleanup, _ = extract_brace_block(province, "else_if")
+    assert f"has_province_modifier = {modifier}" in cleanup
+    assert f"remove_province_modifier = {modifier}" in cleanup
+
+    country, _ = extract_brace_block(effects, "wr_sync_owned_conversion_support_effect")
+    owned, _ = extract_brace_block(country, "every_owned_province")
+    assert "wr_sync_province_conversion_support_effect = yes" in owned
+    on_actions = (ROOT / "common/on_actions/rip_west_ruthenian_on_actions.txt").read_text(encoding="utf-8")
+    for name in ("on_startup", "on_primary_culture_changed"):
+        assert "wr_sync_owned_conversion_support_effect = yes" in extract_brace_block(on_actions, name)[0], name
+    for name in ("on_province_owner_change", "on_province_culture_converted", "on_province_culture_changed"):
+        assert "wr_sync_province_conversion_support_effect = yes" in extract_brace_block(on_actions, name)[0], name
+
+
 def check_localisation() -> None:
     expected_keys = {
         "west_ruthenian",
@@ -743,8 +772,8 @@ def check_localisation() -> None:
     expected_culture_loc = {
         "english": {
             "west_ruthenian": "Ruthenian",
-            "byelorussian_west_ruthenian": "Bielaruski",
-            "ruthenian_west_ruthenian": "Ruskyi",
+            "byelorussian_west_ruthenian": "Bielarusy",
+            "ruthenian_west_ruthenian": "Rusy",
             "rusyn_west_ruthenian": "Rusnacky",
             "byelorussian_west_slavic": "Bjalowruszsky",
             "ruthenian_west_slavic": "Ruszynjsky",
@@ -752,8 +781,8 @@ def check_localisation() -> None:
         },
         "french": {
             "west_ruthenian": "ruthène",
-            "byelorussian_west_ruthenian": "bielaruski",
-            "ruthenian_west_ruthenian": "ruskyi",
+            "byelorussian_west_ruthenian": "bielarusy",
+            "ruthenian_west_ruthenian": "rusy",
             "rusyn_west_ruthenian": "rusnacky",
             "byelorussian_west_slavic": "bjalowruszsky",
             "ruthenian_west_slavic": "ruszynjsky",
@@ -761,8 +790,8 @@ def check_localisation() -> None:
         },
         "german": {
             "west_ruthenian": "Ruthenisch",
-            "byelorussian_west_ruthenian": "Bielaruski",
-            "ruthenian_west_ruthenian": "Ruskyi",
+            "byelorussian_west_ruthenian": "Bielarusy",
+            "ruthenian_west_ruthenian": "Rusy",
             "rusyn_west_ruthenian": "Rusnacky",
             "byelorussian_west_slavic": "Bjalowruszsky",
             "ruthenian_west_slavic": "Ruszynjsky",
@@ -770,8 +799,8 @@ def check_localisation() -> None:
         },
         "spanish": {
             "west_ruthenian": "rutena",
-            "byelorussian_west_ruthenian": "bielaruski",
-            "ruthenian_west_ruthenian": "ruskyi",
+            "byelorussian_west_ruthenian": "bielarusy",
+            "ruthenian_west_ruthenian": "rusy",
             "rusyn_west_ruthenian": "rusnacky",
             "byelorussian_west_slavic": "bjalowruszsky",
             "ruthenian_west_slavic": "ruszynjsky",
@@ -826,12 +855,13 @@ def main() -> int:
     check_cultures_and_starts()
     check_province_names_and_compatibility()
     check_probabilities_and_triggers()
+    check_conversion_support()
     check_localisation()
     print(
         "WEST-RUTHENIAN CULTURAL MANEUVER PASS: "
         "byelorussian/ruthenian/rusyn cultures, ASCII zero-diacritic naming, 1444 preservation, "
         "mutual branch exclusion, >=60%/>=85% global adoption indices, rally congresses, "
-        "on_actions sync, probability caps (<=50%, <=30%, <20%, <5%), and EFIGS localisation hold."
+        "on_actions sync, local conversion support, probability caps (<=50%, <=30%, <20%, <5%), and EFIGS localisation hold."
     )
     return 0
 

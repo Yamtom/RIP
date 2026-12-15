@@ -31,6 +31,7 @@ TARGET_REGIONS = {value for key, value in dict(TRIGGERS["rip_diaspora_target_col
 @dataclass
 class Partner:
     regions: set[str] = field(default_factory=set)
+    mainland: set[str] = field(default_factory=set)
     colonial: bool = False
     same_country: bool = False
     opinion: int = 100
@@ -42,13 +43,17 @@ class Country:
     tag: str = "KIE"
     eligible: bool = True
     rank: int = 2
+    year: int = 1600
+    total_dev: int = 100
     random_map: bool = False
     subject: bool = False
     port: bool = True
     colonists: int = 0
+    circumnavigation: bool = False
     institutions: set[str] = field(default_factory=set)
     ideas: set[str] = field(default_factory=set)
     colonial_regions: set[str] = field(default_factory=set)
+    mainland_regions: set[str] = field(default_factory=set)
     subject_colony: bool = False
     partners: list[Partner] = field(default_factory=list)
     zaz_origin: bool = False
@@ -92,8 +97,16 @@ def condition(key, value, country):
         return not gate(value, country)
     if key == "rip_diaspora_metropole":
         return country.eligible and country.tag not in ("ZLK", "SRK")
+    if key == "rip_diaspora_mainland_partner_trigger":
+        fields = dict(value)
+        wedge = fields["WEDGE"]
+        threshold = int(fields["THRESHOLD"])
+        return any(
+            wedge in partner.mainland and not partner.same_country and partner.opinion >= threshold
+            for partner in country.partners
+        )
     if key in TRIGGERS:
-        assert value == "yes"
+        assert value == "yes", (key, value)
         return gate(TRIGGERS[key], country)
     if key == "tag":
         return country.tag == value
@@ -113,7 +126,13 @@ def condition(key, value, country):
     if key == "is_subject":
         return country.subject == (value == "yes")
     if key == "has_country_flag":
+        if value == "circumnavigation_done":
+            return country.circumnavigation or value in country.flags
         return value in country.flags
+    if key == "is_year":
+        return country.year >= int(value)
+    if key == "total_development":
+        return country.total_dev >= int(value)
     if key == "mission_completed":
         return value in country.completed
     if key == "has_mission":
@@ -128,8 +147,9 @@ def condition(key, value, country):
     if key == "any_owned_province":
         if value == [("has_port", "yes")]:
             return country.port
-        assert value == [("rip_diaspora_target_colonial_province", "yes")]
-        return bool(TARGET_REGIONS & country.colonial_regions)
+        if value == [("rip_diaspora_target_colonial_province", "yes")]:
+            return bool(TARGET_REGIONS & country.colonial_regions)
+        return bool(country.mainland_regions)
     if key == "any_country":
         fields = dict(value)
         assert dict(fields["rip_diaspora_colonial_partner_relations"]) == {"THRESHOLD": "100"}
@@ -295,6 +315,38 @@ def check_progress_and_layout_changes():
     assert country == before
 
 
+def check_visibility():
+    country = Country(institutions={"new_world_i"}, colonists=1)
+    pulse(country)
+    assert "rip_diaspora_unlocked" in country.flags
+    assert not any(f.startswith("rip_diaspora_vis_") for f in country.flags), country.flags
+
+    country.flags.add("rip_diaspora_root_flag")
+    pulse(country)
+    assert "rip_diaspora_vis_overseas_direct" in country.flags
+    assert "rip_diaspora_vis_overseas_settlers" not in country.flags
+    assert "rip_diaspora_vis_mainland_direct" not in country.flags
+    swaps_now = country.swaps
+    pulse(country)
+    assert country.swaps == swaps_now
+
+    country.partners.append(Partner(regions={"colonial_brazil"}, opinion=100))
+    country.total_dev = 500
+    country.year = 1800
+    country.flags.update({"rip_diaspora_usa_flag", "rip_grey_wedge_flag"})
+    pulse(country)
+    for vis in (
+        "rip_diaspora_vis_overseas_settlers",
+        "rip_diaspora_vis_mainland_direct",
+        "rip_diaspora_vis_lysianskyi",
+        "rip_diaspora_vis_finale",
+    ):
+        assert vis in country.flags, (vis, country.flags)
+    assert country.swaps == swaps_now + 1
+    pulse(country)
+    assert country.swaps == swaps_now + 1
+
+
 def main():
     on_actions = read("common/on_actions/RIP_shared_diaspora_on_actions.txt")
     assert "rip_diaspora_refresh_missions_effect = yes" in on_actions
@@ -302,6 +354,7 @@ def main():
     assert ("has_institution", "new_world_i") in EVENT_TRIGGER
     assert "has_institution" not in read("common/scripted_effects/rip_diaspora_mission_layout_effects.txt")
     check_unlock()
+    check_visibility()
     check_progress_and_layout_changes()
     print("DIASPORA LIFECYCLE PASS: colonial eligibility, one-time refresh, lineage changes and reward-safe migration (script fixtures)")
 

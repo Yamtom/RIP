@@ -7,6 +7,7 @@ RIP_diaspora_missions_1 = {
 		position = 19
 		trigger = {
 			OR = {
+				has_institution = new_world_i
 				has_institution = global_trade
 				current_age = age_of_absolutism
 				current_age = age_of_revolutions
@@ -15,18 +16,22 @@ RIP_diaspora_missions_1 = {
 			any_owned_province = {
 				has_port = yes
 			}
+			rip_diaspora_has_route = yes
 		}
 		effect = {
 			add_prestige = 5
 			custom_tooltip = rip_diaspora_counterfactual_epilogue_tt
 			set_country_flag = rip_diaspora_root_flag
+			hidden_effect = {
+				rip_diaspora_refresh_missions_effect = yes
+			}
 		}
 	}
 
 	rip_lysianskyi_circumnavigation = {
 		icon = mission_explore_the_world
 		required_missions = { rip_diaspora_root }
-		position = 21
+		position = 20
 		trigger = {
 			rip_diaspora_can_commemorate_lysianskyi = yes
 		}
@@ -42,51 +47,66 @@ RIP_diaspora_missions_1 = {
 
 	rip_diaspora_of_rus = {
 		icon = mission_new_world_power
-		required_missions = { rip_diaspora_root }
-		position = 27
+		required_missions = { }
+		position = 26
 		trigger = {
-			OR = {
-				has_country_flag = rip_diaspora_usa_flag
-				has_country_flag = rip_diaspora_usa_settlers_flag
-			}
-			OR = {
-				has_country_flag = rip_diaspora_south_america_flag
-				has_country_flag = rip_diaspora_south_america_settlers_flag
-			}
-			OR = {
-				has_country_flag = rip_diaspora_australia_flag
-				has_country_flag = rip_diaspora_australia_settlers_flag
-			}
-			OR = {
-				has_country_flag = rip_green_wedge_flag
-				has_country_flag = rip_green_wedge_settlers_flag
-				# Amur and Maritime Primorye: the historical Green Wedge.
-				furdan_area = {
-					rip_diaspora_established_community = yes
-				}
-				east_heilongjiang_area = {
-					rip_diaspora_established_community = yes
-				}
-				ilan_hala_area = {
-					rip_diaspora_established_community = yes
+			custom_trigger_tooltip = {
+				tooltip = rip_diaspora_finale_usa_tt
+				OR = {
+					has_country_flag = rip_diaspora_usa_flag
+					has_country_flag = rip_diaspora_usa_settlers_flag
 				}
 			}
-			OR = {
-				has_country_flag = rip_grey_wedge_flag
-				has_country_flag = rip_grey_wedge_settlers_flag
-				# South-western Siberia and the northern Kazakh steppe: the Irtysh,
-				# Ishim and Akmola areas and the Kazakh steppe itself.
-				yrtesh_area = {
-					rip_diaspora_established_community = yes
+			custom_trigger_tooltip = {
+				tooltip = rip_diaspora_finale_sa_tt
+				OR = {
+					has_country_flag = rip_diaspora_south_america_flag
+					has_country_flag = rip_diaspora_south_america_settlers_flag
 				}
-				ishim_area = {
-					rip_diaspora_established_community = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = rip_diaspora_finale_aus_tt
+				OR = {
+					has_country_flag = rip_diaspora_australia_flag
+					has_country_flag = rip_diaspora_australia_settlers_flag
 				}
-				aqmola_area = {
-					rip_diaspora_established_community = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = rip_diaspora_finale_green_tt
+				OR = {
+					has_country_flag = rip_green_wedge_flag
+					has_country_flag = rip_green_wedge_settlers_flag
+					# Amur and Maritime Primorye: the historical Green Wedge.
+					furdan_area = {
+						rip_diaspora_established_community = yes
+					}
+					east_heilongjiang_area = {
+						rip_diaspora_established_community = yes
+					}
+					ilan_hala_area = {
+						rip_diaspora_established_community = yes
+					}
 				}
-				kazakhstan_area = {
-					rip_diaspora_established_community = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = rip_diaspora_finale_grey_tt
+				OR = {
+					has_country_flag = rip_grey_wedge_flag
+					has_country_flag = rip_grey_wedge_settlers_flag
+					# South-western Siberia and the northern Kazakh steppe: the Irtysh,
+					# Ishim and Akmola areas and the Kazakh steppe itself.
+					yrtesh_area = {
+						rip_diaspora_established_community = yes
+					}
+					ishim_area = {
+						rip_diaspora_established_community = yes
+					}
+					aqmola_area = {
+						rip_diaspora_established_community = yes
+					}
+					kazakhstan_area = {
+						rip_diaspora_established_community = yes
+					}
 				}
 			}
 		}
@@ -112,9 +132,13 @@ RIP_diaspora_missions_2 = {
 		icon = mission_rb_colonise_canada
 		required_missions = { rip_diaspora_root }
 		position = 20
+		provinces_to_highlight = {
+			colonial_region = colonial_canada
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
 		trigger = {
-			any_owned_province = {
-				colonial_region = colonial_canada
+			colonial_canada = {
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 		effect = {
@@ -126,15 +150,15 @@ RIP_diaspora_missions_2 = {
 
 	rip_diaspora_usa = {
 		icon = mission_rb_the_thirteen_colonies
-		required_missions = { rip_diaspora_root }
-		position = 22
+		required_missions = { rip_colonize_canada }
+		position = 21
+		provinces_to_highlight = {
+			colonial_region = colonial_eastern_america
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
 		trigger = {
-			OR = {
-				has_country_flag = rip_colonize_canada_flag
-				has_country_flag = rip_colonize_canada_settlers_flag
-			}
-			any_owned_province = {
-				colonial_region = colonial_eastern_america
+			colonial_eastern_america = {
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 		effect = {
@@ -146,15 +170,22 @@ RIP_diaspora_missions_2 = {
 
 	rip_diaspora_south_america = {
 		icon = mission_colonise_brazil
-		required_missions = { rip_diaspora_root }
-		position = 23
+		required_missions = { rip_diaspora_usa }
+		position = 22
+		provinces_to_highlight = {
+			OR = {
+				colonial_region = colonial_brazil
+				colonial_region = colonial_la_plata
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
 		trigger = {
 			OR = {
-				any_owned_province = {
-					colonial_region = colonial_brazil
+				colonial_brazil = {
+					country_or_non_sovereign_subject_holds = ROOT
 				}
-				any_owned_province = {
-					colonial_region = colonial_la_plata
+				colonial_la_plata = {
+					country_or_non_sovereign_subject_holds = ROOT
 				}
 			}
 		}
@@ -167,11 +198,15 @@ RIP_diaspora_missions_2 = {
 
 	rip_diaspora_australia = {
 		icon = mission_naval_kingdom
-		required_missions = { rip_diaspora_root }
-		position = 24
+		required_missions = { rip_diaspora_south_america }
+		position = 23
+		provinces_to_highlight = {
+			colonial_region = colonial_australia
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
 		trigger = {
-			any_owned_province = {
-				colonial_region = colonial_australia
+			colonial_australia = {
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 		effect = {
@@ -181,9 +216,37 @@ RIP_diaspora_missions_2 = {
 		}
 	}
 
+	rip_grey_wedge = {
+		icon = mission_rajputana_frontier
+		required_missions = { }
+		position = 24
+		provinces_to_highlight = {
+			region = central_asia_region
+			NOT = { owned_by = ROOT }
+		}
+		# Same rule as the Green Wedge: communities among the local population.
+		trigger = {
+			is_subject = no
+			num_of_owned_provinces_with = {
+				region = central_asia_region
+				value = 3
+			}
+			num_of_owned_provinces_with = {
+				region = central_asia_region
+				rip_diaspora_eligible_culture_province = yes
+				value = 2
+			}
+		}
+		effect = {
+			add_prestige = 10
+			set_country_flag = rip_grey_wedge_flag
+			country_event = { id = rip_diaspora.21 days = 5 }
+		}
+	}
+
 	rip_green_wedge = {
 		icon = mission_afghan_frontier
-		required_missions = { rip_diaspora_root }
+		required_missions = { rip_grey_wedge }
 		position = 25
 		# The Green Wedge was a scatter of settler communities in a mixed land,
 		# so owning one more province with a local population must not undo the
@@ -210,30 +273,6 @@ RIP_diaspora_missions_2 = {
 			country_event = { id = rip_diaspora.20 days = 5 }
 		}
 	}
-
-	rip_grey_wedge = {
-		icon = mission_rajputana_frontier
-		required_missions = { rip_diaspora_root }
-		position = 26
-		# Same rule as the Green Wedge: communities among the local population.
-		trigger = {
-			is_subject = no
-			num_of_owned_provinces_with = {
-				region = central_asia_region
-				value = 3
-			}
-			num_of_owned_provinces_with = {
-				region = central_asia_region
-				rip_diaspora_eligible_culture_province = yes
-				value = 2
-			}
-		}
-		effect = {
-			add_prestige = 10
-			set_country_flag = rip_grey_wedge_flag
-			country_event = { id = rip_diaspora.21 days = 5 }
-		}
-	}
 }
 
 RIP_diaspora_missions_3 = {
@@ -241,8 +280,11 @@ RIP_diaspora_missions_3 = {
 		icon = mission_settlers_north_america
 		required_missions = { rip_diaspora_root }
 		position = 20
+		provinces_to_highlight = {
+			colonial_region = colonial_canada
+		}
 		trigger = {
-			NOT = { any_owned_province = { colonial_region = colonial_canada } }
+			NOT = { colonial_canada = { country_or_non_sovereign_subject_holds = ROOT } }
 			rip_diaspora_colonial_partner_trigger = { REGION = colonial_canada THRESHOLD = 100 }
 		}
 		effect = {
@@ -253,14 +295,13 @@ RIP_diaspora_missions_3 = {
 
 	rip_diaspora_usa_settlers = {
 		icon = mission_diplomatic_relation
-		required_missions = { rip_diaspora_root }
-		position = 22
+		required_missions = { rip_colonize_canada_settlers }
+		position = 21
+		provinces_to_highlight = {
+			colonial_region = colonial_eastern_america
+		}
 		trigger = {
-			OR = {
-				has_country_flag = rip_colonize_canada_flag
-				has_country_flag = rip_colonize_canada_settlers_flag
-			}
-			NOT = { any_owned_province = { colonial_region = colonial_eastern_america } }
+			NOT = { colonial_eastern_america = { country_or_non_sovereign_subject_holds = ROOT } }
 			rip_diaspora_colonial_partner_trigger = { REGION = colonial_eastern_america THRESHOLD = 100 }
 		}
 		effect = {
@@ -271,11 +312,17 @@ RIP_diaspora_missions_3 = {
 
 	rip_diaspora_south_america_settlers = {
 		icon = mission_ottoman_diplomacy
-		required_missions = { rip_diaspora_root }
-		position = 23
+		required_missions = { rip_diaspora_usa_settlers }
+		position = 22
+		provinces_to_highlight = {
+			OR = {
+				colonial_region = colonial_brazil
+				colonial_region = colonial_la_plata
+			}
+		}
 		trigger = {
-			NOT = { any_owned_province = { colonial_region = colonial_brazil } }
-			NOT = { any_owned_province = { colonial_region = colonial_la_plata } }
+			NOT = { colonial_brazil = { country_or_non_sovereign_subject_holds = ROOT } }
+			NOT = { colonial_la_plata = { country_or_non_sovereign_subject_holds = ROOT } }
 			OR = {
 				rip_diaspora_colonial_partner_trigger = { REGION = colonial_brazil THRESHOLD = 100 }
 				rip_diaspora_colonial_partner_trigger = { REGION = colonial_la_plata THRESHOLD = 100 }
@@ -289,10 +336,13 @@ RIP_diaspora_missions_3 = {
 
 	rip_diaspora_australia_settlers = {
 		icon = mission_friends_or_enemies
-		required_missions = { rip_diaspora_root }
-		position = 24
+		required_missions = { rip_diaspora_south_america_settlers }
+		position = 23
+		provinces_to_highlight = {
+			colonial_region = colonial_australia
+		}
 		trigger = {
-			NOT = { any_owned_province = { colonial_region = colonial_australia } }
+			NOT = { colonial_australia = { country_or_non_sovereign_subject_holds = ROOT } }
 			rip_diaspora_colonial_partner_trigger = { REGION = colonial_australia THRESHOLD = 100 }
 		}
 		effect = {
@@ -302,9 +352,32 @@ RIP_diaspora_missions_3 = {
 		}
 	}
 
+	rip_grey_wedge_settlers = {
+		icon = mission_trade_company_region_abroad
+		required_missions = { }
+		position = 24
+		provinces_to_highlight = {
+			region = central_asia_region
+		}
+		trigger = {
+			is_subject = no
+			total_development = 300
+			NOT = {
+				any_owned_province = {
+					region = central_asia_region
+				}
+			}
+			rip_diaspora_mainland_partner_trigger = { WEDGE = rip_grey_wedge_province THRESHOLD = 100 }
+		}
+		effect = {
+			add_prestige = 5
+			set_country_flag = rip_grey_wedge_settlers_flag
+		}
+	}
+
 	rip_green_wedge_settlers = {
 		icon = mission_trade_company_region_abroad
-		required_missions = { rip_diaspora_root }
+		required_missions = { rip_grey_wedge_settlers }
 		position = 25
 		provinces_to_highlight = {
 			rip_green_wedge_province = yes
@@ -322,26 +395,6 @@ RIP_diaspora_missions_3 = {
 		effect = {
 			add_prestige = 5
 			set_country_flag = rip_green_wedge_settlers_flag
-		}
-	}
-
-	rip_grey_wedge_settlers = {
-		icon = mission_trade_company_region_abroad
-		required_missions = { rip_diaspora_root }
-		position = 26
-		trigger = {
-			is_subject = no
-			total_development = 300
-			NOT = {
-				any_owned_province = {
-					region = central_asia_region
-				}
-			}
-			rip_diaspora_mainland_partner_trigger = { WEDGE = rip_grey_wedge_province THRESHOLD = 100 }
-		}
-		effect = {
-			add_prestige = 5
-			set_country_flag = rip_grey_wedge_settlers_flag
 		}
 	}
 }

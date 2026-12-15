@@ -182,8 +182,10 @@ for locale in ('french', 'german', 'spanish'):
                       lambda match: max((expand_cesar(translated[k]) for k in definitions[match[1]]),
                                         key=text_width),
                       value)
-    for row, limit in (('eligible', 426), ('concord', 393), ('gather', 393), ('purpose', 426)):
-        assert text_width(expand_cesar(translated[f'rip_gov_cesar_{row}'])) <= limit, (locale, row)
+    for row, limit in (('eligible', 426), ('concord', 393), ('gather', 393), ('purpose', 390), ('recovery', 426)):
+        assert max(map(text_width, expand_cesar(translated[f'rip_gov_cesar_{row}']).replace('\\n', '\n').split('\n'))) <= limit, (locale, row)
+assert 'Kyivan Metryka' in loc['rip_gov_cesar_title']
+assert 'Imperial Chancery' not in '\n'.join(loc.values())
 assert 'Orders on the left' not in '\n'.join(loc.values())
 assert 'Ready for a new resolution' not in '\n'.join(loc.values())
 assert '+10% maximum manpower' not in loc['rip_gov_vln_banners_action_tt']

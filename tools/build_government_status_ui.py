@@ -106,32 +106,46 @@ annual_tip = 'Yearly change in Decadence under present conditions. Add the colou
 crisis_tip = 'Court Crisis can start accumulating while the Kyivan Confederation holds this reform, faces no other disaster, and Decadence reaches at least 90. Base monthly progress at 90+: +6; frontier centralisation +1.5, frontier liberties -1, southern recovery -1. Progress recedes below 75. An active crisis ends only when Decadence is below 60 AND stability is at least +1.\nThe first time a yearly review puts Decadence at 90 or higher, the court may offer a way to reduce it. The disaster begins only when its progress is full.'
 kru_potential = 'tag = KRU kru_holds_rada_reform = yes'
 
-def share(var, name):
-    return choice(name, [(f'check_variable = {{ which = {var} value = {i/100:g} }}', f'{i}%') for i in range(100,0,-1)], '0%')
-minority = share('rip_cesar_minority_share', 'RipGovMinorityShare')
-excluded = share('rip_cesar_excluded_share', 'RipGovExcludedShare')
+def share(var, name, color):
+    return choice(name, [(f'check_variable = {{ which = {var} value = {i/100:g} }}', f'§{color(i)}{i}%§!') for i in range(100,0,-1)], f'§{color(0)}0%§!')
+minority = share('rip_cesar_minority_share', 'RipGovMinorityShare', lambda i: 'G' if i >= 10 else 'Y')
+excluded = share('rip_cesar_excluded_share', 'RipGovExcludedShare', lambda i: 'R' if i >= 30 else 'Y' if i >= 15 else 'G')
+excluded_mark = choice('RipGovExcludedMark', [('check_variable = { which = rip_cesar_excluded_share value = 0.15 }', '£no£')], '£yes£')
 eligible = choice('RipGovIntegration', [
-    ('rip_cesar_integration_eligible = yes', '§GReady for the compact§!'),
-    ('NOT = { num_accepted_cultures = 1 }', '§YPromote a culture§!'),
+    ('rip_cesar_integration_eligible = yes', '£yes£ §GCompact active (Peoples growing)§!'),
+    ('NOT = { num_accepted_cultures = 1 }', '£no£ §YPaused: promote an accepted culture§!'),
     ('NOT = { any_owned_province = { NOT = { culture = ROOT } has_owner_accepted_culture = yes } }',
-     '§YNeeds an accepted non-primary province§!'),
-], '§YNeeds 10% non-primary development§!')
-breakdown = choice('RipGovBreakdown', [('has_country_flag = rip_cesar_breakdown','§RBreakdown active§!')], 'No active breakdown')
+     '£no£ §YPaused: own accepted non-primary land§!'),
+], '£no£ §YPaused: need 10% non-primary dev§!')
+breakdown = choice('RipGovBreakdown', [('has_country_flag = rip_cesar_breakdown', '£no£ §RBreakdown active (-15 Throne)§!')], '£yes£ §GNo active breakdown§!')
 lands_tip = 'Shares use total development of ALL owned provinces, including territories; subjects are excluded. The census updates monthly. Displayed whole percentages are rounded down; thresholds use the exact share.\nNon-primary: provinces whose culture differs from the owner\'s primary culture. Unaccepted: the subset of those provinces whose culture the crown does not recognize as accepted. Accepted cultures within our cultural union follow imperial union standing.\nConquest, development, province loss, culture conversion and changes in accepted or primary culture alter these shares at the next census. Promoting a culture can reduce the unaccepted share without reducing the non-primary share.'
 elig_tip = 'Integration requires ALL three: at least one owned non-primary province with an owner-accepted culture; at least one accepted culture; non-primary development at least 10%. A cultural union alone does not waive the accepted-culture requirement.\nThree accepted cultures add growth only while these requirements hold. Development matters, not the number of provinces.'
 power = lambda p,v: f'has_government_power = {{ mechanic_type = {p}_mechanic power_type = {p} value = {v} }}'
 concord = 'kyivan_throne_concord'; gathering = 'kyivan_peoples_gathering'
-concord_factors = [('Stable','stability = 2',.1,'stability at least +2'),('Unstable','NOT = { stability = 0 }',-.2,'negative stability'),('Legit','legitimacy = 80',.2,'legitimacy at least 80'),('Illegit','NOT = { legitimacy = 40 }',-.25,'legitimacy below 40'),('Subjects','any_subject_country = { liberty_desire = 50 }',-.3,'any subject at 50% liberty desire'),('Compact',power(gathering,60)+' rip_cesar_integration_eligible = yes',.15,'Gathering at least 60 and integration eligible'),('Excluded','check_variable = { which = rip_cesar_excluded_share value = 0.3 }',-.3,'unaccepted share at least 30%')]
-gather_factors = [('Eligible','rip_cesar_integration_eligible = yes',.3,'integration eligible'),('Cultures','rip_cesar_integration_eligible = yes num_accepted_cultures = 3',.15,'eligible and at least 3 accepted cultures'),('Minority','rip_cesar_integration_eligible = yes check_variable = { which = rip_cesar_minority_share value = 0.3 }',.15,'eligible and non-primary share at least 30%'),('Throne','rip_cesar_integration_eligible = yes '+power(concord,60),.1,'eligible and Concord at least 60'),('Excluded15','check_variable = { which = rip_cesar_excluded_share value = 0.15 }',-.25,'unaccepted share at least 15%'),('Excluded30','check_variable = { which = rip_cesar_excluded_share value = 0.3 }',-.35,'unaccepted share at least 30% (stacks with 15%)'),('WeakThrone','NOT = { '+power(concord,30)+' }',-.2,'Concord below 30'),('Exhausted','war_exhaustion = 5',-.15,'war exhaustion at least 5'),('Ineligible','NOT = { rip_cesar_integration_eligible = yes }',-.5,'integration not eligible')]
-concord_tip = 'Monthly Concord: base +0.10, plus active values below.\n'+'\n'.join(factor('CesarConcord'+n,t,v,l) for n,t,v,l in concord_factors)+'\nAt zero Concord, Throne in Disarray lasts 1825 days.'
-gather_tip = 'Monthly Gathering: base 0, plus active values below.\n'+'\n'.join(factor('CesarGather'+n,t,v,l) for n,t,v,l in gather_factors)+'\nAt 100: a 3650-day compact, +10 prestige and +10 Concord; Gathering resets to 40. This reset is not a breakdown.'
-def active_changes(name, factors):
-    return ''.join(choice(name+n, [(t, ' §'+('G' if v > 0 else 'R')+f'{v:+g}§!')], '')
-                   for n,t,v,_ in factors)
+concord_factors = [('Stable','stability = 2',.1,'stability at least +2'),('Unstable','NOT = { stability = 0 }',-.2,'negative stability'),('Legit','legitimacy = 80',.2,'legitimacy at least 80'),('Illegit','NOT = { legitimacy = 40 }',-.25,'legitimacy below 40'),('Subjects','any_subject_country = { liberty_desire = 50 }',-.3,'any subject at 50% liberty desire'),('Compact',power(gathering,60)+' rip_cesar_integration_eligible = yes',.15,'Concord of Peoples at least 60 and integration eligible'),('Excluded','check_variable = { which = rip_cesar_excluded_share value = 0.3 }',-.3,'unaccepted share at least 30%')]
+gather_factors = [('Eligible','rip_cesar_integration_eligible = yes',.3,'integration eligible'),('Cultures','rip_cesar_integration_eligible = yes num_accepted_cultures = 3',.15,'eligible and at least 3 accepted cultures'),('Minority','rip_cesar_integration_eligible = yes check_variable = { which = rip_cesar_minority_share value = 0.3 }',.15,'eligible and non-primary share at least 30%'),('Throne','rip_cesar_integration_eligible = yes '+power(concord,60),.1,'eligible and Throne Concord at least 60'),('Excluded15','check_variable = { which = rip_cesar_excluded_share value = 0.15 }',-.25,'unaccepted share at least 15%'),('Excluded30','check_variable = { which = rip_cesar_excluded_share value = 0.3 }',-.35,'unaccepted share at least 30% (stacks with 15%)'),('WeakThrone','NOT = { '+power(concord,30)+' }',-.2,'Throne Concord below 30'),('Exhausted','war_exhaustion = 5',-.15,'war exhaustion at least 5'),('Ineligible','NOT = { rip_cesar_integration_eligible = yes }',-.5,'integration not eligible')]
+concord_tip = 'Monthly Throne Concord: base +0.10, plus active values below.\n'+'\n'.join(factor('CesarConcord'+n,t,v,l) for n,t,v,l in concord_factors)+'\nAt zero Throne Concord, Throne in Disarray lasts 1825 days.'
+gather_tip = 'Monthly Concord of Peoples: base 0, plus active values below.\n'+'\n'.join(factor('CesarGather'+n,t,v,l) for n,t,v,l in gather_factors)+'\nAt 100: a 3650-day compact, +10 prestige and +10 Throne Concord; Concord of Peoples resets to 40. This reset is not a breakdown.'
+concord_tags = {'Stable': 'stab', 'Unstable': 'stab', 'Legit': 'leg', 'Illegit': 'leg', 'Subjects': 'subj', 'Compact': 'peop', 'Excluded': 'unacc'}
+gather_tags = {'Eligible': 'comp', 'Cultures': '3c', 'Minority': '30%', 'Throne': 'thr', 'Excluded15': '15%', 'Excluded30': '30%', 'WeakThrone': 'thr', 'Exhausted': 'WE', 'Ineligible': 'off'}
+def active_tagged(name, factors, tags, positive):
+    return ''.join(choice(name+n, [(t, ' §'+('G' if v > 0 else 'R')+f'{v:+g}§! {tags[n]}')], '')
+                   for n,t,v,_ in factors if (v > 0) == positive)
 
-concord_changes = '§G+0.10§!' + active_changes('CesarThroneNow', concord_factors)
-gather_changes = '0' + active_changes('CesarPeoplesNow', gather_factors)
-recovery_tip = 'Each month, if cultures the crown has yet to accept account for at least 30% of development and Gathering is below 20, the court loses 15 Concord and suffers Throne in Disarray for 1825 days. This loss occurs once per crisis.\nThe crisis ends once unaccepted development falls below 15% and Gathering reaches 40. Throne in Disarray lasts its full term. It can also take effect when Concord falls to zero.'
+throne_no_drain = choice('RipGovCesarThroneNoDrain', [(
+    'OR = { NOT = { stability = 0 } NOT = { legitimacy = 40 } any_subject_country = { liberty_desire = 50 } check_variable = { which = rip_cesar_excluded_share value = 0.3 } }',
+    '')], ' §Gnone§!')
+peoples_no_drain = choice('RipGovCesarPeoplesNoDrain', [(
+    'OR = { check_variable = { which = rip_cesar_excluded_share value = 0.15 } NOT = { ' + power(concord, 30) + ' } war_exhaustion = 5 NOT = { rip_cesar_integration_eligible = yes } }',
+    '')], ' §Gnone§!')
+peoples_no_gain = choice('RipGovCesarPeoplesNoGain', [('rip_cesar_integration_eligible = yes', '')], ' §Y0§!')
+concord_changes = '§G+0.10§! base' + active_tagged('CesarThroneNow', concord_factors, concord_tags, True) + '\nDrains:' + active_tagged('CesarThroneNow', concord_factors, concord_tags, False) + throne_no_drain
+gather_changes = peoples_no_gain + active_tagged('CesarPeoplesNow', gather_factors, gather_tags, True) + '\nDrains:' + active_tagged('CesarPeoplesNow', gather_factors, gather_tags, False) + peoples_no_drain
+cesar_risk_unacc = choice('RipGovCesarRiskUnacc', [('check_variable = { which = rip_cesar_excluded_share value = 0.3 }', '§RUnacc 30%+§!')], '§GUnacc <30%§!')
+cesar_risk_peop = choice('RipGovCesarRiskPeop', [('NOT = { ' + power(gathering, 20) + ' }', '§RPeoples <20§!')], '§GPeoples 20+§!')
+cesar_rec_unacc = choice('RipGovCesarRecUnacc', [('check_variable = { which = rip_cesar_excluded_share value = 0.15 }', '£no£ §RUnacc >=15%§!')], '£yes£ §GUnacc <15%§!')
+cesar_rec_peop = choice('RipGovCesarRecPeop', [(power(gathering, 40), '£yes£ §GPeoples 40+§!')], '£no£ §YPeoples <40§!')
+recovery_tip = 'Each month, if cultures the crown has yet to accept account for at least 30% of development and Concord of Peoples is below 20, the court loses 15 Throne Concord and suffers Throne in Disarray for 1825 days. This loss occurs once per crisis.\nThe crisis ends once unaccepted development falls below 15% and Concord of Peoples reaches 40. Throne in Disarray lasts its full term. It can also take effect when Throne Concord falls to zero.'
 
 # --- Institutional resolutions (Municipal, Chancery, Register) -------------------------------------------------------
 # The six buttons are in common/government_mechanics/rip_institutional_resolutions.txt, in the mechanics box on the left of this window. The rows
