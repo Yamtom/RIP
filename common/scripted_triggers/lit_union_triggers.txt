@@ -151,3 +151,49 @@ lit_rules_an_orthodox_country = {
 		religion = orthodox
 	}
 }
+
+# --- the guard on the Ruthenian palatinates while the union stands
+#
+# A run of 1533 (logs/LIT, 2026-12-15) ended with Poland holding 15 provinces
+# that were Lithuanian in 1444, so the junior partner of the union had nothing
+# left to defend. While the Grand Duchy sits under lit_union_of_two_nations_reform,
+# these provinces cannot pass to Poland before Lublin (1569); the hook is
+# common/on_actions/RIP_LIT_union_guard_on_actions.txt, which hands a province
+# straight back. Called in the province scope, FROM being the old owner.
+
+lit_guarded_ruthenian_province = {
+	OR = {
+		province_id = 279	# Volhynia
+		province_id = 280	# Kiev
+		province_id = 289
+		province_id = 290
+		province_id = 298
+		province_id = 1941
+		province_id = 1942	# Zhytomyr
+		province_id = 1943	# Bratslav
+		province_id = 1944
+		province_id = 1945
+		province_id = 2407
+		province_id = 2962	# Rowne
+		province_id = 4244
+		province_id = 4247
+		province_id = 4539	# Kremenets
+		province_id = 4540
+		province_id = 4543
+	}
+}
+
+lit_union_guard_applies = {
+	lit_guarded_ruthenian_province = yes
+	NOT = { is_year = 1569 }
+	FROM = {
+		exists = yes
+		has_reform = lit_union_of_two_nations_reform
+	}
+	owner = {
+		OR = {
+			tag = POL
+			tag = PLC
+		}
+	}
+}
