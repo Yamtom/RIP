@@ -157,7 +157,7 @@ def check_byzantine_and_mohyla():
     trigger = named_block(mohyla, 'trigger')
     effect = named_block(mohyla, 'effect')
     assert 'mission_completed = KIE_brotherhood_schools' in trigger
-    assert 'required_missions = { }' in mohyla, 'a cross-column arrow would draw through other cells'
+    assert 'required_missions = { KIE_brotherhood_schools }' in mohyla, 'the Collegium hangs directly under the Brotherhood schools'
     for blurred in ('define_advisor', 'change_heir', 'change_government_reform_progress',
                     'change_innovativeness', 'add_prestige_or_monarch_power'):
         assert blurred not in effect, f'the Collegium reward must stay focused: {blurred}'

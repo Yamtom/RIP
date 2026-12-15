@@ -34,7 +34,6 @@ COPIED_GATE_ALLOWED = {"lit_confessional_guarantee_reform"}
 # Requirement trees still to be summarised; remove an entry when it shrinks.
 KNOWN_LARGE = {
     "wr_attempt_west_slavic_transition_decision",
-    "wr_codify_west_ruthenian_group_decision",
 }
 # Variables printed by the mod's copies of vanilla files; vanilla shows them too.
 VANILLA_PRINTS = {

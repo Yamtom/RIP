@@ -218,51 +218,53 @@ KIE_missions_3 = {
 				area = yedisan_area
 			}
 			NOT = {
-				owned_by = ROOT
+				country_or_subject_holds = ROOT
 			}
 		}
+		# Progressive gate: two of the three frontiers must be secured. A
+		# frontier counts when every province is held by Kyiv or by one of its
+		# subjects; the steppe frontier also counts when Kyiv is allied with
+		# the Crimean khan or a Horde and shares a border with them.
 		trigger = {
 			if = {
 				limit = { tag = KIE }
 				mission_completed = KIE_byzantine_relations
 				mission_completed = KIE_subjugate_white_ruthenia
 			}
-			if = {
-				limit = {
-					OR = {
-						alliance_with = CRI
+			calc_true_if = {
+				east_dniepr_area = {
+					type = all
+					country_or_subject_holds = ROOT
+				}
+				podolia_volhynia_area = {
+					type = all
+					country_or_subject_holds = ROOT
+				}
+				OR = {
+					yedisan_area = {
+						type = all
 						OR = {
+							country_or_subject_holds = ROOT
+							owner = { alliance_with = ROOT }
+						}
+					}
+					AND = {
+						OR = {
+							alliance_with = CRI
 							alliance_with = GOL
 							alliance_with = GLH
 						}
+						OR = {
+							AND = {
+								exists = CRI
+								is_neighbor_of = CRI
+							}
+							exists = GLH
+							exists = GOL
+						}
 					}
 				}
-				OR = {
-					AND = {
-						exists = CRI
-						is_neighbor_of = CRI
-					}
-					OR = {
-						exists = GLH
-						exists = GOL
-					}
-				}
-			}
-			else = {
-				AND = {
-					east_dniepr_area = {
-						type = all
-						owned_by = ROOT
-					}
-					podolia_volhynia_area = {
-						type = all
-						owned_by = ROOT
-					}
-					yedisan_area = {
-						type = all
-						owned_by = ROOT
-					}
-				}
+				amount = 2
 			}
 		}
 		effect = {
@@ -586,6 +588,25 @@ KIE_missions_5 = {
 		}
 	}
 
+}
+
+KIE_missions_4_host = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		AND = {
+			OR = {
+				tag = KIE
+				tag = UKR
+				tag = RUT
+				tag = KRU
+			}
+			NOT = { map_setup = map_setup_random }
+		}
+	}
+	has_country_shield = yes
+
 	KIE_cossack = {
 		icon = mission_recruit_the_cossacks
 		position = 5
@@ -610,61 +631,150 @@ KIE_missions_5 = {
 				add_permanent_claim = ROOT
 			}
 		}
-	}
+	}}
 
-	KIE_dnieper_settlement = {
-		icon = mission_advance_to_the_dnieper
-		position = 6
+KIE_missions_4_trade = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		AND = {
+			tag = KIE
+			NOT = {
+				map_setup = map_setup_random
+			}
+		}
+	}
+	has_country_shield = yes
+
+	KIE_dniestr_trade_route = {
+		icon = rip_gfx_mission_chumak_salt_caravan_icon
 		required_missions = { KIE_cossack }
+		position = 6
 		provinces_to_highlight = {
 			OR = {
-				area = east_dniepr_area
-				area = yedisan_area
-			}
-			OR = {
-				NOT = { owned_by = ROOT }
-				NOT = { development = 10 }
+				AND = {
+					NOT = {
+						is_strongest_trade_power = ROOT
+					}
+					province_id = 280
+				}
+				AND = {
+					NOT = {
+						trade_share = {
+							country = ROOT
+							share = 20
+						}
+					}
+					province_id = 262
+				}
+				AND = {
+					NOT = {
+						trade_share = {
+							country = ROOT
+							share = 25
+						}
+					}
+					province_id = 1322
+				}
 			}
 		}
 		trigger = {
-			num_of_owned_provinces_with = {
-				value = 6
-				OR = {
-					area = east_dniepr_area
-					area = yedisan_area
+			OR = {
+				full_idea_group = trade_ideas
+				AND = {
+					280 = {
+						is_strongest_trade_power = ROOT
+					}
+					262 = {
+						trade_share = {
+							country = ROOT
+							share = 20
+						}
+					}
+					1322 = {
+						trade_share = {
+							country = ROOT
+							share = 25
+						}
+					}
 				}
-				development = 10
 			}
 		}
 		effect = {
-			east_dniepr_area = {
+			crimea_area = {
 				limit = {
-					owned_by = ROOT
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_permanent_claim = ROOT
+					}
 				}
-				add_province_modifier = {
-					name = cossack_settlement
-					duration = 7300
-				}
+				add_permanent_claim = ROOT
 			}
-			yedisan_area = {
-				limit = {
-					owned_by = ROOT
-				}
-				add_province_modifier = {
-					name = cossack_settlement
-					duration = 7300
-				}
+			287 = {
+				add_permanent_claim = ROOT
 			}
-			sloboda_ukraine_area = {
-				limit = {
-					owned_by = ROOT
-				}
-				add_province_modifier = {
-					name = cossack_settlement
-					duration = 7300
-				}
+			1974 = {
+				add_permanent_claim = ROOT
 			}
-			add_manpower = 2
+			2447 = {
+				add_permanent_claim = ROOT
+			}
 		}
 	}
-}
+	KIE_trade_houses = {
+		icon = mission_arabian_sea_trade
+		required_missions = { KIE_dniestr_trade_route }
+		position = 7
+		trigger = {
+			has_estate = estate_burghers
+			num_of_owned_provinces_with = {
+				value = 6
+				OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange }
+			}
+			any_owned_province = {
+				province_has_center_of_trade_of_level = 2
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = KIE_trade_houses
+				duration = -1
+			}
+			country_event = { id = kyiv_trade_houses.1 days = 1 }
+		}
+	}
+	KIE_free_trade_cities = {
+		icon = mission_protect_white_sea_trade
+		required_missions = { KIE_trade_houses }
+		position = 8
+		provinces_to_highlight = {
+			owned_by = ROOT
+			OR = {
+				region = ruthenia_region
+				area = red_ruthenia_area
+			}
+			province_has_center_of_trade_of_level = 1
+			NOT = { has_province_modifier = KIE_free_trade_city }
+		}
+		trigger = {
+			has_estate = estate_burghers
+			estate_influence = { estate = estate_burghers influence = 60 }
+			any_owned_province = {
+				OR = {
+					region = ruthenia_region
+					area = red_ruthenia_area
+				}
+				province_has_center_of_trade_of_level = 1
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = KIE_free_city_charter_cooldown
+				duration = 1825
+			}
+			country_event = { id = kyiv_trade_houses.2 days = 1 }
+		}
+	}}

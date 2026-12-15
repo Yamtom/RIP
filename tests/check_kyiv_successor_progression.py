@@ -50,7 +50,7 @@ tr_else = named_block(tr_effect, 'else')
 assert 'volhynia_area' in tr_else and 'add_claim = ROOT' in tr_else
 assert 'add_permanent_claim' not in tr_else
 
-dniestr = named_block(kyiv, 'KIE_dniestr_trade_route')
+dniestr = named_block(shared, 'KIE_dniestr_trade_route')
 assert 'province_trade_power' not in dniestr
 assert '310' not in dniestr
 for section_name in ('provinces_to_highlight', 'trigger'):
@@ -60,7 +60,7 @@ for section_name in ('provinces_to_highlight', 'trigger'):
     assert '1322' in sec and 'share = 25' in sec
 assert 'full_idea_group = trade_ideas' in named_block(dniestr, 'trigger')
 
-free_cities = named_block(kyiv, 'KIE_free_trade_cities')
+free_cities = named_block(shared, 'KIE_free_trade_cities')
 for forbidden in ('kyivan_shogunate_reform', 'kyiv_path_shogunate'):
     assert forbidden not in free_cities, f'KIE_free_trade_cities still blocks on {forbidden}'
 fc_trigger = named_block(free_cities, 'trigger')

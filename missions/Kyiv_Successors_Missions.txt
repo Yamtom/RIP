@@ -18,9 +18,122 @@ UKR_missions_1 = {
 	}
 	has_country_shield = yes
 
+	UKR_princely_compact = {
+		icon = mission_alliances
+		position = 5
+		required_missions = { KIE_consolidate }
+		provinces_to_highlight = {
+			OR = { province_id = 279 province_id = 289 province_id = 2961 }
+			rip_kyivan_compact_seat = no
+		}
+		trigger = {
+			is_subject = no
+			is_at_war = no
+			279 = { rip_kyivan_compact_seat = yes } # Volhynia
+			289 = { rip_kyivan_compact_seat = yes } # Chernihiv
+			2961 = { rip_kyivan_compact_seat = yes } # Lviv
+		}
+		effect = {
+			add_prestige = 20
+			add_country_modifier = { name = UKR_princely_compact duration = -1 }
+			custom_tooltip = rip_compact_league_requirement_tt
+		}
+	}}
+
+KIE_missions_1_settlement = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		AND = {
+			OR = {
+				tag = KIE
+				tag = UKR
+				tag = RUT
+				tag = KRU
+			}
+			NOT = { map_setup = map_setup_random }
+		}
+	}
+	has_country_shield = yes
+
+	KIE_dnieper_settlement = {
+		icon = mission_advance_to_the_dnieper
+		position = 6
+		required_missions = { KIE_cossack }
+		provinces_to_highlight = {
+			OR = {
+				area = east_dniepr_area
+				area = yedisan_area
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { development = 10 }
+			}
+		}
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 6
+				OR = {
+					area = east_dniepr_area
+					area = yedisan_area
+				}
+				development = 10
+			}
+		}
+		effect = {
+			east_dniepr_area = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = cossack_settlement
+					duration = 7300
+				}
+			}
+			yedisan_area = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = cossack_settlement
+					duration = 7300
+				}
+			}
+			sloboda_ukraine_area = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = cossack_settlement
+					duration = 7300
+				}
+			}
+			add_manpower = 2
+		}
+	}}
+
+UKR_missions_1_north = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		AND = {
+			OR = {
+				tag = UKR
+				tag = RUT
+				tag = KRU
+			}
+			NOT = {
+				map_setup = map_setup_random
+			}
+		}
+	}
+	has_country_shield = yes
+
 	UKR_ruthenia = {
 		icon = mission_rule_ruthenia
-		position = 5
+		position = 8
 		required_missions = { }
 		provinces_to_highlight = {
 			region = ruthenia_region
@@ -63,7 +176,7 @@ UKR_missions_1 = {
 
 	UKR_muscovy = {
 		icon = mission_conquer_moscow
-		position = 6
+		position = 9
 		required_missions = { UKR_ruthenia }
 		provinces_to_highlight = {
 			area = moscow_area
@@ -134,7 +247,7 @@ UKR_missions_1 = {
 
 	UKR_novgorod = {
 		icon = mission_conquer_novgorod
-		position = 7
+		position = 10
 		required_missions = { UKR_muscovy }
 		provinces_to_highlight = {
 			area = novgorod_area
@@ -170,7 +283,7 @@ UKR_missions_1 = {
 
 	UKR_ancestral = {
 		icon = mission_protect_white_sea_trade
-		position = 8
+		position = 11
 		required_missions = { UKR_novgorod }
 		# The Primary Chronicle puts Rurik's first seat at Ladoga (1961), on the
 		# Volkhov route, before Novgorod. No Scandinavian land is involved.
@@ -363,7 +476,7 @@ UKR_missions_2 = {
 
 	UKR_princes = {
 		icon = mission_unite_the_princes
-		position = 7
+		position = 10
 		required_missions = { UKR_muscovy }
 		provinces_to_highlight = {
 			region = russia_region
@@ -394,7 +507,7 @@ UKR_missions_2 = {
 
 	UKR_poland = {
 		icon = mission_conquer_5_states
-		position = 8
+		position = 11
 		required_missions = { UKR_princes }
 		provinces_to_highlight = {
 			OR = {
@@ -431,7 +544,7 @@ UKR_missions_2 = {
 
 	UKR_lithuanian_inheritance = {
 		icon = mission_lit_great_power_politics
-		position = 9
+		position = 12
 		required_missions = { UKR_poland }
 		provinces_to_highlight = {
 			OR = {
@@ -507,7 +620,7 @@ UKR_missions_2 = {
 
 	UKR_swedish_question = {
 		icon = mission_swedish_great_power
-		position = 10
+		position = 13
 		required_missions = { UKR_lithuanian_inheritance }
 		trigger = {
 			OR = {
@@ -555,7 +668,7 @@ UKR_missions_2 = {
 
 	UKR_baltic_dominion = {
 		icon = mission_conquer_baltic_region
-		position = 11
+		position = 14
 		required_missions = { UKR_swedish_question }
 		# Optional summit. The old Baltic mission asked for the entire shore;
 		# that version now stands alone for players who want the imperial campaign.
@@ -605,7 +718,7 @@ UKR_missions_3 = {
 
 	UKR_romania = {
 		icon = mission_conquer_romania
-		position = 8
+		position = 9
 		required_missions = { UKR_crimea }
 		provinces_to_highlight = {
 			OR = {
@@ -650,7 +763,7 @@ UKR_missions_3 = {
 
 	UKR_bulgaria = {
 		icon = mission_crusade_for_varna
-		position = 9
+		position = 10
 		required_missions = { UKR_romania }
 		provinces_to_highlight = {
 			OR = {
@@ -699,7 +812,7 @@ UKR_missions_3 = {
 
 	UKR_tsyisar = {
 		icon = mission_city_of_the_world's_desire
-		position = 10
+		position = 11
 		required_missions = { UKR_bulgaria }
 		provinces_to_highlight = {
 			OR = {
@@ -784,7 +897,7 @@ UKR_missions_3 = {
 
 	UKR_greece = {
 		icon = mission_pf_cross
-		position = 11
+		position = 12
 		required_missions = { UKR_tsyisar }
 		provinces_to_highlight = {
 			OR = {
@@ -832,7 +945,7 @@ UKR_missions_3 = {
 
 	UKR_ruthenian_empire = {
 		icon = mission_rule_ruthenia
-		position = 12
+		position = 13
 		required_missions = { UKR_greece KIE_second_jerusalem }
 		trigger = {
 			prestige = 50
@@ -904,31 +1017,9 @@ UKR_missions_4 = {
 	}
 	has_country_shield = yes
 
-	UKR_princely_compact = {
-		icon = mission_alliances
-		position = 5
-		required_missions = { KIE_consolidate }
-		provinces_to_highlight = {
-			OR = { province_id = 279 province_id = 289 province_id = 2961 }
-			rip_kyivan_compact_seat = no
-		}
-		trigger = {
-			is_subject = no
-			is_at_war = no
-			279 = { rip_kyivan_compact_seat = yes } # Volhynia
-			289 = { rip_kyivan_compact_seat = yes } # Chernihiv
-			2961 = { rip_kyivan_compact_seat = yes } # Lviv
-		}
-		effect = {
-			add_prestige = 20
-			add_country_modifier = { name = UKR_princely_compact duration = -1 }
-			custom_tooltip = rip_compact_league_requirement_tt
-		}
-	}
-
 	UKR_dniepr = {
 		icon = mission_advance_to_the_dnieper
-		position = 6
+		position = 7
 		required_missions = { KIE_cossack }
 		# The crossing is tied to one pair of bank provinces: Kyiv on the right
 		# bank and Pereyaslav opposite it on the left. The bridgehead counts once
@@ -1005,7 +1096,7 @@ UKR_missions_4 = {
 
 	UKR_crimea = {
 		icon = mission_non-western_cavalry_raid
-		position = 7
+		position = 8
 		required_missions = { UKR_dniepr }
 		provinces_to_highlight = {
 			OR = {
@@ -1056,7 +1147,7 @@ UKR_missions_4 = {
 	UKR_small_discrepancies = {
 		icon = take_constantinople
 		required_missions = { UKR_crimea }
-		position = 8
+		position = 9
 		provinces_to_highlight = {
 			province_id = 151
 		}
@@ -1076,7 +1167,7 @@ UKR_missions_4 = {
 
 	UKR_port = {
 		icon = mission_galleys_in_port
-		position = 9
+		position = 10
 		required_missions = { UKR_small_discrepancies }
 		provinces_to_highlight = {
 			OR = {
@@ -1109,7 +1200,7 @@ UKR_missions_4 = {
 
 	UKR_fleet = {
 		icon = rip_gfx_mission_dnieper_chaika_icon
-		position = 10
+		position = 11
 		required_missions = { UKR_port }
 		trigger = {
 			navy_size_percentage = 1
@@ -1124,7 +1215,7 @@ UKR_missions_4 = {
 
 	UKR_serbia = {
 		icon = mission_recruit_streltsy
-		position = 11
+		position = 12
 		required_missions = { UKR_tsyisar }
 		provinces_to_highlight = {
 			OR = {
@@ -1155,7 +1246,7 @@ UKR_missions_4 = {
 
 	UKR_kazan = {
 		icon = mission_steppe_warriors
-		position = 12
+		position = 13
 		# Kazan and Perm hang under the Granary: the black-earth economy carries the
 		# frontier up the Volga and the Kama. Both cells are one row below it.
 		required_missions = { UKR_breadbasket_of_europe }
@@ -1179,294 +1270,8 @@ UKR_missions_4 = {
 	}
 }
 
-UKR_missions_5 = {
+KIE_missions_5_culture = {
 	slot = 5
-	generic = no
-	ai = yes
-	potential = {
-		AND = {
-			OR = {
-				tag = UKR
-				tag = RUT
-				tag = KRU
-			}
-			NOT = {
-				map_setup = map_setup_random
-			}
-		}
-	}
-	has_country_shield = yes
-
-	UKR_sloboda_frontier = {
-		icon = mission_lit_harness_steppes
-		position = 7
-		required_missions = { UKR_dniepr KIE_dnieper_settlement }
-		# The Sloboda is settled hub by hub, not culture by culture: two
-		# fortified or Cossack-settled towns of Ruthenian culture are enough.
-		# Voronezh and Lipetsk begin with Mishary Tatar and Ryazan populations,
-		# so requiring the whole area would make this unreachable for most of the game.
-		provinces_to_highlight = {
-			area = sloboda_ukraine_area
-			OR = {
-				NOT = { country_or_non_sovereign_subject_holds = ROOT }
-				AND = {
-					NOT = { has_fort_building_trigger = yes }
-					NOT = { has_province_modifier = cossack_settlement }
-				}
-			}
-		}
-		trigger = {
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				area = sloboda_ukraine_area
-				value = 2
-				OR = {
-					culture = ruthenian
-					culture = ruthenian_west_ruthenian
-					culture = ruthenian_west_slavic
-				}
-				OR = {
-					has_fort_building_trigger = yes
-					has_province_modifier = cossack_settlement
-				}
-			}
-		}
-		effect = {
-			sloboda_ukraine_area = {
-				limit = {
-					owned_by = ROOT
-				}
-				add_province_modifier = {
-					name = cossack_frontier_settlement
-					duration = 7300
-				}
-			}
-			add_manpower = 2
-			add_army_tradition = 5
-		}
-	}
-
-	UKR_tatar = {
-		icon = mission_break_the_tatar_yoke
-		position = 8
-		required_missions = { UKR_sloboda_frontier }
-		trigger = {
-			lower_don_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-		}
-		provinces_to_highlight = {
-			OR = {
-				area = lower_don_area
-			}
-			NOT = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-		}
-		effect = {
-			add_country_modifier = {
-				name = "KIE_yoke"
-				duration = 7300
-			}
-			astrakhan_area = {
-				limit = {
-					NOT = {
-						is_permanent_claim = ROOT
-					}
-					NOT = {
-						is_core = ROOT
-					}
-				}
-				add_permanent_claim = ROOT
-			}
-		}
-	}
-
-	UKR_demand_tribute = {
-		icon = mission_cossack_cavalry
-		required_missions = { UKR_tatar }
-		position = 9
-		trigger = {
-			astrakhan_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-		}
-		provinces_to_highlight = {
-			OR = {
-				area = astrakhan_area
-			}
-			NOT = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-		}
-		effect = {
-			add_prestige = 15
-		}
-	}
-
-	UKR_horde = {
-		icon = mission_unite_home_region
-		position = 10
-		required_missions = { UKR_demand_tribute }
-		provinces_to_highlight = {
-			OR = {
-				area = astrakhan_area
-				area = lower_don_area
-				area = sloboda_ukraine_area
-			}
-			NOT = {
-				controlled_by = ROOT
-			}
-		}
-		trigger = {
-			# Area totals (about 10 development per province). A per-province
-			# development threshold per province under `type = all` could never be met on the steppe.
-			astrakhan_area = {
-				type = all
-				controlled_by = ROOT
-			}
-			lower_don_area = {
-				type = all
-				controlled_by = ROOT
-			}
-			sloboda_ukraine_area = {
-				type = all
-				controlled_by = ROOT
-			}
-			development_in_provinces = {
-				area = astrakhan_area
-				value = 70
-			}
-			development_in_provinces = {
-				area = lower_don_area
-				value = 70
-			}
-			development_in_provinces = {
-				area = sloboda_ukraine_area
-				value = 70
-			}
-			2409 = {
-				OR = {
-					culture = ruthenian
-					culture = ruthenian_west_ruthenian
-					culture = ruthenian_west_slavic
-				}
-			}
-		}
-		effect = {
-			add_prestige = 15
-			add_legitimacy = 15
-			add_army_tradition = 15
-			add_country_modifier = {
-				name = "KIE_campaign"
-				duration = 7300
-			}
-		}
-	}
-
-	UKR_breadbasket_of_europe = {
-		icon = mission_pol_breadbasket_europe
-		position = 11
-		required_missions = { UKR_fleet UKR_horde }
-		provinces_to_highlight = {
-			country_or_non_sovereign_subject_holds = ROOT
-			trade_goods = grain
-			NOT = { has_production_building_trigger = yes }
-		}
-		trigger = {
-			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
-				trade_goods = grain
-				has_production_building_trigger = yes
-				value = 10
-			}
-			OR = {
-				production_leader = {
-					trade_goods = grain
-					value = yes
-				}
-				trading_part = {
-					trade_goods = grain
-					value = 0.15
-				}
-			}
-		}
-		effect = {
-			custom_tooltip = UKR_every_grain_province_tt
-			tooltip = {
-				add_province_modifier = {
-					name = UKR_breadbasket_granary
-					duration = 7300
-				}
-			}
-			change_price = {
-				trade_goods = grain
-				key = UKR_ruthenian_grain
-				value = 0.15
-				duration = 5475
-			}
-			hidden_effect = {
-				every_owned_province = {
-					limit = {
-						trade_goods = grain
-						has_production_building_trigger = yes
-					}
-					add_province_modifier = {
-						name = UKR_breadbasket_granary
-						duration = 7300
-					}
-				}
-			}
-		}
-	}
-
-	UKR_perm = {
-		icon = mission_integrate_perm
-		position = 12
-		required_missions = { UKR_breadbasket_of_europe }
-		trigger = {
-			perm_area = {
-				type = all
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-		}
-		provinces_to_highlight = {
-			OR = {
-				area = perm_area
-			}
-			NOT = {
-				country_or_non_sovereign_subject_holds = ROOT
-			}
-		}
-		effect = {
-			add_dip_power = 50
-		}
-	}
-
-	UKR_siberia = {
-		icon = mission_collect_yasak
-		position = 13
-		required_missions = { UKR_kazan UKR_perm }
-		# A foothold across the ridge replaces the old 400-point power toll.
-		trigger = {
-			any_owned_province = {
-				OR = {
-					area = ural_area
-					region = west_siberia_region
-				}
-			}
-		}
-		effect = {
-			add_country_modifier = {
-				name = "KIE_siberian_frontier"
-				duration = -1
-			}
-		}
-	}
-}
-
-KIE_missions_1_culture = {
-	slot = 1
 	generic = no
 	ai = yes
 	potential = {
@@ -1484,8 +1289,8 @@ KIE_missions_1_culture = {
 
 	KIE_mohyla_academy = {
 		icon = petro_mohyla
-		position = 4
-		required_missions = { }
+		position = 5
+		required_missions = { KIE_brotherhood_schools }
 		provinces_to_highlight = {
 			province_id = 280
 		}
@@ -1535,10 +1340,9 @@ KIE_missions_1_culture = {
 			add_prestige = 15
 		}
 	}
-
 	KIE_ruthenian_baroque = {
 		icon = mission_develop_kiev
-		position = 5
+		position = 6
 		required_missions = { KIE_mohyla_academy }
 		provinces_to_highlight = {
 			OR = {
@@ -1601,10 +1405,9 @@ KIE_missions_1_culture = {
 			}
 		}
 	}
-
 	KIE_second_jerusalem = {
 		icon = mission_european_church
-		position = 6
+		position = 7
 		required_missions = { KIE_ruthenian_baroque }
 		provinces_to_highlight = {
 			province_id = 280
@@ -1628,6 +1431,291 @@ KIE_missions_1_culture = {
 			rip_faith_mission_resource_effect = { PA = 0.1 GC = 0.03 PI = 15 ADM = 50 }
 			add_country_modifier = {
 				name = KIE_second_jerusalem_modifier
+				duration = -1
+			}
+		}
+	}}
+
+UKR_missions_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		AND = {
+			OR = {
+				tag = UKR
+				tag = RUT
+				tag = KRU
+			}
+			NOT = {
+				map_setup = map_setup_random
+			}
+		}
+	}
+	has_country_shield = yes
+
+	UKR_sloboda_frontier = {
+		icon = mission_lit_harness_steppes
+		position = 8
+		required_missions = { UKR_dniepr KIE_dnieper_settlement }
+		# The Sloboda is settled hub by hub, not culture by culture: two
+		# fortified or Cossack-settled towns of Ruthenian culture are enough.
+		# Voronezh and Lipetsk begin with Mishary Tatar and Ryazan populations,
+		# so requiring the whole area would make this unreachable for most of the game.
+		provinces_to_highlight = {
+			area = sloboda_ukraine_area
+			OR = {
+				NOT = { country_or_non_sovereign_subject_holds = ROOT }
+				AND = {
+					NOT = { has_fort_building_trigger = yes }
+					NOT = { has_province_modifier = cossack_settlement }
+				}
+			}
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				area = sloboda_ukraine_area
+				value = 2
+				OR = {
+					culture = ruthenian
+					culture = ruthenian_west_ruthenian
+					culture = ruthenian_west_slavic
+				}
+				OR = {
+					has_fort_building_trigger = yes
+					has_province_modifier = cossack_settlement
+				}
+			}
+		}
+		effect = {
+			sloboda_ukraine_area = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = cossack_frontier_settlement
+					duration = 7300
+				}
+			}
+			add_manpower = 2
+			add_army_tradition = 5
+		}
+	}
+
+	UKR_tatar = {
+		icon = mission_break_the_tatar_yoke
+		position = 9
+		required_missions = { UKR_sloboda_frontier }
+		trigger = {
+			lower_don_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = lower_don_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = "KIE_yoke"
+				duration = 7300
+			}
+			astrakhan_area = {
+				limit = {
+					NOT = {
+						is_permanent_claim = ROOT
+					}
+					NOT = {
+						is_core = ROOT
+					}
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	UKR_demand_tribute = {
+		icon = mission_cossack_cavalry
+		required_missions = { UKR_tatar }
+		position = 10
+		trigger = {
+			astrakhan_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = astrakhan_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_prestige = 15
+		}
+	}
+
+	UKR_horde = {
+		icon = mission_unite_home_region
+		position = 11
+		required_missions = { UKR_demand_tribute }
+		provinces_to_highlight = {
+			OR = {
+				area = astrakhan_area
+				area = lower_don_area
+				area = sloboda_ukraine_area
+			}
+			NOT = {
+				controlled_by = ROOT
+			}
+		}
+		trigger = {
+			# Area totals (about 10 development per province). A per-province
+			# development threshold per province under `type = all` could never be met on the steppe.
+			astrakhan_area = {
+				type = all
+				controlled_by = ROOT
+			}
+			lower_don_area = {
+				type = all
+				controlled_by = ROOT
+			}
+			sloboda_ukraine_area = {
+				type = all
+				controlled_by = ROOT
+			}
+			development_in_provinces = {
+				area = astrakhan_area
+				value = 70
+			}
+			development_in_provinces = {
+				area = lower_don_area
+				value = 70
+			}
+			development_in_provinces = {
+				area = sloboda_ukraine_area
+				value = 70
+			}
+			2409 = {
+				OR = {
+					culture = ruthenian
+					culture = ruthenian_west_ruthenian
+					culture = ruthenian_west_slavic
+				}
+			}
+		}
+		effect = {
+			add_prestige = 15
+			add_legitimacy = 15
+			add_army_tradition = 15
+			add_country_modifier = {
+				name = "KIE_campaign"
+				duration = 7300
+			}
+		}
+	}
+
+	UKR_breadbasket_of_europe = {
+		icon = mission_pol_breadbasket_europe
+		position = 12
+		required_missions = { UKR_fleet UKR_horde }
+		provinces_to_highlight = {
+			country_or_non_sovereign_subject_holds = ROOT
+			trade_goods = grain
+			NOT = { has_production_building_trigger = yes }
+		}
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				trade_goods = grain
+				has_production_building_trigger = yes
+				value = 10
+			}
+			OR = {
+				production_leader = {
+					trade_goods = grain
+					value = yes
+				}
+				trading_part = {
+					trade_goods = grain
+					value = 0.15
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = UKR_every_grain_province_tt
+			tooltip = {
+				add_province_modifier = {
+					name = UKR_breadbasket_granary
+					duration = 7300
+				}
+			}
+			change_price = {
+				trade_goods = grain
+				key = UKR_ruthenian_grain
+				value = 0.15
+				duration = 5475
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						trade_goods = grain
+						has_production_building_trigger = yes
+					}
+					add_province_modifier = {
+						name = UKR_breadbasket_granary
+						duration = 7300
+					}
+				}
+			}
+		}
+	}
+
+	UKR_perm = {
+		icon = mission_integrate_perm
+		position = 13
+		required_missions = { UKR_breadbasket_of_europe }
+		trigger = {
+			perm_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				area = perm_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_dip_power = 50
+		}
+	}
+
+	UKR_siberia = {
+		icon = mission_collect_yasak
+		position = 14
+		required_missions = { UKR_kazan UKR_perm }
+		# A foothold across the ridge replaces the old 400-point power toll.
+		trigger = {
+			any_owned_province = {
+				OR = {
+					area = ural_area
+					region = west_siberia_region
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = "KIE_siberian_frontier"
 				duration = -1
 			}
 		}
