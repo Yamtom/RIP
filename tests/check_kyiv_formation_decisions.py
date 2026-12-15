@@ -12,7 +12,7 @@ for decision in ("polesian_nation", "polotsk_nation", "belarus_nation"):
     assert "NOT = { has_country_flag = rus_flag }" in potential, decision
 
 polesia_potential = normalized(named_block(named_block(regional, "polesian_nation"), "potential"))
-for major_tag in ("KIE", "UKR", "RUT", "VOL", "HLC", "VLN", "CHR", "PLT", "ZAZ", "HET", "SMK"):
+for major_tag in ("KIE", "UKR", "RUT", "VOL", "HLC", "VLN", "CHR", "PLT", "ZAZ", "HET", "SMO"):
     assert f"NOT = {{ tag = {major_tag} }}" in polesia_potential, major_tag
 assert "tag = TRV" in polesia_potential
 assert "NOT = { government_rank = 2 }" in polesia_potential

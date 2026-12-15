@@ -27,7 +27,7 @@ from clausewitz_testlib import vanilla_root
 
 EE_TAGS = frozenset({
     'POL', 'LIT', 'PLC', 'MOS', 'RUS', 'CRI', 'TUR', 'MOL', 'WAL',
-    'ZAZ', 'PDL', 'HET', 'CHR', 'KIE', 'HLC', 'VLN', 'UZH', 'PLT', 'SMK', 'OKA',
+    'ZAZ', 'PDL', 'HET', 'CHR', 'KIE', 'HLC', 'VLN', 'UZH', 'PLT', 'SMO', 'OKA',
 })
 
 RUTHENIAN_OVERLAP_TAGS = ('ZAZ', 'PDL', 'HET', 'CHR', 'KIE', 'HLC', 'VLN', 'OKA', 'CRI')

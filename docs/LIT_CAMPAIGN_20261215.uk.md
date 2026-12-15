@@ -15,7 +15,7 @@
 | 7 | Невідомий ефект `add_innovativeness` поблизу рядка 15 після `add_adm_power=50` | 2 | Файл у журналі не названо. У моді є лише скриптований ефект `add_innovativeness_small_effect`; шукати виклик голого `add_innovativeness`. |
 | 8 | Серії `rip_russian_ruthenian_contacts`/`rus_russian_bureaucracy`, `rut_tsardom_civic_missions`/`UKR_missions_1_north` і `rut_tsardom_network_missions`/`UKR_missions_5` перекриваються | 3 | Нежадібні серії в одному слоті з одним тегом RUT. Зараз це попередження, але вони можуть ховати місії. |
 | 9 | `Kyiv_Shared_Missions.txt(367)`: рядок у лапках довший за 512 символів | 1 | У поточному файлі непарних лапок немає; ймовірно, це версія до виправлень 14–15.12. Перевірити в наступному прогоні. |
-| 10 | Невідомий тег `SMK` у `tag = SMK` | 1 | Шукати посилання на тег, якого немає. |
+| 10 | Невідомий тег `SMK` у `decisions/PolesianBelarusianNations.txt` | 1 | Виправлено 15.12.2026: тег Смоленська у ванілі — `SMO`; так само в тесті й аудиті воєн. |
 | 11 | Ванільні шуми: `Failed to remove prov N as core for X` (POR, SPA, CAS, ENG, MOS), `join_all_defensive_wars_of` для американських держав | ~80 | Не мод. |
 
 Окремо: `setup_error.log` містить один стек виклику під час запису автозбереження (`PHYSFS_writeULE64`), повторений 74 рази. Причину він не називає. Також 14 записів «had no default sub-unit» для татарських тегів (AST, CRI, KAZ, QAS, NOG, SIB, BSH).
