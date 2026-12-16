@@ -1,0 +1,262 @@
+namespace = kyiv_cesarstvo
+
+# Cesarstvo interactions & institutional events:
+#   kyiv_cesarstvo.1  Negotiations with the estates and city magistrates
+#   kyiv_cesarstvo.2  Imperial government, Cossack starshyna, regimental courts and magistrates
+#   kyiv_cesarstvo.3  Periodic jurisdiction dispute between regimental court and city magistrate
+#   kyiv_cesarstvo.4  Early 16th-century municipal and parish schools in Kyiv
+
+country_event = {
+	id = kyiv_cesarstvo.1
+	title = kyiv_cesarstvo.1.t
+	desc = kyiv_cesarstvo.1.d
+	picture = CONQUEST_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = kyiv_cesarstvo.1.a
+		ai_chance = { factor = 35 }
+		add_country_modifier = {
+			name = KIE_cesar_magistrate_charter
+			duration = 3650
+		}
+		if = {
+			limit = { has_estate = estate_burghers }
+			add_estate_loyalty = { estate = estate_burghers loyalty = 10 }
+		}
+	}
+
+	option = {
+		name = kyiv_cesarstvo.1.b
+		ai_chance = { factor = 35 }
+		add_country_modifier = {
+			name = KIE_cesar_estates_accord
+			duration = 3650
+		}
+		if = {
+			limit = { has_estate = estate_nobles }
+			add_estate_loyalty = { estate = estate_nobles loyalty = 10 }
+		}
+	}
+
+	option = {
+		name = kyiv_cesarstvo.1.c
+		ai_chance = { factor = 30 }
+		add_country_modifier = {
+			name = KIE_cesar_imperial_tribunal
+			duration = 3650
+		}
+		if = {
+			limit = { has_estate = estate_nobles }
+			add_estate_loyalty = { estate = estate_nobles loyalty = -5 }
+		}
+		if = {
+			limit = { has_estate = estate_burghers }
+			add_estate_loyalty = { estate = estate_burghers loyalty = -5 }
+		}
+	}
+}
+
+country_event = {
+	id = kyiv_cesarstvo.2
+	title = kyiv_cesarstvo.2.t
+	desc = kyiv_cesarstvo.2.d
+	picture = MILITARY_CAMP_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = kyiv_cesarstvo.2.a
+		ai_chance = { factor = 30 }
+		add_country_modifier = {
+			name = KIE_cesar_regimental_courts
+			duration = 3650
+		}
+		if = {
+			limit = { has_estate = estate_cossacks }
+			add_estate_loyalty = { estate = estate_cossacks loyalty = 10 }
+		}
+		if = {
+			limit = { has_estate = estate_burghers }
+			add_estate_loyalty = { estate = estate_burghers loyalty = -10 }
+		}
+	}
+
+	option = {
+		name = kyiv_cesarstvo.2.b
+		ai_chance = { factor = 45 }
+		add_country_modifier = {
+			name = KIE_cesar_mixed_jurisdiction
+			duration = 3650
+		}
+		if = {
+			limit = { has_estate = estate_cossacks }
+			add_estate_loyalty = { estate = estate_cossacks loyalty = 5 }
+		}
+		if = {
+			limit = { has_estate = estate_burghers }
+			add_estate_loyalty = { estate = estate_burghers loyalty = 5 }
+		}
+	}
+
+	option = {
+		name = kyiv_cesarstvo.2.c
+		ai_chance = { factor = 25 }
+		add_country_modifier = {
+			name = KIE_cesar_chancery_oversight
+			duration = 3650
+		}
+		if = {
+			limit = { has_estate = estate_cossacks }
+			add_estate_loyalty = { estate = estate_cossacks loyalty = -10 }
+		}
+		if = {
+			limit = { has_estate = estate_nobles }
+			add_estate_loyalty = { estate = estate_nobles loyalty = 5 }
+		}
+	}
+}
+
+country_event = {
+	id = kyiv_cesarstvo.3
+	title = kyiv_cesarstvo.3.t
+	desc = kyiv_cesarstvo.3.d
+	picture = DEBATE_REPUBLICAN_eventPicture
+
+	trigger = {
+		has_reform = kyivan_cesarstvo_reform
+		OR = {
+			has_estate = estate_cossacks
+			any_owned_province = {
+				OR = {
+					area = west_dniepr_area
+					area = east_dniepr_area
+					area = sloboda_ukraine_area
+				}
+			}
+		}
+		OR = {
+			NOT = { has_country_flag = rip_kie_regiment_magistrate_dispute }
+			had_country_flag = { flag = rip_kie_regiment_magistrate_dispute days = 5475 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 180
+	}
+
+	immediate = {
+		clr_country_flag = rip_kie_regiment_magistrate_dispute
+		set_country_flag = rip_kie_regiment_magistrate_dispute
+	}
+
+	option = {
+		name = kyiv_cesarstvo.3.a
+		ai_chance = { factor = 40 }
+		add_government_power = {
+			mechanic_type = kyivan_throne_concord_mechanic
+			power_type = kyivan_throne_concord
+			value = -10
+		}
+		add_years_of_income = -0.25
+		add_mil_power = 25
+		if = {
+			limit = { has_estate = estate_cossacks }
+			add_estate_loyalty = { estate = estate_cossacks loyalty = 10 }
+		}
+		if = {
+			limit = { has_estate = estate_burghers }
+			add_estate_loyalty = { estate = estate_burghers loyalty = -10 }
+		}
+	}
+
+	option = {
+		name = kyiv_cesarstvo.3.b
+		ai_chance = { factor = 40 }
+		add_government_power = {
+			mechanic_type = kyivan_throne_concord_mechanic
+			power_type = kyivan_throne_concord
+			value = -10
+		}
+		add_years_of_income = -0.25
+		add_dip_power = 25
+		if = {
+			limit = { has_estate = estate_burghers }
+			add_estate_loyalty = { estate = estate_burghers loyalty = 10 }
+		}
+		if = {
+			limit = { has_estate = estate_cossacks }
+			add_estate_loyalty = { estate = estate_cossacks loyalty = -10 }
+		}
+	}
+
+	option = {
+		name = kyiv_cesarstvo.3.c
+		ai_chance = { factor = 20 }
+		add_adm_power = -30
+		add_prestige = 5
+		if = {
+			limit = {
+				any_owned_province = {
+					OR = {
+						area = west_dniepr_area
+						area = east_dniepr_area
+					}
+				}
+			}
+			random_owned_province = {
+				limit = {
+					OR = {
+						area = west_dniepr_area
+						area = east_dniepr_area
+					}
+				}
+				add_local_autonomy = 10
+			}
+		}
+	}
+}
+
+country_event = {
+	id = kyiv_cesarstvo.4
+	title = kyiv_cesarstvo.4.t
+	desc = kyiv_cesarstvo.4.d
+	picture = UNIVERSITY_eventPicture
+
+	trigger = {
+		mission_completed = KIE_magdeburg_law
+		owns = 280
+		NOT = { is_year = 1600 }
+		NOT = { has_country_flag = rip_kie_early_urban_schools_done }
+	}
+
+	mean_time_to_happen = {
+		months = 48
+	}
+
+	immediate = {
+		set_country_flag = rip_kie_early_urban_schools_done
+	}
+
+	option = {
+		name = kyiv_cesarstvo.4.a
+		ai_chance = { factor = 80 }
+		add_treasury = -75
+		add_country_modifier = {
+			name = KIE_early_urban_schools
+			duration = 7300
+		}
+		280 = {
+			add_local_autonomy = -5
+		}
+	}
+
+	option = {
+		name = kyiv_cesarstvo.4.b
+		ai_chance = { factor = 20 }
+		add_adm_power = 25
+		if = {
+			limit = { has_estate = estate_burghers }
+			add_estate_loyalty = { estate = estate_burghers loyalty = 5 }
+		}
+	}
+}

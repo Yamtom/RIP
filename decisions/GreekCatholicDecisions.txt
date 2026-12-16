@@ -283,4 +283,49 @@ country_decisions = {
 			}
 		}
 	}
+
+	rip_church_dual_hierarchy_negotiations = {
+		major = yes
+		potential = {
+			religion = greek_catholic
+			num_of_owned_provinces_with = {
+				value = 5
+				religion = orthodox
+			}
+		}
+		provinces_to_highlight = {
+			owned_by = ROOT
+			religion = orthodox
+		}
+		allow = {
+			is_at_war = no
+			dip_power = 50
+			treasury = 250
+			custom_trigger_tooltip = {
+				tooltip = rip_church_dual_hierarchy_cooldown_tt
+				OR = {
+					NOT = { has_country_flag = rip_dual_hierarchy_negotiated }
+					had_country_flag = { flag = rip_dual_hierarchy_negotiated days = 5475 }
+				}
+			}
+		}
+		effect = {
+			add_dip_power = -50
+			add_treasury = -250
+			clr_country_flag = rip_dual_hierarchy_negotiated
+			set_country_flag = rip_dual_hierarchy_negotiated
+			set_country_flag = rip_dual_hierarchy_prompted
+			country_event = { id = rip_dual_hierarchy.1 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 2
+				num_of_owned_provinces_with = {
+					value = 10
+					religion = orthodox
+				}
+			}
+		}
+	}
 }

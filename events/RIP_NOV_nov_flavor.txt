@@ -85,7 +85,7 @@ country_event = {
 		add_stability_or_adm_power = yes
 	}
 }
-# Ethnogenesis of Zalesye: Slavic-Finnic Synthesis
+# Grand-Ducal Ustav of the Zalesye Volosts and Forest Lands
 
 country_event = {
 	id = nov_flavor.2
@@ -95,19 +95,42 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = nov_flavor.2.a
-		# Foster Slavic-Finnic synthesis and local forest autonomy
+		# Grant charters to forest volosts and customary ukhozhai
 		ai_chance = {
-			factor = 60
+			factor = 40
 		}
 		add_country_modifier = {
 			name = "mos_volga_finnic_synthesis"
 			duration = -1
 		}
-		add_prestige = 10
+		add_prestige = 15
+		if = {
+			limit = { has_estate = estate_burghers }
+			add_estate_loyalty = {
+				estate = estate_burghers
+				loyalty = 10
+			}
+		}
+		every_owned_province = {
+			limit = {
+				OR = {
+					province_id = 1754
+					province_id = 1778
+					province_id = 1753
+					province_id = 4263
+				}
+			}
+			add_base_production = 1
+			add_local_autonomy = -15
+			add_province_modifier = {
+				name = "mos_zalesye_forest_ukhozhai"
+				duration = -1
+			}
+		}
 	}
 	option = {
 		name = nov_flavor.2.b
-		# Enforce centralized autocratic Russification
+		# Ordain unified pistsovye cadastres, namestnik courts, and service rolls
 		ai_chance = {
 			factor = 40
 		}
@@ -115,7 +138,79 @@ country_event = {
 			name = "mos_autocratic_russification"
 			duration = -1
 		}
-		add_legitimacy = 10
+		add_legitimacy_equivalent = {
+			amount = 15
+			republican_tradition = 7
+		}
+		change_government_reform_progress = 25
+		if = {
+			limit = { has_estate = estate_nobles }
+			add_estate_loyalty = {
+				estate = estate_nobles
+				loyalty = 10
+			}
+		}
+		295 = {
+			if = {
+				limit = { owned_by = ROOT }
+				add_base_tax = 1
+				add_base_manpower = 2
+			}
+		}
+		307 = {
+			if = {
+				limit = { owned_by = ROOT }
+				add_base_manpower = 1
+			}
+		}
+		every_owned_province = {
+			limit = {
+				OR = {
+					area = moscow_area
+					area = vladimir_area
+					area = suzdal_area
+					area = yaroslavl_area
+				}
+			}
+			add_local_autonomy = -25
+		}
+	}
+	option = {
+		name = nov_flavor.2.c
+		# Charter monastic pustyni and craft slobodas across Zalesye
+		ai_chance = {
+			factor = 20
+		}
+		add_country_modifier = {
+			name = "mos_monastic_colonization_zalesye"
+			duration = -1
+		}
+		if = {
+			limit = { uses_patriarch_authority = yes }
+			add_patriarch_authority = 0.1
+		}
+		else = {
+			add_adm_power = 50
+		}
+		if = {
+			limit = { has_estate = estate_church }
+			add_estate_loyalty = {
+				estate = estate_church
+				loyalty = 15
+			}
+		}
+		every_owned_province = {
+			limit = {
+				OR = {
+					province_id = 4147
+					province_id = 1956
+					province_id = 1753
+					province_id = 4263
+				}
+			}
+			add_base_tax = 1
+			add_base_production = 1
+		}
 	}
 }
 # Birch Bark Literacy of Novgorod

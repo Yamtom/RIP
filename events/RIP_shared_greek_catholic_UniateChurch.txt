@@ -641,7 +641,14 @@ country_event = {
 		}
 		set_country_flag = moscow_interference_ignored
 		set_country_flag = moscow_interference_handled
-		set_country_flag = rip_church_opposes_union
+		if = {
+			limit = {
+				NOT = { religion = greek_catholic }
+				NOT = { has_country_flag = rip_church_supports_union }
+			}
+			set_country_flag = rip_church_opposes_union
+			rip_church_refresh_relations_effect = yes
+		}
 		add_country_modifier = {
 			name = moscow_anti_union_campaign
 			duration = 3650

@@ -19,10 +19,11 @@ CASES = [
         ("rip_rus_kyiv_scribes", 1, 9, "mos_rus_europes_greatest_power"),
         ("rip_rus_copy_ruthenian_books", 1, 10, "rip_rus_kyiv_scribes"),
         ("rip_rus_ruthenian_press", 1, 11, "rip_rus_copy_ruthenian_books")]),
-    # Russia stacks the chain below the Sudebnik and the Book of Royal Degrees, so the arrow passes behind those two cards.
+    # Russia stacks its *_rus twin cleanly below all Domination column-1 missions (including modernized navy/Novgorod).
     ("Russia, Domination", "RUS", None, [
-        ("rip_rus_kyiv_scribes", 1, 12, "mos_rus_europes_greatest_power"),
-        ("rip_rus_ruthenian_press", 1, 14, "rip_rus_copy_ruthenian_books")]),
+        ("rip_rus_kyiv_scribes_rus", 1, 17, ""),
+        ("rip_rus_copy_ruthenian_books_rus", 1, 18, "rip_rus_kyiv_scribes_rus"),
+        ("rip_rus_ruthenian_press_rus", 1, 19, "rip_rus_copy_ruthenian_books_rus")]),
     ("Moscow without Domination", "MOS", "Domination", [
         ("rip_rus_kyiv_scribes_alt", 1, "adjacent", ""),
         ("rip_rus_copy_ruthenian_books_alt", 1, "next", "rip_rus_kyiv_scribes_alt"),
@@ -62,6 +63,7 @@ CASES = [
 
 # main series, its twin, the file, the suffix the twin's keys carry
 TWINS = [
+    ("rip_russian_ruthenian_contacts", "rip_russian_ruthenian_contacts_rus", "zzz_Ruthenian_Contacts.txt", "_rus"),
     ("rip_russian_ruthenian_contacts", "rip_russian_ruthenian_contacts_alt", "zzz_Ruthenian_Contacts.txt", "_alt"),
     ("rip_lit_ruthenian_missions", "rip_lit_ruthenian_missions_classic", "zzzzz_Neighbor_Ruthenian_Missions.txt", "_classic"),
     ("rip_lit_volok_missions", "rip_lit_volok_missions_classic", "zzzzz_Neighbor_Ruthenian_Missions.txt", "_classic"),
@@ -106,6 +108,8 @@ def normalised(block: str, suffix: str | None) -> str:
     text = block
     if suffix:
         text = re.sub(rf"\b(rip_\w+?){re.escape(suffix)}\b", r"\1", text)
+        if suffix in ("_alt", "_rus"):
+            text = re.sub(r"\b(rip_rus_\w+?)(?:_alt|_rus)\b", r"\1", text)
     text = strip_block(text, "potential")
     text = strip_block(text, "potential_on_load")
     text = re.sub(r"(?m)^\s*mission_completed = (tur_black_sea_dominance|take_kaffa)\s*$", "", text)
@@ -194,13 +198,27 @@ def cell_problems() -> list[str]:
                     elif p_slot != slot or p_row >= actual:
                         problems.append(f"{label}: {parent} is not above {mission} in the same column")
         # one copy per country: a twin and its main mission never share a screen
-        shown = {m for m in placed if m.endswith(("_alt", "_classic"))}
+        shown = {m for m in placed if m.endswith(("_alt", "_classic", "_rus"))}
         mains = {m[: m.rindex("_")] for m in shown}
         both = mains & set(placed)
         if both:
             problems.append(f"{label}: both {sorted(both)} and their copies are on screen")
         if not (shown & twin_keys) and not any(m in placed for m, *_ in missions):
             problems.append(f"{label}: no copy of the series is on screen")
+    for mod_label, ctx in (
+        ("Russia, Domination (modernized + rev)", mg.Context("RUS", all_dlc, flags={"rus_modernized_russia", "rus_has_rev_missions"})),
+        ("Russia, Domination (from NOV, modernized)", mg.Context("RUS", all_dlc, flags={"rus_modernized_russia"}, was_tags={"NOV"})),
+    ):
+        placed = mg.layout(files, ctx)
+        for m, col, row, req in (
+            ("rip_rus_kyiv_scribes_rus", 1, 17, []),
+            ("rip_rus_copy_ruthenian_books_rus", 1, 18, ["rip_rus_kyiv_scribes_rus"]),
+            ("rip_rus_ruthenian_press_rus", 1, 19, ["rip_rus_copy_ruthenian_books_rus"]),
+        ):
+            if placed.get(m, ())[:3] != (col, row, req):
+                problems.append(f"{mod_label}: {m} at {placed.get(m, ())[:3]}, expected {(col, row, req)}")
+        if "rip_rus_kyiv_scribes" in placed or "rip_rus_kyiv_scribes_alt" in placed:
+            problems.append(f"{mod_label}: inactive contact series overlaps RUS")
     return problems
 
 

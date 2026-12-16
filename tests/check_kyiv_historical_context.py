@@ -39,8 +39,8 @@ dnieper_events = {
 collegium = dnieper_events['kyiv_dnieper_history.9']
 descriptions = [normalized(block) for _, block in keyed_blocks(collegium, 'desc')]
 assert descriptions == [
-    'desc = { trigger = { NOT = { is_year = 1616 } } desc = kyiv_dnieper_history.9.d }',
-    'desc = { trigger = { is_year = 1616 } desc = kyiv_dnieper_history.9.d_hulevychivna }',
+    'desc = { trigger = { NOT = { has_country_flag = rip_kie_school_pact } } desc = kyiv_dnieper_history.9.d }',
+    'desc = { trigger = { has_country_flag = rip_kie_school_pact } desc = kyiv_dnieper_history.9.d_hulevychivna }',
 ], descriptions
 assert 'Halshka Hulevychivna' not in english['kyiv_dnieper_history.9.d']
 assert 'Halshka Hulevychivna' in english['kyiv_dnieper_history.9.d_hulevychivna']

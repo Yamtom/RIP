@@ -739,6 +739,22 @@
       "description": "Procedurally draw the Holy Cities Register capacity bar, myth veil, and tile button textures."
     },
     {
+      "script": "tools/build_runtime_scope_fixes.py",
+      "category": "vanilla_override",
+      "check_mode": "cli_check",
+      "check_args": [
+        "--check"
+      ],
+      "needs_game": true,
+      "owner_test": "tests/check_runtime_scope_fixes.py",
+      "inputs": [],
+      "outputs": [
+        "common/new_diplomatic_actions/00_diplomatic_actions.txt",
+        "common/on_actions/00_on_actions.txt"
+      ],
+      "description": "Patch only the two loan exports and the trade-good economic-ideas scope in installed vanilla."
+    },
+    {
       "script": "tools/build_ruthenian_government_ui.py",
       "category": "government",
       "check_mode": "cli_check",

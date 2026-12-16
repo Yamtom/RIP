@@ -7,7 +7,7 @@
 # one province becomes Greek Catholic under a twenty-year guarantee of its rite.
 # Top-level ifs only. Measured in EU4 1.37.5: add_opinion and event calls are
 # silently dropped inside an else_if / else of a scripted effect, so this file
-# has no else branch and no opinion or event call.
+# has no else branch; the owner refreshes opinions when opposition is cleared.
 rip_uzh_union_accept_effect = {
  if = {
   limit = { rip_uzh_local_union_possible = yes }
@@ -21,6 +21,11 @@ rip_uzh_union_accept_effect = {
     custom_tooltip = rip_uzh_union_patron_tt
     hidden_effect = {
      set_country_flag = rip_church_supports_union
+     if = {
+      limit = { has_country_flag = rip_church_opposes_union }
+      clr_country_flag = rip_church_opposes_union
+      rip_church_refresh_relations_for_current_country_effect = yes
+     }
      if = {
       limit = { NOT = { has_country_flag = rip_church_union_founded } }
       set_country_flag = rip_church_union_founded

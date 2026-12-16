@@ -131,6 +131,20 @@ country_decisions = {
 			}
 			change_tag = RUS
 			swap_non_generic_missions = yes
+			hidden_effect = {
+				if = {
+					limit = { mission_completed = rip_rus_kyiv_scribes }
+					complete_mission = rip_rus_kyiv_scribes_rus
+				}
+				if = {
+					limit = { mission_completed = rip_rus_copy_ruthenian_books }
+					complete_mission = rip_rus_copy_ruthenian_books_rus
+				}
+				if = {
+					limit = { mission_completed = rip_rus_ruthenian_press }
+					complete_mission = rip_rus_ruthenian_press_rus
+				}
+			}
 			on_change_tag_effect = yes
 			remove_non_electors_emperors_from_empire_effect = yes
 			if = {

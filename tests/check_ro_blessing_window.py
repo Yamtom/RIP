@@ -320,6 +320,10 @@ situations = (  # who holds the see, its faith, that country at war with us, wha
     ('them', 'russian_orthodox', True, 'war'),
     ('them', 'russian_orthodox', False, 'war'),  # a see of our faith under a foreign owner does not count
     ('them', 'orthodox', False, 'war'),
+    ('ally', 'orthodox', False, 'counting'),      # Orthodox owner of our church, allied
+    ('subject', 'orthodox', False, 'counting'),   # Orthodox owner of our church, our subject
+    ('stranger', 'orthodox', False, 'war'),       # Orthodox owner of our church at passive peace: no
+    ('ally', 'orthodox', True, 'war'),
     ('them', 'orthodox', True, 'war'),
     ('them', 'catholic', False, 'faith'),
     ('them', 'sunni', True, 'faith'),
@@ -346,6 +350,12 @@ for city, province in sees:
         us, them = world.country('MOS', 'russian_orthodox'), world.country('TUR', 'sunni')
         for _, number in sees:
             world.province(number, them, 'sunni')
+        if holder in ('ally', 'subject', 'stranger'):
+            them = world.country('LIT', 'russian_orthodox')
+            for _, number in sees:
+                world.province(number, them, 'sunni')
+            if holder == 'ally': them['allies'].add('MOS'); us['allies'].add('LIT')
+            if holder == 'subject': them['overlord'] = 'MOS'
         see = world.province(province, us if holder == 'us' else them, see_faith)
         if war:
             them['wars'].add('MOS')

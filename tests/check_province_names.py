@@ -82,13 +82,39 @@ TRANSITION_FILES = {
 # Founded, or first given this name, after 1750.
 POST_1750 = {
     "ekaterinoslav", "katerynoslav", "yekaterinoslav", "sevastopol", "sebastopol",
-    "nikolaev", "mykolayiv", "nikolayev", "kherson", "odessa", "odesa",
+    "nikolaev", "mykolayiv", "nikolayev", "kherson", "cherson", "odessa", "odesa",
     "novocherkassk", "stavropol", "simferopol", "melitopol", "mariupol",
     "luhansk", "lugansk", "donetsk", "dnipropetrovsk", "zaporizhzhia",
     "yelisavetgrad", "elisavetgrad", "tiraspol", "pavlograd", "berdiansk",
     "feodosia", "feodosiya", "yevpatoriya", "evpatoria", "vladivostok",
     "blagoveshchensk", "novorossiysk", "pyatigorsk", "vladikavkaz",
     "yekaterinodar", "ekaterinodar", "krasnodar", "elista",
+    "tichoretsk", "tichorieck", "maikop", "grozny", "petrovsk",
+    "elisavetpol", "beloyarskiy", "bielojarskij",
+}
+# Full fallback chain metadata for every tag and base culture shipped in common/province_names.
+TAG_META = {
+    "CRI": ("crimean", "tartar"),
+    "HET": ("ruthenian", "east_slavic"),
+    "HLC": ("ruthenian", "east_slavic"),
+    "HUN": ("hungarian", "carpathian"),
+    "KHK": ("ruthenian", "east_slavic"),
+    "KIE": ("ruthenian", "east_slavic"),
+    "KRU": ("ruthenian", "east_slavic"),
+    "LIT": ("lithuanian", "baltic"),
+    "MOS": ("russian", "east_slavic"),
+    "PDL": ("ruthenian", "east_slavic"),
+    "PLC": ("polish", "west_slavic"),
+    "POL": ("polish", "west_slavic"),
+    "RUS": ("russian", "east_slavic"),
+    "UZH": ("rusyn", "east_slavic"),
+    "VLN": ("ruthenian", "east_slavic"),
+    "ZAZ": ("ruthenian", "east_slavic"),
+}
+BASE_CULTURE_META = {
+    "ruthenian": "east_slavic",
+    "byelorussian": "east_slavic",
+    "rusyn": "east_slavic",
 }
 # Which culture file each tag falls through to, for the redundancy rule.
 FALLBACK = {
@@ -163,6 +189,33 @@ def parse(path: Path):
     return rows, raw
 
 
+def fold_ascii(name: str) -> str:
+    import unicodedata
+    s = name.replace("ł", "l").replace("Ł", "L").replace("đ", "d").replace("Đ", "D")
+    return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c)).casefold()
+
+
+def load_vanilla_name_layers(eu4: str | Path, land_pids: set[int]):
+    prov_loc: dict[int, str] = {}
+    for p in sorted((Path(eu4) / "localisation").glob("*_l_english.yml")):
+        text = p.read_text(encoding="utf-8-sig", errors="replace")
+        for m in re.finditer(r'^\s*PROV(\d+):\d*\s+"([^"]+)"', text, re.M):
+            pid = int(m.group(1))
+            if pid in land_pids:
+                prov_loc[pid] = m.group(2)
+
+    van_pn: dict[str, dict[int, str]] = {}
+    for p in sorted((Path(eu4) / "common" / "province_names").glob("*.txt")):
+        entries: dict[int, str] = {}
+        text = p.read_bytes().decode("cp1252", errors="replace")
+        for m in re.finditer(r'^\s*(\d+)\s*=\s*"([^"]+)"', text, re.M):
+            pid = int(m.group(1))
+            if pid in land_pids:
+                entries[pid] = m.group(2)
+        van_pn[p.stem] = entries
+    return prov_loc, van_pn
+
+
 def audit(eu4: str | Path | None) -> list[str]:
     # Structural checks remain live without compatible game data. The donor
     # map may illustrate coverage but cannot certify a 1.37 province contract.
@@ -211,6 +264,9 @@ def audit(eu4: str | Path | None) -> list[str]:
                 failures.append(f"{rel}:{line}: renames {pid} to {name!r}, but {pid} is "
                                 f"{defn[pid]} in {area} ({region or 'no region'}) - far "
                                 f"outside this tag's horizon")
+        header_match = re.search(r"(?m)^#\s*Entries:\s*(\d+)\.", raw.decode("utf-8-sig", errors="replace"))
+        if header_match and int(header_match.group(1)) != len(seen):
+            failures.append(f"{rel}: header '# Entries: {header_match.group(1)}.' != actual {len(seen)}")
         parsed[path.name] = seen
 
     for name_of_file, seen in parsed.items():
@@ -268,6 +324,51 @@ def audit(eu4: str | Path | None) -> list[str]:
         for pid, label in expected.items():
             if effective.get(pid) != label:
                 failures.append(f"{tag}: expected {label} at {pid}, got {effective.get(pid)!r}")
+
+    if eu4:
+        prov_loc, van_pn = load_vanilla_name_layers(eu4, set(area_of))
+        if prov_loc:
+            checks = [
+                (tag, tag, culture, group)
+                for tag, (culture, group) in sorted(TAG_META.items())
+                if f"{tag}.txt" in parsed
+            ] + [
+                (f"CULT:{culture}", None, culture, group)
+                for culture, group in sorted(BASE_CULTURE_META.items())
+                if f"{culture}.txt" in parsed
+            ]
+            for label, tag, culture, group in checks:
+                eff = dict(prov_loc)
+                for layer in (
+                    van_pn.get(group, {}),
+                    parsed.get(f"{group}.txt", {}),
+                    van_pn.get(culture, {}),
+                    parsed.get(f"{culture}.txt", {}),
+                ):
+                    eff.update(layer)
+                if tag:
+                    eff.update(van_pn.get(tag, {}))
+                    eff.update(parsed.get(f"{tag}.txt", {}))
+                touched = set(parsed.get(f"{culture}.txt", {}))
+                if tag:
+                    touched |= set(parsed.get(f"{tag}.txt", {}))
+
+                by_fold = defaultdict(list)
+                for pid, name in eff.items():
+                    by_fold[fold_ascii(name)].append((pid, name))
+                for _, items in sorted(by_fold.items()):
+                    if len(items) > 1 and any(pid in touched for pid, _ in items):
+                        failures.append(f"{label}: effective collision {items} after full fallback")
+
+                check_regs = MOD_REGIONS - ({"ural_region"} if culture == "polish" else set())
+                for pid, name in sorted(eff.items()):
+                    if region_of.get(area_of.get(pid, ""), "") in check_regs:
+                        low = fold_ascii(name)
+                        hit = next((bad for bad in POST_1750 if bad in low), None)
+                        if hit:
+                            failures.append(
+                                f"{label}: effective name {name!r} at {pid} leaks post-1750 name ({hit}) via fallback"
+                            )
     return failures
 
 
@@ -287,6 +388,7 @@ def self_test(eu4: str) -> int:
         "named twice": '289 = "A"\n289 = "B"\n',
         "not a `<id>": 'chernihiv = "yes"\n',
         "is given to 2 provinces": '289 = "Twice"\n290 = "Twice"\n',
+        "header '# Entries:": '# Entries: 99.\n289 = "Mismatch"\n',
     }
     bad = 0
     for expect, body in planted.items():

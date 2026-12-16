@@ -12,7 +12,7 @@ VANILLA_FILES = (
     "Lithuanian Missions.txt",
     "SCA_Lithuania_Missions.txt",
     "Tatar_Missions.txt",
-    # WoC_Tatar_Missions.txt is overridden on purpose: it carries the Tatar Ruthenian missions (check_ruthenian_mission_series).
+    # WoC_Tatar_Missions.txt is covered by check_ruthenian_mission_series.
     "zzz_WoC_Shared_Horde_Missions.txt",
     "Ottoman_Missions.txt",
     "DOM_Ottoman_Missions.txt",

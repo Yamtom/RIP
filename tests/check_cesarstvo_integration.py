@@ -86,4 +86,14 @@ assert 'value = 20' in effects and 'value = 0.3' in effects
 assert 'clr_country_flag = rip_cesar_breakdown' in effects
 assert 'rip_cesar_compact_migrated' in effects
 assert 'on_monthly_pulse' in read('common/on_actions/RIP_KIE_on_actions.txt')
-print('CESARSTVO PASS: 16 rate scenarios, reward renewal, census and crisis source contracts.')
+
+interactions = named_block(named_block(source, 'kyivan_throne_concord_mechanic'), 'interactions')
+for btn in ('kyiv_cesar_land_integration', 'kyiv_cesar_estates_and_magistrates', 'kyiv_cesar_cossack_compact'):
+    blk = named_block(interactions, btn)
+    assert 'cost_type = kyivan_throne_concord' in blk, btn
+decisions = read('decisions/KyivTriggers.txt')
+for dec in ('kyiv_fund_regional_institutions', 'kyiv_endow_civic_foundations'):
+    named_block(decisions, dec)
+cesar_reform = named_block(read('common/government_reforms/RIP_KIE_KRU_government_reforms.txt'), 'kyivan_cesarstvo_reform')
+assert 'culture_group' not in cesar_reform, 'Cesarstvo must survive cultural group shifts'
+print('CESARSTVO PASS: 16 rate scenarios, reward renewal, census, concord spenders, regional sinks, and crisis source contracts.')

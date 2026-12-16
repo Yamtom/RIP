@@ -135,7 +135,8 @@ def check_shared_missions():
     assert 'estate_burghers' in patronage and 'mission_completed = KIE_cossack' in patronage
     network = named_block(trigger, 'custom_trigger_tooltip', 1)
     assert 'value = 4' in network and 'religion = russian_orthodox' in network
-    assert 'adm_tech = 10' in trigger
+    assert 'has_institution = printing_press' in trigger
+    assert 'is_year = 1600' in trigger and 'adm_tech = 16' in trigger
 
     rewards = named_block(named_block(brotherhood, 'effect'), 'complex_dynamic_effect')
     assert 'KIE_brotherhood_parish_network_reward_tt' in rewards
@@ -143,7 +144,7 @@ def check_shared_missions():
     parish_reward = re.search(r'first_effect\s*=\s*"([^"]*)"', rewards, re.S)
     patronage_reward = re.search(r'second_effect\s*=\s*"([^"]*)"', rewards, re.S)
     assert parish_reward and 'add_adm_power = 50' in parish_reward[1]
-    assert 'add_innovativeness = 1' in parish_reward[1]
+    assert 'add_innovativeness_small_effect = yes' in parish_reward[1]
     assert patronage_reward and 'add_dip_power = 50' in patronage_reward[1]
     assert 'add_prestige = 10' in patronage_reward[1]
 
@@ -249,6 +250,26 @@ def check_localisation():
         'KIE_princely_bench_stand', 'desc_KIE_princely_bench_stand',
         'KIE_crown_chancery_drift', 'desc_KIE_crown_chancery_drift',
         'KIE_dual_claim_hedging', 'desc_KIE_dual_claim_hedging',
+        'KIE_friend_or_foe_left_bank_tt', 'KIE_friend_or_foe_podolia_tt', 'KIE_friend_or_foe_steppe_tt',
+        'kyiv_cesar_land_integration', 'kyiv_cesar_land_integration_desc', 'kyiv_cesar_land_integration_effect_tt',
+        'kyiv_cesar_estates_and_magistrates', 'kyiv_cesar_estates_and_magistrates_desc',
+        'kyiv_cesar_cossack_compact', 'kyiv_cesar_cossack_compact_desc',
+        'kyiv_cesarstvo.1.t', 'kyiv_cesarstvo.1.d', 'kyiv_cesarstvo.1.a', 'kyiv_cesarstvo.1.b', 'kyiv_cesarstvo.1.c',
+        'kyiv_cesarstvo.2.t', 'kyiv_cesarstvo.2.d', 'kyiv_cesarstvo.2.a', 'kyiv_cesarstvo.2.b', 'kyiv_cesarstvo.2.c',
+        'kyiv_cesarstvo.3.t', 'kyiv_cesarstvo.3.d', 'kyiv_cesarstvo.3.a', 'kyiv_cesarstvo.3.b', 'kyiv_cesarstvo.3.c',
+        'kyiv_cesarstvo.4.t', 'kyiv_cesarstvo.4.d', 'kyiv_cesarstvo.4.a', 'kyiv_cesarstvo.4.b',
+        'kyiv_fund_regional_institutions_title', 'kyiv_fund_regional_institutions_desc', 'kyiv_fund_regional_institutions_tt',
+        'kyiv_endow_civic_foundations_title', 'kyiv_endow_civic_foundations_desc',
+        'KIE_cesar_land_integration_charter', 'desc_KIE_cesar_land_integration_charter',
+        'KIE_cesar_magistrate_charter', 'desc_KIE_cesar_magistrate_charter',
+        'KIE_cesar_estates_accord', 'desc_KIE_cesar_estates_accord',
+        'KIE_cesar_imperial_tribunal', 'desc_KIE_cesar_imperial_tribunal',
+        'KIE_cesar_regimental_courts', 'desc_KIE_cesar_regimental_courts',
+        'KIE_cesar_mixed_jurisdiction', 'desc_KIE_cesar_mixed_jurisdiction',
+        'KIE_cesar_chancery_oversight', 'desc_KIE_cesar_chancery_oversight',
+        'KIE_early_urban_schools', 'desc_KIE_early_urban_schools',
+        'KIE_regional_institutions_funded', 'desc_KIE_regional_institutions_funded',
+        'KIE_civic_foundations_endowed', 'desc_KIE_civic_foundations_endowed',
     ]
     for key in kie_keys:
         assert kie.get(key), key

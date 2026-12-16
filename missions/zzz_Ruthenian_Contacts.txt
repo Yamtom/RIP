@@ -1,14 +1,14 @@
 # Shared additions to the base and DLC trees. Never replace a vanilla series.
 #
 # Moscow and Russia. The Domination tree (DOM_Russia_Missions.txt) is the one the mod owns; its column 1 ends on
-# mos_rus_europes_greatest_power (row 8 for Moscow), so the chain hangs from that mission and the first Kyiv mission
-# sits on row 9. A Russia that already has the Sudebnik and the Book of Royal Degrees in column 1 stacks the chain
-# below them (rows 12-14) and the arrow, which runs down the parent's column, passes behind those two cards.
-# The *_alt series is everything the Domination series leaves out (no Domination; Russia formed from Novgorod). Its
-# column 1 differs in each of those trees, so the first mission is a root with position = 1: the engine stacks it
-# straight under whatever the column holds, with no vacuum and no arrow. Mission keys cannot repeat across series
-# (vanilla repeats none), which is why the alt chain has its own keys and loc lines that point at the main ones.
-# tests/check_mission_ties.py keeps the two chains identical apart from keys, rows and the first parent.
+# mos_rus_europes_greatest_power (row 8 for Moscow), so Moscow's chain hangs from that mission at rows 9-11.
+# Once Russia is formed with Domination, DOM_Russia_Missions.txt fills rows 10-11 (Sudebnik, Book of Royal Degrees)
+# and later rows 14-15 upon rus_modernized_russia (Russian Navy, Monopolize Novgorod) plus the Age of Revolution
+# arrow on row 16. Therefore Russia with Domination (including NOV -> RUS) uses its own *_rus twin at rows 17-19
+# as a clean root (no long vertical arrow behind columns 10-15), and decisions/RussianNation.txt carries over any
+# missions already completed as Moscow.
+# The *_alt series covers MOS and RUS when Domination is disabled; row 1 stacks straight below whatever column 1 holds.
+# tests/check_mission_ties.py keeps all twin series identical apart from keys, rows, mutual reward guards, first parent and potential.
 # Poland's contacts with the Rusyns live in zzz_Poland_Commonwealth_Rework.txt.
 rip_russian_ruthenian_contacts = {
 	slot = 1
@@ -18,13 +18,7 @@ rip_russian_ruthenian_contacts = {
 		has_dlc = "Domination"
 	}
 	potential = {
-		OR = {
-			tag = MOS
-			AND = {
-				NOT = { was_tag = NOV }
-				tag = RUS
-			}
-		}
+		tag = MOS
 		has_dlc = "Domination"
 		NOT = { map_setup = map_setup_random }
 	}
@@ -39,7 +33,16 @@ rip_russian_ruthenian_contacts = {
 			280 = { rip_ruthenian_mission_contact = yes } # Kyiv
 			dip_power = 50
 		}
-		effect = { add_prestige = 5 add_dip_power = 25 }
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_rus_kyiv_scribes_rus }
+					NOT = { mission_completed = rip_rus_kyiv_scribes_alt }
+				}
+				add_prestige = 5
+				add_dip_power = 25
+			}
+		}
 	}
 
 	rip_rus_copy_ruthenian_books = {
@@ -53,7 +56,15 @@ rip_russian_ruthenian_contacts = {
 				2961 = { rip_ruthenian_mission_contact = yes } # Lviv
 			}
 		}
-		effect = { add_adm_power = 40 }
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_rus_copy_ruthenian_books_rus }
+					NOT = { mission_completed = rip_rus_copy_ruthenian_books_alt }
+				}
+				add_adm_power = 40
+			}
+		}
 	}
 
 	rip_rus_ruthenian_press = {
@@ -66,8 +77,93 @@ rip_russian_ruthenian_contacts = {
 			capital_scope = { base_production = 8 }
 		}
 		effect = {
-			capital_scope = { add_base_production = 1 }
-			add_prestige = 10
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_rus_ruthenian_press_rus }
+					NOT = { mission_completed = rip_rus_ruthenian_press_alt }
+				}
+				capital_scope = { add_base_production = 1 }
+				add_prestige = 10
+			}
+		}
+	}
+}
+
+rip_russian_ruthenian_contacts_rus = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Domination"
+	}
+	potential = {
+		tag = RUS
+		has_dlc = "Domination"
+		NOT = { map_setup = map_setup_random }
+	}
+
+	has_country_shield = yes
+
+	rip_rus_kyiv_scribes_rus = {
+		icon = mission_alliances
+		position = 17
+		required_missions = { }
+		trigger = {
+			280 = { rip_ruthenian_mission_contact = yes } # Kyiv
+			dip_power = 50
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_rus_kyiv_scribes }
+					NOT = { mission_completed = rip_rus_kyiv_scribes_alt }
+				}
+				add_prestige = 5
+				add_dip_power = 25
+			}
+		}
+	}
+
+	rip_rus_copy_ruthenian_books_rus = {
+		icon = mission_early_game_buildings
+		position = 18
+		required_missions = { rip_rus_kyiv_scribes_rus }
+		trigger = {
+			capital_scope = { OR = { has_building = temple has_building = cathedral } }
+			OR = {
+				2962 = { rip_ruthenian_mission_contact = yes } # Volhynia
+				2961 = { rip_ruthenian_mission_contact = yes } # Lviv
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_rus_copy_ruthenian_books }
+					NOT = { mission_completed = rip_rus_copy_ruthenian_books_alt }
+				}
+				add_adm_power = 40
+			}
+		}
+	}
+
+	rip_rus_ruthenian_press_rus = {
+		icon = mission_noble_council
+		position = 19
+		required_missions = { rip_rus_copy_ruthenian_books_rus }
+		trigger = {
+			has_institution = printing_press
+			280 = { rip_ruthenian_mission_contact = yes }
+			capital_scope = { base_production = 8 }
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_rus_ruthenian_press }
+					NOT = { mission_completed = rip_rus_ruthenian_press_alt }
+				}
+				capital_scope = { add_base_production = 1 }
+				add_prestige = 10
+			}
 		}
 	}
 }
@@ -81,10 +177,7 @@ rip_russian_ruthenian_contacts_alt = {
 			tag = MOS
 			tag = RUS
 		}
-		OR = {
-			NOT = { has_dlc = "Domination" }
-			was_tag = NOV
-		}
+		NOT = { has_dlc = "Domination" }
 		NOT = { map_setup = map_setup_random }
 	}
 
@@ -98,7 +191,16 @@ rip_russian_ruthenian_contacts_alt = {
 			280 = { rip_ruthenian_mission_contact = yes } # Kyiv
 			dip_power = 50
 		}
-		effect = { add_prestige = 5 add_dip_power = 25 }
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_rus_kyiv_scribes }
+					NOT = { mission_completed = rip_rus_kyiv_scribes_rus }
+				}
+				add_prestige = 5
+				add_dip_power = 25
+			}
+		}
 	}
 
 	rip_rus_copy_ruthenian_books_alt = {
@@ -112,7 +214,15 @@ rip_russian_ruthenian_contacts_alt = {
 				2961 = { rip_ruthenian_mission_contact = yes } # Lviv
 			}
 		}
-		effect = { add_adm_power = 40 }
+		effect = {
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_rus_copy_ruthenian_books }
+					NOT = { mission_completed = rip_rus_copy_ruthenian_books_rus }
+				}
+				add_adm_power = 40
+			}
+		}
 	}
 
 	rip_rus_ruthenian_press_alt = {
@@ -125,8 +235,14 @@ rip_russian_ruthenian_contacts_alt = {
 			capital_scope = { base_production = 8 }
 		}
 		effect = {
-			capital_scope = { add_base_production = 1 }
-			add_prestige = 10
+			if = {
+				limit = {
+					NOT = { mission_completed = rip_rus_ruthenian_press }
+					NOT = { mission_completed = rip_rus_ruthenian_press_rus }
+				}
+				capital_scope = { add_base_production = 1 }
+				add_prestige = 10
+			}
 		}
 	}
 }

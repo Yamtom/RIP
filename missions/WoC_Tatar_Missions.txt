@@ -724,7 +724,12 @@ woc_tatars_3 = {
 			
 			custom_tooltip = SEPERATOR_TOOLTIP
 			
-			give_claims = { region = russia_region }
+			if = {
+				limit = { ai = yes tag = KAZ exists = MOS NOT = { is_year = 1521 } }
+				give_claims = { area = galich_area }
+				give_claims = { area = suzdal_area }
+			}
+			else = { give_claims = { region = russia_region } }
 			
 			custom_tooltip = SEPERATOR_TOOLTIP
 			

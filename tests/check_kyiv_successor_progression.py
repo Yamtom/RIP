@@ -51,11 +51,19 @@ assert friend_count.count('country_or_non_sovereign_subject_holds = ROOT') >= 3
 assert 'owned_by = ROOT' not in friend_count
 friend_eff = named_block(friend, 'effect')
 assert 'complex_dynamic_effect' in friend_eff
-# The claim bodies live in scripted effects: a complex_dynamic_effect string is limited to 512 characters.
-assert 'rip_kie_friend_or_foe_allied_claims = yes' in friend_eff and 'rip_kie_friend_or_foe_conquest_claims = yes' in friend_eff
-claims = read('common/scripted_effects/rip_kie_friend_or_foe_effects.txt')
-assert claims.count('NOT = { country_or_non_sovereign_subject_holds = ROOT }') == 5
-assert 'zaporizhia_area' in claims and 'crimea_area' in claims
+for argument in ('first_limit', 'first_effect', 'second_limit', 'second_effect'):
+    match = re.search(rf'\b{argument}\s*=\s*"([^"]*)"', friend_eff, re.S)
+    assert match and 0 < len(match[1].encode('utf-8')) <= 512, argument
+assert 'rip_kie_friend_or_foe_allied_claims = yes' in friend_eff
+allied_claims = named_block(read('common/scripted_effects/rip_claim_effects.txt'),
+                            'rip_kie_friend_or_foe_allied_claims')
+for area in ('east_dniepr_area', 'podolia_volhynia_area', 'yedisan_area'):
+    claim = named_block(allied_claims, area)
+    for condition in ('is_core', 'is_permanent_claim', 'country_or_non_sovereign_subject_holds'):
+        assert f'NOT = {{ {condition} = ROOT }}' in named_block(claim, 'limit')
+    assert 'add_permanent_claim = ROOT' in claim
+assert friend_eff.count('NOT = { country_or_non_sovereign_subject_holds = ROOT }') == 2
+assert 'zaporizhia_area' in friend_eff and 'crimea_area' in friend_eff
 
 true_ruler = named_block(shared, 'KIE_true_ruler')
 tr_trigger = named_block(true_ruler, 'trigger')

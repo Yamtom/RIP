@@ -199,8 +199,23 @@ def woc_tatar_problems(patched: str, vanilla: str) -> list[str]:
         if stripped[e:e + 1] == "\n":
             e += 1
         stripped = stripped[:a] + stripped[e:]
-    if parse(stripped.replace("\r\n", "\n")) != parse(vanilla.replace("\r\n", "\n")):
-        problems.append("WoC_Tatar_Missions.txt differs from vanilla beyond the two Ruthenian missions")
+    # Before 1521, AI Kazan receives frontier claims while Muscovy exists.
+    # Compare the rest of the table with the installed game.
+    frontier_reward = """if = {
+				limit = { ai = yes tag = KAZ exists = MOS NOT = { is_year = 1521 } }
+				give_claims = { area = galich_area }
+				give_claims = { area = suzdal_area }
+			}
+			else = { give_claims = { region = russia_region } }"""
+    stripped = stripped.replace("\r\n", "\n")
+    mission = next((body for _, _, _, _, missions in series_list(stripped)
+                    for key, (_, _, body) in missions.items()
+                    if key == "tatars_seizing_nizhny_novgorod"), "")
+    if stripped.count(frontier_reward) != 1 or " ".join(frontier_reward.split()) not in " ".join(mission.split()):
+        problems.append("WoC_Tatar_Missions.txt: early Kazan claim gate missing from the Nizhny Novgorod reward")
+    stripped = stripped.replace(frontier_reward, "give_claims = { region = russia_region }", 1)
+    if parse(stripped) != parse(vanilla.replace("\r\n", "\n")):
+        problems.append("WoC_Tatar_Missions.txt differs from vanilla beyond the two Ruthenian missions and the Kazan claim gate")
     return problems
 
 

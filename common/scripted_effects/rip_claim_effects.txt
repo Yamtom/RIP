@@ -1,3 +1,30 @@
 rip_add_temporary_claim_to_root = {
 	add_claim = ROOT
 }
+
+rip_kie_friend_or_foe_allied_claims = {
+	east_dniepr_area = {
+		limit = {
+			NOT = { is_core = ROOT }
+			NOT = { is_permanent_claim = ROOT }
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		add_permanent_claim = ROOT
+	}
+	podolia_volhynia_area = {
+		limit = {
+			NOT = { is_core = ROOT }
+			NOT = { is_permanent_claim = ROOT }
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		add_permanent_claim = ROOT
+	}
+	yedisan_area = {
+		limit = {
+			NOT = { is_core = ROOT }
+			NOT = { is_permanent_claim = ROOT }
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		add_permanent_claim = ROOT
+	}
+}

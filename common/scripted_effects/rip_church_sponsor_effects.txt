@@ -2,7 +2,10 @@ rip_church_sponsor_union_effect = {
  if = { limit = { rip_church_can_sponsor_union = yes }
  add_adm_power = -100 add_dip_power = -100 add_years_of_income = -1
  enable_religion = greek_catholic set_country_flag = rip_church_supports_union
- clr_country_flag = rip_church_opposes_union
+ if = { limit = { has_country_flag = rip_church_opposes_union }
+  clr_country_flag = rip_church_opposes_union
+  rip_church_refresh_relations_effect = yes
+ }
  set_country_flag = rip_church_union_founded
  random_owned_province = { limit = { rip_church_sponsor_parish = yes } change_religion = greek_catholic remove_province_modifier = rip_du_rite_guarantee add_province_modifier = { name = rip_du_rite_guarantee duration = 7300 } }
  }

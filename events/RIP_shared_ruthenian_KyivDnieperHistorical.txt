@@ -897,12 +897,12 @@ country_event = {
 	id = kyiv_dnieper_history.9
 	title = kyiv_dnieper_history.9.t
 	desc = {
-		trigger = { NOT = { is_year = 1616 } }
+		trigger = { NOT = { has_country_flag = rip_kie_school_pact } }
 		desc = kyiv_dnieper_history.9.d
 	}
 	desc = {
 		# The Podil deed was entered in the city books in October 1615.
-		trigger = { is_year = 1616 }
+		trigger = { has_country_flag = rip_kie_school_pact }
 		desc = kyiv_dnieper_history.9.d_hulevychivna
 	}
 	picture = UNIVERSITY_eventPicture
@@ -912,7 +912,9 @@ country_event = {
 		NOT = { tag = HET }
 		owns = 280
 		religion = orthodox
-		is_year = 1580
+		is_year = 1632
+		has_institution = printing_press
+		280 = { controlled_by = ROOT NOT = { has_province_modifier = kyiv_mohyla_academy } }
 		NOT = {
 			is_year = 1650
 		}
@@ -928,7 +930,7 @@ country_event = {
 		months = 60
 		modifier = {
 			factor = 0.5
-			is_year = 1615
+			has_country_flag = rip_kie_school_pact
 		}
 		modifier = {
 			factor = 0.7
@@ -954,6 +956,10 @@ country_event = {
 					}
 				}
 				add_building = university
+			}
+			if = {
+				limit = { has_province_modifier = kyiv_brotherhood_collegium }
+				remove_province_modifier = kyiv_brotherhood_collegium
 			}
 			add_province_modifier = {
 				name = kyiv_mohyla_academy
@@ -1005,7 +1011,12 @@ country_event = {
 	trigger = {
 		owns = 280
 		religion = orthodox
-		has_country_flag = kyiv_mohyla_academy_founded
+		280 = {
+			controlled_by = ROOT
+			has_province_modifier = kyiv_mohyla_academy
+			NOT = { has_province_modifier = KIE_lavra_printing_press }
+			NOT = { has_province_modifier = orthodox_printing_press }
+		}
 		NOT = {
 			has_country_flag = kyiv_orthodox_printing
 		}

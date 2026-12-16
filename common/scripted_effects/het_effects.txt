@@ -225,7 +225,7 @@ het_reconcile_regimental_province_modifiers_effect = {
 			}
 			if = {
 				limit = {
-					owner = { has_reform = het_regimental_system_reform }
+					owner = { exists = yes has_reform = het_regimental_system_reform }
 					NOT = {
 						has_province_modifier = het_regimental_province_administration
 					}
@@ -239,6 +239,7 @@ het_reconcile_regimental_province_modifiers_effect = {
 			else_if = {
 				limit = {
 					owner = {
+						exists = yes
 						NOT = { has_reform = het_regimental_system_reform }
 					}
 					has_province_modifier = het_regimental_province_administration

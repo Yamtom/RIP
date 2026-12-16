@@ -1,6 +1,6 @@
 # Country scope. A see is protected while we own it, or while it is Orthodox (or Muscovite Orthodox)
-# and its owner is of the Russian Orthodox Church and not at war with us; an owner of any other
-# faith does not count. One year of the sacred myth counts only then.
+# and its owner is of the Russian Orthodox Church, not at war with us, and either our subject or our
+# ally. Passive peace with a foreign owner (Catholic Poland holding Kyiv, say) does not count. One year of the sacred myth counts only then.
 # The yearly pulse and the Holy Cities Register both read these, so the panel cannot disagree.
 
 rip_ro_holy_city_novgorod_protected = {
@@ -15,6 +15,10 @@ rip_ro_holy_city_novgorod_protected = {
 				owner = {
 					religion = russian_orthodox
 					NOT = { war_with = ROOT }
+					OR = {
+						is_subject_of = ROOT
+						alliance_with = ROOT
+					}
 				}
 			}
 		}
@@ -33,6 +37,10 @@ rip_ro_holy_city_moscow_protected = {
 				owner = {
 					religion = russian_orthodox
 					NOT = { war_with = ROOT }
+					OR = {
+						is_subject_of = ROOT
+						alliance_with = ROOT
+					}
 				}
 			}
 		}
@@ -51,6 +59,10 @@ rip_ro_holy_city_kyiv_protected = {
 				owner = {
 					religion = russian_orthodox
 					NOT = { war_with = ROOT }
+					OR = {
+						is_subject_of = ROOT
+						alliance_with = ROOT
+					}
 				}
 			}
 		}
@@ -69,6 +81,10 @@ rip_ro_holy_city_constantinople_protected = {
 				owner = {
 					religion = russian_orthodox
 					NOT = { war_with = ROOT }
+					OR = {
+						is_subject_of = ROOT
+						alliance_with = ROOT
+					}
 				}
 			}
 		}
@@ -87,6 +103,10 @@ rip_ro_holy_city_jerusalem_protected = {
 				owner = {
 					religion = russian_orthodox
 					NOT = { war_with = ROOT }
+					OR = {
+						is_subject_of = ROOT
+						alliance_with = ROOT
+					}
 				}
 			}
 		}

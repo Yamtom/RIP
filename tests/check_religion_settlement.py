@@ -124,6 +124,9 @@ class World:
         if key in ('war_with', 'alliance_with', 'truce_with'):
             other = root['id'] if value == 'ROOT' else value
             return other in scope[{'war_with': 'wars', 'alliance_with': 'allies', 'truce_with': 'truces'}[key]]
+        if key == 'is_subject_of':
+            other = root['id'] if value == 'ROOT' else value
+            return scope.get('overlord') == other
         if key == 'owns': return self.provinces[value]['owner'] == scope['id']
         if key in ('owned_by', 'controlled_by', 'is_core', 'tag'):
             other = root['id'] if value == 'ROOT' else value
@@ -233,9 +236,11 @@ def run_cases():
         for dlc in (True, False):
             w, c = fixture()
             if faith == 'russian_orthodox': c['flags']['rip_church_ro_schismatic'] = w.day
+            else: c['flags']['rip_church_opposes_union'] = w.day
             if not dlc: c['dlcs'].clear()
             w.run(effect, c)
             assert c['religion'] == faith
+            if faith == 'greek_catholic': assert 'rip_church_opposes_union' not in c['flags']
             assert w.provinces['280']['religion'] == ('orthodox' if faith == 'russian_orthodox' else faith)
             assert w.provinces['281']['religion'] == 'orthodox'
             before = deepcopy(c)
@@ -421,7 +426,7 @@ def event_in_else_problems(effect_text):
 def contracts():
     # Replacing a timed policy cannot reopen one-shot historical payouts.
     for filename, repeatable in (
-        ('GreekCatholicDecisions', {'convert_to_greek_catholic_decision'}),
+        ('GreekCatholicDecisions', {'convert_to_greek_catholic_decision', 'rip_church_dual_hierarchy_negotiations'}),
         ('RussianOrthodoxDecisions', {'convert_to_russian_orthodox_decision', 'force_convert_province_decision', 'russify_province_decision'})):
         source = read('decisions/' + filename + '.txt')
         for name in re.findall(r'(?m)^\t(\w+) = \{', source):
@@ -647,13 +652,13 @@ def _every_country(effect_text):
 
 
 def _scoped_values(nodes, wanted, under_root=False, found=None):
-    """Values of trigger `wanted` as (country side, ROOT side) sets."""
+    """Values of trigger `wanted` as (loop country, actor) sets."""
     found = (set(), set()) if found is None else found
     for key, value in nodes:
         if key == wanted:
             found[under_root].add(value)
         elif isinstance(value, list):
-            _scoped_values(value, wanted, under_root or key in ('ROOT', 'event_target:rip_church_rel_actor'), found)
+            _scoped_values(value, wanted, under_root or key == 'PREV', found)
     return found
 
 
@@ -691,8 +696,8 @@ def relation_ecumenical_problems(effect_text):
             continue
         if any(child_key in ('if', 'else_if', 'else') for child_key, _ in value):
             problems.append('the ecumenical opinion sits under a second conditional inside its own `if`')
-        if not (grants(value, 'ROOT') or grants(value, 'event_target:rip_church_rel_actor')) or not any(
-                child_key in ('ROOT', 'event_target:rip_church_rel_actor') and grants(child, 'PREV') for child_key, child in value):
+        if not grants(value, 'PREV') or not any(
+                child_key == 'PREV' and grants(child, 'PREV') for child_key, child in value):
             problems.append('the ecumenical opinion is not granted in both directions, directly inside its `if`')
         if any(later[0] in ('else_if', 'else') for later in body[index + 1:]):
             problems.append('the ecumenical `if` is not placed after the whole if / else_if chain')
@@ -714,11 +719,11 @@ def relation_ecumenical_problems(effect_text):
     return problems
 
 
-def _holds(items, scope, root):
-    return all(_trigger(key, value, scope, root) for key, value in items)
+def _holds(items, scope, root, prev):
+    return all(_trigger(key, value, scope, root, prev) for key, value in items)
 
 
-def _trigger(key, value, scope, root):
+def _trigger(key, value, scope, root, prev):
     if key == 'religion_group': return value == 'christian' and scope['religion'] in ('orthodox','russian_orthodox','greek_catholic','catholic','protestant','reformed','anglican','hussite','coptic')
     if key == 'has_country_modifier': return value in scope.get('modifiers', set())
     if key == 'religion': return scope['religion'] == value
@@ -726,10 +731,11 @@ def _trigger(key, value, scope, root):
     # common/scripted_triggers/rip_church_redesign_triggers.txt; ro_recognized_trigger_problems() pins the definition.
     if key == 'rip_church_ro_recognized':
         return ('rip_church_ro_recognized' in scope['flags'] and 'rip_church_ro_schismatic' not in scope['flags']) == (value == 'yes')
-    if key == 'AND': return _holds(value, scope, root)
-    if key == 'OR': return any(_trigger(k, v, scope, root) for k, v in value)
-    if key == 'NOT': return not _holds(value, scope, root)
-    if key in ('ROOT', 'event_target:rip_church_rel_actor'): return _holds(value, root, root)
+    if key == 'AND': return _holds(value, scope, root, prev)
+    if key == 'OR': return any(_trigger(k, v, scope, root, prev) for k, v in value)
+    if key == 'NOT': return not _holds(value, scope, root, prev)
+    if key == 'ROOT': return _holds(value, root, root, scope)
+    if key == 'PREV': return _holds(value, prev, root, scope)
     raise ValueError('trigger outside the relation model: ' + key)
 
 
@@ -746,7 +752,7 @@ def _apply(nodes, scope, root, prev, opinions, dropped=False):
         if key in ('if', 'else_if', 'else'):
             if key == 'if': chain_done = False
             if chain_done: continue
-            if key == 'else' or _holds(dict(value)['limit'], scope, root):
+            if key == 'else' or _holds(dict(value)['limit'], scope, root, prev):
                 chain_done = True
                 _apply([node for node in value if node[0] != 'limit'], scope, root, prev, opinions,
                        dropped or key != 'if')
@@ -754,10 +760,10 @@ def _apply(nodes, scope, root, prev, opinions, dropped=False):
             if key == 'add_opinion' and dropped:
                 continue
             fields = dict(value)
-            triple = (scope['id'], {'ROOT': root, 'event_target:rip_church_rel_actor': root, 'PREV': prev}[fields['who']]['id'], fields['modifier'])
+            triple = (scope['id'], {'ROOT': root, 'PREV': prev}[fields['who']]['id'], fields['modifier'])
             (opinions.add if key == 'add_opinion' else opinions.discard)(triple)
-        elif key in ('ROOT', 'event_target:rip_church_rel_actor'):
-            _apply(value, root, root, scope, opinions, dropped)
+        elif key in ('ROOT', 'PREV'):
+            _apply(value, root if key == 'ROOT' else prev, root, scope, opinions, dropped)
         else:
             raise ValueError('effect outside the relation model: ' + key)
 
@@ -822,20 +828,22 @@ def relation_outcome_problems(effect_text):
     problems = []
     for (other_faith, other_flags), (root_faith, root_flags), expected, held, note in RELATION_CASES:
         other = dict(id='OTHER', religion=other_faith, flags=set(other_flags))
-        root = dict(id='ROOT', religion=root_faith, flags=set(root_flags))
-        opinions = {(who, whom, RELATION_PREFIX + name) for name in held
-                    for who, whom in (('OTHER', 'ROOT'), ('ROOT', 'OTHER'))}
-        try:
-            _apply(body, other, root, None, opinions)
-        except ValueError as error:
-            return [str(error)]
-        want = {RELATION_PREFIX + name for name in expected}
-        for holder, target in (('OTHER', 'ROOT'), ('ROOT', 'OTHER')):
-            got = {modifier for who, whom, modifier in opinions if (who, whom) == (holder, target)}
-            if got != want:
-                names = lambda group: sorted(m.replace(RELATION_PREFIX, '') for m in group)
-                problems.append(f'{other_faith}{sorted(other_flags)} with ROOT {root_faith}{sorted(root_flags)}'
-                                f'{" (" + note + ")" if note else ""}: {holder} holds {names(got)}, expected {names(want)}')
+        actor = dict(id='ACTOR', religion=root_faith, flags=set(root_flags))
+        for root in (actor, dict(id='PROVINCE')):
+            opinions = {(who, whom, RELATION_PREFIX + name) for name in held
+                        for who, whom in (('OTHER', 'ACTOR'), ('ACTOR', 'OTHER'))}
+            try:
+                _apply(body, other, root, actor, opinions)
+            except (ValueError, KeyError) as error:
+                return [str(error)]
+            want = {RELATION_PREFIX + name for name in expected}
+            for holder, target in (('OTHER', 'ACTOR'), ('ACTOR', 'OTHER')):
+                got = {modifier for who, whom, modifier in opinions if (who, whom) == (holder, target)}
+                if got != want:
+                    names = lambda group: sorted(m.replace(RELATION_PREFIX, '') for m in group)
+                    problems.append(f'{other_faith}{sorted(other_flags)} with actor {root_faith}{sorted(root_flags)}'
+                                    f' and root {root["id"]}{" (" + note + ")" if note else ""}: '
+                                    f'{holder} holds {names(got)}, expected {names(want)}')
     return problems
 
 
@@ -1122,10 +1130,12 @@ def guarantee_of_rights_contracts():
     modifiers = read('common/event_modifiers/RIP_church_redesign_modifiers.txt')
     relations_source = read('common/scripted_effects/rip_church_diplomacy_effects.txt')
     for wrapper in ('rip_church_refresh_relations_effect', 'rip_church_refresh_relations_for_current_country_effect'):
-        assert 'save_event_target_as = rip_church_rel_actor' in named_block(relations_source, wrapper, occurrence=1), wrapper
+        assert 'rip_church_refresh_relations_core_effect = yes' in named_block(relations_source, wrapper, occurrence=1), wrapper
     relations = named_block(relations_source, 'rip_church_refresh_relations_core_effect', occurrence=1)
-    assert 'ROOT' not in relations and 'PREV' in relations
+    assert 'ROOT' not in re.sub(r'#[^\n]*', '', relations) and 'PREV' in relations
+    assert 'rip_church_rel_actor' not in relations_source
     relations = relations.replace('rip_church_refresh_relations_core_effect', RELATIONS_EFFECT, 1)
+    assert relation_outcome_problems(re.sub(r'\bPREV\b', 'ROOT', relations)), 'province-root regression was not detected'
     facts = ecumenism_facts(modifiers, read('common/opinion_modifiers/RIP_church_relations.txt'))
     generator = read('tools/build_church_localisation.py')
     english = read_church_redesign_loc('english')

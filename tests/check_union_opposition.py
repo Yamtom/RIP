@@ -2,9 +2,93 @@
 import re
 
 from clausewitz_testlib import keyed_blocks, named_block, normalized, read
+from church_testlib import World, parse
 
 
 events = read('events/RIP_shared_greek_catholic_UniateChurch.txt')
+interference = next(
+    block for _, block in keyed_blocks(events, 'country_event')
+    if re.search(r'(?m)^\s*id\s*=\s*uniate_church\.8\s*$', block)
+)
+ignored = next(
+    block for _, block in keyed_blocks(interference, 'option')
+    if 'name = uniate_church.8.b' in block
+)
+ignored_effects = [(key, value) for key, value in parse(ignored)[0][1]
+                   if key not in ('name', 'ai_chance')]
+for religion, supports, should_oppose in (
+    ('orthodox', False, True), ('catholic', False, True),
+    ('catholic', True, False), ('greek_catholic', False, False),
+):
+    world = World()
+    country = world.country('KIE', religion)
+    other = world.country('POL', 'greek_catholic')
+    if supports:
+        country['flags']['rip_church_supports_union'] = world.day
+    world.execute(ignored_effects, country)
+    assert ('rip_church_opposes_union' in country['flags']) == should_oppose
+    if should_oppose:
+        assert ('POL', 'rip_church_opinion_union_opposition') in country['opinion_modifiers']
+        assert ('KIE', 'rip_church_opinion_union_opposition') in other['opinion_modifiers']
+
+# An old save can contain both flags; startup/monthly initialization repairs it
+# and removes its stale bilateral opposition opinions.
+for religion, supports, should_clean in (
+    ('greek_catholic', False, True), ('catholic', True, True),
+    ('orthodox', False, False), ('catholic', False, False),
+):
+    world = World()
+    country = world.country('KIE', religion)
+    other = world.country('POL', 'greek_catholic')
+    for flag in ('rip_church_opposes_union', 'rip_church_removed_mechanics_retired',
+                 'rip_church_ro_resource_names_v2', 'rip_church_v3_migrated',
+                 'rip_church_compact_flag_backfilled', 'rip_church_union_founded'):
+        country['flags'][flag] = world.day
+    if supports:
+        country['flags']['rip_church_supports_union'] = world.day
+    world.run('rip_church_refresh_relations_effect', country)
+    pair = ('POL', 'rip_church_opinion_union_opposition')
+    reverse_pair = ('KIE', 'rip_church_opinion_union_opposition')
+    assert pair in country['opinion_modifiers']
+    assert reverse_pair in other['opinion_modifiers']
+    world.run('rip_church_v3_initialize_effect', country)
+    assert ('rip_church_opposes_union' not in country['flags']) == should_clean
+    assert (pair not in country['opinion_modifiers']) == should_clean
+    assert (reverse_pair not in other['opinion_modifiers']) == should_clean
+    world.run('rip_church_v3_initialize_effect', country)
+    assert (pair not in country['opinion_modifiers']) == should_clean
+
+# Each Catholic patronage path clears opposition and refreshes the current
+# country, including Uzhhorod's province-rooted event.
+for path, name, province_root in (
+    ('common/scripted_effects/rip_church_sponsor_effects.txt', 'rip_church_sponsor_union_effect', False),
+    ('common/scripted_effects/rip_church_union_effects.txt', 'rip_church_complete_florence_effect', False),
+    ('common/scripted_effects/rip_uzh_union_effects.txt', 'rip_uzh_union_accept_effect', True),
+):
+    source = named_block(read(path), name)
+    assert 'set_country_flag = rip_church_supports_union' in source
+    def find_cleanup(nodes):
+        for key, value in nodes:
+            if not isinstance(value, list):
+                continue
+            if (key == 'if' and ('clr_country_flag', 'rip_church_opposes_union') in value
+                    and any(k.startswith('rip_church_refresh_relations') for k, _ in value)):
+                yield (key, value)
+            yield from find_cleanup(value)
+    cleanup, = find_cleanup(parse(source)[0][1])
+    world = World()
+    country = world.country('HAB', 'catholic')
+    other = world.country('KIE', 'greek_catholic')
+    province = world.province(1952, country)
+    country['flags']['rip_church_opposes_union'] = world.day
+    country['flags']['rip_church_supports_union'] = world.day
+    world.run('rip_church_refresh_relations_effect', country)
+    assert ('KIE', 'rip_church_opinion_union_opposition') in country['opinion_modifiers']
+    world.execute([cleanup], country, root=province if province_root else country)
+    assert 'rip_church_opposes_union' not in country['flags']
+    assert ('KIE', 'rip_church_opinion_union_opposition') not in country['opinion_modifiers']
+    assert ('HAB', 'rip_church_opinion_union_opposition') not in other['opinion_modifiers']
+
 proposal = next(
     block for _, block in keyed_blocks(events, 'country_event')
     if re.search(r'(?m)^\s*id\s*=\s*uniate_church\.1\s*$', block)

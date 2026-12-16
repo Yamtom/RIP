@@ -1,7 +1,36 @@
 """Source contracts only; these checks do not execute EU4 triggers."""
 import json
 import re
-from clausewitz_testlib import read, named_block
+import sys
+from clausewitz_testlib import ROOT, read, named_block, keyed_blocks, vanilla_root
+
+
+diplomacy = read('common/new_diplomatic_actions/00_diplomatic_actions.txt')
+loans = [block for _, block in keyed_blocks(diplomacy, 'add_entry') if 'name = SIZE_OF_LOANS' in block]
+assert len(loans) == 2
+for block, weight in zip(loans, (10, -20)):
+    export = named_block(block, 'export_to_variable')
+    assert 'value = trigger_value:num_of_loans' in export
+    assert 'who = FROM' in export and 'variable_name = ai_value' in export
+    assert 'num_of_loans = 1' in named_block(block, 'FROM')
+    assert f'value = {weight}' in named_block(block, 'multiply_variable')
+on_actions = read('common/on_actions/00_on_actions.txt')
+hook = named_block(on_actions, 'on_trade_good_changed')
+coal = named_block(named_block(named_block(hook, 'ROOT'), 'if'), 'limit')
+assert re.search(r'is_city = yes\s+trade_goods = coal\s+'
+                 r'owner = \{ exists = yes economic_ideas = 3 \}\s+'
+                 r'has_manufactory_trigger = yes', coal)
+assert 'FROM = { economic_ideas = 3 }' not in hook
+assert 'NOT = { owner = { exists = yes has_reform = jap_gokaido_reform } }' in on_actions
+assert 'FROM = { exists = yes has_reform = religious_permanent_revolution_reform }' in on_actions
+game = vanilla_root()
+if game:
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from build_runtime_scope_fixes import outputs
+    for path, expected in outputs(game):
+        assert read(path) == expected, path
+else:
+    print('SKIP: exact vanilla delta (installed EU4 not found)')
 
 
 decision = named_block(read('decisions/NovgorodZalesyeDecisions.txt'), 'nov_north_slavic_consolidation')

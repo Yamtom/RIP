@@ -1215,7 +1215,7 @@ DATA['rip_ro_myth_state_war']='§RPaused: war§!'
 DATA['rip_ro_myth_state_faith']='§RPaused: faith§!'
 DATA['rip_ro_myth_why_active']='§GThe myth has matured: its bonus is active.§!'
 DATA['rip_ro_myth_why_counting']='§GCounting: the see is protected now.§!'
-DATA['rip_ro_myth_why_war']='§RPaused: the see is Orthodox, but its owner is at war with us or is not of the Russian Orthodox Church.§!'
+DATA['rip_ro_myth_why_war']='§RPaused: the see is Orthodox, but its owner is at war with us, or is neither our subject nor an Orthodox ally.§!'
 DATA['rip_ro_myth_why_faith']='§RPaused: the see is not ours, and its faith is neither Orthodox nor Muscovite Orthodox.§!'
 for city,province in (('novgorod',310),('moscow',295),('kyiv',280),('constantinople',151),('jerusalem',379)):
  variable=f'rip_ro_myth_years_{city}'

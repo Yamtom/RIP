@@ -49,6 +49,7 @@ country_decisions = {
 			add_prestige = 25
 			set_country_flag = rus_flag
 			add_government_reform = kyivan_rus_reform
+			rip_kie_record_missions_effect = yes
 			change_tag = KRU
 			swap_non_generic_missions = yes
 			on_change_tag_effect = yes
@@ -309,6 +310,7 @@ country_decisions = {
 		effect = {
 			add_prestige = 25
 			add_government_reform = ruthenian_factional_empire_reform
+			rip_kie_record_missions_effect = yes
 			change_tag = KRU
 			set_country_flag = rus_flag
 			set_country_flag = kyiv_path_factional_ruthenia
@@ -415,6 +417,7 @@ country_decisions = {
 			}
 			set_country_flag = kyiv_path_veche_republic
 			add_government_reform = kyivan_veche_reform
+			rip_kie_record_missions_effect = yes
 			change_tag = KRU
 			set_country_flag = rus_flag
 			set_country_flag = kyiv_path_chosen
@@ -512,6 +515,7 @@ country_decisions = {
 			}
 			set_country_flag = kyiv_path_metropolitanate
 			add_government_reform = kyivan_metropolitanate_reform
+			rip_kie_record_missions_effect = yes
 			change_tag = KRU
 			set_country_flag = rus_flag
 			set_country_flag = kyiv_path_chosen
@@ -744,6 +748,117 @@ country_decisions = {
 		}
 		ai_will_do = {
 			factor = 1
+		}
+	}
+
+	kyiv_fund_regional_institutions = {
+		potential = {
+			OR = {
+				has_reform = kyivan_cesarstvo_reform
+				AND = {
+					OR = {
+						tag = KIE
+						tag = KRU
+						tag = UKR
+					}
+					total_development = 250
+				}
+			}
+		}
+		allow = {
+			is_at_war = no
+			treasury = 1500
+			NOT = { has_country_modifier = KIE_regional_institutions_funded }
+		}
+		effect = {
+			add_years_of_income = -1.5
+			add_treasury = -500
+			add_country_modifier = {
+				name = KIE_regional_institutions_funded
+				duration = 5475
+			}
+			custom_tooltip = kyiv_fund_regional_institutions_tt
+			hidden_effect = {
+				set_variable = { which = rip_inst_fund_steps value = 3 }
+				while = {
+					limit = {
+						check_variable = { which = rip_inst_fund_steps value = 1 }
+						any_owned_province = {
+							is_city = yes
+							is_state_core = ROOT
+							NOT = { has_province_flag = rip_inst_funded_step }
+						}
+					}
+					subtract_variable = { which = rip_inst_fund_steps value = 1 }
+					random_owned_province = {
+						limit = {
+							is_city = yes
+							is_state_core = ROOT
+							NOT = { has_province_flag = rip_inst_funded_step }
+						}
+						set_province_flag = rip_inst_funded_step
+						add_base_production = 1
+						add_local_autonomy = -10
+					}
+				}
+				every_owned_province = {
+					limit = { has_province_flag = rip_inst_funded_step }
+					clr_province_flag = rip_inst_funded_step
+				}
+				set_variable = { which = rip_inst_fund_steps value = 0 }
+			}
+			if = {
+				limit = { has_reform = kyivan_cesarstvo_reform }
+				add_government_power = {
+					mechanic_type = kyivan_peoples_gathering_mechanic
+					power_type = kyivan_peoples_gathering
+					value = 5
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { treasury = 2500 }
+			}
+		}
+	}
+
+	kyiv_endow_civic_foundations = {
+		potential = {
+			OR = {
+				has_reform = kyivan_cesarstvo_reform
+				AND = {
+					OR = {
+						tag = KIE
+						tag = KRU
+						tag = UKR
+					}
+					total_development = 250
+				}
+			}
+		}
+		allow = {
+			is_at_war = no
+			treasury = 1200
+			NOT = { has_country_modifier = KIE_civic_foundations_endowed }
+		}
+		effect = {
+			add_years_of_income = -1.0
+			add_treasury = -400
+			add_prestige = 10
+			add_country_modifier = {
+				name = KIE_civic_foundations_endowed
+				duration = 5475
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { treasury = 2000 }
+			}
 		}
 	}
 }

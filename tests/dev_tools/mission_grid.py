@@ -35,7 +35,7 @@ from check_vanilla_mission_sync import parse  # noqa: E402
 from clausewitz_testlib import vanilla_root  # noqa: E402
 
 TATAR = {"GOL", "CRI", "NOG", "KAZ", "SHY", "GLH", "SIB", "BSH", "AST", "QAS", "KZH", "CHG", "KAS"}
-KNOWN_FALSE = {"map_setup", "has_country_flag", "has_global_flag", "is_random_new_world", "ai"}
+KNOWN_FALSE = {"map_setup", "has_global_flag", "is_random_new_world", "ai"}
 
 
 def load_files(vanilla_only: bool) -> dict[str, str]:
@@ -53,9 +53,11 @@ def load_files(vanilla_only: bool) -> dict[str, str]:
 
 
 class Context:
-    def __init__(self, tag: str, dlcs: set[str]):
+    def __init__(self, tag: str, dlcs: set[str], flags: set[str] | None = None, was_tags: set[str] | None = None):
         self.tag = tag
         self.dlcs = dlcs
+        self.flags = flags or set()
+        self.was_tags = was_tags or set()
         self.assumed: set[str] = set()
 
     def leaf(self, key: str, value: str) -> bool:
@@ -63,9 +65,11 @@ class Context:
         if key == "tag":
             return value == self.tag
         if key == "was_tag":
-            return value == self.tag
+            return value == self.tag or value in self.was_tags
         if key == "has_dlc":
             return value in self.dlcs
+        if key == "has_country_flag":
+            return value in self.flags
         if key in ("is_tatar_nation", "was_tatar_nation"):
             return (self.tag in TATAR) == (value == "yes")
         if key in ("is_mongol_nation", "was_mongol_nation", "is_moghulistan_nation", "was_moghulistan_nation"):
@@ -154,6 +158,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--tag", required=True)
     parser.add_argument("--dlc", default=None)
+    parser.add_argument("--flags", default="")
+    parser.add_argument("--was-tag", default="")
     parser.add_argument("--tails", action="store_true")
     parser.add_argument("--vanilla-only", action="store_true")
     args = parser.parse_args()
@@ -166,7 +172,9 @@ def main() -> int:
         dlcs = names
     else:
         dlcs = {d.strip() for d in args.dlc.split(",") if d.strip()}
-    ctx = Context(args.tag, dlcs)
+    flags = {f.strip() for f in args.flags.split(",") if f.strip()}
+    was_tags = {t.strip() for t in args.was_tag.split(",") if t.strip()}
+    ctx = Context(args.tag, dlcs, flags=flags, was_tags=was_tags)
     placed = layout(files, ctx)
 
     by_slot: dict[int, list] = defaultdict(list)
