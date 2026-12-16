@@ -24,7 +24,7 @@ KIE_missions_2 = {
 				area = white_ruthenia_area
 			}
 			NOT = {
-				owned_by = ROOT
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 		trigger = {
@@ -70,9 +70,17 @@ KIE_missions_2 = {
 	}
 
 	KIE_agriculture = {
-		icon = mission_high_income
+		icon = rip_gfx_mission_skovoroda_icon
 		position = 3
 		required_missions = { KIE_subjugate_white_ruthenia }
+		provinces_to_highlight = {
+			owned_by = ROOT
+			OR = {
+				trade_goods = grain
+				trade_goods = livestock
+			}
+			NOT = { development = 8 }
+		}
 		# The text is about grain, so the gate counts developed grain and
 		# cattle land instead of workshops and counting houses.
 		trigger = {
@@ -99,10 +107,14 @@ KIE_missions_2 = {
 		required_missions = { KIE_agriculture KIE_friend_or_foe }
 		provinces_to_highlight = {
 			OR = {
-				area = chernigov_area
-			}
-			NOT = {
-				owned_by = ROOT
+				AND = {
+					area = chernigov_area
+					NOT = { country_or_non_sovereign_subject_holds = ROOT }
+				}
+				AND = {
+					province_id = 289
+					NOT = { development = 15 }
+				}
 			}
 		}
 		trigger = {
@@ -331,9 +343,27 @@ KIE_missions_2 = {
 		required_missions = { KIE_integrate_novgorod }
 		position = 7
 		provinces_to_highlight = {
-			area = moscow_area
-			NOT = {
-				country_or_non_sovereign_subject_holds = ROOT
+			OR = {
+				AND = {
+					area = moscow_area
+					NOT = { country_or_non_sovereign_subject_holds = ROOT }
+				}
+				AND = {
+					region = russia_region
+					NOT = { country_or_non_sovereign_subject_holds = ROOT }
+					ROOT = {
+						NOT = {
+							num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+								region = russia_region
+								value = 23
+							}
+						}
+					}
+				}
+				AND = {
+					province_id = 295
+					NOT = { development = 30 }
+				}
 			}
 		}
 		trigger = {

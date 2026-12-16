@@ -150,6 +150,7 @@ LOCKED_BRANCH_MISSIONS = (
 
 # Each entry is (registered sprite name, checked-in source PNG stem).
 AUTHORED_MISSION_ART = (
+    ('rip_gfx_mission_skovoroda_icon', 'skovoroda'),
     ('rip_gfx_mission_mazepa_patronage_icon', 'mazepa_patronage'),
     ('rip_gfx_mission_dnieper_chaika_icon', 'dnieper_chaika'),
     ('rip_gfx_mission_ruthenian_granaries_icon', 'ruthenian_granaries'),

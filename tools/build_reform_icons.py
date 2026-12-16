@@ -93,6 +93,8 @@ class Icon:
 
 
 ICONS = (
+    Icon("skovoroda", "art_src/interface/government_reform_icons/source/skovoroda.png",
+         False, (0, 0, 1254, 1254), "Skovoroda and the calling of work"),
     Icon("cossack_host", "gfx/interface/missions/dlc_missions/third_rome/russian_minors/mission_recruit_the_cossacks.dds",
          True, (3, 9, 57, 63), "a Cossack rider with a lance and a pennant on the open steppe"),
     Icon("zaz_free_host", "gfx/interface/missions/mission_cossack_cavalry.dds",
