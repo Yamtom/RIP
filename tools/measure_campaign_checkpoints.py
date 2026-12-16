@@ -1,7 +1,8 @@
 """Read the state of the RIP region from uncompressed EU4 1.37.5 observer saves."""
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -11,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
 from clausewitz_testlib import _mask_comments_and_strings, matching_brace
 
 TAG = rb"[A-Z0-9]{3}"
-DEFAULT_TAGS = "KIE KRU UKR ZAZ HET POL LIT PLC MOS RUS HLC VLN PDL PRL CHR UZH MOL"
+DEFAULT_TAGS = "KIE KRU UKR ZAZ HET POL LIT PLC MOS RUS HLC VLN PDL PRL CHR UZH MOL GOL CRI AST NOG KAZ"
 START_LINE = re.compile(rb'(?m)^date=(\d+\.\d+\.\d+)\r?$')
 FORT_MAINTENANCE_INDEX = 8  # rakaly/eu4save, Query.expense_ledger_breakdown
 PAID_PROJECTS = {
@@ -130,6 +131,7 @@ def measure(path, tags, sources):
             )
 
     subjects = defaultdict(set)
+    overlords = defaultdict(dict)
     alliances = defaultdict(dict)
     for kind, relation in records(diplomacy, b"dependency|alliance", 1):
         first = field(relation, "first", 2)
@@ -139,7 +141,9 @@ def measure(path, tags, sources):
         if not (first in development and second in development and formed <= date_tuple(date) < ended):
             continue
         if kind == "dependency":
-            if field(relation, "subject_type", 2) not in INDEPENDENT_DEPENDENCIES:
+            subject_type = field(relation, "subject_type", 2)
+            overlords[second][first] = subject_type
+            if subject_type not in INDEPENDENT_DEPENDENCIES:
                 subjects[first].add(second)
         else:
             alliances[first][second] = formed
@@ -148,6 +152,7 @@ def measure(path, tags, sources):
     country_tags = b"|".join(tag.encode() for tag in tags)
     country_data = dict(records(countries, country_tags, 1))
     dependents = set().union(*subjects.values())
+    province_counts = Counter(province_owners.values())
     metrics = []
     for tag in tags:
         country = country_data.get(tag, b"")
@@ -167,6 +172,8 @@ def measure(path, tags, sources):
             "tag": tag,
             "survives": alive,
             "sovereign": alive and tag not in dependents,
+            "direct_provinces": province_counts[tag],
+            "overlords": overlords[tag],
             "direct_development": round(development.get(tag, 0), 3),
             "subject_development": round(sum(development[subject] for subject in subject_tags), 3),
             "direct_subjects": subject_tags,
@@ -187,7 +194,15 @@ def measure(path, tags, sources):
             "last_regional_government_order": field(flags, "rip_rg_used", 3),
             "last_border_watch_order": field(flags, "rip_border_watch_laid", 3),
         })
-    return {"date": date, "save": str(path.resolve()), "countries": metrics, "repeat_event_counts": None}
+    return {
+        "date": date,
+        "start_date": field(data, "start_date", 0),
+        "saved_multiplayer_random_seed": field(data, "multiplayer_random_seed", 0),
+        "save": str(path.resolve()),
+        "save_sha256": hashlib.sha256(data).hexdigest(),
+        "countries": metrics,
+        "repeat_event_counts": None,
+    }
 
 
 def main():

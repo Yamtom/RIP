@@ -324,3 +324,7 @@ Count normal and постійний claims from the checkpoint saves and compare
 
 Доти стан лишається **у роботі**.
 
+## Порівняння степових кампаній
+
+Див. [зрізи Золотої Орди й вимоги до порівняння](GOL_STEPPE_BASELINE_20261216.uk.md).
+
