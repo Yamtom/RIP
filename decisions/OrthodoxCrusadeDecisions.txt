@@ -3,14 +3,14 @@ country_decisions = {
 
 orthodox_crusade_constantinople = {
 	major = yes
-	potential = { rip_faith_is_eastern_orthodox = yes is_year = 1525 151 = { NOT = { owned_by = ROOT } } }
+	potential = { rip_faith_is_eastern_orthodox = yes is_year = 1600 151 = { NOT = { owned_by = ROOT } } }
 	provinces_to_highlight = { province_id = 151 }
-	allow = { rip_crusade_can_start_trigger = yes 151 = { custom_trigger_tooltip = { tooltip = rip_crusade_eligible_owner_tt rip_crusade_target_province_trigger = yes } } }
+	allow = { has_institution = global_trade rip_crusade_can_start_trigger = yes 151 = { custom_trigger_tooltip = { tooltip = rip_crusade_eligible_owner_tt rip_crusade_target_province_trigger = yes } } }
 	effect = {
 		custom_tooltip = rip_crusade_launch_tt
 		hidden_effect = {
 			rip_crusade_start_effect = {
-				PROVINCE = 151 YEAR = 1525
+				PROVINCE = 151 YEAR = 1600
 				ACTIVE_FLAG = orthodox_crusade_constantinople_active
 				TARGET_FLAG = orthodox_crusade_target_constantinople
 				CAMPAIGN = orthodox_crusade_for_constantinople
