@@ -65,6 +65,10 @@ KIE_missions_1 = {
 		icon = dominant_economy
 		required_missions = { KIE_subjugate_volynians }
 		position = 3
+		provinces_to_highlight = {
+			owned_by = ROOT
+			NOT = { has_building = workshop }
+		}
 		trigger = {
 			num_of_owned_provinces_with = {
 				value = 10
@@ -291,35 +295,44 @@ KIE_missions_3 = {
 				}
 			}
 			calc_true_if = {
-				east_dniepr_area = {
-					type = all
-					country_or_non_sovereign_subject_holds = ROOT
-				}
-				podolia_volhynia_area = {
-					type = all
-					country_or_non_sovereign_subject_holds = ROOT
-				}
-				OR = {
-					yedisan_area = {
+				custom_trigger_tooltip = {
+					tooltip = KIE_friend_or_foe_left_bank_tt
+					east_dniepr_area = {
 						type = all
-						OR = {
-							country_or_non_sovereign_subject_holds = ROOT
-							owner = { alliance_with = ROOT }
-						}
+						country_or_non_sovereign_subject_holds = ROOT
 					}
-					AND = {
-						OR = {
-							alliance_with = CRI
-							alliance_with = GOL
-							alliance_with = GLH
-						}
-						OR = {
-							AND = {
-								exists = CRI
-								is_neighbor_of = CRI
+				}
+				custom_trigger_tooltip = {
+					tooltip = KIE_friend_or_foe_podolia_tt
+					podolia_volhynia_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = KIE_friend_or_foe_steppe_tt
+					OR = {
+						yedisan_area = {
+							type = all
+							OR = {
+								country_or_non_sovereign_subject_holds = ROOT
+								owner = { alliance_with = ROOT }
 							}
-							exists = GLH
-							exists = GOL
+						}
+						AND = {
+							OR = {
+								alliance_with = CRI
+								alliance_with = GOL
+								alliance_with = GLH
+							}
+							OR = {
+								AND = {
+									exists = CRI
+									is_neighbor_of = CRI
+								}
+								exists = GLH
+								exists = GOL
+							}
 						}
 					}
 				}
@@ -340,30 +353,7 @@ KIE_missions_3 = {
 				"
 				first_effect = "
 					add_dip_power = 50
-					east_dniepr_area = {
-						limit = {
-							NOT = { is_core = ROOT }
-							NOT = { is_permanent_claim = ROOT }
-							NOT = { country_or_non_sovereign_subject_holds = ROOT }
-						}
-						add_permanent_claim = ROOT
-					}
-					podolia_volhynia_area = {
-						limit = {
-							NOT = { is_core = ROOT }
-							NOT = { is_permanent_claim = ROOT }
-							NOT = { country_or_non_sovereign_subject_holds = ROOT }
-						}
-						add_permanent_claim = ROOT
-					}
-					yedisan_area = {
-						limit = {
-							NOT = { is_core = ROOT }
-							NOT = { is_permanent_claim = ROOT }
-							NOT = { country_or_non_sovereign_subject_holds = ROOT }
-						}
-						add_permanent_claim = ROOT
-					}
+					rip_kie_friend_or_foe_allied_claims = yes
 				"
 				second_custom_tooltip = KIE_friend_or_foe_conquest_tt
 				second_limit = "
@@ -432,17 +422,17 @@ KIE_missions_3 = {
 				area = red_ruthenia_area
 			}
 			NOT = {
-				owned_by = ROOT
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 		trigger = {
 			moldavia_area = {
 				type = all
-				owned_by = ROOT
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 			red_ruthenia_area = {
 				type = all
-				owned_by = ROOT
+				country_or_non_sovereign_subject_holds = ROOT
 			}
 		}
 		effect = {
@@ -529,6 +519,16 @@ KIE_missions_3 = {
 		}
 		provinces_to_highlight = {
 			province_id = 280
+			OR = {
+				NOT = { owned_by = ROOT }
+				AND = {
+					ROOT = {
+						has_dlc = "Third Rome"
+						uses_patriarch_authority = yes
+					}
+					NOT = { has_state_patriach = yes }
+				}
+			}
 		}
 		effect = {
 			set_country_flag = rip_kyiv_see_elevated
@@ -624,7 +624,7 @@ KIE_missions_5 = {
 	}
 
 	KIE_brotherhood_schools = {
-		icon = petro_mohyla
+		icon = mission_develop_kiev
 		position = 4
 		required_missions = { KIE_magdeburg_law }
 		provinces_to_highlight = {
@@ -636,7 +636,11 @@ KIE_missions_5 = {
 		# realm of another faith can patronise Kyiv's Orthodox community instead
 		# of building the whole parish network itself.
 		trigger = {
-			adm_tech = 10
+			has_institution = printing_press
+			OR = {
+				is_year = 1600
+				adm_tech = 16
+			}
 			280 = {
 				owned_by = ROOT
 			}
@@ -682,6 +686,7 @@ KIE_missions_5 = {
 			}
 		}
 		effect = {
+			set_country_flag = rip_kie_city_schools
 			add_country_modifier = {
 				name = KIE_brotherhood_schools
 				duration = 5475
@@ -707,7 +712,7 @@ KIE_missions_5 = {
 				"
 				first_effect = "
 					add_adm_power = 50
-					add_innovativeness = 1
+					add_innovativeness_small_effect = yes
 				"
 				second_custom_tooltip = KIE_brotherhood_patronage_reward_tt
 				second_limit = "
@@ -764,6 +769,7 @@ KIE_missions_4_host = {
 			num_of_cavalry = 10
 		}
 		effect = {
+			set_country_flag = rip_kie_host_mustered
 			add_country_modifier = {
 				name = "KIE_cossacks"
 				duration = 5475
@@ -877,6 +883,20 @@ KIE_missions_4_trade = {
 		icon = mission_arabian_sea_trade
 		required_missions = { KIE_dniestr_trade_route }
 		position = 7
+		provinces_to_highlight = {
+			owned_by = ROOT
+			OR = {
+				AND = {
+					NOT = { has_building = marketplace }
+					NOT = { has_building = trade_depot }
+					NOT = { has_building = stock_exchange }
+				}
+				AND = {
+					province_has_center_of_trade_of_level = 1
+					NOT = { province_has_center_of_trade_of_level = 2 }
+				}
+			}
+		}
 		trigger = {
 			has_estate = estate_burghers
 			num_of_owned_provinces_with = {

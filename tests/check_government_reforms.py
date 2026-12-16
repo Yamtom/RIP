@@ -747,12 +747,20 @@ def check_reachability_and_scope(failures: list[str], reforms: str) -> None:
 
     vln_voivodeship = normalized(named_block(reforms, "vln_voivodeship_reform"))
     volhynian_host = normalized(named_block(reforms, "vln_cossack_host_reform"))
+    vln_senate = normalized(read("common/government_mechanics/rip_vln_magnate_senate.txt"))
     require(
         failures,
-        "allow = { NOT = { has_reform = vln_cossack_host_reform } } government_abilities = { vln_magnate_senate_mechanic }"
-        in vln_voivodeship,
-        "vln_voivodeship_reform does not gate vln_magnate_senate_mechanic in a conditional against vln_cossack_host_reform",
+        "government_abilities = { vln_magnate_senate_mechanic }" in vln_voivodeship
+        and "NOT = { has_reform = vln_cossack_host_reform }" in vln_senate,
+        "vln_voivodeship_reform does not attach vln_magnate_senate_mechanic or rip_vln_magnate_senate does not gate against vln_cossack_host_reform",
     )
+    for _, cond_block in keyed_blocks(reforms, "conditional"):
+        cond_allow = normalized(named_block(cond_block, "allow")) if "allow = {" in cond_block else ""
+        require(
+            failures,
+            "has_reform" not in cond_allow,
+            f"conditional.allow must not call country trigger has_reform (no valid CountryTag scope): {cond_allow[:120]}",
+        )
     for senate_modifier in (
         "vln_senate_convened",
         "vln_magnate_house_bought",

@@ -78,6 +78,148 @@ kyivan_throne_concord_mechanic = {
 			on_min_reached = { add_country_modifier = { name = kyivan_throne_in_disarray duration = 1825 } }
 		}
 	}
+	interactions = {
+		kyiv_cesar_land_integration = {
+			icon = GFX_rip_kyiv_grants
+			cost_type = kyivan_throne_concord
+			cost = 25
+			cooldown_years = 10
+			trigger = {
+				has_reform = kyivan_cesarstvo_reform
+				treasury = 150
+				NOT = { has_country_modifier = KIE_cesar_land_integration_charter }
+			}
+			effect = {
+				add_years_of_income = -0.35
+				add_government_power = {
+					mechanic_type = kyivan_peoples_gathering_mechanic
+					power_type = kyivan_peoples_gathering
+					value = 15
+				}
+				add_country_modifier = {
+					name = KIE_cesar_land_integration_charter
+					duration = 3650
+				}
+				custom_tooltip = kyiv_cesar_land_integration_effect_tt
+				hidden_effect = {
+					set_variable = { which = rip_cesar_charter_steps value = 5 }
+					while = {
+						limit = {
+							check_variable = { which = rip_cesar_charter_steps value = 1 }
+							any_owned_province = {
+								is_city = yes
+								NOT = { has_province_flag = rip_cesar_charter_applied }
+								OR = {
+									local_autonomy = 15
+									nationalism = 1
+									has_owner_accepted_culture = no
+								}
+							}
+						}
+						subtract_variable = { which = rip_cesar_charter_steps value = 1 }
+						random_owned_province = {
+							limit = {
+								is_city = yes
+								NOT = { has_province_flag = rip_cesar_charter_applied }
+								OR = {
+									local_autonomy = 15
+									nationalism = 1
+									has_owner_accepted_culture = no
+								}
+							}
+							set_province_flag = rip_cesar_charter_applied
+							add_local_autonomy = -10
+							add_nationalism = -3
+						}
+					}
+					every_owned_province = {
+						limit = { has_province_flag = rip_cesar_charter_applied }
+						clr_province_flag = rip_cesar_charter_applied
+					}
+					set_variable = { which = rip_cesar_charter_steps value = 0 }
+				}
+			}
+			ai_chance = {
+				factor = 1
+				modifier = {
+					factor = 5
+					has_government_power = { mechanic_type = kyivan_throne_concord_mechanic power_type = kyivan_throne_concord value = 80 }
+				}
+				modifier = {
+					factor = 2
+					treasury = 1000
+				}
+			}
+		}
+		kyiv_cesar_estates_and_magistrates = {
+			icon = GFX_rip_kyiv_snem
+			cost_type = kyivan_throne_concord
+			cost = 25
+			cooldown_years = 10
+			trigger = {
+				has_reform = kyivan_cesarstvo_reform
+				treasury = 150
+				NOT = { has_country_modifier = KIE_cesar_magistrate_charter }
+				NOT = { has_country_modifier = KIE_cesar_estates_accord }
+				NOT = { has_country_modifier = KIE_cesar_imperial_tribunal }
+			}
+			effect = {
+				add_years_of_income = -0.35
+				if = {
+					limit = { ai = no }
+					country_event = { id = kyiv_cesarstvo.1 }
+				}
+				else = {
+					add_country_modifier = { name = KIE_cesar_estates_accord duration = 3650 }
+				}
+			}
+			ai_chance = {
+				factor = 1
+				modifier = {
+					factor = 5
+					has_government_power = { mechanic_type = kyivan_throne_concord_mechanic power_type = kyivan_throne_concord value = 80 }
+				}
+				modifier = {
+					factor = 2
+					treasury = 1000
+				}
+			}
+		}
+		kyiv_cesar_cossack_compact = {
+			icon = GFX_rip_kyiv_druzhyna
+			cost_type = kyivan_throne_concord
+			cost = 30
+			cooldown_years = 10
+			trigger = {
+				has_reform = kyivan_cesarstvo_reform
+				treasury = 150
+				NOT = { has_country_modifier = KIE_cesar_regimental_courts }
+				NOT = { has_country_modifier = KIE_cesar_mixed_jurisdiction }
+				NOT = { has_country_modifier = KIE_cesar_chancery_oversight }
+			}
+			effect = {
+				add_years_of_income = -0.40
+				if = {
+					limit = { ai = no }
+					country_event = { id = kyiv_cesarstvo.2 }
+				}
+				else = {
+					add_country_modifier = { name = KIE_cesar_mixed_jurisdiction duration = 3650 }
+				}
+			}
+			ai_chance = {
+				factor = 1
+				modifier = {
+					factor = 5
+					has_government_power = { mechanic_type = kyivan_throne_concord_mechanic power_type = kyivan_throne_concord value = 80 }
+				}
+				modifier = {
+					factor = 2
+					treasury = 1000
+				}
+			}
+		}
+	}
 }
 
 kyivan_peoples_gathering_mechanic = {
