@@ -1,7 +1,7 @@
 # Shared additions to the base and DLC trees. Never replace a vanilla series.
 #
 # Moscow and Russia. The Domination tree (DOM_Russia_Missions.txt) is the one the mod owns; its column 1 ends on
-# mos_rus_europes_greatest_power (row 8 for Moscow), so Moscow's chain hangs from that mission at rows 9-11.
+# mos_rus_europes_greatest_power (row 8 for Moscow), so Moscow's contacts use rows 9-11, with the Civil War as their prerequisite.
 # Once Russia is formed with Domination, DOM_Russia_Missions.txt fills rows 10-11 (Sudebnik, Book of Royal Degrees)
 # and later rows 14-15 upon rus_modernized_russia (Russian Navy, Monopolize Novgorod) plus the Age of Revolution
 # arrow on row 16. Therefore Russia with Domination (including NOV -> RUS) uses its own *_rus twin at rows 17-19
@@ -28,7 +28,7 @@ rip_russian_ruthenian_contacts = {
 	rip_rus_kyiv_scribes = {
 		icon = mission_alliances
 		position = 9
-		required_missions = { mos_rus_europes_greatest_power }
+		required_missions = { mos_the_civil_war }
 		trigger = {
 			280 = { rip_ruthenian_mission_contact = yes } # Kyiv
 			dip_power = 50

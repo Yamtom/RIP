@@ -39,8 +39,9 @@ def check_layout():
                     continue
                 assert "NOT = { map_setup = map_setup_random }" in potential, name
                 previous = []
+                first_row = {1: 12, 5: 15}[slot] if tag == "RUT" else 1
                 for index, (mission, row, requires) in enumerate(missions, 1):
-                    assert row == index and requires == previous, mission
+                    assert row == first_row + index - 1 and requires == previous, mission
                     assert (slot, row) not in cells, (tag, slot, row)
                     previous = [mission]
                     cells.add((slot, row))
@@ -117,6 +118,17 @@ def check_entry_points():
         ukr = {mission for _, _, potential, rows in series if "tag = UKR" in potential for mission, _, _ in rows}
         rut = {mission for _, _, potential, rows in series if "tag = RUT" in potential for mission, _, _ in rows}
         assert ukr == rut and rut, filename
+    inherited = [
+        item
+        for filename in ("Kyiv_Shared_Missions", "Kyiv_Successors_Missions")
+        for item in parse_series_in_file(f"missions/{filename}.txt")
+        if "tag = RUT" in item[2]
+    ]
+    for name, slot, potential, missions in parse_series_in_file("missions/zzzz_Ruthenian_Tsardom_Missions.txt"):
+        assert "tag = RUT" in potential
+        previous_rows = [row for _, other_slot, _, rows in inherited if other_slot == slot
+                         for _, row, _ in rows]
+        assert previous_rows and min(row for _, row, _ in missions) > max(previous_rows), name
     change = named_block(read("decisions/RIP_StateSymbolsDecisions.txt"), "adopt_the_trident")
     assert all(token in change for token in ("tag = UKR", "NOT = { exists = RUT }", "change_tag = RUT",
                                             "add_government_reform = rip_rut_tsardom_reform", "id = ideagroups.1"))

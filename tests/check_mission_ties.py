@@ -16,7 +16,7 @@ from clausewitz_testlib import ROOT, read, vanilla_root  # noqa: E402
 # "adjacent" rows are checked against the tail of the column instead of a fixed number (a root stacks under whatever is there).
 CASES = [
     ("Moscow, Domination", "MOS", None, [
-        ("rip_rus_kyiv_scribes", 1, 9, "mos_rus_europes_greatest_power"),
+        ("rip_rus_kyiv_scribes", 1, 9, "mos_the_civil_war"),
         ("rip_rus_copy_ruthenian_books", 1, 10, "rip_rus_kyiv_scribes"),
         ("rip_rus_ruthenian_press", 1, 11, "rip_rus_copy_ruthenian_books")]),
     # Russia stacks its *_rus twin cleanly below all Domination column-1 missions (including modernized navy/Novgorod).
