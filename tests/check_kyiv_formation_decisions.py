@@ -14,6 +14,7 @@ for decision in ("polesian_nation", "polotsk_nation", "belarus_nation"):
 polesia_potential = normalized(named_block(named_block(regional, "polesian_nation"), "potential"))
 for major_tag in ("KIE", "UKR", "RUT", "VOL", "HLC", "VLN", "CHR", "PLT", "ZAZ", "HET", "SMO"):
     assert f"NOT = {{ tag = {major_tag} }}" in polesia_potential, major_tag
+assert "tag = SMK" not in polesia_potential
 assert "tag = TRV" in polesia_potential
 assert "NOT = { government_rank = 2 }" in polesia_potential
 assert "NOT = { num_of_cities = 10 }" in polesia_potential

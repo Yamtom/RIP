@@ -133,7 +133,7 @@ Definition of done для історичного пакета:
 
 <!-- RIP_INVENTORY_START -->
 - Реєстрації тегів мода: **22** (`BLR`, `HET`, `HLC`, `IZM`, `KHK`, `KRU`, `KUY`, `MSK`, `MSL`, `ODS`, `OKH`, `PDL`, `PRL`, `RPS`, `RUT`, `SMY`, `SRK`, `TRV`, `UZH`, `VLN`, `VTB`, `ZLK`).
-- Події: **962** визначень у **136** файлах `events/*.txt`.
+- Події: **964** визначень у **137** файлах `events/*.txt`.
 - Гейт: **189** перевірок; кількість не означає, що вони пройшли.
 <!-- RIP_INVENTORY_END -->
 
