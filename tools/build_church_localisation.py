@@ -1215,7 +1215,7 @@ DATA['rip_ro_myth_state_war']='§RPaused: war§!'
 DATA['rip_ro_myth_state_faith']='§RPaused: faith§!'
 DATA['rip_ro_myth_why_active']='§GThe myth has matured: its bonus is active.§!'
 DATA['rip_ro_myth_why_counting']='§GCounting: the see is protected now.§!'
-DATA['rip_ro_myth_why_war']='§RPaused: the see is Orthodox, but its owner is at war with us.§!'
+DATA['rip_ro_myth_why_war']='§RPaused: the see is Orthodox, but its owner is at war with us or is not of the Russian Orthodox Church.§!'
 DATA['rip_ro_myth_why_faith']='§RPaused: the see is not ours, and its faith is neither Orthodox nor Muscovite Orthodox.§!'
 for city,province in (('novgorod',310),('moscow',295),('kyiv',280),('constantinople',151),('jerusalem',379)):
  variable=f'rip_ro_myth_years_{city}'
@@ -1226,7 +1226,7 @@ for city,province in (('novgorod',310),('moscow',295),('kyiv',280),('constantino
  # that is not protected can only be held by a country at war with us.
  holds=((f'OR = {{ has_country_flag = rip_ro_myth_complete_{city} check_variable = {{ which = {variable} value = 30 }} }}','active'),
         (f'rip_ro_holy_city_{city}_protected = yes','counting'),
-        (f'{province} = {{ religion = orthodox }}','war'),
+        (f'{province} = {{ OR = {{ religion = orthodox religion = russian_orthodox }} }}','war'),
         ('always = yes','faith'))
  for kind in ('state','why'):
   custom+=defined('GetRipRoMyth'+kind.title()+city.title(),[(gate,f'rip_ro_myth_{kind}_{what}') for gate,what in holds])

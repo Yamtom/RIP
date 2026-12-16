@@ -1,15 +1,21 @@
-# Country scope. A see is protected while we own it, while it is Muscovite Orthodox, or while it
-# is Orthodox and its owner is not at war with us. One year of the sacred myth counts only then.
+# Country scope. A see is protected while we own it, or while it is Orthodox (or Muscovite Orthodox)
+# and its owner is of the Russian Orthodox Church and not at war with us; an owner of any other
+# faith does not count. One year of the sacred myth counts only then.
 # The yearly pulse and the Holy Cities Register both read these, so the panel cannot disagree.
 
 rip_ro_holy_city_novgorod_protected = {
 	310 = {
 		OR = {
 			owned_by = ROOT
-			religion = russian_orthodox
 			AND = {
-				religion = orthodox
-				owner = { NOT = { war_with = ROOT } }
+				OR = {
+					religion = orthodox
+					religion = russian_orthodox
+				}
+				owner = {
+					religion = russian_orthodox
+					NOT = { war_with = ROOT }
+				}
 			}
 		}
 	}
@@ -19,10 +25,15 @@ rip_ro_holy_city_moscow_protected = {
 	295 = {
 		OR = {
 			owned_by = ROOT
-			religion = russian_orthodox
 			AND = {
-				religion = orthodox
-				owner = { NOT = { war_with = ROOT } }
+				OR = {
+					religion = orthodox
+					religion = russian_orthodox
+				}
+				owner = {
+					religion = russian_orthodox
+					NOT = { war_with = ROOT }
+				}
 			}
 		}
 	}
@@ -32,10 +43,15 @@ rip_ro_holy_city_kyiv_protected = {
 	280 = {
 		OR = {
 			owned_by = ROOT
-			religion = russian_orthodox
 			AND = {
-				religion = orthodox
-				owner = { NOT = { war_with = ROOT } }
+				OR = {
+					religion = orthodox
+					religion = russian_orthodox
+				}
+				owner = {
+					religion = russian_orthodox
+					NOT = { war_with = ROOT }
+				}
 			}
 		}
 	}
@@ -45,10 +61,15 @@ rip_ro_holy_city_constantinople_protected = {
 	151 = {
 		OR = {
 			owned_by = ROOT
-			religion = russian_orthodox
 			AND = {
-				religion = orthodox
-				owner = { NOT = { war_with = ROOT } }
+				OR = {
+					religion = orthodox
+					religion = russian_orthodox
+				}
+				owner = {
+					religion = russian_orthodox
+					NOT = { war_with = ROOT }
+				}
 			}
 		}
 	}
@@ -58,10 +79,15 @@ rip_ro_holy_city_jerusalem_protected = {
 	379 = {
 		OR = {
 			owned_by = ROOT
-			religion = russian_orthodox
 			AND = {
-				religion = orthodox
-				owner = { NOT = { war_with = ROOT } }
+				OR = {
+					religion = orthodox
+					religion = russian_orthodox
+				}
+				owner = {
+					religion = russian_orthodox
+					NOT = { war_with = ROOT }
+				}
 			}
 		}
 	}

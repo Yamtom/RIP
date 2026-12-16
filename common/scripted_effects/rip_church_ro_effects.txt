@@ -170,6 +170,9 @@ rip_church_ro_monthly_effect = {
  rip_church_ro_enforce_capacity_effect = yes
  change_variable = { which = muscovy_fervor which = rip_church_fervor_income }
  if = { limit = { check_variable = { which = muscovy_fervor value = 100 } } set_variable = { which = muscovy_fervor value = 100 } }
+ # The pool is full: say so once, and say it again only after it has fallen below 90.
+ if = { limit = { check_variable = { which = muscovy_fervor value = 100 } NOT = { has_country_flag = rip_ro_fervor_full_told } } set_country_flag = rip_ro_fervor_full_told country_event = { id = rip_faith.20 } }
+ if = { limit = { NOT = { check_variable = { which = muscovy_fervor value = 90 } } has_country_flag = rip_ro_fervor_full_told } clr_country_flag = rip_ro_fervor_full_told }
 if = { limit = { NOT = { check_variable = { which = muscovy_fervor which = rip_church_fervor_cost } } } rip_church_ro_disable_last_effect = yes }
 if = { limit = { NOT = { check_variable = { which = muscovy_fervor which = rip_church_fervor_cost } } } rip_church_ro_disable_last_effect = yes }
 if = { limit = { NOT = { check_variable = { which = muscovy_fervor which = rip_church_fervor_cost } } } rip_church_ro_disable_last_effect = yes }

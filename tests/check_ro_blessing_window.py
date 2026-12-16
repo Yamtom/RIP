@@ -317,8 +317,9 @@ TRIGGERS.update(parse(read('common/scripted_triggers/rip_ro_holy_cities_triggers
 sees = (('novgorod', 310), ('moscow', 295), ('kyiv', 280), ('constantinople', 151), ('jerusalem', 379))
 situations = (  # who holds the see, its faith, that country at war with us, what the row must say
     ('us', 'catholic', False, 'counting'),
-    ('them', 'russian_orthodox', True, 'counting'),
-    ('them', 'orthodox', False, 'counting'),
+    ('them', 'russian_orthodox', True, 'war'),
+    ('them', 'russian_orthodox', False, 'war'),  # a see of our faith under a foreign owner does not count
+    ('them', 'orthodox', False, 'war'),
     ('them', 'orthodox', True, 'war'),
     ('them', 'catholic', False, 'faith'),
     ('them', 'sunni', True, 'faith'),
