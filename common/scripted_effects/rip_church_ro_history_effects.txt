@@ -9,6 +9,7 @@ rip_church_ro_history_monthly_effect = {
  if = { limit = { rip_church_ro_jurisdiction = yes }
   set_country_flag = rip_church_confession_v4
  }
+ rip_ro_settle_zalesye_rites_effect = yes
  if = { limit = { rip_church_ro_jurisdiction = yes has_country_flag = rip_church_ro_provisional is_year = 1593 }
   rip_church_ro_recognize_effect = yes
  }
@@ -19,6 +20,39 @@ rip_church_ro_history_monthly_effect = {
   remove_country_modifier = rip_ro_preserved_patriarchate
   remove_country_modifier = rip_ro_patriarchal_vacancy
   remove_country_modifier = rip_ro_ritual_compromise
+ }
+}
+
+# One settlement for new conversions and for existing Muscovite saves.
+rip_ro_settle_zalesye_rites_effect = {
+ if = {
+  limit = {
+   OR = { tag = MOS tag = RUS }
+   religion = russian_orthodox
+   has_country_flag = rip_ro_stage_autocephaly
+   NOT = { has_country_flag = rip_ro_zalesye_rites_settled }
+   295 = { owned_by = ROOT controlled_by = ROOT is_core = ROOT }
+  }
+  set_country_flag = rip_ro_zalesye_rites_settled
+  every_owned_province = {
+   limit = {
+    controlled_by = ROOT
+    is_core = ROOT
+    religion = orthodox
+    OR = {
+     province_id = 295
+     AND = {
+      culture = ROOT
+      OR = { area = moscow_area area = vladimir_area area = suzdal_area }
+      NOT = { is_core = NOV }
+      NOT = { is_core = PSK }
+     }
+    }
+   }
+   change_religion = russian_orthodox
+   remove_province_modifier = rip_ro_shared_communion
+   remove_province_modifier = rip_ro_restricted_communion
+  }
  }
 }
 

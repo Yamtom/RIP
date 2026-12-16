@@ -12,7 +12,7 @@ COPY = {
  'rip_ro_refuse_patriarchate_tt': 'Declares a separate Muscovite confession and ends protection for Orthodox parishes.',
  'rip_church_recognition_refuse': 'Break communion and establish a separate confession',
  'convert_to_russian_orthodox_decision_title': 'Elect an Independent Metropolitan',
- 'convert_to_russian_orthodox_decision_desc': 'Establish our local Orthodox metropolitanate and canonical hierarchy in Moscow. The state and every parish keep the Orthodox rite; this opens later patriarchal and confessional choices of the Muscovite church without changing any province faith.',
+ 'convert_to_russian_orthodox_decision_desc': 'Elect a metropolitan in Moscow. Orthodox Moscow and eligible Zalesye core towns under our control join the Muscovite hierarchy immediately. Other parishes keep their current obedience.',
  'rip_ro_renounce_communion_title': 'Renounce Eastern Orthodox Communion',
  'rip_ro_renounce_communion_desc': 'Break liturgical and canonical communion with the ancient Eastern sees and proclaim Moscow an independent confession. Existing Orthodox parishes retain their faith, while traditional Eastern parish protections and warm relations with sister churches lapse.',
  'russian_orthodox.14.d': 'Our established patriarchate has received recognition within Orthodox communion. Its traditional title can now be adopted at home. This confers neither jurisdiction over every Orthodox country nor a new universal patriarchate.',

@@ -95,19 +95,19 @@ for religion, autocephalous, eligible in (
 
 
 cases = 0
-# Affiliation is independent of diplomatic schism and never converts a capital.
+# Affiliation is independent of diplomatic schism; Moscow joins its own hierarchy, other parishes do not.
 for year in (1448, 1510, 1589, 1666):
     w, c, p, other, catholic = setup(year)
     w.run('rip_faith_adopt_muscovite_church_effect', c)
     assert c['religion'] == 'russian_orthodox'
-    assert p['religion'] == other['religion'] == 'orthodox'
+    assert p['religion'] == 'russian_orthodox' and other['religion'] == 'orthodox'  # only Moscow (295) follows at once
     assert catholic['religion'] == 'catholic'
     assert 'rip_church_ro_schismatic' not in c['flags']
     cases += 1
 w, c, p, other, catholic = setup()
 assert available(w, c, 'russian_orthodox.1')
 choose(w, c, 'russian_orthodox.1', 'russian_orthodox.1.a')
-assert c['religion'] == 'russian_orthodox' and p['religion'] == other['religion'] == 'orthodox'
+assert c['religion'] == 'russian_orthodox' and p['religion'] == 'russian_orthodox' and other['religion'] == 'orthodox'
 assert 'rip_ro_stage_autocephaly' in c['flags']
 assert w.gate(TRIGGERS['rip_church_ro_jurisdiction'], c)
 assert not available(w, c, 'russian_orthodox.1')
@@ -154,7 +154,7 @@ for event_id in ('russian_orthodox.7', 'russian_orthodox.10', 'russian_orthodox.
 
 # A deliberate break converts only the state and eligible core capital once.
 w.run('rip_church_ro_choose_schism_effect', c)
-assert c['religion'] == 'russian_orthodox' and p['religion'] == 'orthodox'
+assert c['religion'] == 'russian_orthodox' and p['religion'] == 'russian_orthodox'  # Moscow had joined at autocephaly
 assert other['religion'] == 'orthodox' and catholic['religion'] == 'catholic'
 assert not available(w, c, 'russian_orthodox.14')
 before = deepcopy(c)

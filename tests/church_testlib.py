@@ -119,7 +119,7 @@ class World(SettlementWorld):
             return scope[field] == (ref['id'] if ref else value)
         if key in ('area', 'culture', 'culture_group'):
             ref = self.ref(value, scope, root, prev)
-            return scope[key] == (ref[key] if ref else value)
+            return scope[key] == (ref.get(key, ref.get('primary_culture')) if ref else value)
         if key == 'has_building': return value in scope['buildings']
         if key == 'has_terrain': return scope['terrain'] == value
         if key == 'has_reform': return value in scope['reforms']
