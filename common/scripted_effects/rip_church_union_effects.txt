@@ -89,6 +89,7 @@ rip_church_gc_refresh_parishes_effect = {
  }
 }
 rip_church_gc_monthly_effect = {
+ if = { limit = { religion = greek_catholic has_country_flag = rip_church_opposes_union } clr_country_flag = rip_church_opposes_union }
  rip_church_gc_refresh_parishes_effect = yes
  rip_church_gui_refresh_parishes_effect = yes
  if = { limit = { religion = greek_catholic } rip_church_gc_refresh_curia_effect = yes }
@@ -111,7 +112,10 @@ rip_church_complete_florence_effect = {
   enable_religion = greek_catholic
   if = { limit = { religion = catholic }
    set_country_flag = rip_church_supports_union
-   clr_country_flag = rip_church_opposes_union
+   if = { limit = { has_country_flag = rip_church_opposes_union }
+    clr_country_flag = rip_church_opposes_union
+    rip_church_refresh_relations_effect = yes
+   }
    random_owned_province = { limit = { rip_church_florence_parish = yes } change_religion = greek_catholic remove_province_modifier = rip_du_rite_guarantee add_province_modifier = { name = rip_du_rite_guarantee duration = 7300 } }
   }
   else = { rip_faith_adopt_union_effect = yes }

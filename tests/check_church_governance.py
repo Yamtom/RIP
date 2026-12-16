@@ -2,6 +2,7 @@
 This is not a native EU4 test or an AI campaign simulation.
 """
 from copy import deepcopy
+import re
 from church_testlib import World, EFFECTS, TRIGGERS, parse
 from clausewitz_testlib import ROOT, read, named_block
 
@@ -100,12 +101,12 @@ w.day=3651
 w.run('rip_church_refresh_relations_effect',c)
 assert (c['id'],'rip_church_opinion_broken_charter') not in other['opinion_modifiers']
 
-# A normal country-root caller binds its own actor through the standard wrapper.
+# A normal country-root caller refreshes without saving a temporary target.
 w=GovernanceWorld(); root_country=w.country('POL','catholic')
 neighbor=w.country('RUT','orthodox')
 root_country['modifiers']['rip_church_broken_promises']=3650
 w.run('rip_church_refresh_relations_effect',root_country)
-assert w.targets.get('rip_church_rel_actor') is root_country
+assert 'rip_church_rel_actor' not in w.targets
 assert (root_country['id'],'rip_church_opinion_broken_charter') in neighbor['opinion_modifiers']
 
 # A province event must punish the owner after transfer, not use the province
@@ -127,21 +128,18 @@ assert (owner['id'],'rip_church_opinion_broken_charter') in neighbor['opinion_mo
 # Monthly governance upkeep gates its province loop behind country-level flags/modifiers.
 relations = dict(parse(read('common/scripted_effects/rip_church_diplomacy_effects.txt')))
 assert relations['rip_church_refresh_relations_effect'] == [
-    ('save_event_target_as', 'rip_church_rel_actor'),
     ('rip_church_refresh_relations_core_effect', 'yes')]
 assert relations['rip_church_refresh_relations_for_current_country_effect'] == [
-    ('save_event_target_as', 'rip_church_rel_actor'),
     ('rip_church_refresh_relations_core_effect', 'yes')]
 core = named_block(
     read('common/scripted_effects/rip_church_diplomacy_effects.txt'),
     'rip_church_refresh_relations_core_effect',
 )
-# PREV is only the reciprocal opinion target after entering the saved actor's
-# scope; it must never identify the actor itself. ROOT/INITIATOR are forbidden.
-core_without_reciprocal_targets = core.replace('who = PREV', '')
-assert 'event_target:rip_church_rel_actor' in core
-assert 'ROOT' not in core_without_reciprocal_targets
-assert 'PREV' not in core_without_reciprocal_targets
+# The loop's parent is the actor; entering PREV makes the loop country PREV.
+core_without_comments = re.sub(r'#[^\n]*', '', core)
+assert 'tag = PREV' in core_without_comments
+assert 'event_target:rip_church_rel_actor' not in core
+assert 'ROOT' not in core_without_comments
 assert 'INITIATOR' not in core
 
 governance_source = read('common/scripted_effects/rip_church_governance_effects.txt')
@@ -156,8 +154,7 @@ compact_event = named_block(
 breach_option = named_block(compact_event, 'option', occurrence=2)
 assert 'rip_church_breach_compact_effect = yes' in breach_option
 
-# The separate current-country wrapper is reserved for the province-scope
-# breach; ordinary callers keep the standard country wrapper.
+# Province-root paths must select the current owner before refreshing.
 current_country_calls = []
 standard_calls = 0
 for folder in ('common', 'events', 'decisions', 'missions'):
@@ -166,7 +163,10 @@ for folder in ('common', 'events', 'decisions', 'missions'):
         if b'rip_church_refresh_relations_for_current_country_effect = yes' in source:
             current_country_calls.append(path.relative_to(ROOT).as_posix())
         standard_calls += source.count(b'rip_church_refresh_relations_effect = yes')
-assert current_country_calls == ['common/scripted_effects/rip_church_governance_effects.txt']
+assert sorted(current_country_calls) == [
+    'common/scripted_effects/rip_church_governance_effects.txt',
+    'common/scripted_effects/rip_uzh_union_effects.txt',
+]
 assert standard_calls > 1, 'ordinary callers must remain on the standard wrapper'
 
 upkeep_src = named_block(read('common/scripted_effects/rip_church_governance_effects.txt'), 'rip_church_governance_upkeep_effect')
@@ -191,13 +191,40 @@ p['flags'].pop('rip_church_compact')
 w.run('rip_church_governance_upkeep_effect', c)
 assert 'rip_church_has_compact_province' not in c['flags']
 # Breaking a promise from province scope (e.g. rip_church_compact.2.b) must
-# bind the country actor via event_target rather than leaking province ROOT.
+# use the current owner rather than the province ROOT.
 w=GovernanceWorld(); c=w.country('POL','catholic'); other=w.country('RUT','orthodox')
 p=w.province(280,c,'orthodox')
 p['flags']['rip_church_compact'] = w.day
 w.run('rip_church_breach_compact_effect',p)
 assert 'rip_church_broken_promises' in c['modifiers']
-assert w.targets.get('rip_church_rel_actor') is c
+assert 'rip_church_rel_actor' not in w.targets
 assert (c['id'],'rip_church_opinion_broken_charter') in other['opinion_modifiers']
 
-print('PASS: governance cost/cooldown, confessional cleanup, both charter paths, breach idempotence, majority preservation, Mission usefulness and non-circular network gates.')
+# Converting to or running monthly pulse as Greek Catholic must clear any leftover rip_church_opposes_union.
+lifecycle_src = read('common/scripted_effects/rip_church_lifecycle_effects.txt')
+union_src = read('common/scripted_effects/rip_church_union_effects.txt')
+assert 'clr_country_flag = rip_church_opposes_union' in named_block(lifecycle_src, 'rip_church_v3_religion_change_effect')
+assert 'clr_country_flag = rip_church_opposes_union' in named_block(lifecycle_src, 'rip_church_v3_initialize_effect')
+assert 'clr_country_flag = rip_church_opposes_union' in named_block(union_src, 'rip_church_gc_monthly_effect')
+
+# Dual hierarchy negotiations (sees, church property, community rights) & EFIGS localisation.
+gc_dec = read('decisions/GreekCatholicDecisions.txt')
+assert 'rip_dual_hierarchy.1' in named_block(gc_dec, 'rip_church_dual_hierarchy_negotiations')
+dh_events = read('events/RIP_shared_greek_catholic_DualHierarchy.txt')
+for eid in range(1, 5):
+    assert f'id = rip_dual_hierarchy.{eid}' in dh_events
+church_mods = read('common/event_modifiers/RIP_dual_hierarchy_modifiers.txt')
+for mod in (
+    'rip_dh_shared_sees', 'rip_dh_conciliar_sees', 'rip_dh_uniate_primacy',
+    'rip_dh_property_commission', 'rip_dh_parish_property_secured', 'rip_dh_cathedral_transfers',
+    'rip_dh_community_charter', 'rip_dh_magistrate_arbitration', 'rip_dh_unification_pressure',
+):
+    assert mod in dh_events and mod in church_mods, mod
+from localisation_testlib import matches_localised_value
+en_gc = dict(re.findall(r'^ ([\w.]+):\d+ "(.*)"$', read('localisation/RIP_shared_greek_catholic_union_l_english.yml'), re.M))
+for lang in ('french', 'german', 'spanish'):
+    tr_gc = dict(re.findall(r'^ ([\w.]+):\d+ "(.*)"$', read(f'localisation/replace/RIP_shared_greek_catholic_content_l_{lang}.yml'), re.M))
+    for k in ('rip_church_dual_hierarchy_negotiations_title', 'rip_dual_hierarchy.1.t', 'rip_dual_hierarchy.4.t', 'rip_dh_community_charter'):
+        assert matches_localised_value(lang, en_gc[k], tr_gc.get(k)), (lang, k)
+
+print('PASS: governance cost/cooldown, confessional cleanup, union opposition clear, dual hierarchy, and network gates.')

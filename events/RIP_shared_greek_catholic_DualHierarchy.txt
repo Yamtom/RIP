@@ -1,0 +1,293 @@
+namespace = rip_dual_hierarchy
+
+# Coexistence of two ecclesiastical hierarchies in a Greek Catholic realm:
+#   rip_dual_hierarchy.1  Eparchial sees
+#   rip_dual_hierarchy.2  Church property and monastic estates
+#   rip_dual_hierarchy.3  Rights of Orthodox parishes and brotherhoods
+#   rip_dual_hierarchy.4  Initial crisis prompt when Orthodox parishes predominate
+
+country_event = {
+	id = rip_dual_hierarchy.1
+	title = rip_dual_hierarchy.1.t
+	desc = rip_dual_hierarchy.1.d
+	picture = RELIGION_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = rip_dual_hierarchy.1.a
+		ai_chance = { factor = 45 }
+		hidden_effect = {
+			remove_country_modifier = rip_dh_shared_sees
+			remove_country_modifier = rip_dh_conciliar_sees
+			remove_country_modifier = rip_dh_uniate_primacy
+		}
+		add_country_modifier = {
+			name = rip_dh_shared_sees
+			duration = 5475
+		}
+		country_event = { id = rip_dual_hierarchy.2 days = 30 }
+	}
+
+	option = {
+		name = rip_dual_hierarchy.1.b
+		ai_chance = { factor = 35 }
+		hidden_effect = {
+			remove_country_modifier = rip_dh_shared_sees
+			remove_country_modifier = rip_dh_conciliar_sees
+			remove_country_modifier = rip_dh_uniate_primacy
+		}
+		add_country_modifier = {
+			name = rip_dh_conciliar_sees
+			duration = 5475
+		}
+		if = {
+			limit = { has_estate = estate_church }
+			add_estate_loyalty = { estate = estate_church loyalty = 5 }
+		}
+		country_event = { id = rip_dual_hierarchy.2 days = 30 }
+	}
+
+	option = {
+		name = rip_dual_hierarchy.1.c
+		ai_chance = { factor = 20 }
+		hidden_effect = {
+			remove_country_modifier = rip_dh_shared_sees
+			remove_country_modifier = rip_dh_conciliar_sees
+			remove_country_modifier = rip_dh_uniate_primacy
+		}
+		add_country_modifier = {
+			name = rip_dh_uniate_primacy
+			duration = 5475
+		}
+		add_patriarch_authority = 0.05
+		country_event = { id = rip_dual_hierarchy.2 days = 30 }
+	}
+}
+
+country_event = {
+	id = rip_dual_hierarchy.2
+	title = rip_dual_hierarchy.2.t
+	desc = rip_dual_hierarchy.2.d
+	picture = CHURCH_ESTATE_1_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = rip_dual_hierarchy.2.a
+		ai_chance = { factor = 45 }
+		hidden_effect = {
+			remove_country_modifier = rip_dh_property_commission
+			remove_country_modifier = rip_dh_parish_property_secured
+			remove_country_modifier = rip_dh_cathedral_transfers
+		}
+		add_years_of_income = -0.5
+		add_treasury = -150
+		add_country_modifier = {
+			name = rip_dh_property_commission
+			duration = 5475
+		}
+		custom_tooltip = rip_dh_property_commission_effect_tt
+		hidden_effect = {
+			set_variable = { which = rip_dh_prop_steps value = 4 }
+			while = {
+				limit = {
+					check_variable = { which = rip_dh_prop_steps value = 1 }
+					any_owned_province = {
+						religion = orthodox
+						is_city = yes
+						NOT = { has_province_flag = rip_dh_prop_settled }
+					}
+				}
+				subtract_variable = { which = rip_dh_prop_steps value = 1 }
+				random_owned_province = {
+					limit = {
+						religion = orthodox
+						is_city = yes
+						NOT = { has_province_flag = rip_dh_prop_settled }
+					}
+					set_province_flag = rip_dh_prop_settled
+					add_local_autonomy = -10
+					add_unrest = -2
+				}
+			}
+			every_owned_province = {
+				limit = { has_province_flag = rip_dh_prop_settled }
+				clr_province_flag = rip_dh_prop_settled
+			}
+			set_variable = { which = rip_dh_prop_steps value = 0 }
+		}
+		country_event = { id = rip_dual_hierarchy.3 days = 30 }
+	}
+
+	option = {
+		name = rip_dual_hierarchy.2.b
+		ai_chance = { factor = 35 }
+		hidden_effect = {
+			remove_country_modifier = rip_dh_property_commission
+			remove_country_modifier = rip_dh_parish_property_secured
+			remove_country_modifier = rip_dh_cathedral_transfers
+		}
+		add_country_modifier = {
+			name = rip_dh_parish_property_secured
+			duration = 5475
+		}
+		country_event = { id = rip_dual_hierarchy.3 days = 30 }
+	}
+
+	option = {
+		name = rip_dual_hierarchy.2.c
+		ai_chance = { factor = 20 }
+		hidden_effect = {
+			remove_country_modifier = rip_dh_property_commission
+			remove_country_modifier = rip_dh_parish_property_secured
+			remove_country_modifier = rip_dh_cathedral_transfers
+		}
+		add_years_of_income = 0.25
+		add_country_modifier = {
+			name = rip_dh_cathedral_transfers
+			duration = 5475
+		}
+		country_event = { id = rip_dual_hierarchy.3 days = 30 }
+	}
+}
+
+country_event = {
+	id = rip_dual_hierarchy.3
+	title = rip_dual_hierarchy.3.t
+	desc = rip_dual_hierarchy.3.d
+	picture = ORTHODOX_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = rip_dual_hierarchy.3.a
+		ai_chance = { factor = 50 }
+		hidden_effect = {
+			remove_country_modifier = rip_dh_community_charter
+			remove_country_modifier = rip_dh_magistrate_arbitration
+			remove_country_modifier = rip_dh_unification_pressure
+		}
+		add_country_modifier = {
+			name = rip_dh_community_charter
+			duration = 5475
+		}
+		custom_tooltip = rip_dh_community_charter_effect_tt
+		hidden_effect = {
+			set_variable = { which = rip_dh_rite_steps value = 3 }
+			while = {
+				limit = {
+					check_variable = { which = rip_dh_rite_steps value = 1 }
+					any_owned_province = {
+						religion = orthodox
+						is_city = yes
+						is_core = ROOT
+						controlled_by = ROOT
+						NOT = { has_province_flag = rip_church_rite_recognized }
+					}
+				}
+				subtract_variable = { which = rip_dh_rite_steps value = 1 }
+				random_owned_province = {
+					limit = {
+						religion = orthodox
+						is_city = yes
+						is_core = ROOT
+						controlled_by = ROOT
+						NOT = { has_province_flag = rip_church_rite_recognized }
+					}
+					set_province_flag = rip_church_rite_recognized
+					add_province_modifier = {
+						name = rip_church_rite
+						duration = -1
+					}
+				}
+			}
+			set_variable = { which = rip_dh_rite_steps value = 0 }
+			rip_church_gc_refresh_parishes_effect = yes
+			rip_church_gui_refresh_parishes_effect = yes
+		}
+	}
+
+	option = {
+		name = rip_dual_hierarchy.3.b
+		ai_chance = { factor = 35 }
+		hidden_effect = {
+			remove_country_modifier = rip_dh_community_charter
+			remove_country_modifier = rip_dh_magistrate_arbitration
+			remove_country_modifier = rip_dh_unification_pressure
+		}
+		add_country_modifier = {
+			name = rip_dh_magistrate_arbitration
+			duration = 5475
+		}
+		if = {
+			limit = { has_estate = estate_burghers }
+			add_estate_loyalty = { estate = estate_burghers loyalty = 5 }
+		}
+	}
+
+	option = {
+		name = rip_dual_hierarchy.3.c
+		ai_chance = { factor = 15 }
+		hidden_effect = {
+			remove_country_modifier = rip_dh_community_charter
+			remove_country_modifier = rip_dh_magistrate_arbitration
+			remove_country_modifier = rip_dh_unification_pressure
+		}
+		add_country_modifier = {
+			name = rip_dh_unification_pressure
+			duration = 5475
+		}
+		add_patriarch_authority = 0.05
+	}
+}
+
+country_event = {
+	id = rip_dual_hierarchy.4
+	title = rip_dual_hierarchy.4.t
+	desc = rip_dual_hierarchy.4.d
+	picture = RELIGION_eventPicture
+
+	trigger = {
+		religion = greek_catholic
+		NOT = { has_country_flag = rip_dual_hierarchy_prompted }
+		NOT = { has_country_flag = rip_dual_hierarchy_negotiated }
+		OR = {
+			num_of_owned_provinces_with = {
+				value = 8
+				religion = orthodox
+			}
+			AND = {
+				num_of_owned_provinces_with = {
+					value = 6
+					religion = orthodox
+				}
+				NOT = { religious_unity = 0.6 }
+			}
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 60
+	}
+
+	immediate = {
+		set_country_flag = rip_dual_hierarchy_prompted
+	}
+
+	option = {
+		name = rip_dual_hierarchy.4.a
+		trigger = {
+			dip_power = 50
+			treasury = 250
+		}
+		ai_chance = { factor = 75 }
+		add_dip_power = -50
+		add_treasury = -250
+		set_country_flag = rip_dual_hierarchy_negotiated
+		country_event = { id = rip_dual_hierarchy.1 }
+	}
+
+	option = {
+		name = rip_dual_hierarchy.4.b
+		ai_chance = { factor = 25 }
+		add_prestige = -5
+	}
+}
