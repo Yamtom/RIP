@@ -1,4 +1,4 @@
-"""Generate narrowly patched EU4 1.37 vanilla scope overrides."""
+"""Generate narrowly patched EU4 1.37 scope and decision overrides."""
 import argparse
 from pathlib import Path
 import sys
@@ -22,6 +22,9 @@ def outputs(game):
         ('common/on_actions/00_on_actions.txt',
          'FROM = { has_reform = religious_permanent_revolution_reform }',
          'FROM = { exists = yes has_reform = religious_permanent_revolution_reform }', 1),
+        ('decisions/Russia.txt',
+         '\t\t\tis_core = 33',
+         '\t\t\tis_year = 1703\n\t\t\thas_institution = global_trade\n\t\t\tis_core = 33', 1),
     )
     sources = {}
     for path, old, new, expected in replacements:

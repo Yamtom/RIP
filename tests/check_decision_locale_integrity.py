@@ -319,7 +319,7 @@ def main():
     # a second decision under the same key silently takes over the click
     assert len({key for _, key, _ in decisions}) == len(decisions), "duplicate decision key"
     assert any(key == "rip_zaz_kosh_articles" for _, key, _ in decisions)
-    assert len(decisions) == 316, f"Expected 316 decisions, found {len(decisions)}"
+    assert len(decisions) == 321, f"Expected 321 decisions, found {len(decisions)}"
     event_defs = parse_all_events()
     reachable_events = collect_reachable_events(decisions, event_defs)
 
