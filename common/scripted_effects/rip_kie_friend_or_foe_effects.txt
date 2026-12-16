@@ -1,0 +1,50 @@
+# Claims of the Kyiv "Friend or Foe" mission. complex_dynamic_effect strings are limited to 512 characters
+# by the lexer, so the bodies live here.
+
+rip_kie_friend_or_foe_allied_claims = {
+	add_dip_power = 50
+	east_dniepr_area = {
+		limit = {
+			NOT = { is_core = ROOT }
+			NOT = { is_permanent_claim = ROOT }
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		add_permanent_claim = ROOT
+	}
+	podolia_volhynia_area = {
+		limit = {
+			NOT = { is_core = ROOT }
+			NOT = { is_permanent_claim = ROOT }
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		add_permanent_claim = ROOT
+	}
+	yedisan_area = {
+		limit = {
+			NOT = { is_core = ROOT }
+			NOT = { is_permanent_claim = ROOT }
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		add_permanent_claim = ROOT
+	}
+}
+
+rip_kie_friend_or_foe_conquest_claims = {
+	add_mil_power = 50
+	zaporizhia_area = {
+		limit = {
+			NOT = { is_core = ROOT }
+			NOT = { is_permanent_claim = ROOT }
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		add_permanent_claim = ROOT
+	}
+	crimea_area = {
+		limit = {
+			NOT = { is_core = ROOT }
+			NOT = { is_permanent_claim = ROOT }
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		add_permanent_claim = ROOT
+	}
+}

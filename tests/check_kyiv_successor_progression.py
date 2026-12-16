@@ -51,8 +51,11 @@ assert friend_count.count('country_or_non_sovereign_subject_holds = ROOT') >= 3
 assert 'owned_by = ROOT' not in friend_count
 friend_eff = named_block(friend, 'effect')
 assert 'complex_dynamic_effect' in friend_eff
-assert friend_eff.count('NOT = { country_or_non_sovereign_subject_holds = ROOT }') == 5
-assert 'zaporizhia_area' in friend_eff and 'crimea_area' in friend_eff
+# The claim bodies live in scripted effects: a complex_dynamic_effect string is limited to 512 characters.
+assert 'rip_kie_friend_or_foe_allied_claims = yes' in friend_eff and 'rip_kie_friend_or_foe_conquest_claims = yes' in friend_eff
+claims = read('common/scripted_effects/rip_kie_friend_or_foe_effects.txt')
+assert claims.count('NOT = { country_or_non_sovereign_subject_holds = ROOT }') == 5
+assert 'zaporizhia_area' in claims and 'crimea_area' in claims
 
 true_ruler = named_block(shared, 'KIE_true_ruler')
 tr_trigger = named_block(true_ruler, 'trigger')
