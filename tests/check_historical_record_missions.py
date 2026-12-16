@@ -35,18 +35,18 @@ expected_ties = {
     "rip_record_volhynian_expulsion_classic": (1, 8, ["rip_lit_kyiv_succession_classic"]),
     "rip_record_solonytsia": (1, 18, ["pol_crown_ruthenian_integration"]),
     "rip_record_kodnia": (1, 19, ["rip_record_solonytsia"]),
-    "rip_record_baturyn": (1, 15, ["rip_rus_ruthenian_press"]),
-    "rip_record_chortomlyk": (1, 16, ["rip_record_baturyn"]),
-    "rip_record_new_sich": (1, 17, ["rip_record_chortomlyk"]),
-    "rip_record_solovki": (1, 18, ["rip_record_new_sich"]),
+    "rip_record_baturyn": (1, 20, ["rip_rus_ruthenian_press_rus"]),
+    "rip_record_chortomlyk": (1, 21, ["rip_record_baturyn"]),
+    "rip_record_new_sich": (1, 22, ["rip_record_chortomlyk"]),
+    "rip_record_solovki": (1, 23, ["rip_record_new_sich"]),
     "rip_record_baturyn_classic": (1, 1, ["rip_rus_ruthenian_press_alt"]),
     "rip_record_chortomlyk_classic": (1, 2, ["rip_record_baturyn_classic"]),
     "rip_record_new_sich_classic": (1, 3, ["rip_record_chortomlyk_classic"]),
     "rip_record_solovki_classic": (1, 4, ["rip_record_new_sich_classic"]),
-    "rip_record_presses": (5, 12, ["rus_the_courts_direction"]),
-    "rip_record_ladoga": (5, 13, ["rip_record_presses"]),
-    "rip_record_polubotok": (5, 14, ["rip_record_ladoga"]),
-    "rip_record_serfdom": (5, 15, ["rip_record_polubotok"]),
+    "rip_record_presses": (5, 17, []),
+    "rip_record_ladoga": (5, 18, ["rip_record_presses"]),
+    "rip_record_polubotok": (5, 19, ["rip_record_ladoga"]),
+    "rip_record_serfdom": (5, 20, ["rip_record_polubotok"]),
     "rip_record_presses_classic": (5, 8, ["rus_alaskan_colony"]),
     "rip_record_ladoga_classic": (5, 9, ["rip_record_presses_classic"]),
     "rip_record_polubotok_classic": (5, 10, ["rip_record_ladoga_classic"]),
@@ -72,11 +72,14 @@ twins_by_base = defaultdict(list)
 for _, slot, potential, entries in parse_series_in_file(path):
     (tag,) = re.findall(r"\btag = (\w+)", potential)
     for name, row, parents in entries:
-        assert parents, f"{name} must have a parent in required_missions"
+        trigger = named_block(named_block(missions, name), "trigger")
+        if name == "rip_record_presses":
+            assert not parents and "mission_completed = rus_the_courts_direction" in trigger, (name, parents)
+        else:
+            assert parents, f"{name} must have a parent in required_missions"
         placed_entries[name] = (slot, row, parents)
         if name in expected_ties:
             assert (slot, row, parents) == expected_ties[name], (name, (slot, row, parents))
-        trigger = named_block(named_block(missions, name), "trigger")
         effect = named_block(named_block(missions, name), "effect")
         year = int(re.search(r"is_year = (\d+)", trigger)[1])
         event = re.search(r"id = (rip_historical_record\.\d+)", effect)[1]
@@ -166,14 +169,14 @@ if vanilla_root() is not None:
             assert p_slot == slot and p_row == row - 1, (label, parent, (p_slot, p_row), (slot, row))
 
     rus_dom_expected = {
-        "rip_record_baturyn": (1, 15, ["rip_rus_ruthenian_press"]),
-        "rip_record_chortomlyk": (1, 16, ["rip_record_baturyn"]),
-        "rip_record_new_sich": (1, 17, ["rip_record_chortomlyk"]),
-        "rip_record_solovki": (1, 18, ["rip_record_new_sich"]),
-        "rip_record_presses": (5, 12, ["rus_the_courts_direction"]),
-        "rip_record_ladoga": (5, 13, ["rip_record_presses"]),
-        "rip_record_polubotok": (5, 14, ["rip_record_ladoga"]),
-        "rip_record_serfdom": (5, 15, ["rip_record_polubotok"]),
+        "rip_record_baturyn": (1, 20, ["rip_rus_ruthenian_press_rus"]),
+        "rip_record_chortomlyk": (1, 21, ["rip_record_baturyn"]),
+        "rip_record_new_sich": (1, 22, ["rip_record_chortomlyk"]),
+        "rip_record_solovki": (1, 23, ["rip_record_new_sich"]),
+        "rip_record_presses": (5, 17, []),
+        "rip_record_ladoga": (5, 18, ["rip_record_presses"]),
+        "rip_record_polubotok": (5, 19, ["rip_record_ladoga"]),
+        "rip_record_serfdom": (5, 20, ["rip_record_polubotok"]),
     }
     rus_tr_expected = {
         "rip_record_baturyn_classic": (1, 9, ["rip_rus_ruthenian_press_alt"]),
@@ -198,6 +201,8 @@ if vanilla_root() is not None:
     all_rus_names = set(rus_dom_expected) | set(rus_tr_expected) | set(rus_nodlc_expected)
     for label, ctx, exp in (
         ("RUS (Domination)", mg.Context("RUS", all_dlc), rus_dom_expected),
+        ("RUS (Domination, modernized + rev)", mg.Context("RUS", all_dlc, flags={"rus_modernized_russia", "rus_has_rev_missions"}), rus_dom_expected),
+        ("RUS (Domination, from NOV, modernized)", mg.Context("RUS", all_dlc, flags={"rus_modernized_russia"}, was_tags={"NOV"}), rus_dom_expected),
         ("RUS (Third Rome only)", mg.Context("RUS", {"Third Rome"}), rus_tr_expected),
         ("RUS (no DLC)", mg.Context("RUS", set()), rus_nodlc_expected),
     ):
@@ -208,10 +213,17 @@ if vanilla_root() is not None:
             assert m in placed, f"{label}: {m} not placed"
             slot, row, req, _, _ = placed[m]
             assert (slot, row, req) == (want_slot, want_row, want_parents), (label, m, (slot, row, req))
-            parent = want_parents[0]
-            assert parent in placed, f"{label}: missing parent {parent}"
-            p_slot, p_row, *_ = placed[parent]
-            assert p_slot == slot and p_row == row - 1, (label, parent, (p_slot, p_row), (slot, row))
+            if not want_parents:
+                assert "rus_the_courts_direction" in placed, f"{label}: missing trigger prerequisite rus_the_courts_direction"
+                p_slot, p_row, *_ = placed["rus_the_courts_direction"]
+                assert p_slot == slot and p_row < row, (label, (p_slot, p_row), (slot, row))
+                if "rus_modernized_russia" in ctx.flags:
+                    assert placed["rus_peters_reforms"][0] == slot and placed["rus_peters_reforms"][1] < row
+            else:
+                parent = want_parents[0]
+                assert parent in placed, f"{label}: missing parent {parent}"
+                p_slot, p_row, *_ = placed[parent]
+                assert p_slot == slot and p_row == row - 1, (label, parent, (p_slot, p_row), (slot, row))
 
 print(
     f"PASS: 13 dated, tag-specific missions (+{len(twin_bases)} DLC twins), "

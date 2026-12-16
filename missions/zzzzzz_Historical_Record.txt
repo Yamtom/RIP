@@ -8,15 +8,14 @@ rip_rus_historical_record_1 = {
 	potential = {
 		tag = RUS
 		has_dlc = "Domination"
-		NOT = { was_tag = NOV }
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
 
 	rip_record_baturyn = {
 		icon = mission_build_up_to_force_limit
-		position = 15
-		required_missions = { rip_rus_ruthenian_press }
+		position = 20
+		required_missions = { rip_rus_ruthenian_press_rus }
 		trigger = {
 			is_year = 1708
 			289 = { country_or_non_sovereign_subject_holds = ROOT }
@@ -32,7 +31,7 @@ rip_rus_historical_record_1 = {
 
 	rip_record_chortomlyk = {
 		icon = mission_noble_council
-		position = 16
+		position = 21
 		required_missions = { rip_record_baturyn }
 		trigger = {
 			is_year = 1709
@@ -49,7 +48,7 @@ rip_rus_historical_record_1 = {
 
 	rip_record_new_sich = {
 		icon = mission_noble_council
-		position = 17
+		position = 22
 		required_missions = { rip_record_chortomlyk }
 		trigger = {
 			is_year = 1775
@@ -66,7 +65,7 @@ rip_rus_historical_record_1 = {
 
 	rip_record_solovki = {
 		icon = mission_noble_council
-		position = 18
+		position = 23
 		required_missions = { rip_record_new_sich }
 		trigger = {
 			is_year = 1776
@@ -88,10 +87,7 @@ rip_rus_historical_record_1_classic = {
 	ai = yes
 	potential = {
 		tag = RUS
-		OR = {
-			NOT = { has_dlc = "Domination" }
-			was_tag = NOV
-		}
+		NOT = { has_dlc = "Domination" }
 		NOT = { map_setup = map_setup_random }
 	}
 	has_country_shield = yes
@@ -181,9 +177,10 @@ rip_rus_historical_record_5 = {
 
 	rip_record_presses = {
 		icon = mission_early_game_buildings
-		position = 12
-		required_missions = { rus_the_courts_direction }
+		position = 17
+		required_missions = { }
 		trigger = {
+			mission_completed = rus_the_courts_direction
 			is_year = 1720
 			280 = { country_or_non_sovereign_subject_holds = ROOT }
 			adm_power = 35
@@ -201,7 +198,7 @@ rip_rus_historical_record_5 = {
 
 	rip_record_ladoga = {
 		icon = mission_high_income
-		position = 13
+		position = 18
 		required_missions = { rip_record_presses }
 		trigger = {
 			is_year = 1721
@@ -221,7 +218,7 @@ rip_rus_historical_record_5 = {
 
 	rip_record_polubotok = {
 		icon = mission_alliances
-		position = 14
+		position = 19
 		required_missions = { rip_record_ladoga }
 		trigger = {
 			is_year = 1723
@@ -241,7 +238,7 @@ rip_rus_historical_record_5 = {
 
 	rip_record_serfdom = {
 		icon = mission_high_income
-		position = 15
+		position = 20
 		required_missions = { rip_record_polubotok }
 		trigger = {
 			is_year = 1783
