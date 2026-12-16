@@ -95,18 +95,37 @@ country_decisions = {
 	mos_volga_finnic_heritage = {
 		major = yes
 		potential = {
+			normal_or_historical_nations = yes
+			is_nomad = no
+			NOT = { has_country_flag = mos_volga_finnic_resolved }
+			NOT = { tag = NOV }
+			NOT = { primary_culture = novgorodian }
+			NOT = { primary_culture = novgorodian_new }
 			OR = {
 				tag = MOS
+				tag = RUS
+				tag = TVE
+				tag = YAR
+				tag = RSO
+				tag = RYA
+				tag = NZH
+				tag = VLD
 				primary_culture = russian
+				primary_culture = russian_new
 			}
-			NOT = { has_country_flag = mos_volga_finnic_resolved }
-			owns_core_province = 295 # Moskva
+			OR = {
+				owns_core_province = 295 # Moskva
+				owns_core_province = 307 # Vladimir
+			}
 		}
 		provinces_to_highlight = {
 			OR = {
-				province_id = 295 # Moskva
-				province_id = 307 # Vladimir
-				province_id = 1956 # Suzdal
+				area = moscow_area
+				area = vladimir_area
+				area = suzdal_area
+				area = yaroslavl_area
+				province_id = 1778 # Kasimov
+				province_id = 4263 # Sol Galitskaya
 			}
 			OR = {
 				NOT = { owned_by = ROOT }
@@ -114,19 +133,50 @@ country_decisions = {
 			}
 		}
 		allow = {
-			adm_tech = 6
+			is_free_or_tributary_trigger = yes
 			is_at_war = no
-			stability = 1
-			owns_core_province = 295
-			owns_core_province = 307
-			owns_core_province = 1956
+			adm_tech = 8
+			stability = 2
+			total_development = 250
+			adm_power = 100
+			dip_power = 50
+			treasury = 200
+			moscow_area = {
+				type = all
+				owned_by = ROOT
+				is_core = ROOT
+			}
+			vladimir_area = {
+				type = all
+				owned_by = ROOT
+				is_core = ROOT
+			}
+			suzdal_area = {
+				type = all
+				owned_by = ROOT
+				is_core = ROOT
+			}
+			yaroslavl_area = {
+				type = all
+				owned_by = ROOT
+				is_core = ROOT
+			}
+			owns_core_province = 1778
+			owns_core_province = 4263
 		}
 		effect = {
 			set_country_flag = mos_volga_finnic_resolved
+			add_adm_power = -100
+			add_dip_power = -50
+			add_treasury = -200
 			country_event = { id = nov_flavor.2 }
 		}
 		ai_will_do = {
 			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { treasury = 300 }
+			}
 		}
 	}
 
