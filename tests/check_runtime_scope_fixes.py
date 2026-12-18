@@ -17,12 +17,36 @@ for block, weight in zip(loans, (10, -20)):
 on_actions = read('common/on_actions/00_on_actions.txt')
 hook = named_block(on_actions, 'on_trade_good_changed')
 coal = named_block(named_block(named_block(hook, 'ROOT'), 'if'), 'limit')
-assert re.search(r'is_city = yes\s+trade_goods = coal\s+'
-                 r'owner = \{ exists = yes economic_ideas = 3 \}\s+'
+assert re.search(r'is_empty = no\s+is_city = yes\s+trade_goods = coal\s+'
+                 r'owner = \{ exists = yes \}\s+'
                  r'has_manufactory_trigger = yes', coal)
+assert re.search(r'owner = \{\s*if = \{\s*limit = \{ economic_ideas = 3 \}\s*'
+                 r'PREV = \{ add_base_production = -1 \}', hook)
+loan = named_block(on_actions, 'on_loan_repaid')
+assert re.search(r'limit = \{\s*exists = yes\s*\}\s*if = \{\s*'
+                 r'limit = \{ economic_ideas = 4 \}\s*add_inflation = -0.05', loan)
+assert 'tag = VLD' not in read('decisions/NovgorodZalesyeDecisions.txt')
+assert 'tag = SMK' not in read('decisions/PolesianBelarusianNations.txt')
+random_events = read('events/RandomEvents.txt')
+claims_event = random_events.split('\n\tid = 728\n', 1)[1].split('\n# Improve the Capital', 1)[0]
+claim_trigger = named_block(claims_event, 'trigger')
+claim_immediate = named_block(claims_event, 'immediate')
+for block in (claim_trigger, named_block(claim_immediate, 'random_owned_province')):
+    assert 'is_capital = no' in block
+    assert 'NOT = { num_of_cities = 2 }' in block
+assert 'is_neighbor_of = ROOT' in named_block(claim_immediate, 'random_rival_country')
 assert 'FROM = { economic_ideas = 3 }' not in hook
 assert 'NOT = { owner = { exists = yes has_reform = jap_gokaido_reform } }' in on_actions
 assert 'FROM = { exists = yes has_reform = religious_permanent_revolution_reform }' in on_actions
+new_age = named_block(on_actions, 'on_new_age')
+assert 'events = {\n\t\tflavor_rus.44' in new_age
+assert re.search(
+    r'set_age_passed_global_flag = yes\s+if = \{\s*limit = \{ exists = yes \}\s+'
+    r'remove_all_age_timed_modifiers = yes.*?'
+    r'ITA_gain_100_splendor_flag.*?add_splendor = 100\s*\}\s*\}',
+    new_age,
+    re.S,
+), 'on_new_age modifier/flag cleanup must be guarded by exists = yes'
 game = vanilla_root()
 if game:
     sys.path.insert(0, str(ROOT / 'tools'))

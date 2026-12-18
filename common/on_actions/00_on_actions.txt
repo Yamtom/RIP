@@ -5660,13 +5660,19 @@ on_trade_good_changed = {
 	ROOT = {
 		if = {
 			limit = { 
+				is_empty = no
 				is_city = yes
 				trade_goods = coal
-				owner = { exists = yes economic_ideas = 3 }
-				has_manufactory_trigger = yes 
+				owner = { exists = yes }
+				has_manufactory_trigger = yes
 				base_production = 2
 			}
-			add_base_production = -1 
+			owner = {
+				if = {
+					limit = { economic_ideas = 3 }
+					PREV = { add_base_production = -1 }
+				}
+			}
 		}
 		if = {
 			limit = {
@@ -5694,11 +5700,12 @@ on_loan_repaid = {
 	on_loan_repaid_estate_privileges_effect = yes
 	if = {
 		limit = { 
-			THIS = {
-				economic_ideas = 4 
-			}
+			exists = yes
 		}
-		THIS = { add_inflation = -0.05 }
+		if = {
+			limit = { economic_ideas = 4 }
+			add_inflation = -0.05
+		}
 	}
 }
 
@@ -6179,71 +6186,74 @@ on_new_age = {
 		flavor_gbr.122 #Assign Religious Chaos to England
 	}
 	set_age_passed_global_flag = yes
-	remove_all_age_timed_modifiers = yes
 	if = {
-		limit = {
-			OR = {
-				has_country_modifier = rise_of_the_ottomans
-				has_country_modifier = zenith_of_the_ottomans
-				has_country_modifier = twilight_of_the_ottomans
-				has_country_modifier = decline_of_the_ottomans
+		limit = { exists = yes }
+		remove_all_age_timed_modifiers = yes
+		if = {
+			limit = {
+				OR = {
+					has_country_modifier = rise_of_the_ottomans
+					has_country_modifier = zenith_of_the_ottomans
+					has_country_modifier = twilight_of_the_ottomans
+					has_country_modifier = decline_of_the_ottomans
+				}
+			}
+			remove_country_modifier = rise_of_the_ottomans
+			remove_country_modifier = zenith_of_the_ottomans
+			remove_country_modifier = twilight_of_the_ottomans
+			remove_country_modifier = decline_of_the_ottomans
+		}
+		if = {
+			limit = {
+				has_government_mechanic = ottoman_decadence_mechanic
+				current_age = age_of_discovery
+			}
+			add_country_modifier = {
+				name = rise_of_the_ottomans
+				duration = -1
+				desc = until_end_of_age_desc
 			}
 		}
-		remove_country_modifier = rise_of_the_ottomans
-		remove_country_modifier = zenith_of_the_ottomans
-		remove_country_modifier = twilight_of_the_ottomans
-		remove_country_modifier = decline_of_the_ottomans
-	}
-	if = {
-		limit = {
-			has_government_mechanic = ottoman_decadence_mechanic
-			current_age = age_of_discovery
+		if = {
+			limit = {
+				has_government_mechanic = ottoman_decadence_mechanic
+				current_age = age_of_reformation
+			}
+			add_country_modifier = {
+				name = zenith_of_the_ottomans
+				duration = -1
+				desc = until_end_of_age_desc
+			}
 		}
-		add_country_modifier = {
-			name = rise_of_the_ottomans
-			duration = -1
-			desc = until_end_of_age_desc
+		if = {
+			limit = {
+				has_government_mechanic = ottoman_decadence_mechanic
+				current_age = age_of_absolutism
+			}
+			add_country_modifier = {
+				name = twilight_of_the_ottomans
+				duration = -1
+				desc = until_end_of_age_desc
+			}
 		}
-	}
-	if = {
-		limit = {
-			has_government_mechanic = ottoman_decadence_mechanic
-			current_age = age_of_reformation
+		if = {
+			limit = {
+				has_government_mechanic = ottoman_decadence_mechanic
+				current_age = age_of_revolutions
+			}
+			add_country_modifier = {
+				name = decline_of_the_ottomans
+				duration = -1
+				desc = until_end_of_age_desc
+			}
 		}
-		add_country_modifier = {
-			name = zenith_of_the_ottomans
-			duration = -1
-			desc = until_end_of_age_desc
+		if = {
+			limit = {
+				has_country_flag = ITA_gain_100_splendor_flag
+				has_dlc = "Mandate of Heaven"
+			}
+			add_splendor = 100
 		}
-	}
-	if = {
-		limit = {
-			has_government_mechanic = ottoman_decadence_mechanic
-			current_age = age_of_absolutism
-		}
-		add_country_modifier = {
-			name = twilight_of_the_ottomans
-			duration = -1
-			desc = until_end_of_age_desc
-		}
-	}
-	if = {
-		limit = {
-			has_government_mechanic = ottoman_decadence_mechanic
-			current_age = age_of_revolutions
-		}
-		add_country_modifier = {
-			name = decline_of_the_ottomans
-			duration = -1
-			desc = until_end_of_age_desc
-		}
-	}
-	if = {
-		limit = {
-			has_country_flag = ITA_gain_100_splendor_flag
-			has_dlc = "Mandate of Heaven"
-		}
-		add_splendor = 100
 	}
 }
 
