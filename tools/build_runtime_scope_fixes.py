@@ -17,10 +17,18 @@ def outputs(game):
          '\t\t\t\thas_manufactory_trigger = yes \n\t\t\t\tbase_production = 2\n'
          '\t\t\t}\n\t\t\tadd_base_production = -1 ',
          'is_empty = no\n\t\t\t\tis_city = yes\n\t\t\t\ttrade_goods = coal\n'
-         '\t\t\t\towner = { exists = yes }\n\t\t\t\thas_manufactory_trigger = yes\n'
-         '\t\t\t\tbase_production = 2\n\t\t\t}\n\t\t\towner = {\n'
-         '\t\t\t\tif = {\n\t\t\t\t\tlimit = { economic_ideas = 3 }\n'
-         '\t\t\t\t\tPREV = { add_base_production = -1 }\n\t\t\t\t}\n\t\t\t}', 1),
+         '\t\t\t\thas_manufactory_trigger = yes\n'
+         '\t\t\t\tbase_production = 2\n\t\t\t}\n'
+         '\t\t\t# Nested: an unowned province must never reach the owner check.\n'
+         '\t\t\tif = {\n'
+         '\t\t\t\tlimit = { owner = { exists = yes } }\n'
+         '\t\t\t\towner = {\n'
+         '\t\t\t\t\tif = {\n'
+         '\t\t\t\t\t\tlimit = { economic_ideas = 3 }\n'
+         '\t\t\t\t\t\tPREV = { add_base_production = -1 }\n'
+         '\t\t\t\t\t}\n'
+         '\t\t\t\t}\n'
+         '\t\t\t}', 1),
         ('common/on_actions/00_on_actions.txt',
          'THIS = {\n\t\t\t\teconomic_ideas = 4 \n\t\t\t}\n\t\t}\n'
          '\t\tTHIS = { add_inflation = -0.05 }',

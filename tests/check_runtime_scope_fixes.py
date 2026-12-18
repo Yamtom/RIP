@@ -16,12 +16,15 @@ for block, weight in zip(loans, (10, -20)):
     assert f'value = {weight}' in named_block(block, 'multiply_variable')
 on_actions = read('common/on_actions/00_on_actions.txt')
 hook = named_block(on_actions, 'on_trade_good_changed')
-coal = named_block(named_block(named_block(hook, 'ROOT'), 'if'), 'limit')
+coal_if = named_block(named_block(hook, 'ROOT'), 'if')
+coal = named_block(coal_if, 'limit')
 assert re.search(r'is_empty = no\s+is_city = yes\s+trade_goods = coal\s+'
-                 r'owner = \{ exists = yes \}\s+'
-                 r'has_manufactory_trigger = yes', coal)
+                 r'has_manufactory_trigger = yes\s+base_production = 2', coal)
+assert 'owner' not in coal and 'economic_ideas' not in coal
+owner_gate = named_block(coal_if[coal_if.index('{') + 1:], 'if')
+assert 'owner = { exists = yes }' in named_block(owner_gate, 'limit')
 assert re.search(r'owner = \{\s*if = \{\s*limit = \{ economic_ideas = 3 \}\s*'
-                 r'PREV = \{ add_base_production = -1 \}', hook)
+                 r'PREV = \{ add_base_production = -1 \}', owner_gate)
 loan = named_block(on_actions, 'on_loan_repaid')
 assert re.search(r'limit = \{\s*exists = yes\s*\}\s*if = \{\s*'
                  r'limit = \{ economic_ideas = 4 \}\s*add_inflation = -0.05', loan)
