@@ -13,9 +13,17 @@ def outputs(game):
          'value = num_of_loans',
          'value = trigger_value:num_of_loans\n\t\t\t\twho = FROM', 2),
         ('common/on_actions/00_on_actions.txt',
-         'trade_goods = coal \n\t\t\t\tFROM = { economic_ideas = 3 }',
+         'trade_goods = coal \n\t\t\t\tFROM = { economic_ideas = 3 }\n'
+         '\t\t\t\thas_manufactory_trigger = yes \n\t\t\t\tbase_production = 2\n'
+         '\t\t\t}\n\t\t\tadd_base_production = -1 \n',
          'is_city = yes\n\t\t\t\ttrade_goods = coal\n'
-         '\t\t\t\towner = { exists = yes economic_ideas = 3 }', 1),
+         '\t\t\t\thas_manufactory_trigger = yes\n\t\t\t\tbase_production = 2\n'
+         '\t\t\t}\n'
+         '\t\t\t# Nested: an unowned province must never reach the owner check.\n'
+         '\t\t\tif = {\n'
+         '\t\t\t\tlimit = { owner = { exists = yes economic_ideas = 3 } }\n'
+         '\t\t\t\tadd_base_production = -1\n'
+         '\t\t\t}\n', 1),
         ('common/on_actions/00_on_actions.txt',
          'owner = { NOT = { has_reform = jap_gokaido_reform } }',
          'NOT = { owner = { exists = yes has_reform = jap_gokaido_reform } }', 1),

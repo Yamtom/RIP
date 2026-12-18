@@ -16,10 +16,13 @@ for block, weight in zip(loans, (10, -20)):
     assert f'value = {weight}' in named_block(block, 'multiply_variable')
 on_actions = read('common/on_actions/00_on_actions.txt')
 hook = named_block(on_actions, 'on_trade_good_changed')
-coal = named_block(named_block(named_block(hook, 'ROOT'), 'if'), 'limit')
-assert re.search(r'is_city = yes\s+trade_goods = coal\s+'
-                 r'owner = \{ exists = yes economic_ideas = 3 \}\s+'
-                 r'has_manufactory_trigger = yes', coal)
+coal_if = named_block(named_block(hook, 'ROOT'), 'if')
+coal = named_block(coal_if, 'limit')
+assert re.search(r'is_city = yes\s+trade_goods = coal\s+has_manufactory_trigger = yes', coal)
+assert 'owner' not in coal and 'economic_ideas' not in coal
+owner_gate = named_block(coal_if[coal_if.index('{') + 1:], 'if')
+assert 'owner = { exists = yes economic_ideas = 3 }' in named_block(owner_gate, 'limit')
+assert 'add_base_production = -1' in owner_gate
 assert 'FROM = { economic_ideas = 3 }' not in hook
 assert 'NOT = { owner = { exists = yes has_reform = jap_gokaido_reform } }' in on_actions
 assert 'FROM = { exists = yes has_reform = religious_permanent_revolution_reform }' in on_actions
