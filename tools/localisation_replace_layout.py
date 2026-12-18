@@ -26,8 +26,8 @@ MANIFEST_PATH = ROOT / "docs" / "data" / "localisation_replace_manifest.json"
 LANGUAGES = ("english", "french", "german", "spanish")
 
 ALLOWED_TAGS = {
-    "CHR", "HET", "HLC", "KIE", "KRU", "LIT", "MOS_RUS",
-    "NOV", "ODS", "PDL", "PRL", "QAS", "UZH", "VLN", "VOL", "ZAZ",
+    "CHR", "CRI", "HET", "HLC", "KIE", "KRU", "LIT", "MOS_RUS",
+    "NOV", "ODS", "PDL", "PRL", "QAS", "TUR", "UZH", "VLN", "VOL", "ZAZ",
 }
 ALLOWED_SHARED = {
     "shared_belarus",
@@ -41,6 +41,7 @@ ALLOWED_SHARED = {
     "shared_orthodox",
     "shared_ruthenian",
     "shared_steppe",
+    "shared_volga",
     "shared_west_ruthenian",
 }
 ALLOWED_OWNERS = ALLOWED_TAGS | ALLOWED_SHARED
