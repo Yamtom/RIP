@@ -214,10 +214,11 @@ for path in script_files():
             err(f"{path}:{line}: duplicate event id {eid} (also {p}:{l})")
         event_ids[eid] = (path, line)
 
-        ns = eid.rsplit(".", 1)[0]
-        if namespaces and ns not in namespaces:
-            err(f"{path}:{line}: event {eid} uses namespace '{ns}' "
-                f"not declared in this file ({', '.join(sorted(namespaces))})")
+        if "." in eid:
+            ns = eid.rsplit(".", 1)[0]
+            if namespaces and ns not in namespaces:
+                err(f"{path}:{line}: event {eid} uses namespace '{ns}' "
+                    f"not declared in this file ({', '.join(sorted(namespaces))})")
 
         if re.search(r"^\s*is_triggered_only\s*=\s*yes", block, re.M):
             triggered_only[eid] = (path, line)

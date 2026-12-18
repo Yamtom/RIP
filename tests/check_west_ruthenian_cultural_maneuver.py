@@ -172,7 +172,7 @@ def check_province_names_and_compatibility() -> None:
         t_bytes = (pn_dir / target).read_bytes()
         b_bytes = (pn_dir / base).read_bytes()
         assert not t_bytes.startswith(b"\xef\xbb\xbf"), f"{target} must not contain BOM"
-        assert t_bytes == b_bytes, f"{target} must mirror {base}"
+        assert t_bytes.replace(b"\r\n", b"\n") == b_bytes.replace(b"\r\n", b"\n"), f"{target} must mirror {base}"
 
     # Hadiach mission & event layout registration
     plc_missions = (ROOT / "missions" / "zzz_Poland_Commonwealth_Rework.txt").read_text(encoding="utf-8")

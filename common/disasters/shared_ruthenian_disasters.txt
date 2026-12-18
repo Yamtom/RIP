@@ -222,12 +222,15 @@ khmelnytsky_uprising = {
 		NOT = { is_year = 1660 }
 		if = {
 			limit = { rip_khm_crown = yes }
-			OR = {
-				NOT = { stability = 1 }
-				has_country_flag = union_of_brest_happened
-				has_country_flag = plc_hierarchy_proscribed
-				has_country_flag = jesuit_missions_ruthenia
-				war_exhaustion = 3
+			custom_trigger_tooltip = {
+				tooltip = rip_khm_crown_crisis_tt
+				OR = {
+					NOT = { stability = 1 }
+					has_country_flag = union_of_brest_happened
+					has_country_flag = plc_hierarchy_proscribed
+					has_country_flag = jesuit_missions_ruthenia
+					war_exhaustion = 3
+				}
 			}
 			custom_trigger_tooltip = {
 				tooltip = rip_khm_crown_pressure_tt
