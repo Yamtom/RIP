@@ -1,7 +1,7 @@
 namespace = rip_chr_regional
 
 # Province-anchored Chernihiv-Sivershchyna historical institutions tied to
-# Chernihiv (289) and chernigov_area so Magdeburg charters, the Chernihiv
+# Chernihiv (289), chernigov_area and Starodub (4244) so Magdeburg charters, the Chernihiv
 # Voivodeship (1635), and the Cossack regimental order (1648+) still unfold
 # under later owners even if CHR no longer exists. Shared per-province flags
 # prevent duplicate firing alongside chr_history.4/.5/.6.
@@ -61,7 +61,9 @@ country_event = {
 		}
 		every_owned_province = {
 			limit = {
-				area = chernigov_area
+				OR = { area = chernigov_area province_id = 4244 }
+				controlled_by = ROOT
+				is_core = ROOT
 			}
 			add_province_modifier = {
 				name = rip_chr_magdeburg_towns
@@ -78,7 +80,9 @@ country_event = {
 		add_treasury = 60
 		every_owned_province = {
 			limit = {
-				area = chernigov_area
+				OR = { area = chernigov_area province_id = 4244 }
+				controlled_by = ROOT
+				is_core = ROOT
 			}
 			add_province_modifier = {
 				name = rip_chr_starosta_dues
@@ -115,7 +119,7 @@ country_event = {
 		controls = 289
 		num_of_owned_provinces_with = {
 			value = 2
-			area = chernigov_area
+			OR = { area = chernigov_area province_id = 4244 }
 			controlled_by = ROOT
 			is_core = ROOT
 		}
@@ -154,7 +158,9 @@ country_event = {
 		}
 		every_owned_province = {
 			limit = {
-				area = chernigov_area
+				OR = { area = chernigov_area province_id = 4244 }
+				controlled_by = ROOT
+				is_core = ROOT
 			}
 			add_province_modifier = {
 				name = rip_chr_voivodeship_seat
@@ -177,7 +183,9 @@ country_event = {
 		}
 		every_owned_province = {
 			limit = {
-				area = chernigov_area
+				OR = { area = chernigov_area province_id = 4244 }
+				controlled_by = ROOT
+				is_core = ROOT
 			}
 			add_province_modifier = {
 				name = rip_chr_voivodeship_burghers
@@ -203,6 +211,7 @@ country_event = {
 			tag = KIE
 			tag = KRU
 			tag = UKR
+			tag = RUT
 			is_cossack_polity = yes
 			AND = {
 				has_estate = estate_cossacks
@@ -249,7 +258,9 @@ country_event = {
 		add_army_tradition = 5
 		every_owned_province = {
 			limit = {
-				area = chernigov_area
+				OR = { area = chernigov_area province_id = 4244 }
+				controlled_by = ROOT
+				is_core = ROOT
 			}
 			add_province_modifier = {
 				name = rip_chr_cossack_regiments
@@ -266,7 +277,9 @@ country_event = {
 		add_adm_power = 35
 		every_owned_province = {
 			limit = {
-				area = chernigov_area
+				OR = { area = chernigov_area province_id = 4244 }
+				controlled_by = ROOT
+				is_core = ROOT
 			}
 			add_province_modifier = {
 				name = rip_chr_regimental_magistrats

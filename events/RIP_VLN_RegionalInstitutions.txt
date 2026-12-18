@@ -16,12 +16,14 @@ country_event = {
 		NOT = { tag = VLN }
 		NOT = { tag = VOL }
 		religion_group = christian
-		is_year = 1460
+		OR = { is_year = 1460 AND = { tag = LIT is_year = 1452 } }
 		owns_core_province = 279
 		controls = 279
 		num_of_owned_provinces_with = {
 			value = 2
 			area = volhynia_area
+			is_core = ROOT
+			controlled_by = ROOT
 		}
 		279 = {
 			NOT = { has_province_flag = rip_vln_courts_settled }
@@ -46,6 +48,7 @@ country_event = {
 
 	option = {
 		name = rip_vln_regional.1.a
+		trigger = { adm_power = 25 }
 		ai_chance = {
 			factor = 65
 		}
@@ -53,6 +56,8 @@ country_event = {
 		every_owned_province = {
 			limit = {
 				area = volhynia_area
+				is_core = ROOT
+				controlled_by = ROOT
 			}
 			add_province_modifier = {
 				name = rip_vln_local_courts
@@ -120,6 +125,7 @@ country_event = {
 
 	option = {
 		name = rip_vln_regional.2.a
+		trigger = { dip_power = 25 }
 		ai_chance = {
 			factor = 60
 		}
@@ -250,6 +256,7 @@ country_event = {
 		is_at_war = no
 		is_subject = no
 		owns_core_province = 279
+		controls = 279
 		exists = LIT
 		alliance_with = LIT
 		LIT = {
@@ -265,6 +272,7 @@ country_event = {
 			is_at_war = no
 			is_subject = no
 			owns_core_province = 279
+			controls = 279
 			alliance_with = LIT
 			LIT = { is_subject = no is_at_war = no }
 		}
@@ -279,6 +287,56 @@ country_event = {
 		name = rip_vln_regional.4.b
 		ai_chance = { factor = 65 }
 		add_prestige = 5
+	}
+}
+
+# Confirm offices at the Crown's incorporation even if earlier courts exist.
+country_event = {
+	id = rip_vln_regional.6
+	title = rip_vln_regional.6.t
+	desc = rip_vln_regional.6.d
+	picture = SEJM_eventPicture
+	trigger = {
+		OR = { tag = POL tag = PLC }
+		is_year = 1569
+		NOT = { is_year = 1650 }
+		is_at_war = no
+		owns_core_province = 279
+		controls = 279
+		num_of_owned_provinces_with = {
+			value = 2
+			area = volhynia_area
+			is_core = ROOT
+			controlled_by = ROOT
+		}
+		279 = { NOT = { has_province_flag = rip_vln_crown_offices_settled } }
+	}
+	mean_time_to_happen = { months = 24 }
+	immediate = {
+		279 = {
+			set_province_flag = rip_vln_crown_offices_settled
+			set_province_flag = rip_vln_courts_settled
+		}
+	}
+	option = {
+		name = rip_vln_regional.6.a
+		ai_chance = { factor = 80 }
+		rip_estate_mood_effect = { ESTATE = estate_nobles LOYALTY = 10 }
+		279 = {
+			if = {
+				limit = { NOT = { has_province_modifier = rip_vln_local_courts } }
+				add_province_modifier = { name = rip_vln_local_courts duration = -1 }
+			}
+		}
+	}
+	option = {
+		name = rip_vln_regional.6.b
+		ai_chance = { factor = 20 }
+		add_adm_power = 35
+		279 = {
+			remove_province_modifier = rip_vln_local_courts
+			add_province_modifier = { name = rip_vln_crown_courts_tension duration = 5475 }
+		}
 	}
 }
 

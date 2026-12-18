@@ -86,7 +86,20 @@ def check_regional_institutions_and_shared_flags() -> None:
         "rip_vln_regional.3",
         "rip_vln_regional.4",
         "rip_vln_regional.5",
+        "rip_vln_regional.6",
     }
+    for prov_path in (
+        "history/provinces/279 - Volhynia.txt",
+        "history/provinces/2962 - Rowne.txt",
+        "history/provinces/4539 - Kremenets.txt",
+    ):
+        history = normalized(read(prov_path))
+        assert "1452.2.10 = { owner = LIT controller = LIT add_core = LIT }" in history
+        assert "1569.3.26 = { owner = POL controller = POL add_core = POL }" in history
+    crown = vln_events["rip_vln_regional.6"]
+    assert "is_year = 1569" in crown and "OR = { tag = POL tag = PLC }" in crown
+    assert "set_province_flag = rip_vln_crown_offices_settled" in crown
+    assert "change_religion" not in crown
     assert "NOT = { tag = VLN }" in vln_events["rip_vln_regional.1"]
     assert "NOT = { tag = VOL }" in vln_events["rip_vln_regional.1"]
     assert "owns_core_province = 279" in vln_events["rip_vln_regional.1"]
@@ -182,6 +195,7 @@ def check_regional_institutions_and_shared_flags() -> None:
     assert "has_estate = estate_cossacks" in chr_events["rip_chr_regional.3"]
     for regional in chr_events.values():
         assert "owns_core_province = 289" in regional and "controls = 289" in regional
+        assert "OR = { area = chernigov_area province_id = 4244 } controlled_by = ROOT is_core = ROOT" in regional
     deulino = read("events/RIP_MOS_RUS_TimeOfTroubles.txt")
     signatory = "rip_chr_deulino_signatory"
     assert f"set_country_flag = {signatory}" in deulino
