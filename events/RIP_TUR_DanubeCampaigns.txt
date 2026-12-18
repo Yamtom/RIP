@@ -1,0 +1,117 @@
+namespace = rip_tur_danube
+
+country_event = {
+	id = rip_tur_danube.1
+	title = rip_tur_danube.1.t
+	desc = rip_tur_danube.1.d
+	picture = CONQUEST_eventPicture
+	trigger = {
+		tag = TUR
+		is_subject = no
+		is_year = 1521
+		NOT = { is_year = 1541 }
+		NOT = { is_at_war = yes }
+		NOT = { truce_with = HUN }
+		NOT = { has_country_flag = rip_tur_danube_hungarian_campaign }
+		owns = 151
+		num_of_cities = 25
+		manpower_percentage = 0.25
+		is_neighbor_of = HUN
+		HUN = {
+			exists = yes
+			is_subject = no
+			is_at_war = no
+			owns = 153
+		}
+	}
+	mean_time_to_happen = { months = 6 }
+	immediate = {
+		hidden_effect = {
+			set_country_flag = rip_tur_danube_hungarian_campaign
+		}
+	}
+	option = {
+		name = rip_tur_danube.1.a
+		ai_chance = { factor = 100 }
+		153 = { add_permanent_claim = ROOT }
+		add_casus_belli = {
+			type = cb_ottoman_subjugation_war
+			target = HUN
+			months = 240
+		}
+		HUN = { set_country_flag = got_invasion_cb_fabricated_by_@ROOT }
+		if = {
+			limit = { ai = yes }
+			declare_war_with_cb = {
+				who = HUN
+				casus_belli = cb_ottoman_subjugation_war
+			}
+		}
+	}
+	option = {
+		name = rip_tur_danube.1.b
+		ai_chance = { factor = 0 }
+		add_prestige = 5
+	}
+}
+
+country_event = {
+	id = rip_tur_danube.2
+	title = rip_tur_danube.2.t
+	desc = rip_tur_danube.2.d
+	picture = CONQUEST_eventPicture
+	trigger = {
+		tag = TUR
+		is_subject = no
+		is_year = 1538
+		NOT = { is_year = 1565 }
+		NOT = { is_at_war = yes }
+		NOT = { truce_with = MOL }
+		NOT = { has_country_flag = rip_tur_danube_moldavian_campaign }
+		owns = 151
+		num_of_cities = 20
+		manpower_percentage = 0.2
+		is_neighbor_of = MOL
+		MOL = {
+			exists = yes
+			is_subject = no
+			is_at_war = no
+			owns = 268
+		}
+	}
+	mean_time_to_happen = { months = 6 }
+	immediate = {
+		hidden_effect = {
+			set_country_flag = rip_tur_danube_moldavian_campaign
+		}
+	}
+	option = {
+		name = rip_tur_danube.2.a
+		ai_chance = { factor = 100 }
+		moldavia_area = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		add_casus_belli = {
+			type = cb_ottoman_subjugation_war
+			target = MOL
+			months = 240
+		}
+		MOL = { set_country_flag = got_invasion_cb_fabricated_by_@ROOT }
+		if = {
+			limit = { ai = yes }
+			declare_war_with_cb = {
+				who = MOL
+				casus_belli = cb_ottoman_subjugation_war
+			}
+		}
+	}
+	option = {
+		name = rip_tur_danube.2.b
+		ai_chance = { factor = 0 }
+		add_prestige = 5
+	}
+}

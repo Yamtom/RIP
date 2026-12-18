@@ -1,0 +1,118 @@
+namespace = rip_volga_history
+
+country_event = {
+	id = rip_volga_history.1
+	title = rip_volga_history.1.t
+	desc = rip_volga_history.1.d
+	picture = MONGOL_BANNERS_eventPicture
+	trigger = {
+		tag = CRI
+		is_year = 1489
+		NOT = { is_year = 1556 }
+		NOT = { exists = AST }
+		NOT = { has_country_flag = rip_volga_history_astrakhan_kept }
+		464 = {
+			owned_by = ROOT
+			is_core = AST
+		}
+	}
+	mean_time_to_happen = { months = 3 }
+	option = {
+		name = rip_volga_history.1.a
+		ai_chance = { factor = 100 }
+		464 = { add_core = AST }
+		release = AST
+	}
+	option = {
+		name = rip_volga_history.1.b
+		ai_chance = { factor = 0 }
+		set_country_flag = rip_volga_history_astrakhan_kept
+	}
+}
+
+country_event = {
+	id = rip_volga_history.2
+	title = rip_volga_history.2.t
+	desc = rip_volga_history.2.d
+	picture = MONGOL_BANNERS_eventPicture
+	trigger = {
+		tag = GOL
+		is_year = 1502
+		NOT = { is_year = 1503 }
+		exists = CRI
+		NOT = { has_country_flag = rip_volga_history_golden_horde_resolved }
+	}
+	mean_time_to_happen = { months = 3 }
+	immediate = { set_country_flag = rip_volga_history_golden_horde_resolved }
+	option = {
+		name = rip_volga_history.2.a
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 100
+				NOT = { num_of_cities = 6 }
+			}
+			modifier = {
+				factor = 0.01
+				num_of_cities = 6
+			}
+		}
+		if = {
+			limit = { exists = AST }
+			288 = {
+				limit = { owned_by = ROOT }
+				add_core = AST
+				cede_province = AST
+			}
+		}
+		else = {
+			if = {
+				limit = { 288 = { owned_by = ROOT } }
+				288 = { add_core = AST }
+				release = AST
+			}
+		}
+		CRI = { inherit = ROOT }
+	}
+	option = {
+		name = rip_volga_history.2.b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				NOT = { num_of_cities = 6 }
+			}
+			modifier = {
+				factor = 100
+				num_of_cities = 6
+			}
+		}
+	}
+}
+
+country_event = {
+	id = rip_volga_history.3
+	title = rip_volga_history.3.t
+	desc = rip_volga_history.3.d
+	picture = CONQUEST_eventPicture
+	trigger = {
+		tag = RUS
+		is_year = 1556
+		NOT = { is_year = 1557 }
+		NOT = { is_at_war = yes }
+		exists = AST
+		owns = 464
+		NOT = { has_country_flag = rip_volga_history_astrakhan_resolved }
+	}
+	mean_time_to_happen = { months = 3 }
+	immediate = { set_country_flag = rip_volga_history_astrakhan_resolved }
+	option = {
+		name = rip_volga_history.3.a
+		ai_chance = { factor = 100 }
+		AST = { inherit = ROOT }
+	}
+	option = {
+		name = rip_volga_history.3.b
+		ai_chance = { factor = 0 }
+	}
+}
