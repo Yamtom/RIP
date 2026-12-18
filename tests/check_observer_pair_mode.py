@@ -9,6 +9,9 @@ readme = (ROOT / "tests/observer/README.md").read_text(encoding="utf-8")
 schema = json.loads((ROOT / "tests/observer/run-manifest.schema.json").read_text(encoding="utf-8"))
 
 assert "[switch]$ProvisionalPair" in runner
+assert "[int[]]$ExtraCheckpointYears = @()" in runner
+assert "$RequiredCheckpointYears + $ExtraCheckpointYears | Sort-Object -Unique" in runner
+assert "requested_checkpoint_years = @($RequiredCheckpointYears)" in runner
 assert "if ($ProvisionalPair -and $Smoke)" in runner
 assert "if ($ProvisionalPair -and $Seeds.Count -ne 1)" in runner
 assert "@('RIP', 'vanilla')" in runner

@@ -105,6 +105,7 @@
       ],
       "properties": {
         "target_year": { "enum": [1446, 1650] },
+        "requested_checkpoint_years": { "type": "array", "items": { "type": "integer", "minimum": 1445, "maximum": 1650 }, "uniqueItems": true },
         "detected_save": { "type": ["string", "null"] },
         "detected_date": { "type": ["string", "null"] },
         "process_exit_code": { "type": ["integer", "null"] },

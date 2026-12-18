@@ -9,6 +9,7 @@ param(
     [switch]$ProvisionalPair,
 
     [int[]]$Seeds = (1001..1010),
+    [int[]]$ExtraCheckpointYears = @(),
 
     [string]$GameExe = 'D:\Programs Files(x86)\Steam\steamapps\common\Europa Universalis IV\eu4.exe',
 
@@ -41,6 +42,10 @@ $CommandFileVirtualPath = $(
 )
 $TargetYear = $(if ($Smoke) { 1446 } else { 1650 })
 $RequiredCheckpointYears = $(if ($Smoke) { @(1446) } else { @(1464, 1500, 1550, 1600, 1650) })
+if (@($ExtraCheckpointYears | Where-Object { $_ -lt 1445 -or $_ -gt $TargetYear }).Count -gt 0) {
+    throw "ExtraCheckpointYears must be between 1445 and $TargetYear."
+}
+$RequiredCheckpointYears = @($RequiredCheckpointYears + $ExtraCheckpointYears | Sort-Object -Unique)
 
 function Get-NormalizedPath {
     param([Parameter(Mandatory = $true)][string]$Path)
@@ -860,6 +865,7 @@ foreach ($plannedRun in $plannedRuns) {
         user_data_root   = $runUserDataRoot
         completion       = [pscustomobject]@{
             target_year      = $TargetYear
+            requested_checkpoint_years = @($RequiredCheckpointYears)
             detected_save    = $null
             detected_date    = $null
             process_exit_code = $null
