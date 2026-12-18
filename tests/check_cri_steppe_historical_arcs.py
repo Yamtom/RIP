@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-from clausewitz_testlib import matching_brace, named_block, read
+from clausewitz_testlib import keyed_blocks, matching_brace, named_block, normalized, read
 
 
 LANGUAGES = ("english", "french", "german", "spanish")
@@ -58,6 +58,15 @@ def check_khmelnytsky_emergence() -> None:
     ev13 = event_block(text, "khmelnytsky_events.13")
     for token in ('name = "Bohdan"', 'dynasty = "Khmelnytsky"', "add_government_reform = rip_cossacks_reform", "vassalize = HET", "id = khmelnytsky_events.13"):
         assert token in ev12, f"khmelnytsky_events.12 missing {token}"
+    eligible_provinces = re.findall(r"province_id\s*=\s*(\d+)", named_block(ev12, "trigger"))
+    options = [normalized(option) for _, option in keyed_blocks(ev12, "option")]
+    assert len(options) == 2 and eligible_provinces
+    for option in options:
+        for province in eligible_provinces:
+            assert (f"limit = {{ owns = {province} {province} = {{ is_capital = no }} }} "
+                    f"{province} = {{ add_core = HET cede_province = HET }}") in option, (
+                        f"Eligible province {province} must be usable by both HET options"
+                    )
     assert "tag = CRI" in ev13 and "exists = HET" in ev13 and "create_alliance = HET" in ev13
     for lang in LANGUAGES:
         loc = read(f"localisation/RIP_shared_cossack_hetmanate_emergence_l_{lang}.yml")

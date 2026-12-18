@@ -679,6 +679,13 @@ country_event = {
 			}
 		}
 		if = {
+			limit = { owns = 280 280 = { is_capital = no } }
+			280 = {
+				add_core = HET
+				cede_province = HET
+			}
+		}
+		if = {
 			limit = { exists = HET }
 			HET = {
 				change_religion = orthodox
