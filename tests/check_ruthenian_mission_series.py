@@ -22,11 +22,14 @@ MISSION_KEYS = {
     "rip_tat_ruthenian_yarlyks": ("localisation/RIP_shared_ruthenian_contacts_l_english.yml", "contacts"),
     "rip_hab_galician_ruthenians_classic": ("localisation/RIP_shared_ruthenian_contacts_l_english.yml", "contacts"),
     "rip_hab_galician_ruthenians": ("localisation/RIP_shared_ruthenian_contacts_l_english.yml", "contacts"),
+    "rip_hab_galician_envoys": ("localisation/RIP_shared_ruthenian_contacts_l_english.yml", "contacts"),
+    "rip_hab_galician_envoys_classic": ("localisation/RIP_shared_ruthenian_contacts_l_english.yml", "contacts"),
 }
 MODIFIERS = {
     "rip_rus_kyivan_clergy": "common/event_modifiers/RIP_ruthenian_contacts_modifiers.txt",
     "rip_tat_ruthenian_tribute": "common/event_modifiers/RIP_ruthenian_contacts_modifiers.txt",
     "rip_hab_ruthenian_clergy": "common/event_modifiers/RIP_ruthenian_contacts_modifiers.txt",
+    "rip_hab_galician_envoys": "common/event_modifiers/RIP_ruthenian_contacts_modifiers.txt",
     "tr_rip_ruthenian_charters": "common/event_modifiers/RIP_TR_minors_modifiers.txt",
 }
 
@@ -119,7 +122,7 @@ def new_file_problems(text: str, files: dict[str, str], known: tuple[str, ...]) 
     expected = {
         "rip_horde_ruthenian_contacts_classic": ({"rip_tat_ruthenian_yarlyks_classic": 5, "rip_tatar_dnieper_tribute_classic": 6},
                                                  "tatar_yoke_mission", TATAR_TAGS, TAG_HELPERS, False),
-        "rip_austrian_ruthenian_contacts_classic": ({"rip_hab_galician_ruthenians_classic": 11}, "",
+        "rip_austrian_ruthenian_contacts_classic": ({"rip_hab_galician_envoys_classic": 11, "rip_hab_galician_ruthenians_classic": 12}, "",
                                                     ("HAB",), (), False),
     }
     if set(series) != set(expected):
@@ -309,7 +312,7 @@ def self_test(new_text: str, dom_text: str, files: dict[str, str]) -> list[str]:
                                "required_missions = { tatars_raid_ruthenia }"), van))
         expect("vanilla Tatar mission edited", woc_tatar_problems(woc.replace("tatars_raid_ruthenia = {", "tatars_raid_ruthenia = {\n\t\tai_weight = 1", 1), van))
     expect("Austrian mission loses its parent", new_file_problems(
-        new_text.replace("mission_completed = partition_poland", "always = yes", 1), files, KNOWN_COLUMN_FILES))
+        new_text.replace("mission_completed = partition_poland", "always = yes"), files, KNOWN_COLUMN_FILES))
     expect("culture gate removed", new_file_problems(
         new_text.replace("rip_diaspora_eligible_culture_province = yes", "development = 1"), files, KNOWN_COLUMN_FILES))
     expect("HAB gate lost", new_file_problems(new_text.replace("tag = HAB", "tag = BOH", 1), files, KNOWN_COLUMN_FILES))
