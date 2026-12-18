@@ -1,0 +1,25 @@
+rip_eastern_early_defence = {
+	potential = {
+		ai = yes
+		NOT = { is_year = 1600 }
+		OR = { tag = TUR tag = MOS tag = RUS }
+	}
+	trigger = {
+		is_subject = no
+		is_at_war = yes
+		OR = {
+			AND = {
+				exists = POL
+				POL = { num_of_cities = ROOT }
+				is_in_war = { attacker_leader = POL defender_leader = ROOT }
+			}
+			AND = {
+				exists = PLC
+				PLC = { num_of_cities = ROOT }
+				is_in_war = { attacker_leader = PLC defender_leader = ROOT }
+			}
+		}
+	}
+	defensiveness = 0.15
+	manpower_recovery_speed = 0.10
+}

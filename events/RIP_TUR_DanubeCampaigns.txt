@@ -115,3 +115,102 @@ country_event = {
 		add_prestige = 5
 	}
 }
+
+# The coastal claim represents the 1484 campaign's port objective.
+country_event = {
+	id = rip_tur_danube.3
+	title = rip_tur_danube.3.t
+	desc = rip_tur_danube.3.d
+	picture = CONQUEST_eventPicture
+	trigger = {
+		tag = TUR
+		is_year = 1484
+		NOT = { is_year = 1510 }
+		NOT = { has_country_flag = rip_tur_danube_port_offer }
+		is_at_war = no
+		is_subject = no
+		owns_core_province = 151
+		exists = MOL
+		is_neighbor_of = MOL
+		1756 = {
+			owned_by = MOL
+			NOT = { is_core = ROOT }
+			NOT = { is_claim = ROOT }
+			NOT = { is_permanent_claim = ROOT }
+		}
+	}
+	mean_time_to_happen = { months = 12 }
+	immediate = { set_country_flag = rip_tur_danube_port_offer }
+	option = {
+		name = rip_tur_danube.3.a
+		trigger = { 1756 = { owned_by = MOL } }
+		ai_chance = { factor = 90 }
+		1756 = { add_claim = ROOT }
+	}
+	option = {
+		name = rip_tur_danube.3.b
+		ai_chance = { factor = 10 }
+	}
+}
+
+# The Crown may keep its march. Acceptance opens an independent Moldavian choice.
+country_event = {
+	id = rip_tur_danube.4
+	title = rip_tur_danube.4.t
+	desc = rip_tur_danube.4.d
+	picture = CONQUEST_eventPicture
+	trigger = {
+		OR = { tag = POL tag = PLC }
+		MOL = { is_subject_of = ROOT }
+		NOT = { has_country_flag = rip_tur_moldavian_compact_answered }
+		rip_tur_moldavian_compact_possible = yes
+	}
+	mean_time_to_happen = { months = 24 }
+	immediate = { set_country_flag = rip_tur_moldavian_compact_answered }
+	option = {
+		name = rip_tur_danube.4.a
+		trigger = {
+			rip_tur_moldavian_compact_possible = yes
+			MOL = { is_subject_of = ROOT }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 2 war_exhaustion = 4 }
+			modifier = { factor = 2 NOT = { manpower_percentage = 0.4 } }
+		}
+		MOL = { country_event = { id = rip_tur_danube.5 } }
+	}
+	option = {
+		name = rip_tur_danube.4.b
+		ai_chance = { factor = 65 }
+	}
+}
+
+country_event = {
+	id = rip_tur_danube.5
+	title = rip_tur_danube.5.t
+	desc = rip_tur_danube.5.d
+	picture = CONQUEST_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = rip_tur_danube.5.a
+		trigger = {
+			rip_tur_moldavian_compact_possible = yes
+			is_subject_of = FROM
+		}
+		ai_chance = { factor = 80 }
+		grant_independence = yes
+		TUR = {
+			if = {
+				limit = { has_dlc = "Art of War" }
+				create_march = MOL
+			}
+			else = { vassalize = MOL }
+			add_truce_with = FROM
+		}
+	}
+	option = {
+		name = rip_tur_danube.5.b
+		ai_chance = { factor = 20 }
+	}
+}
