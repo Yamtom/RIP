@@ -2,4 +2,41 @@
 # rip_raid_threat_effects.txt). Realms without the tracking flag do nothing.
 on_yearly_pulse = {
 	rip_raid_threat_yearly_effect = yes
+	if = {
+		limit = {
+			owns = 285
+			285 = { has_province_modifier = crimean_yasyr_market }
+			NOT = { rip_kaffa_yasyr_market_owner_trigger = yes }
+		}
+		285 = { remove_province_modifier = crimean_yasyr_market }
+		remove_country_modifier = slave_trade_income
+	}
+}
+
+# Province scope (ROOT = province, FROM = previous owner).
+on_province_owner_change = {
+	if = {
+		limit = {
+			province_id = 285
+			has_province_modifier = crimean_yasyr_market
+			NOT = { owner = { rip_kaffa_yasyr_market_owner_trigger = yes } }
+		}
+		remove_province_modifier = crimean_yasyr_market
+		if = {
+			limit = { FROM = { exists = yes } }
+			FROM = { remove_country_modifier = slave_trade_income }
+		}
+	}
+}
+
+on_reform_changed = {
+	if = {
+		limit = {
+			owns = 285
+			285 = { has_province_modifier = crimean_yasyr_market }
+			NOT = { rip_kaffa_yasyr_market_owner_trigger = yes }
+		}
+		285 = { remove_province_modifier = crimean_yasyr_market }
+		remove_country_modifier = slave_trade_income
+	}
 }

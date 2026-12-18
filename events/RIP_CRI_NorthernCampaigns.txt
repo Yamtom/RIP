@@ -1,0 +1,586 @@
+namespace = rip_cri_north
+
+# 1. Northern Tribute & Wild Fields Vector after Great Horde decline (1480-1545).
+country_event = {
+	id = rip_cri_north.1
+	title = rip_cri_north.1.t
+	desc = rip_cri_north.1.d
+	picture = MONGOL_BANNERS_eventPicture
+	trigger = {
+		tag = CRI
+		is_year = 1480
+		NOT = { is_year = 1545 }
+		NOT = { has_country_flag = rip_cri_northern_vector_claimed }
+		OR = {
+			NOT = { exists = GOL }
+			GOL = { NOT = { num_of_cities = 6 } }
+			is_year = 1502
+		}
+		OR = {
+			exists = MOS
+			exists = RUS
+		}
+	}
+	mean_time_to_happen = { months = 24 }
+	immediate = {
+		hidden_effect = {
+			set_country_flag = rip_cri_northern_vector_claimed
+		}
+	}
+	option = {
+		name = rip_cri_north.1.a
+		ai_chance = { factor = 90 }
+		add_horde_unity = 10
+		every_province = {
+			limit = {
+				OR = {
+					province_id = 282
+					province_id = 283
+					province_id = 2406
+					province_id = 2409
+					province_id = 299
+					province_id = 298
+					province_id = 300
+					province_id = 291
+				}
+				is_empty = no
+				NOT = { owned_by = ROOT }
+				NOT = { is_claim = ROOT }
+				NOT = { is_core = ROOT }
+			}
+			add_claim = ROOT
+		}
+		if = {
+			limit = {
+				exists = MOS
+				MOS = { NOT = { alliance_with = ROOT } }
+			}
+			MOS = {
+				add_opinion = { who = CRI modifier = opinion_raided_by }
+			}
+			if = {
+				limit = {
+					OR = {
+						has_reform = steppe_horde
+						has_reform = great_mongol_state_reform
+					}
+				}
+				add_casus_belli = {
+					target = MOS
+					type = cb_horde_vs_civ
+					months = 120
+				}
+			}
+			else = {
+				add_casus_belli = {
+					target = MOS
+					type = cb_border_war
+					months = 120
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = RUS
+				RUS = { NOT = { alliance_with = ROOT } }
+			}
+			RUS = {
+				add_opinion = { who = CRI modifier = opinion_raided_by }
+			}
+			if = {
+				limit = {
+					OR = {
+						has_reform = steppe_horde
+						has_reform = great_mongol_state_reform
+					}
+				}
+				add_casus_belli = {
+					target = RUS
+					type = cb_horde_vs_civ
+					months = 120
+				}
+			}
+			else = {
+				add_casus_belli = {
+					target = RUS
+					type = cb_border_war
+					months = 120
+				}
+			}
+		}
+		random_neighbor_country = {
+			limit = {
+				OR = { tag = POL tag = LIT tag = PLC tag = ZAZ tag = KIE }
+				NOT = { alliance_with = ROOT }
+				NOT = { is_subject_of = ROOT }
+			}
+			add_opinion = { who = CRI modifier = opinion_raided_by }
+		}
+	}
+	option = {
+		name = rip_cri_north.1.b
+		ai_chance = { factor = 10 }
+		add_prestige = 5
+		add_dip_power = 25
+	}
+}
+
+# 2. 1521 Mehmed I Giray Campaign on Moscow (1515-1545).
+country_event = {
+	id = rip_cri_north.2
+	title = rip_cri_north.2.t
+	desc = rip_cri_north.2.d
+	picture = HORDE_ON_HORSEBACK_eventPicture
+	trigger = {
+		tag = CRI
+		is_year = 1515
+		NOT = { is_year = 1545 }
+		NOT = { has_country_flag = rip_cri_1521_campaign_fired }
+		295 = {
+			owner = {
+				exists = yes
+				OR = {
+					tag = MOS
+					tag = RUS
+				}
+				NOT = { alliance_with = CRI }
+				NOT = { war_with = CRI }
+			}
+		}
+	}
+	mean_time_to_happen = {
+		months = 36
+		modifier = { factor = 0.5 is_year = 1521 }
+		modifier = { factor = 0.7 exists = KAZ }
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = rip_cri_1521_campaign_fired
+		}
+	}
+	option = {
+		name = rip_cri_north.2.a
+		ai_chance = { factor = 80 }
+		add_country_modifier = {
+			name = rip_cri_1521_oka_campaign
+			duration = 1825
+		}
+		add_horde_unity = 10
+		295 = {
+			owner = {
+				if = {
+					limit = {
+						exists = KAZ
+						KAZ = {
+							is_subject = no
+							NOT = { alliance_with = PREV }
+						}
+					}
+					KAZ = {
+						add_opinion = { who = CRI modifier = steppe_brotherhood }
+						if = {
+							limit = {
+								OR = {
+									has_reform = steppe_horde
+									has_reform = great_mongol_state_reform
+								}
+							}
+							add_casus_belli = {
+								target = PREV
+								type = cb_horde_vs_civ
+								months = 60
+							}
+						}
+					}
+					add_opinion = { who = KAZ modifier = steppe_brotherhood }
+				}
+				if = {
+					limit = {
+						ROOT = {
+							is_subject = no
+							is_at_war = no
+						}
+						NOT = { truce_with = ROOT }
+						NOT = { alliance_with = ROOT }
+						NOT = { war_with = ROOT }
+					}
+					if = {
+						limit = {
+							ROOT = {
+								OR = {
+									has_reform = steppe_horde
+									has_reform = great_mongol_state_reform
+								}
+							}
+						}
+						ROOT = {
+							declare_war_with_cb = {
+								who = PREV
+								casus_belli = cb_horde_vs_civ
+							}
+						}
+					}
+					else = {
+						ROOT = {
+							declare_war_with_cb = {
+								who = PREV
+								casus_belli = cb_border_war
+							}
+						}
+					}
+				}
+				country_event = { id = rip_cri_north.3 days = 15 }
+			}
+		}
+	}
+	option = {
+		name = rip_cri_north.2.b
+		ai_chance = { factor = 20 }
+		add_prestige = 5
+		add_mil_power = 25
+	}
+}
+
+# 3. Oka Breakthrough (triggered on MOS/RUS).
+country_event = {
+	id = rip_cri_north.3
+	title = rip_cri_north.3.t
+	desc = rip_cri_north.3.d
+	picture = BORDER_TENSION_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = rip_cri_north.3.a
+		ai_chance = { factor = 55 }
+		if = {
+			limit = { owns = 295 }
+			295 = { add_devastation = 15 }
+		}
+		if = {
+			limit = { owns = 300 }
+			300 = { add_devastation = 15 }
+		}
+		if = {
+			limit = { owns = 301 }
+			301 = { add_devastation = 15 }
+		}
+		add_yearly_manpower = -0.35
+		add_opinion = { who = CRI modifier = opinion_raided_by }
+		add_casus_belli = {
+			target = CRI
+			type = cb_border_war
+			months = 120
+		}
+		CRI = {
+			add_treasury = 60
+			add_horde_unity = 10
+		}
+	}
+	option = {
+		name = rip_cri_north.3.b
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 is_at_war = yes }
+		}
+		add_years_of_income = -0.4
+		add_prestige = -10
+		CRI = {
+			add_treasury = 120
+			add_horde_unity = 15
+			add_prestige = 10
+		}
+	}
+}
+
+# 4. 1571 Devlet I Giray Burning of Moscow & 1572 Molodi (1565-1585).
+country_event = {
+	id = rip_cri_north.4
+	title = rip_cri_north.4.t
+	desc = rip_cri_north.4.d
+	picture = SIEGE_eventPicture
+	trigger = {
+		tag = CRI
+		is_year = 1565
+		NOT = { is_year = 1585 }
+		NOT = { has_country_flag = rip_cri_1571_campaign_fired }
+		295 = {
+			owner = {
+				exists = yes
+				OR = {
+					tag = MOS
+					tag = RUS
+				}
+				NOT = { alliance_with = CRI }
+				NOT = { war_with = CRI }
+			}
+		}
+	}
+	mean_time_to_happen = {
+		months = 36
+		modifier = { factor = 0.4 is_year = 1571 }
+		modifier = {
+			factor = 0.6
+			295 = {
+				owner = {
+					OR = {
+						owns = 1082
+						owns = 464
+					}
+				}
+			}
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = rip_cri_1571_campaign_fired
+		}
+	}
+	option = {
+		name = rip_cri_north.4.a
+		ai_chance = { factor = 85 }
+		add_country_modifier = {
+			name = rip_cri_1571_moscow_campaign
+			duration = 1825
+		}
+		every_province = {
+			limit = {
+				OR = {
+					province_id = 1082
+					province_id = 464
+				}
+				is_empty = no
+				NOT = { owned_by = ROOT }
+				NOT = { is_claim = ROOT }
+				NOT = { is_core = ROOT }
+			}
+			add_claim = ROOT
+		}
+		295 = {
+			owner = {
+				if = {
+					limit = {
+						ROOT = {
+							is_subject = no
+							is_at_war = no
+						}
+						NOT = { truce_with = ROOT }
+						NOT = { alliance_with = ROOT }
+						NOT = { war_with = ROOT }
+					}
+					if = {
+						limit = {
+							ROOT = {
+								OR = {
+									has_reform = steppe_horde
+									has_reform = great_mongol_state_reform
+								}
+							}
+						}
+						ROOT = {
+							declare_war_with_cb = {
+								who = PREV
+								casus_belli = cb_horde_vs_civ
+							}
+						}
+					}
+					else = {
+						ROOT = {
+							declare_war_with_cb = {
+								who = PREV
+								casus_belli = cb_border_war
+							}
+						}
+					}
+				}
+				country_event = { id = rip_cri_north.5 days = 15 }
+			}
+		}
+	}
+	option = {
+		name = rip_cri_north.4.b
+		ai_chance = { factor = 15 }
+		add_prestige = 5
+		add_mil_power = 25
+	}
+}
+
+# 5. Burning of Moscow / Battle of Molodi (triggered on RUS/MOS).
+country_event = {
+	id = rip_cri_north.5
+	title = rip_cri_north.5.t
+	desc = rip_cri_north.5.d
+	picture = SIEGE_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = rip_cri_north.5.a
+		ai_chance = { factor = 65 }
+		if = {
+			limit = {
+				OR = {
+					has_country_modifier = zasechnaya_cherta
+					has_country_modifier = anti_raid_fortifications
+				}
+			}
+			if = { limit = { owns = 295 } 295 = { add_devastation = 10 } }
+			if = { limit = { owns = 300 } 300 = { add_devastation = 10 } }
+			if = { limit = { owns = 301 } 301 = { add_devastation = 10 } }
+		}
+		else = {
+			if = { limit = { owns = 295 } 295 = { add_devastation = 25 } }
+			if = { limit = { owns = 300 } 300 = { add_devastation = 15 } }
+			if = { limit = { owns = 301 } 301 = { add_devastation = 15 } }
+		}
+		add_yearly_manpower = -0.5
+		add_opinion = { who = CRI modifier = opinion_raided_by }
+		add_casus_belli = {
+			target = CRI
+			type = cb_border_war
+			months = 120
+		}
+		CRI = {
+			add_treasury = 100
+			add_horde_unity = 15
+		}
+		if = {
+			limit = {
+				NOT = { war_with = CRI }
+				NOT = { truce_with = CRI }
+				NOT = { alliance_with = CRI }
+				is_at_war = no
+				is_subject = no
+				CRI = { is_subject = no }
+			}
+			declare_war_with_cb = {
+				who = CRI
+				casus_belli = cb_border_war
+			}
+		}
+	}
+	option = {
+		name = rip_cri_north.5.b
+		ai_chance = { factor = 35 }
+		add_years_of_income = -0.5
+		add_prestige = -15
+		CRI = {
+			add_treasury = 180
+			add_horde_unity = 15
+			add_prestige = 15
+		}
+	}
+}
+
+# 6. Contest for the Wild Fields & Lower Dnieper (1490-1620).
+country_event = {
+	id = rip_cri_north.6
+	title = rip_cri_north.6.t
+	desc = rip_cri_north.6.d
+	picture = BORDER_TENSION_eventPicture
+	trigger = {
+		tag = CRI
+		is_year = 1490
+		NOT = { is_year = 1620 }
+		NOT = { has_country_flag = rip_cri_wild_fields_contest }
+		any_neighbor_country = {
+			OR = { tag = POL tag = LIT tag = PLC tag = ZAZ tag = KIE }
+			NOT = { alliance_with = CRI }
+			NOT = { is_subject_of = CRI }
+			any_owned_province = {
+				OR = {
+					area = zaporizhia_area
+					area = yedisan_area
+					area = east_dniepr_area
+					area = west_dniepr_area
+				}
+			}
+		}
+	}
+	mean_time_to_happen = { months = 48 }
+	immediate = {
+		hidden_effect = {
+			set_country_flag = rip_cri_wild_fields_contest
+		}
+	}
+	option = {
+		name = rip_cri_north.6.a
+		ai_chance = { factor = 75 }
+		add_country_modifier = {
+			name = rip_cri_wild_fields_pressure
+			duration = 1825
+		}
+		every_province = {
+			limit = {
+				OR = {
+					province_id = 282
+					province_id = 283
+					province_id = 2406
+					province_id = 1944
+					province_id = 290
+				}
+				is_empty = no
+				NOT = { owned_by = ROOT }
+				NOT = { is_claim = ROOT }
+				NOT = { is_core = ROOT }
+			}
+			add_claim = ROOT
+		}
+		random_neighbor_country = {
+			limit = {
+				OR = { tag = POL tag = LIT tag = PLC tag = ZAZ tag = KIE }
+				NOT = { alliance_with = ROOT }
+				NOT = { is_subject_of = ROOT }
+				any_owned_province = {
+					OR = {
+						area = zaporizhia_area
+						area = yedisan_area
+						area = east_dniepr_area
+						area = west_dniepr_area
+					}
+				}
+			}
+			add_opinion = { who = CRI modifier = opinion_raided_by }
+			if = {
+				limit = {
+					ROOT = {
+						is_subject = no
+						is_at_war = no
+						manpower_percentage = 0.45
+					}
+					NOT = { truce_with = ROOT }
+					NOT = { war_with = ROOT }
+				}
+				if = {
+					limit = {
+						ROOT = {
+							OR = {
+								has_reform = steppe_horde
+								has_reform = great_mongol_state_reform
+							}
+						}
+					}
+					ROOT = {
+						declare_war_with_cb = {
+							who = PREV
+							casus_belli = cb_horde_vs_civ
+						}
+					}
+				}
+				else = {
+					ROOT = {
+						declare_war_with_cb = {
+							who = PREV
+							casus_belli = cb_conquest
+						}
+					}
+				}
+			}
+			else = {
+				country_event = { id = steppe_raid.2 days = 15 }
+			}
+		}
+	}
+	option = {
+		name = rip_cri_north.6.b
+		ai_chance = { factor = 25 }
+		add_prestige = 5
+		add_dip_power = 25
+	}
+}

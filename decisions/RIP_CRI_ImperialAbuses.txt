@@ -20,10 +20,19 @@ country_decisions = {
 			}
 		}
 		allow = {
+			is_year = 1475
+			is_at_war = no
+			OR = {
+				owns_core_province = 285
+				AND = {
+					owns_core_province = 284
+					is_year = 1500
+				}
+			}
 			OR = {
 				has_reform = steppe_horde
 				has_estate = estate_nomadic_tribes
-				adm_tech = 5
+				adm_tech = 7
 			}
 		}
 		effect = {

@@ -18,8 +18,10 @@ namespace = zaz_monument
 # --- 1. The Sich is walled. Fired from the monument's on_built: unlike
 #        Palanok this one is constructed during play - a 1.37.5 save has
 #        the AI finishing it on 1556.12.30, four years after its date.
-#        UNVERIFIED IN GAME: no vanilla monument fires an event from any hook,
-#        so on_built here and on_upgraded below both still need one run.
+#        Confirmed live in EU4 1.37.5 (`logs/CRI` observer run): `on_upgraded`
+#        dispatches the country event. Both the monument hooks and these events
+#        gate on Cossack polities (ZAZ / HET / is_cossack_polity), and
+#        RIP_ZAZ_on_actions.txt strips the modifiers on loss or non-Cossack ownership.
 
 country_event = {
 	id = zaz_monument.1
@@ -27,6 +29,13 @@ country_event = {
 	desc = zaz_monument.1.d
 	picture = MILITARY_CAMP_eventPicture
 	is_triggered_only = yes
+	trigger = {
+		OR = {
+			tag = ZAZ
+			tag = HET
+			is_cossack_polity = yes
+		}
+	}
 	option = {
 		name = zaz_monument.1.a
 		ai_chance = {
@@ -62,6 +71,13 @@ country_event = {
 	desc = zaz_monument.2.d
 	picture = HORDE_ON_HORSEBACK_eventPicture
 	is_triggered_only = yes
+	trigger = {
+		OR = {
+			tag = ZAZ
+			tag = HET
+			is_cossack_polity = yes
+		}
+	}
 	option = {
 		name = zaz_monument.2.a
 		ai_chance = {
@@ -89,6 +105,13 @@ country_event = {
 	desc = zaz_monument.3.d
 	picture = COURT_eventPicture
 	is_triggered_only = yes
+	trigger = {
+		OR = {
+			tag = ZAZ
+			tag = HET
+			is_cossack_polity = yes
+		}
+	}
 	option = {
 		name = zaz_monument.3.a
 		ai_chance = {

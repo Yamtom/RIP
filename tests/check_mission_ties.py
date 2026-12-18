@@ -39,10 +39,10 @@ CASES = [
         ("rip_lit_kyiv_succession_classic", 1, 7, "rip_lit_princes_of_rus_classic"),
         ("rip_lit_volok_survey_classic", 3, 1, "")]),
     ("Golden Horde, Winds of Change", "GOL", None, [
-        ("rip_tat_ruthenian_yarlyks", 3, 4, "tatars_raid_ruthenia"),
+        ("rip_tat_ruthenian_yarlyks", 3, 4, "tatars_strengthen_raids"),
         ("rip_tatar_dnieper_tribute", 1, 5, "rip_tat_ruthenian_yarlyks")]),
     ("Crimea, Winds of Change", "CRI", None, [
-        ("rip_tat_ruthenian_yarlyks", 3, 4, "tatars_raid_ruthenia"),
+        ("rip_tat_ruthenian_yarlyks", 3, 4, "tatars_strengthen_raids"),
         ("rip_tatar_dnieper_tribute", 1, 5, "rip_tat_ruthenian_yarlyks")]),
     ("Crimea without Winds of Change", "CRI", "Winds of Change", [
         ("rip_tat_ruthenian_yarlyks_classic", 5, 5, "tatar_yoke_mission"),
@@ -190,11 +190,13 @@ def cell_problems() -> list[str]:
                     problems.append(f"{label}: the parent {parent} of {mission} is not on screen")
                 else:
                     p_slot, p_row, *_ = placed[parent]
-                    # The Dnieper tribute hangs in column 1 under the Yarlyks of column 3 on purpose:
-                    # the arrow runs across the empty cells between the two.
-                    if mission == "rip_tatar_dnieper_tribute":
+                    # These cross-column arrows are deliberate: the Dnieper tribute follows the
+                    # Yarlyks, while the Yarlyks can begin from the early raiding mission.
+                    if mission in ("rip_tatar_dnieper_tribute", "rip_tat_ruthenian_yarlyks"):
                         if p_row >= actual:
                             problems.append(f"{label}: {parent} is not above {mission}")
+                        if mission == "rip_tat_ruthenian_yarlyks" and p_slot != 1:
+                            problems.append(f"{label}: the early raiding parent is in column {p_slot}, expected 1")
                     elif p_slot != slot or p_row >= actual:
                         problems.append(f"{label}: {parent} is not above {mission} in the same column")
         # one copy per country: a twin and its main mission never share a screen

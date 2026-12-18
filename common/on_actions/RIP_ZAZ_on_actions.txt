@@ -30,6 +30,56 @@ on_yearly_pulse = {
 		}
 		rip_zaz_sync_monasteries_effect = yes
 	}
+	if = {
+		limit = {
+			OR = {
+				has_country_modifier = zaz_cossack_democracy
+				has_country_modifier = zaz_chaiky_fleet_active
+				has_country_modifier = zaz_taxes
+			}
+			OR = {
+				NOT = {
+					OR = {
+						tag = ZAZ
+						tag = HET
+						is_cossack_polity = yes
+					}
+				}
+				NOT = {
+					any_owned_province = {
+						has_great_project = { type = zaporozhian_sich tier = 0 }
+					}
+				}
+			}
+		}
+		remove_country_modifier = zaz_cossack_democracy
+		remove_country_modifier = zaz_chaiky_fleet_active
+		remove_country_modifier = zaz_taxes
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_modifier = zaz_chaiky_fleet_active
+				NOT = {
+					any_owned_province = {
+						has_great_project = { type = zaporozhian_sich tier = 2 }
+					}
+				}
+			}
+			remove_country_modifier = zaz_chaiky_fleet_active
+		}
+		if = {
+			limit = {
+				has_country_modifier = zaz_taxes
+				NOT = {
+					any_owned_province = {
+						has_great_project = { type = zaporozhian_sich tier = 3 }
+					}
+				}
+			}
+			remove_country_modifier = zaz_taxes
+		}
+	}
 }
 
 on_battle_won_country = {
@@ -50,5 +100,27 @@ on_monthly_pulse = {
 			NOT = { has_country_modifier = zich_relocated }
 		}
 		clr_country_flag = sich_recently_relocated
+	}
+}
+
+# Province scope (ROOT = province, FROM = previous owner).
+on_province_owner_change = {
+	if = {
+		limit = {
+			has_great_project = { type = zaporozhian_sich tier = 0 }
+			FROM = {
+				exists = yes
+				OR = {
+					has_country_modifier = zaz_cossack_democracy
+					has_country_modifier = zaz_chaiky_fleet_active
+					has_country_modifier = zaz_taxes
+				}
+			}
+		}
+		FROM = {
+			remove_country_modifier = zaz_cossack_democracy
+			remove_country_modifier = zaz_chaiky_fleet_active
+			remove_country_modifier = zaz_taxes
+		}
 	}
 }

@@ -14,13 +14,16 @@ country_event = {
 		is_subject = no
 		is_at_war = no
 		284 = { owned_by = ROOT controlled_by = ROOT is_city = yes }
-		NOT = { any_owned_province = { is_core = CRI NOT = { area = crimea_area } } }
 	}
 	mean_time_to_happen = { months = 18 }
 	immediate = { set_country_flag = rip_frontier_restoration_CRI_settled }
 	option = {
 		name = rip_frontier_restoration.1.a
 		ai_chance = { factor = 95 }
+		every_owned_province = {
+			limit = { is_core = CRI NOT = { area = crimea_area } }
+			remove_core = CRI
+		}
 		284 = { add_core = CRI }
 		release = CRI
 		if = {
@@ -30,7 +33,10 @@ country_event = {
 				create_march = CRI
 			}
 			else = { vassalize = CRI }
-			CRI = { swap_non_generic_missions = yes }
+			CRI = {
+				change_religion = sunni
+				swap_non_generic_missions = yes
+			}
 		}
 	}
 	option = {
@@ -55,13 +61,16 @@ country_event = {
 		is_subject = no
 		is_at_war = no
 		283 = { owned_by = ROOT controlled_by = ROOT is_city = yes }
-		NOT = { any_owned_province = { is_core = ZAZ NOT = { area = zaporizhia_area } } }
 	}
 	mean_time_to_happen = { months = 18 }
 	immediate = { set_country_flag = rip_frontier_restoration_ZAZ_settled }
 	option = {
 		name = rip_frontier_restoration.2.a
 		ai_chance = { factor = 95 }
+		every_owned_province = {
+			limit = { is_core = ZAZ NOT = { area = zaporizhia_area } }
+			remove_core = ZAZ
+		}
 		283 = { add_core = ZAZ }
 		release = ZAZ
 		if = {
@@ -71,7 +80,18 @@ country_event = {
 				create_march = ZAZ
 			}
 			else = { vassalize = ZAZ }
-			ZAZ = { swap_non_generic_missions = yes }
+			ZAZ = {
+				change_religion = orthodox
+				if = {
+					limit = { NOT = { government = republic } }
+					change_government = republic
+				}
+				if = {
+					limit = { NOT = { has_reform = rip_cossacks_reform } }
+					add_government_reform = rip_cossacks_reform
+				}
+				swap_non_generic_missions = yes
+			}
 		}
 	}
 	option = {

@@ -500,3 +500,273 @@ country_event = {
 		}
 	}
 }
+
+country_event = {
+	id = khmelnytsky_events.12
+	title = khmelnytsky_events.12.t
+	desc = khmelnytsky_events.12.d
+	picture = rip_gfx_event_khmelnytsky_muster_art_eventPicture
+	trigger = {
+		rip_khm_crown = yes
+		is_year = 1648
+		NOT = { is_year = 1666 }
+		NOT = { exists = HET }
+		NOT = { has_global_flag = rip_khmelnytsky_hetmanate_proclaimed }
+		any_owned_province = {
+			is_capital = no
+			OR = {
+				province_id = 1944
+				province_id = 2407
+				province_id = 280
+			}
+		}
+		OR = {
+			has_disaster = khmelnytsky_uprising
+			has_country_flag = union_of_brest_happened
+			has_country_flag = plc_hierarchy_proscribed
+			has_country_flag = jesuit_missions_ruthenia
+			any_subject_country = { tag = ZAZ }
+			NOT = { stability = 1 }
+		}
+	}
+	mean_time_to_happen = {
+		months = 24
+		modifier = {
+			factor = 0.25
+			has_disaster = khmelnytsky_uprising
+		}
+		modifier = {
+			factor = 0.5
+			is_at_war = yes
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			set_global_flag = rip_khmelnytsky_hetmanate_proclaimed
+		}
+	}
+	option = {
+		name = khmelnytsky_events.12.a
+		ai_chance = {
+			factor = 75
+		}
+		add_stability = -1
+		if = {
+			limit = { owns = 1944 1944 = { is_capital = no } }
+			1944 = {
+				add_core = HET
+				cede_province = HET
+			}
+		}
+		if = {
+			limit = { owns = 2407 2407 = { is_capital = no } }
+			2407 = {
+				add_core = HET
+				cede_province = HET
+			}
+		}
+		if = {
+			limit = { owns = 290 290 = { is_capital = no } }
+			290 = {
+				add_core = HET
+				cede_province = HET
+			}
+		}
+		if = {
+			limit = { owns = 280 280 = { is_capital = no } }
+			280 = {
+				add_core = HET
+				cede_province = HET
+			}
+		}
+		if = {
+			limit = { NOT = { exists = ZAZ } owns = 283 283 = { is_capital = no } }
+			283 = {
+				add_core = HET
+				cede_province = HET
+			}
+		}
+		if = {
+			limit = { exists = HET }
+			HET = {
+				change_religion = orthodox
+				change_primary_culture = ruthenian
+				if = {
+					limit = { owns = 1944 }
+					1944 = { move_capital_effect = yes }
+				}
+				if = {
+					limit = { NOT = { government = republic } }
+					change_government = republic
+				}
+				if = {
+					limit = { NOT = { has_reform = rip_cossacks_reform } }
+					add_government_reform = rip_cossacks_reform
+				}
+				rip_het_migrate_effect = yes
+				define_ruler = {
+					name = "Bohdan"
+					dynasty = "Khmelnytsky"
+					adm = 4
+					dip = 5
+					mil = 6
+				}
+				add_treasury = 250
+				add_manpower = 15
+				capital_scope = {
+					infantry = HET
+					infantry = HET
+					infantry = HET
+					infantry = HET
+					cavalry = HET
+					cavalry = HET
+				}
+				swap_non_generic_missions = yes
+			}
+			if = {
+				limit = { any_subject_country = { tag = ZAZ } }
+				ZAZ = {
+					grant_independence = yes
+					create_alliance = HET
+				}
+			}
+			if = {
+				limit = { NOT = { war_with = HET } }
+				declare_war_with_cb = {
+					who = HET
+					casus_belli = cb_core
+				}
+			}
+			if = {
+				limit = {
+					exists = CRI
+					CRI = {
+						NOT = { alliance_with = ROOT }
+						NOT = { is_subject_of = ROOT }
+						NOT = { war_with = HET }
+					}
+				}
+				CRI = { country_event = { id = khmelnytsky_events.13 days = 5 } }
+			}
+		}
+	}
+	option = {
+		name = khmelnytsky_events.12.b
+		ai_chance = {
+			factor = 25
+		}
+		add_stability = -1
+		add_prestige = -15
+		if = {
+			limit = { owns = 1944 1944 = { is_capital = no } }
+			1944 = {
+				add_core = HET
+				cede_province = HET
+			}
+		}
+		if = {
+			limit = { owns = 2407 2407 = { is_capital = no } }
+			2407 = {
+				add_core = HET
+				cede_province = HET
+			}
+		}
+		if = {
+			limit = { owns = 290 290 = { is_capital = no } }
+			290 = {
+				add_core = HET
+				cede_province = HET
+			}
+		}
+		if = {
+			limit = { exists = HET }
+			HET = {
+				change_religion = orthodox
+				change_primary_culture = ruthenian
+				if = {
+					limit = { owns = 1944 }
+					1944 = { move_capital_effect = yes }
+				}
+				if = {
+					limit = { NOT = { government = republic } }
+					change_government = republic
+				}
+				if = {
+					limit = { NOT = { has_reform = rip_cossacks_reform } }
+					add_government_reform = rip_cossacks_reform
+				}
+				rip_het_migrate_effect = yes
+				define_ruler = {
+					name = "Bohdan"
+					dynasty = "Khmelnytsky"
+					adm = 4
+					dip = 5
+					mil = 6
+				}
+				swap_non_generic_missions = yes
+			}
+			vassalize = HET
+			HET = { add_liberty_desire = 25 }
+		}
+	}
+}
+
+country_event = {
+	id = khmelnytsky_events.13
+	title = khmelnytsky_events.13.t
+	desc = khmelnytsky_events.13.d
+	picture = HORDE_ON_HORSEBACK_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		tag = CRI
+		exists = HET
+	}
+	option = {
+		name = khmelnytsky_events.13.a
+		ai_chance = {
+			factor = 80
+		}
+		if = {
+			limit = { treasury = 35 }
+			add_treasury = -35
+		}
+		add_horde_unity = 10
+		add_prestige = 10
+		HET = {
+			add_treasury = 120
+			add_manpower = 8
+			add_opinion = {
+				who = CRI
+				modifier = crimea_supports_ruthenian_independence
+			}
+		}
+		add_opinion = {
+			who = HET
+			modifier = crimea_supports_ruthenian_independence
+		}
+		if = {
+			limit = {
+				is_subject = no
+				NOT = { truce_with = FROM }
+				NOT = { war_with = HET }
+			}
+			create_alliance = HET
+		}
+		if = {
+			limit = { FROM = { exists = yes } }
+			FROM = {
+				add_opinion = {
+					who = CRI
+					modifier = opinion_raided_by
+				}
+			}
+		}
+	}
+	option = {
+		name = khmelnytsky_events.13.b
+		ai_chance = {
+			factor = 20
+		}
+		add_prestige = 5
+	}
+}

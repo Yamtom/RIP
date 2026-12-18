@@ -127,3 +127,41 @@ rip_raid_can_counter_raid_country = {
 		}
 	}
 }
+
+# Country scope: owners that can establish or maintain the Crimean yasyr market in Kaffa (285).
+# Safe to call both from country scope and from owner = { ... } in province scope.
+rip_kaffa_yasyr_market_owner_trigger = {
+	exists = yes
+	OR = {
+		tag = CRI
+		AND = {
+			was_tag = CRI
+			OR = {
+				has_reform = steppe_horde
+				has_reform = great_mongol_state_reform
+				NOT = { has_country_flag = rip_cri_kaffa_marts_curbed }
+			}
+		}
+		has_reform = steppe_horde
+		has_reform = great_mongol_state_reform
+		AND = {
+			tag = TUR
+			OR = {
+				NOT = { exists = CRI }
+				CRI = { is_subject_of = TUR }
+			}
+		}
+		AND = {
+			tag = GEN
+			exists = CRI
+		}
+	}
+	NOT = {
+		AND = {
+			OR = { tag = CRI was_tag = CRI }
+			has_country_flag = rip_cri_kaffa_marts_curbed
+			NOT = { has_reform = steppe_horde }
+			NOT = { has_reform = great_mongol_state_reform }
+		}
+	}
+}

@@ -180,9 +180,22 @@ def check_new_chains(failures: list[str]) -> None:
                    if "crimean_yasyr_market" in block), "")
     require(failures, bool(market) and "trigger = {" in market,
             "steppe_raid.16: slave-market option is available to every owner")
-    require(failures, any(tag in market for tag in ("tag = GEN", "tag = CRI", "tag = TUR"))
-            and "religion_group = muslim" in market,
-            "steppe_raid.16: market-compatible owners are not explicitly bounded")
+    require(failures, "rip_kaffa_yasyr_market_owner_trigger = yes" in market,
+            "steppe_raid.16: market owner check must use rip_kaffa_yasyr_market_owner_trigger")
+    threat_triggers = read("common/scripted_triggers/rip_raid_threat_triggers.txt")
+    kaffa_owner = named_block(threat_triggers, "rip_kaffa_yasyr_market_owner_trigger")
+    require(failures, all(tag in kaffa_owner for tag in ("tag = GEN", "tag = CRI", "tag = TUR"))
+            and "has_reform = steppe_horde" in kaffa_owner
+            and "religion_group = muslim" not in kaffa_owner
+            and "is_subject_of = ROOT" not in kaffa_owner,
+            "rip_kaffa_yasyr_market_owner_trigger: owner bounds must exclude bare muslim group and ROOT subject scope")
+    raid_oa = read("common/on_actions/RIP_shared_raid_threat_on_actions.txt")
+    for hook in ("on_yearly_pulse", "on_province_owner_change", "on_reform_changed"):
+        hbody = named_block(raid_oa, hook)
+        require(failures, "crimean_yasyr_market" in hbody
+                and "remove_province_modifier = crimean_yasyr_market" in hbody
+                and "rip_kaffa_yasyr_market_owner_trigger = yes" in hbody,
+                f"RIP_shared_raid_threat_on_actions.{hook}: missing crimean_yasyr_market cleanup")
     exchange = next((block for _, block in keyed_blocks(kaffa, "option")
                      if "name = kaffa_ransom_exchange" in block), "")
     require(failures, "custom_tooltip = steppe_raid.16.a.tt" in market and "duration = -1" in market
@@ -545,6 +558,55 @@ def check_localisation_and_docs(failures: list[str]) -> None:
             "STEPPE_RAIDING_SYSTEM: corrected migration IDs are not documented")
 
 
+def check_sich_monument_modifiers(failures: list[str]) -> None:
+    sich = read("common/great_projects/RIP_ZAZ_great_projects.txt")
+    for hook in ("on_built", "on_upgraded"):
+        require(failures, hook in sich, f"RIP_ZAZ_great_projects: missing {hook}")
+    for eid in ("zaz_monument.1", "zaz_monument.2", "zaz_monument.3"):
+        require(failures, f"is_cossack_polity = yes" in sich and eid in sich,
+                f"RIP_ZAZ_great_projects: {eid} must be gated on Cossack polities")
+
+    sich_ev = read("events/RIP_ZAZ_ZaporozhianSich.txt")
+    require(failures, "UNVERIFIED IN GAME" not in sich_ev,
+            "RIP_ZAZ_ZaporozhianSich: stale UNVERIFIED IN GAME comment remains")
+    for eid in ("zaz_monument.1", "zaz_monument.2", "zaz_monument.3"):
+        blk = event_block(sich_ev, eid)
+        require(failures, "is_cossack_polity = yes" in blk and "tag = ZAZ" in blk and "tag = HET" in blk,
+                f"{eid}: trigger must restrict monument modifiers to Cossack polities")
+
+    zaz_oa = read("common/on_actions/RIP_ZAZ_on_actions.txt")
+    for hook in ("on_yearly_pulse", "on_province_owner_change"):
+        hbody = named_block(zaz_oa, hook)
+        for mod in ("zaz_cossack_democracy", "zaz_chaiky_fleet_active", "zaz_taxes"):
+            require(failures, f"remove_country_modifier = {mod}" in hbody,
+                    f"RIP_ZAZ_on_actions.{hook}: missing cleanup for {mod}")
+    yearly = named_block(zaz_oa, "on_yearly_pulse")
+    require(failures, "has_great_project = { type = zaporozhian_sich tier = 0 }" in yearly
+            and "has_great_project = { type = zaporozhian_sich tier = 2 }" in yearly
+            and "has_great_project = { type = zaporozhian_sich tier = 3 }" in yearly,
+            "RIP_ZAZ_on_actions.on_yearly_pulse: missing tier-matched zaporozhian_sich checks")
+
+
+def check_crimean_protection(failures: list[str]) -> None:
+    events = read("events/RIP_CRI_OttomanProtection.txt")
+    offer = event_block(events, "rip_cri_protection.1")
+    response = event_block(events, "rip_cri_protection.2")
+    gate = read("common/scripted_triggers/rip_crimean_protection_triggers.txt")
+    require(failures, "NOT = { has_country_flag = rip_cri_protection_offered }" in offer
+            and "set_country_flag = rip_cri_protection_offered" in offer,
+            "Ottoman protection offer must run at most once")
+    require(failures, "CRI = { country_event = { id = rip_cri_protection.2 } }" in offer
+            and "is_triggered_only = yes" in response,
+            "Ottoman offer must route the answer to Crimea")
+    require(failures, "trigger = { rip_cri_ottoman_protection_possible = yes }" in response
+            and "create_march = CRI" in response and "else = { vassalize = CRI }" in response
+            and "name = rip_cri_protection.2.b" in response and "cede_province" not in response,
+            "Crimea must be able to decline and either agreement must preserve titles to provinces")
+    require(failures, "owned_by = CRI controlled_by = CRI" in gate
+            and "owned_by = TUR controlled_by = TUR" in gate,
+            "Ottoman protection must accept Crimean or Ottoman control of Kefe")
+
+
 def main() -> int:
     failures: list[str] = []
     check_core_cycle(failures)
@@ -556,6 +618,8 @@ def main() -> int:
     check_het_raid_spoils(failures)
     check_policy_and_cooldowns(failures)
     check_localisation_and_docs(failures)
+    check_sich_monument_modifiers(failures)
+    check_crimean_protection(failures)
 
     if failures:
         print("Steppe expansion contract failures:")

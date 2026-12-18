@@ -1,0 +1,80 @@
+namespace = rip_cri_protection
+
+country_event = {
+	id = rip_cri_protection.1
+	title = rip_cri_protection.1.t
+	desc = rip_cri_protection.1.d
+	picture = MONGOL_BANNERS_eventPicture
+	trigger = {
+		tag = TUR
+		NOT = { has_country_flag = rip_cri_protection_offered }
+		rip_cri_ottoman_protection_possible = yes
+	}
+	mean_time_to_happen = { months = 12 }
+	immediate = { set_country_flag = rip_cri_protection_offered }
+	option = {
+		name = rip_cri_protection.1.a
+		trigger = { rip_cri_ottoman_protection_possible = yes }
+		ai_chance = { factor = 95 }
+		CRI = { country_event = { id = rip_cri_protection.2 } }
+	}
+	option = {
+		name = rip_cri_protection.1.b
+		ai_chance = { factor = 5 }
+	}
+}
+
+country_event = {
+	id = rip_cri_protection.2
+	title = rip_cri_protection.2.t
+	desc = rip_cri_protection.2.d
+	picture = MONGOL_BANNERS_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = rip_cri_protection.2.a
+		trigger = { rip_cri_ottoman_protection_possible = yes }
+		ai_chance = {
+			factor = 85
+			modifier = { factor = 0.25 num_of_cities = 22 }
+			modifier = { factor = 0.5 NOT = { has_opinion = { who = TUR value = -25 } } }
+		}
+		TUR = {
+			if = {
+				limit = { has_dlc = "Art of War" }
+				create_march = CRI
+			}
+			else = { vassalize = CRI }
+		}
+	}
+	option = {
+		name = rip_cri_protection.2.b
+		ai_chance = { factor = 15 }
+		TUR = {
+			add_casus_belli = {
+				target = CRI
+				type = cb_vassalize_mission
+				months = 180
+			}
+			if = {
+				limit = {
+					285 = {
+						NOT = { owned_by = TUR }
+						NOT = { is_claim = TUR }
+						NOT = { is_core = TUR }
+					}
+				}
+				285 = { add_claim = TUR }
+			}
+			if = {
+				limit = {
+					2410 = {
+						NOT = { owned_by = TUR }
+						NOT = { is_claim = TUR }
+						NOT = { is_core = TUR }
+					}
+				}
+				2410 = { add_claim = TUR }
+			}
+		}
+	}
+}

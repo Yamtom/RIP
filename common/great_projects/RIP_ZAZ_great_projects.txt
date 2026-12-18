@@ -80,7 +80,16 @@ zaporozhian_sich = {
 
 	on_built = {
 		owner = {
-			country_event = { id = zaz_monument.1 days = 3 }
+			if = {
+				limit = {
+					OR = {
+						tag = ZAZ
+						tag = HET
+						is_cossack_polity = yes
+					}
+				}
+				country_event = { id = zaz_monument.1 days = 3 }
+			}
 		}
 	}
 
@@ -190,7 +199,16 @@ zaporozhian_sich = {
 		}
 		on_upgraded = {
 			owner = {
-				country_event = { id = zaz_monument.2 days = 3 }
+				if = {
+					limit = {
+						OR = {
+							tag = ZAZ
+							tag = HET
+							is_cossack_polity = yes
+						}
+					}
+					country_event = { id = zaz_monument.2 days = 3 }
+				}
 			}
 		}
 	}
@@ -219,7 +237,16 @@ zaporozhian_sich = {
 		on_upgraded = {
 			custom_tooltip = zaporozhian_sich_tier_3_tt
 			owner = {
-				country_event = { id = zaz_monument.3 days = 3 }
+				if = {
+					limit = {
+						OR = {
+							tag = ZAZ
+							tag = HET
+							is_cossack_polity = yes
+						}
+					}
+					country_event = { id = zaz_monument.3 days = 3 }
+				}
 			}
 		}
 	}
