@@ -3,13 +3,23 @@ country_decisions = {
 	rip_plc_second_serfdom_corvee = {
 		potential = {
 			tag = PLC
+			is_year = 1569
+			NOT = { is_year = 1660 }
 			NOT = { has_country_flag = rip_plc_second_serfdom_corvee_heard }
 			any_owned_province = { rip_diaspora_eligible_culture_province = yes }
 		}
 		allow = {
+			custom_trigger_tooltip = {
+				tooltip = rip_plc_reckoning_interval_tt
+				OR = {
+					NOT = { has_country_flag = rip_plc_recent_reckoning }
+					had_country_flag = { flag = rip_plc_recent_reckoning days = 1825 }
+				}
+			}
 			adm_tech = 9
 		}
 		effect = {
+			set_country_flag = rip_plc_recent_reckoning
 			set_country_flag = rip_plc_second_serfdom_corvee_heard
 			country_event = { id = rip_plc_reckoning.1 }
 		}
@@ -19,6 +29,8 @@ country_decisions = {
 	rip_plc_ordinance_of_1638 = {
 		potential = {
 			tag = PLC
+			is_year = 1625
+			NOT = { is_year = 1660 }
 			NOT = { has_country_flag = rip_plc_ordinance_of_1638_heard }
 			any_owned_province = {
 				OR = {
@@ -30,13 +42,21 @@ country_decisions = {
 			}
 		}
 		allow = {
+			custom_trigger_tooltip = {
+				tooltip = rip_plc_reckoning_interval_tt
+				OR = {
+					NOT = { has_country_flag = rip_plc_recent_reckoning }
+					had_country_flag = { flag = rip_plc_recent_reckoning days = 1825 }
+				}
+			}
 			OR = {
-				is_year = 1600
+				is_year = 1638
 				has_estate = estate_cossacks
-				mil_tech = 11
+				mil_tech = 16
 			}
 		}
 		effect = {
+			set_country_flag = rip_plc_recent_reckoning
 			set_country_flag = rip_plc_ordinance_of_1638_heard
 			country_event = { id = rip_plc_reckoning.3 }
 		}
@@ -46,6 +66,8 @@ country_decisions = {
 	rip_plc_parish_sequestrations = {
 		potential = {
 			tag = PLC
+			is_year = 1596
+			NOT = { is_year = 1660 }
 			NOT = { has_country_flag = rip_plc_parish_sequestrations_heard }
 			religion = catholic
 			any_owned_province = {
@@ -54,12 +76,20 @@ country_decisions = {
 			}
 		}
 		allow = {
+			custom_trigger_tooltip = {
+				tooltip = rip_plc_reckoning_interval_tt
+				OR = {
+					NOT = { has_country_flag = rip_plc_recent_reckoning }
+					had_country_flag = { flag = rip_plc_recent_reckoning days = 1825 }
+				}
+			}
 			OR = {
-				is_year = 1596
-				adm_tech = 10
+				is_year = 1600
+				adm_tech = 14
 			}
 		}
 		effect = {
+			set_country_flag = rip_plc_recent_reckoning
 			set_country_flag = rip_plc_parish_sequestrations_heard
 			country_event = { id = rip_plc_reckoning.5 }
 		}

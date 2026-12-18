@@ -42,14 +42,60 @@ rip_polish_rusyn_markets = {
 		icon = mission_dominate_home_trade_node
 		position = 12
 		required_missions = { rip_pol_carpathian_passes }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 261
+				province_id = 2424
+				province_id = 2961
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				AND = {
+					NOT = { has_building = marketplace }
+					NOT = { has_building = trade_depot }
+					NOT = { has_building = stock_exchange }
+					NOT = { has_building = workshop }
+					NOT = { has_building = counting_house }
+					NOT = { development = 15 }
+				}
+			}
+		}
 		trigger = {
 			261 = {
 				owned_by = ROOT
-				OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange }
+				OR = {
+					has_building = marketplace
+					has_building = trade_depot
+					has_building = stock_exchange
+					has_building = workshop
+					has_building = counting_house
+					development = 15
+				}
 			}
 			2424 = {
 				owned_by = ROOT
-				OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange }
+				OR = {
+					has_building = marketplace
+					has_building = trade_depot
+					has_building = stock_exchange
+					has_building = workshop
+					has_building = counting_house
+					development = 15
+				}
+			}
+			OR = {
+				261 = {
+					owned_by = ROOT
+					OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange }
+				}
+				2424 = {
+					owned_by = ROOT
+					OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange }
+				}
+				2961 = {
+					owned_by = ROOT
+					OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange }
+				}
 			}
 		}
 		effect = { 261 = { add_base_production = 1 } }

@@ -377,6 +377,21 @@ def main() -> int:
         effect = named_block(decision, "effect")
         assert effect.index("set_country_flag = rip_tur_recent_reckoning") < effect.index("country_event =")
 
+    plc_decisions = read("decisions/RIP_PLC_ImperialAbuses.txt")
+    for name, start, end in (
+        ("second_serfdom_corvee", 1569, 1660),
+        ("ordinance_of_1638", 1625, 1660),
+        ("parish_sequestrations", 1596, 1660),
+    ):
+        decision = named_block(plc_decisions, f"rip_plc_{name}")
+        potential = named_block(decision, "potential")
+        assert f"is_year = {start}" in potential
+        assert f"NOT = {{ is_year = {end} }}" in potential
+        allow = named_block(decision, "allow")
+        assert "had_country_flag = { flag = rip_plc_recent_reckoning days = 1825 }" in allow
+        effect = named_block(decision, "effect")
+        assert effect.index("set_country_flag = rip_plc_recent_reckoning") < effect.index("country_event =")
+
     frontier = read("common/on_actions/RIP_TUR_early_frontiers_on_actions.txt")
     assert "ai = yes" in frontier and "NOT = { is_year = 1550 }" in frontier
     assert frontier.count("any_neighbor_province = { owned_by = ROOT }") == 2
@@ -429,7 +444,11 @@ def main() -> int:
     assert "set_country_flag = rip_cri_yasyr_crisis_started" in cri_ev
     assert "clr_country_flag = rip_cri_yasyr_crisis_started" in cri_ev
 
+    plc_dis = disaster_blocks["rip_plc_bloody_pacification"]
+    assert "is_year = 1590" in plc_dis, "rip_plc_bloody_pacification.can_start must gate on 1590"
+
     expected_keys.add("rip_tur_reckoning_interval_tt")
+    expected_keys.add("rip_plc_reckoning_interval_tt")
     eng_entries: dict[str, str] = {}
     for lang in LANGUAGES:
         path = ROOT / "localisation" / f"RIP_shared_ruthenian_imperial_reckoning_l_{lang}.yml"

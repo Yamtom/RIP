@@ -48,8 +48,8 @@ CASES = [
         ("rip_tat_ruthenian_yarlyks_classic", 5, 5, "tatar_yoke_mission"),
         ("rip_tatar_dnieper_tribute_classic", 5, 6, "rip_tat_ruthenian_yarlyks_classic")]),
     ("Ottomans, Domination", "TUR", None, [
-        ("rip_tur_podillian_eyalet", 4, 14, ""),
-        ("rip_record_ladyzhyn", 4, 15, "rip_tur_podillian_eyalet")]),
+        ("rip_tur_podillian_eyalet", 4, 17, ""),
+        ("rip_record_ladyzhyn", 4, 18, "rip_tur_podillian_eyalet")]),
     ("Ottomans without Domination", "TUR", "Domination", [
         ("rip_tur_podillian_eyalet_classic", 4, 10, ""),
         ("rip_record_ladyzhyn_classic", 4, 11, "rip_tur_podillian_eyalet_classic")]),
@@ -221,6 +221,18 @@ def cell_problems() -> list[str]:
                 problems.append(f"{mod_label}: {m} at {placed.get(m, ())[:3]}, expected {(col, row, req)}")
         if "rip_rus_kyiv_scribes" in placed or "rip_rus_kyiv_scribes_alt" in placed:
             problems.append(f"{mod_label}: inactive contact series overlaps RUS")
+    tur_stagnation = mg.layout(files, mg.Context("TUR", all_dlc, flags={"tur_unlocked_disaster_missions"}))
+    for m, col, row, req in (
+        ("tur_restructure_the_administration", 4, 15, []),
+        ("tur_remove_pashas_from_power", 4, 16, ["tur_restructure_the_administration"]),
+        ("rip_tur_podillian_eyalet", 4, 17, []),
+        ("rip_record_ladyzhyn", 4, 18, ["rip_tur_podillian_eyalet"]),
+    ):
+        if tur_stagnation.get(m, ())[:3] != (col, row, req):
+            problems.append(f"Ottomans, Domination (stagnation): {m} at {tur_stagnation.get(m, ())[:3]}, expected {(col, row, req)}")
+    for classic_m in ("rip_tur_podillian_eyalet_classic", "rip_record_ladyzhyn_classic"):
+        if classic_m in tur_stagnation:
+            problems.append(f"Ottomans, Domination (stagnation): inactive {classic_m} overlaps TUR")
     return problems
 
 
