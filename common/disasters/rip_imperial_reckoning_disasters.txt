@@ -123,6 +123,7 @@ rip_tur_captive_galley_revolt = {
 	}
 	can_start = {
 		has_any_disaster = no
+		is_year = 1500
 		OR = {
 			has_country_flag = rip_tur_galley_conscription_enforced
 			war_exhaustion = 5
@@ -376,6 +377,7 @@ rip_cri_yasyr_depopulation_crisis = {
 	}
 	can_start = {
 		has_any_disaster = no
+		is_year = 1500
 		OR = {
 			has_country_flag = rip_cri_kaffa_marts_expanded
 			is_year = 1580
@@ -423,6 +425,13 @@ rip_cri_yasyr_depopulation_crisis = {
 		}
 	}
 	can_end = {
+		custom_trigger_tooltip = {
+			tooltip = rip_cri_yasyr_crisis_duration_tt
+			had_country_flag = {
+				flag = rip_cri_yasyr_crisis_started
+				days = 1095
+			}
+		}
 		stability = 1
 		NOT = { num_of_rebel_armies = 1 }
 		OR = {

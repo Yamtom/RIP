@@ -222,13 +222,19 @@ khmelnytsky_uprising = {
 		NOT = { is_year = 1660 }
 		if = {
 			limit = { rip_khm_crown = yes }
-			NOT = { stability = 1 }
+			OR = {
+				NOT = { stability = 1 }
+				has_country_flag = union_of_brest_happened
+				has_country_flag = plc_hierarchy_proscribed
+				has_country_flag = jesuit_missions_ruthenia
+				war_exhaustion = 3
+			}
 			custom_trigger_tooltip = {
 				tooltip = rip_khm_crown_pressure_tt
 				any_owned_province = {
 					OR = { region = ruthenia_region area = red_ruthenia_area }
 					is_core = ROOT
-					OR = { unrest = 3 development = 20 }
+					OR = { unrest = 2 development = 15 religion = orthodox }
 				}
 			}
 		}

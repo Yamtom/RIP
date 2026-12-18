@@ -1,0 +1,47 @@
+rip_tur_ai_disaster_mitigation = {
+	potential = {
+		tag = TUR
+		ai = yes
+		is_year = 1600
+	}
+	trigger = {
+		OR = {
+			has_disaster = tur_disaster_ottoman_power_struggle
+			has_disaster = tur_disaster_janissary_coup
+			has_disaster = tur_disaster_eyalet_rebellion
+			has_disaster = tur_disaster_pasha_decadence
+			has_disaster = tur_disaster_plot_of_the_harem
+			has_disaster = janissary_decadence
+			has_disaster = rip_tur_ruina_scorched_earth
+			has_disaster = rip_tur_captive_galley_revolt
+		}
+	}
+	global_unrest = -2
+	reduced_liberty_desire = 15
+	interest = -1
+	stability_cost_modifier = -0.25
+	manpower_recovery_speed = 0.20
+	defensiveness = 0.15
+}
+
+rip_tur_ai_constantinople_defence = {
+	potential = {
+		tag = TUR
+		ai = yes
+		owns = 151
+	}
+	trigger = {
+		151 = {
+			owned_by = ROOT
+			is_capital = yes
+		}
+		OR = {
+			is_at_war = yes
+			has_any_disaster = yes
+		}
+	}
+	defensiveness = 0.25
+	garrison_size = 0.25
+	global_garrison_growth = 0.25
+	fort_maintenance_modifier = -0.25
+}

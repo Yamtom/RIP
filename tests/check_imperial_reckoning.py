@@ -14,7 +14,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from clausewitz_testlib import ROOT, matching_brace, read, vanilla_has_sprite, vanilla_root
+from clausewitz_testlib import ROOT, matching_brace, named_block, read, vanilla_has_sprite, vanilla_root
 import check_glossary
 
 
@@ -278,6 +278,7 @@ def expected_loc_keys(all_decisions: list[str]) -> set[str]:
     for mod in PROVINCE_MODS | COUNTRY_MODS:
         keys.add(mod)
         keys.add(f"desc_{mod}")
+    keys.add("rip_cri_yasyr_crisis_duration_tt")
     return keys
 
 
@@ -358,6 +359,30 @@ country_event = {
 
 
 def main() -> int:
+    decisions = read("decisions/RIP_TUR_ImperialAbuses.txt")
+    for name, start, end in (
+        ("yasyr_port_tithe", 1475, 1600),
+        ("podillian_church_seizures", 1672, 1700),
+        ("devshirme_northern_levy", 1444, 1600),
+        ("surgun_forced_resettlement", 1453, 1600),
+        ("celali_anatolian_reprisals", 1580, 1613),
+        ("balkan_tribute_exactions", 1453, 1600),
+    ):
+        decision = named_block(decisions, f"rip_tur_{name}")
+        potential = named_block(decision, "potential")
+        assert f"is_year = {start}" in potential
+        assert f"NOT = {{ is_year = {end} }}" in potential
+        allow = named_block(decision, "allow")
+        assert "had_country_flag = { flag = rip_tur_recent_reckoning days = 1825 }" in allow
+        effect = named_block(decision, "effect")
+        assert effect.index("set_country_flag = rip_tur_recent_reckoning") < effect.index("country_event =")
+
+    frontier = read("common/on_actions/RIP_TUR_early_frontiers_on_actions.txt")
+    assert "ai = yes" in frontier and "NOT = { is_year = 1550 }" in frontier
+    assert frontier.count("any_neighbor_province = { owned_by = ROOT }") == 2
+    assert frontier.count("add_claim = ROOT") == 2
+    assert "declare_war" not in frontier and "add_permanent_claim" not in frontier
+
     disasters_text = read("common/disasters/rip_imperial_reckoning_disasters.txt")
     disaster_blocks = parse_top_blocks(disasters_text)
     assert len(disaster_blocks) == 5, f"Expected 5 disasters, found {len(disaster_blocks)}"
@@ -388,8 +413,23 @@ def main() -> int:
     check_modifiers("\n".join(all_ev_texts))
 
     expected_keys = expected_loc_keys(all_decisions)
-    assert len(expected_keys) == 241, f"Expected 241 keys, computed {len(expected_keys)}"
+    assert len(expected_keys) == 242, f"Expected 242 keys, computed {len(expected_keys)}"
 
+    # CRI yasyr disaster pacing & minimum-duration guardrails.
+    cri_dec = read("decisions/RIP_CRI_ImperialAbuses.txt")
+    assert "is_year = 1475" in cri_dec and "owns_core_province = 285" in cri_dec, (
+        "rip_cri_kaffa_captive_markets must gate on 1475 and Kaffa (285) or 1500 Perekop"
+    )
+    cri_dis = disaster_blocks["rip_cri_yasyr_depopulation_crisis"]
+    assert "is_year = 1500" in cri_dis, "rip_cri_yasyr_depopulation_crisis.can_start must gate on 1500"
+    assert "rip_cri_yasyr_crisis_started" in cri_dis and "days = 1095" in cri_dis, (
+        "rip_cri_yasyr_depopulation_crisis.can_end must require a 3-year minimum duration"
+    )
+    cri_ev = read("events/RIP_CRI_ImperialAbuses.txt")
+    assert "set_country_flag = rip_cri_yasyr_crisis_started" in cri_ev
+    assert "clr_country_flag = rip_cri_yasyr_crisis_started" in cri_ev
+
+    expected_keys.add("rip_tur_reckoning_interval_tt")
     eng_entries: dict[str, str] = {}
     for lang in LANGUAGES:
         path = ROOT / "localisation" / f"RIP_shared_ruthenian_imperial_reckoning_l_{lang}.yml"

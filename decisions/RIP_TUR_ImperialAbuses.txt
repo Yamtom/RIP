@@ -3,6 +3,8 @@ country_decisions = {
 	rip_tur_yasyr_port_tithe = {
 		potential = {
 			tag = TUR
+			is_year = 1475
+			NOT = { is_year = 1600 }
 			NOT = { has_country_flag = rip_tur_yasyr_port_tithe_heard }
 			OR = {
 				owns = 285
@@ -11,12 +13,20 @@ country_decisions = {
 			}
 		}
 		allow = {
+			custom_trigger_tooltip = {
+				tooltip = rip_tur_reckoning_interval_tt
+				OR = {
+					NOT = { has_country_flag = rip_tur_recent_reckoning }
+					had_country_flag = { flag = rip_tur_recent_reckoning days = 1825 }
+				}
+			}
 			OR = {
 				owns = 285
 				owns = 282
 			}
 		}
 		effect = {
+			set_country_flag = rip_tur_recent_reckoning
 			set_country_flag = rip_tur_yasyr_port_tithe_heard
 			country_event = { id = rip_tur_reckoning.1 }
 		}
@@ -26,8 +36,11 @@ country_decisions = {
 	rip_tur_podillian_church_seizures = {
 		potential = {
 			tag = TUR
+			is_year = 1672
+			NOT = { is_year = 1700 }
 			NOT = { has_country_flag = rip_tur_podillian_church_seizures_heard }
 			any_owned_province = {
+				controlled_by = ROOT
 				OR = {
 					area = podolia_volhynia_area
 					region = ruthenia_region
@@ -36,9 +49,17 @@ country_decisions = {
 			}
 		}
 		allow = {
+			custom_trigger_tooltip = {
+				tooltip = rip_tur_reckoning_interval_tt
+				OR = {
+					NOT = { has_country_flag = rip_tur_recent_reckoning }
+					had_country_flag = { flag = rip_tur_recent_reckoning days = 1825 }
+				}
+			}
 			is_at_war = no
 		}
 		effect = {
+			set_country_flag = rip_tur_recent_reckoning
 			set_country_flag = rip_tur_podillian_church_seizures_heard
 			country_event = { id = rip_tur_reckoning.3 }
 		}
@@ -48,10 +69,19 @@ country_decisions = {
 	rip_tur_devshirme_northern_levy = {
 		potential = {
 			tag = TUR
+			is_year = 1444
+			NOT = { is_year = 1600 }
 			NOT = { has_country_flag = rip_tur_devshirme_northern_levy_heard }
 			any_owned_province = { religion_group = christian }
 		}
 		allow = {
+			custom_trigger_tooltip = {
+				tooltip = rip_tur_reckoning_interval_tt
+				OR = {
+					NOT = { has_country_flag = rip_tur_recent_reckoning }
+					had_country_flag = { flag = rip_tur_recent_reckoning days = 1825 }
+				}
+			}
 			OR = {
 				has_reform = devshirme_system_reform
 				has_estate = estate_janissaries
@@ -59,6 +89,7 @@ country_decisions = {
 			}
 		}
 		effect = {
+			set_country_flag = rip_tur_recent_reckoning
 			set_country_flag = rip_tur_devshirme_northern_levy_heard
 			country_event = { id = rip_tur_reckoning.5 }
 		}
@@ -68,6 +99,8 @@ country_decisions = {
 	rip_tur_surgun_forced_resettlement = {
 		potential = {
 			tag = TUR
+			is_year = 1453
+			NOT = { is_year = 1600 }
 			NOT = { has_country_flag = rip_tur_surgun_forced_resettlement_heard }
 			owns = 151
 			num_of_owned_provinces_with = {
@@ -76,9 +109,17 @@ country_decisions = {
 			}
 		}
 		allow = {
+			custom_trigger_tooltip = {
+				tooltip = rip_tur_reckoning_interval_tt
+				OR = {
+					NOT = { has_country_flag = rip_tur_recent_reckoning }
+					had_country_flag = { flag = rip_tur_recent_reckoning days = 1825 }
+				}
+			}
 			adm_tech = 6
 		}
 		effect = {
+			set_country_flag = rip_tur_recent_reckoning
 			set_country_flag = rip_tur_surgun_forced_resettlement_heard
 			country_event = { id = rip_tur_reckoning.7 }
 		}
@@ -88,17 +129,26 @@ country_decisions = {
 	rip_tur_celali_anatolian_reprisals = {
 		potential = {
 			tag = TUR
+			is_year = 1580
+			NOT = { is_year = 1613 }
 			NOT = { has_country_flag = rip_tur_celali_anatolian_reprisals_heard }
 			any_owned_province = { region = anatolia_region }
 		}
 		allow = {
+			custom_trigger_tooltip = {
+				tooltip = rip_tur_reckoning_interval_tt
+				OR = {
+					NOT = { has_country_flag = rip_tur_recent_reckoning }
+					had_country_flag = { flag = rip_tur_recent_reckoning days = 1825 }
+				}
+			}
 			OR = {
-				is_year = 1580
 				war_exhaustion = 4
 				NOT = { stability = 1 }
 			}
 		}
 		effect = {
+			set_country_flag = rip_tur_recent_reckoning
 			set_country_flag = rip_tur_celali_anatolian_reprisals_heard
 			country_event = { id = rip_tur_reckoning.9 }
 		}
@@ -108,6 +158,8 @@ country_decisions = {
 	rip_tur_balkan_tribute_exactions = {
 		potential = {
 			tag = TUR
+			is_year = 1453
+			NOT = { is_year = 1600 }
 			NOT = { has_country_flag = rip_tur_balkan_tribute_exactions_heard }
 			OR = {
 				any_owned_province = {
@@ -122,6 +174,13 @@ country_decisions = {
 			}
 		}
 		allow = {
+			custom_trigger_tooltip = {
+				tooltip = rip_tur_reckoning_interval_tt
+				OR = {
+					NOT = { has_country_flag = rip_tur_recent_reckoning }
+					had_country_flag = { flag = rip_tur_recent_reckoning days = 1825 }
+				}
+			}
 			OR = {
 				is_at_war = yes
 				war_exhaustion = 2
@@ -129,6 +188,7 @@ country_decisions = {
 			}
 		}
 		effect = {
+			set_country_flag = rip_tur_recent_reckoning
 			set_country_flag = rip_tur_balkan_tribute_exactions_heard
 			country_event = { id = rip_tur_reckoning.11 }
 		}
