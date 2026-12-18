@@ -1,0 +1,31 @@
+# Country scopes are explicit so the Ottoman offer and the Khan's response
+# evaluate the same conditions even when an event is answered after a delay.
+rip_cri_ottoman_protection_possible = {
+	is_year = 1475
+	NOT = { is_year = 1545 }
+	exists = TUR
+	exists = CRI
+	TUR = {
+		is_subject = no
+		NOT = { war_with = CRI }
+		owns = 151
+		num_of_cities = 20
+		num_of_cities = CRI
+	}
+	CRI = {
+		is_subject = no
+		is_at_war = no
+		owns_core_province = 284
+		controls = 284
+	}
+	285 = {
+		OR = {
+			AND = { owned_by = CRI controlled_by = CRI }
+			AND = { owned_by = TUR controlled_by = TUR }
+			AND = {
+				is_year = 1480
+				owned_by = GEN
+			}
+		}
+	}
+}

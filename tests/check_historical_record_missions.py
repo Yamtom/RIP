@@ -29,7 +29,7 @@ expected = {
 expected_ties = {
     "rip_record_kyiv_captives": (5, 17, ["tatars_intercontinental_trade"]),
     "rip_record_kyiv_captives_classic": (5, 7, ["rip_tatar_dnieper_tribute_classic"]),
-    "rip_record_ladyzhyn": (4, 15, ["rip_tur_podillian_eyalet"]),
+    "rip_record_ladyzhyn": (4, 18, ["rip_tur_podillian_eyalet"]),
     "rip_record_ladyzhyn_classic": (4, 11, ["rip_tur_podillian_eyalet_classic"]),
     "rip_record_volhynian_expulsion": (1, 9, ["rip_lit_kyiv_succession"]),
     "rip_record_volhynian_expulsion_classic": (1, 8, ["rip_lit_kyiv_succession_classic"]),

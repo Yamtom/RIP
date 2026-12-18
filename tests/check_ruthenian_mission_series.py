@@ -173,7 +173,7 @@ def woc_tatar_problems(patched: str, vanilla: str) -> list[str]:
     problems = []
     found = {m: (s, series_slot, p, r, b) for s, series_slot, _, _, ms in series_list(patched)
              for m, (p, r, b) in ms.items() if m in ("rip_tat_ruthenian_yarlyks", "rip_tatar_dnieper_tribute")}
-    want = {"rip_tat_ruthenian_yarlyks": ("woc_tatars_3", 3, 4, "tatars_raid_ruthenia"),
+    want = {"rip_tat_ruthenian_yarlyks": ("woc_tatars_3", 3, 4, "tatars_strengthen_raids"),
             "rip_tatar_dnieper_tribute": ("woc_tatars_1", 1, 5, "rip_tat_ruthenian_yarlyks")}
     for mission, (series, slot, position, parent) in want.items():
         if mission not in found:
@@ -217,6 +217,16 @@ def woc_tatar_problems(patched: str, vanilla: str) -> list[str]:
     if parse(stripped) != parse(vanilla.replace("\r\n", "\n")):
         problems.append("WoC_Tatar_Missions.txt differs from vanilla beyond the two Ruthenian missions and the Kazan claim gate")
     return problems
+
+
+def mutate_woc_yarlyks(text: str, old: str, new: str) -> str:
+    """Change only the Yarlyks mission; the vanilla raid tree reuses similar fields."""
+    start = text.index("\n\trip_tat_ruthenian_yarlyks = {")
+    end = text.index("\n\ttatars_revenge_against_timur = {", start)
+    block = text[start:end]
+    if old not in block:
+        raise AssertionError(f"Yarlyks block is missing {old!r}")
+    return text[:start] + block.replace(old, new, 1) + text[end:]
 
 
 def dom_problems(text: str) -> list[str]:
@@ -289,8 +299,14 @@ def self_test(new_text: str, dom_text: str, files: dict[str, str]) -> list[str]:
     if vanilla_root() is not None:
         woc = read("missions/WoC_Tatar_Missions.txt")
         van = (vanilla_root() / "missions" / "WoC_Tatar_Missions.txt").read_text(encoding="utf-8-sig")
-        expect("Yarlyks moved off row 4", woc_tatar_problems(woc.replace("position = 4\n\t\trequired_missions = { tatars_raid_ruthenia }", "position = 9\n\t\trequired_missions = { tatars_raid_ruthenia }", 1), van))
-        expect("Yarlyks loses its parent", woc_tatar_problems(woc.replace("required_missions = { tatars_raid_ruthenia }", "required_missions = { }", 1), van))
+        expect("Yarlyks moved off row 4", woc_tatar_problems(
+            mutate_woc_yarlyks(woc, "position = 4", "position = 9"), van))
+        expect("Yarlyks loses its parent", woc_tatar_problems(
+            mutate_woc_yarlyks(woc, "required_missions = { tatars_strengthen_raids }",
+                               "required_missions = { }"), van))
+        expect("Yarlyks remains gated by the late Ruthenia raid", woc_tatar_problems(
+            mutate_woc_yarlyks(woc, "required_missions = { tatars_strengthen_raids }",
+                               "required_missions = { tatars_raid_ruthenia }"), van))
         expect("vanilla Tatar mission edited", woc_tatar_problems(woc.replace("tatars_raid_ruthenia = {", "tatars_raid_ruthenia = {\n\t\tai_weight = 1", 1), van))
     expect("Austrian mission loses its parent", new_file_problems(
         new_text.replace("mission_completed = partition_poland", "always = yes", 1), files, KNOWN_COLUMN_FILES))

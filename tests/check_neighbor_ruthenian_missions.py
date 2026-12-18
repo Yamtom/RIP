@@ -29,7 +29,7 @@ EXPECTED_MISSIONS = {
     "rip_lit_kyiv_succession_classic": ("rip_lit_ruthenian_missions_classic", 1, 7),
     "rip_lit_volok_survey": ("rip_lit_volok_missions", 3, 5),
     "rip_lit_volok_survey_classic": ("rip_lit_volok_missions_classic", 3, 1),
-    "rip_tur_podillian_eyalet": ("rip_tur_ruthenian_missions", 4, 14),
+    "rip_tur_podillian_eyalet": ("rip_tur_ruthenian_missions", 4, 17),
     "rip_tur_podillian_eyalet_classic": ("rip_tur_ruthenian_missions_classic", 4, 10),
 }
 # Their title and description live in the reckoning file, not in the neighbour one.

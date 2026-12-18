@@ -12,7 +12,7 @@ import re
 import sys
 from pathlib import Path
 
-from clausewitz_testlib import ROOT, matching_brace, read, vanilla_has_sprite
+from clausewitz_testlib import ROOT, matching_brace, named_block, read, vanilla_has_sprite
 import check_glossary
 
 
@@ -267,6 +267,25 @@ def check_no_vanilla_overrides() -> None:
         assert not (ROOT / "decisions" / fn).exists(), f"unexpected override decisions/{fn}"
 
 
+def check_crimean_contact_routes() -> None:
+    contact_text = read("common/scripted_triggers/rip_ruthenian_mission_contacts.txt")
+    contact = named_block(contact_text, "rip_cri_ruthenian_border_trade_contact")
+    assert "any_neighbor_province" in contact and "region = ruthenia_region" in contact, (
+        "Crimean petition contact must include a land frontier with Ruthenia"
+    )
+    assert "any_subject_country" in contact, "Crimean subject-held frontier must count as contact"
+    assert "280 = { trade_share = { country = ROOT share = 5 } }" in " ".join(contact.split()), (
+        "Crimean petition contact must include a meaningful Kyiv trade share"
+    )
+
+    decisions = parse_decisions(read("decisions/RIP_CRI_RuthenianPetitions.txt"))
+    for key in ("rip_cri_ruthenian_dnieper_pastures", "rip_cri_ruthenian_succession_envoys"):
+        potential = named_block(decisions[key], "potential")
+        assert "rip_cri_ruthenian_border_trade_contact = yes" in potential, (
+            f"{key}: missing non-conquest contact route"
+        )
+
+
 def check_modifiers(all_event_texts: str) -> None:
     mod_text = read("common/event_modifiers/RIP_neighbor_ruthenian_events_modifiers.txt")
     defined = set(re.findall(r"(?m)^([a-z0-9_]+)\s*=\s*\{", mod_text))
@@ -335,6 +354,7 @@ country_event = {
 
 def main() -> int:
     check_no_vanilla_overrides()
+    check_crimean_contact_routes()
     all_decisions: list[str] = []
     all_ev_texts: list[str] = []
     all_errors: list[str] = []
