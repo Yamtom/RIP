@@ -5,6 +5,32 @@ rip_ruthenian_mission_contact = {
 		owner = { has_opinion = { who = ROOT value = 100 } }
 	}
 }
+
+# Country scope. A Crimean court can hear Ruthenian petitions through a land
+# frontier or a meaningful share of Kyiv's trade, without first conquering it.
+rip_cri_ruthenian_border_trade_contact = {
+	OR = {
+		any_owned_province = {
+			any_neighbor_province = {
+				region = ruthenia_region
+			}
+		}
+		any_subject_country = {
+			any_owned_province = {
+				any_neighbor_province = {
+					region = ruthenia_region
+				}
+			}
+		}
+		280 = {
+			trade_share = {
+				country = ROOT
+				share = 5
+			}
+		}
+	}
+}
+
 # Province scope. An independent Ruthenian ally can join the compact in its
 # own right. Directly held and subject seats can also send delegates.
 rip_kyivan_compact_seat = {
