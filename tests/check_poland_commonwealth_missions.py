@@ -251,6 +251,11 @@ def self_test(failures: list[str]) -> None:
 
 def main() -> int:
     failures: list[str] = []
+    frontier = named_block(read(f"missions/{REWORK}"), "pol_guardian_of_frontier")
+    frontier_trigger = normalized(named_block(frontier, "trigger"))
+    for province in (281, 1943, 4540):
+        require(failures, f"{province} = {{ country_or_non_sovereign_subject_holds = ROOT }}" in frontier_trigger,
+                f"Frontier mission must count province {province} under a non-sovereign subject")
     self_test(failures)
     check_load_order(failures)
     check_series(failures)
