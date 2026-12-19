@@ -406,21 +406,34 @@ POL_re_missions_3 = {
 					tooltip = POL_hadiach_sovereign_accord_tt
 					rip_hadiach_accord_live = yes
 				}
-				custom_trigger_tooltip = {
-					tooltip = POL_hadiach_commission_subject_tt
-					any_subject_country = {
-						NOT = { liberty_desire = 50 }
+				AND = {
+					# Hadiach belongs to the Cossack century: a Ruthenian subject
+					# alone is not enough in 1608.
+					custom_trigger_tooltip = {
+						tooltip = POL_hadiach_commission_era_tt
 						OR = {
-							tag = ZAZ
-							tag = HET
-							primary_culture = ruthenian
-							primary_culture = ruthenian_new
-							primary_culture = ruthenian_west_ruthenian
-							primary_culture = ruthenian_west_slavic
-							primary_culture = rusyn
-							primary_culture = rusyn_new
-							primary_culture = rusyn_west_ruthenian
-							primary_culture = rusyn_west_slavic
+							is_year = 1648
+							has_disaster = khmelnytsky_uprising
+							has_country_flag = survived_khmelnytsky_uprising
+							has_country_flag = deluge_underway
+						}
+					}
+					custom_trigger_tooltip = {
+						tooltip = POL_hadiach_commission_subject_tt
+						any_subject_country = {
+							NOT = { liberty_desire = 50 }
+							OR = {
+								tag = ZAZ
+								tag = HET
+								primary_culture = ruthenian
+								primary_culture = ruthenian_new
+								primary_culture = ruthenian_west_ruthenian
+								primary_culture = ruthenian_west_slavic
+								primary_culture = rusyn
+								primary_culture = rusyn_new
+								primary_culture = rusyn_west_ruthenian
+								primary_culture = rusyn_west_slavic
+							}
 						}
 					}
 				}

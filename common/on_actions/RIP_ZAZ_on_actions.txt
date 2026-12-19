@@ -124,3 +124,21 @@ on_province_owner_change = {
 		}
 	}
 }
+
+# A subject Sich keeps the faith of the Sich. An AI overlord's pressure or an elected
+# ruler of another confession (POL run: ZAZ turned Catholic in 1634 while its capital
+# stayed Orthodox) must not change the state religion; a free ZAZ or the player may.
+on_religion_change = {
+	if = {
+		limit = {
+			ai = yes
+			is_subject = yes
+			zaz_lineage_country = yes
+			NOT = { religion = orthodox }
+			NOT = { religion = russian_orthodox }
+			NOT = { religion = greek_catholic }
+			capital_scope = { religion = orthodox }
+		}
+		change_religion = orthodox
+	}
+}

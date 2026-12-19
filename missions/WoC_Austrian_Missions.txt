@@ -4192,6 +4192,76 @@ WoC_austria_5 = {
 		}
 	}
 
+	rip_hab_galician_envoys = {
+		icon = mission_alliances
+		position = 10
+		required_missions = { }
+		provinces_to_highlight = {
+			area = red_ruthenia_area
+			NOT = { owned_by = ROOT }
+		}
+		trigger = {
+			mission_completed = hab_surpass_poland
+			stability = 1
+			OR = {
+				num_of_owned_provinces_with = {
+					value = 1
+					area = red_ruthenia_area
+					rip_diaspora_eligible_culture_province = yes
+				}
+				custom_trigger_tooltip = {
+					tooltip = rip_hab_galician_envoys_agreement_tt
+					any_country = {
+						NOT = { tag = ROOT }
+						any_owned_province = {
+							area = red_ruthenia_area
+							rip_diaspora_eligible_culture_province = yes
+						}
+						OR = {
+							alliance_with = ROOT
+							is_subject_of = ROOT
+							AND = {
+								marriage_with = ROOT
+								has_opinion = {
+									who = ROOT
+									value = 100
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			add_prestige = 5
+			add_country_modifier = {
+				name = rip_hab_galician_envoys
+				duration = 7300
+			}
+			every_country = {
+				limit = {
+					NOT = { tag = ROOT }
+					any_owned_province = { area = red_ruthenia_area }
+					OR = {
+						alliance_with = ROOT
+						is_subject_of = ROOT
+						marriage_with = ROOT
+					}
+				}
+				add_trust = {
+					who = ROOT
+					value = 10
+				}
+				ROOT = {
+					add_trust = {
+						who = PREV
+						value = 10
+					}
+				}
+			}
+		}
+	}
+
 	hab_china = {
 		icon = mission_open_up_china
 		position = 9

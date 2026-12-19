@@ -56,9 +56,11 @@ CASES = [
     ("Rum", "RUM", None, [
         ("rip_tur_podillian_eyalet_classic", 4, 10, "")]),
     ("Austria, Winds of Change", "HAB", None, [
-        ("rip_hab_galician_ruthenians", 5, 8, "hab_galicia")]),
+        ("rip_hab_galician_ruthenians", 5, 8, "hab_galicia"),
+        ("rip_hab_galician_envoys", 5, 10, "")]),
     ("Austria without Winds of Change", "HAB", "Winds of Change", [
-        ("rip_hab_galician_ruthenians_classic", 5, 11, "")]),
+        ("rip_hab_galician_envoys_classic", 5, 11, ""),
+        ("rip_hab_galician_ruthenians_classic", 5, 12, "rip_hab_galician_envoys_classic")]),
 ]
 
 # main series, its twin, the file, the suffix the twin's keys carry
@@ -244,7 +246,8 @@ def revised_layout_problems() -> list[str]:
     patched = files[vanilla.name]
     from check_vanilla_mission_sync import parse
     series = brace_block(patched, "WoC_austria_5")
-    unpatched = patched.replace(series, strip_block(series, "rip_hab_galician_ruthenians"), 1)
+    unpatched = patched.replace(
+        series, strip_block(strip_block(series, "rip_hab_galician_ruthenians"), "rip_hab_galician_envoys"), 1)
     if parse(unpatched) != parse("\n".join(line.rstrip() for line in original.splitlines())):
         problems.append("Winds of Change Austrian override changed vanilla data")
     dlcs = set(re.findall(r'has_dlc = "([^"]+)"', "".join(files.values())))
