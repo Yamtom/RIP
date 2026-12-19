@@ -57,10 +57,6 @@ MAGNATE_PRIVILEGES = {
     "estate_magnates_anti_absolutism",
     "estate_magnates_curtail_cossacks",
 }
-ORTHODOX_PRIVILEGES = {
-    "rip_privilege_josephite_discipline",
-    "rip_privilege_nonpossessor_rule",
-}
 GC_PRIVILEGES = {
     "rip_privilege_eastern_rite_eparchies",
     "rip_privilege_latin_rite_primacy",
@@ -77,7 +73,7 @@ MAGNATE_AGENDAS = {
 }
 
 ESTATE_REGISTRATIONS = {
-    "common/estates/01_church.txt": ORTHODOX_PRIVILEGES | GC_PRIVILEGES | {
+    "common/estates/01_church.txt": GC_PRIVILEGES | {
         "estate_church_chr_chernihiv_collegium",
         "estate_church_het_academy",
     },
@@ -107,7 +103,6 @@ CUSTOM_SCRIPT_FILES = (
     "common/estate_privileges/RIP_HET_privileges.txt",
     "common/estate_privileges/RIP_ZAZ_privileges.txt",
     "common/estate_privileges/RIP_magnate_privileges.txt",
-    "common/estate_privileges/RIP_orthodox_zeal_privileges.txt",
     "common/estate_privileges/RIP_greek_catholic_privileges.txt",
     "common/estate_privileges/RIP_shared_jewish_privileges.txt",
     "common/estates/RIP_magnates.txt",
@@ -408,7 +403,8 @@ def check_jewish_privilege_icon_layout(failures: list[str]) -> None:
 
 def main() -> int:
     failures: list[str] = []
-    for stale in ("common/estate_privileges/chr_privileges.txt",
+    for stale in ("common/estate_privileges/RIP_orthodox_zeal_privileges.txt",
+                  "common/estate_privileges/chr_privileges.txt",
                   "common/estate_privileges/jewish_privileges.txt"):
         require(failures, not (ROOT / stale).exists(), f"stale mixed-content file remains: {stale}")
 
@@ -419,7 +415,7 @@ def main() -> int:
     check_style_and_dependencies(failures)
     check_jewish_privilege_icon_layout(failures)
 
-    custom_privileges = country | SHARED_JEWISH | MAGNATE_PRIVILEGES | ORTHODOX_PRIVILEGES | GC_PRIVILEGES
+    custom_privileges = country | SHARED_JEWISH | MAGNATE_PRIVILEGES | GC_PRIVILEGES
     check_registrations(failures, custom_privileges)
     check_localisation(failures, custom_privileges | MAGNATE_AGENDAS | {"estate_magnates"})
 

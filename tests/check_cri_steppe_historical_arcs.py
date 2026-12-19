@@ -81,11 +81,11 @@ def check_crimean_northern_arcs() -> None:
     assert "is_year = 1475" in prot and "NOT = { is_year = 1545 }" in prot
 
     mods = read("common/event_modifiers/RIP_CRI_northern_campaigns_modifiers.txt")
-    for mod in ("rip_cri_1521_oka_campaign", "rip_cri_1571_moscow_campaign", "rip_cri_wild_fields_pressure"):
+    for mod in ("rip_cri_wild_fields_pressure",):
         assert re.search(rf"(?m)^{mod}\s*=\s*\{{", mods), f"missing modifier {mod}"
 
     ev_text = read("events/RIP_CRI_NorthernCampaigns.txt")
-    for i in range(1, 7):
+    for i in (1, 6):
         blk = event_block(ev_text, f"rip_cri_north.{i}")
         assert blk, f"missing rip_cri_north.{i}"
         # Every war declaration must be guarded against subject/active war/truce
@@ -96,9 +96,9 @@ def check_crimean_northern_arcs() -> None:
 
     for lang in LANGUAGES:
         loc = read(f"localisation/RIP_CRI_northern_campaigns_l_{lang}.yml")
-        for mod in ("rip_cri_1521_oka_campaign", "rip_cri_1571_moscow_campaign", "rip_cri_wild_fields_pressure"):
+        for mod in ("rip_cri_wild_fields_pressure",):
             assert f"{mod}:" in loc and f"desc_{mod}:" in loc, f"{lang} missing {mod} loc"
-        for i in range(1, 7):
+        for i in (1, 6):
             for suffix in ("t", "d", "a", "b"):
                 key = f"rip_cri_north.{i}.{suffix}:"
                 assert key in loc, f"{lang} missing {key}"

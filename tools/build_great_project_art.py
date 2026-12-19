@@ -13,7 +13,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / 'gfx/interface/great_projects'
 SOURCE = ROOT / 'art_src/interface/great_projects/source'
-NAMES = ('vilnius_palace', 'palanok_fortress', 'zaporozhian_sich')
+NAMES = ('palanok_fortress', 'zaporozhian_sich')
 
 
 def render(name: str) -> Image.Image:

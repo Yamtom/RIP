@@ -1,4 +1,4 @@
-"""Static contracts for Ottoman AI campaigns toward Hungary and Moldavia."""
+"""Static contracts for Ottoman AI campaigns toward Moldavia."""
 from __future__ import annotations
 
 import re
@@ -18,19 +18,6 @@ def event_block(event_id: str) -> str:
     return EVENTS[start : matching_brace(EVENTS, opening) + 1]
 
 
-def check_hungarian_campaign() -> None:
-    event = event_block("rip_tur_danube.1")
-    trigger = named_block(event, "trigger")
-    assert "tag = TUR" in trigger and "is_year = 1521" in trigger
-    assert "NOT = { is_year = 1541 }" in trigger
-    assert "is_subject = no" in trigger and "num_of_cities = 25" in trigger
-    assert "owns = 153" in trigger and "is_neighbor_of = HUN" in trigger
-    assert "153 = { add_permanent_claim = ROOT }" in event
-    assert "target = HUN" in event and "type = cb_ottoman_subjugation_war" in event
-    assert "HUN = { set_country_flag = got_invasion_cb_fabricated_by_@ROOT }" in event
-    assert "who = HUN" in event and "declare_war_with_cb" in event
-
-
 def check_moldavian_campaign() -> None:
     event = event_block("rip_tur_danube.2")
     trigger = named_block(event, "trigger")
@@ -46,10 +33,6 @@ def check_moldavian_campaign() -> None:
 
 def check_localisation() -> None:
     keys = {
-        "rip_tur_danube.1.t",
-        "rip_tur_danube.1.d",
-        "rip_tur_danube.1.a",
-        "rip_tur_danube.1.b",
         "rip_tur_danube.2.t",
         "rip_tur_danube.2.d",
         "rip_tur_danube.2.a",
@@ -86,14 +69,14 @@ def check_coastal_claim_and_protection_compact() -> None:
 
 def main() -> int:
     try:
-        check_hungarian_campaign()
+        assert 'id = rip_tur_danube.1\n' not in EVENTS
         check_moldavian_campaign()
         check_coastal_claim_and_protection_compact()
         check_localisation()
     except (AssertionError, KeyError, ValueError) as error:
         print(f"Ottoman Danube campaign contract failed: {error!r}")
         return 1
-    print("OTTOMAN DANUBE CAMPAIGNS PASS: Hungarian and Moldavian CB routes and EFIGS localization")
+    print("OTTOMAN DANUBE CAMPAIGNS PASS: Moldavian CB routes and EFIGS localization")
     return 0
 
 

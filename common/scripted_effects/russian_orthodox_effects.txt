@@ -225,22 +225,6 @@ crusade_failure_penalties = {
 
 end_crusade_cooldown = { rip_crusade_end_effect = yes }
 
-rally_orthodox_nations = {
-	every_country = {
-		limit = {
-			OR = {
-				religion = orthodox
-				religion = russian_orthodox
-			}
-			NOT = { tag = ROOT }
-		}
-		add_opinion = {
-			who = ROOT
-			modifier = orthodox_crusade_unity
-		}
-	}
-}
-
 reward_crusade_participants = {
 	every_country = {
 		limit = { has_country_modifier = orthodox_crusade_participant rip_faith_is_eastern_orthodox = yes check_variable = { which = orthodox_crusade_contribution value = 1 } }

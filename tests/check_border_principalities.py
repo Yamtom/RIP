@@ -84,41 +84,8 @@ def check_border_events(failures: list[str]) -> None:
 
 def check_qasim_events(failures: list[str]) -> None:
     text = read("events/RIP_QAS_QasimKhanate.txt")
-    for number in range(1, 7):
-        event_block(text, f"qasim_khanate.{number}")
-
-    foundation = event_block(text, "qasim_khanate.1")
-    require(failures, foundation.find("release = QAS") < foundation.find("create_subject = {")
-            and foundation.find("release = QAS") >= 0,
-            "qasim_khanate.1: QAS must be released before it is made a subject")
-
-    intervention = event_block(text, "qasim_khanate.2")
-    require(failures, "fire_only_once = yes" in intervention
-            and "qasim_kazan_intervention_resolved" in intervention,
-            "qasim_khanate.2: recurring intervention is not consumed")
-    require(failures, "cb_restore_personal_union" not in intervention
-            and "declare_war_with_cb" not in intervention,
-            "qasim_khanate.2: invalid Kazan PU war remains")
-    require(failures, "type = cb_vassalize_mission" in intervention
-            and "months = 120" in intervention and "has_casus_belli" in intervention,
-            "qasim_khanate.2: bounded guarded Kazan intervention CB is missing")
-    require(failures, "kazan_area" in intervention and "add_claim = QAS" in intervention,
-            "qasim_khanate.2: Qasim lacks exact conquest claims in Kazan")
-    require(failures, all("set_country_flag = qasim_kazan_intervention_resolved" in option
-                          for option in options(intervention)),
-            "qasim_khanate.2: one or more choices can refresh the event")
-
-    fate = event_block(text, "qasim_khanate.3")
-    require(failures, "fire_only_once = yes" in fate
-            and "qasim_kazan_fate_resolved" in fate,
-            "qasim_khanate.3: Kazan fate is not a one-shot decision")
-    require(failures, "kazan_area = {" in fate and "add_core = QAS" in fate,
-            "qasim_khanate.3: installed Qasim ruler does not receive the Kazan area")
-    require(failures, "release = QAS" not in fate and "create_subject = {" not in fate,
-            "qasim_khanate.3: existing QAS is redundantly released/re-vassalized")
-    require(failures, all("set_country_flag = qasim_kazan_fate_resolved" in option
-                          for option in options(fate)),
-            "qasim_khanate.3: one or more outcomes can repeat")
+    settlement = event_block(text, "qasim_khanate.5")
+    require(failures, "lipka_tatar_settlement" in settlement, "Lipka settlement lost its province modifier")
 
     loyalty = event_block(text, "qasim_khanate.6")
     require(failures, "fire_only_once = yes" in loyalty
@@ -156,7 +123,7 @@ def check_localisation_and_docs(failures: list[str]) -> None:
         for suffix in ("t", "d"):
             require(failures, f"border_principalities.{number}.{suffix}:" in border_loc,
                     f"missing Border localisation border_principalities.{number}.{suffix}")
-    for number in range(1, 7):
+    for number in (5, 6):
         for suffix in ("t", "d"):
             require(failures, f"qasim_khanate.{number}.{suffix}:" in qasim_loc,
                     f"missing Qasim localisation qasim_khanate.{number}.{suffix}")

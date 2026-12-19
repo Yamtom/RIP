@@ -75,7 +75,7 @@ def test_planted_mutations():
 def test_local_contracts():
     war_dir = ROOT / 'history/wars'
     files = sorted(war_dir.glob('*.txt'))
-    assert len(files) == 18, f'Expected 18 RIP war files, got {len(files)}'
+    assert len(files) == 17, f'Expected 17 RIP war files, got {len(files)}'
 
     parsed = {}
     for p in files:
@@ -129,8 +129,7 @@ def test_local_contracts():
                for ds, _, body in gnw['events'])
 
     # Muscovite-Lithuanian, Ottoman, Danubian Sich, and repaired European vanilla wars
-    _, fml = parsed['FirstMuscoviteLithuanianWar.txt']
-    assert 'OKA' in fml['tags']
+    assert 'FirstMuscoviteLithuanianWar.txt' not in parsed
     _, sml = parsed['SecondMuscoviteLithuanianWar.txt']
     assert 'CHR' in sml['tags']
     tml_txt, tml = parsed['ThirdMuscoviteLithuanianWar.txt']

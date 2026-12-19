@@ -1,8 +1,8 @@
-"""Build and verify Core Ruthenia reform icons, estate privilege icons, and the Vilnius Palace monument picture.
+"""Build and verify Core Ruthenia interface icons.
 
 Uses existing checked-in source artwork (art_src/interface/rip_government/source/atlas.png and source/*.png),
 vanilla donor elements where available, and the procedural toolkit to replace raw vanilla placeholders
-and the low-detail Vilnius Palace placeholder while enforcing EU4 DDS/alpha contracts.
+while enforcing EU4 DDS/alpha contracts.
 
     python -B tools/build_core_ruthenia_icons.py
     python -B tools/build_core_ruthenia_icons.py --check
@@ -707,12 +707,6 @@ def build_magnate_modifier_icons() -> dict[str, Image.Image]:
     return icons
 
 
-def build_vilnius_palace() -> Image.Image:
-    """Export the reviewed master instead of repainting Ambras Castle."""
-    from build_great_project_art import render
-    return render("vilnius_palace")
-
-
 def write_privilege_icons() -> None:
     for name, img in build_privilege_icons().items():
         path = ROOT / 'gfx/interface/privileges' / name
@@ -824,15 +818,12 @@ def write_all() -> int:
         path.parent.mkdir(parents=True, exist_ok=True)
         img.save(path, format='DDS')
 
-    vp_path = ROOT / 'gfx/interface/great_projects/great_project_vilnius_palace.dds'
-    build_vilnius_palace().save(vp_path, format='DDS')
-
     for obsolete in OBSOLETE_RELIGION_ICONS:
         p = ROOT / obsolete
         if p.exists():
             p.unlink()
 
-    print(f'CORE RUTHENIA ICONS PASS: wrote reform/privilege icons, {len(MISSION_FILES)} mission icons, modifier icons and Vilnius Palace.')
+    print(f'CORE RUTHENIA ICONS PASS: wrote reform/privilege icons, {len(MISSION_FILES)} mission icons and modifier icons.')
     return 0
 
 
@@ -878,18 +869,6 @@ def check_all() -> int:
         if max(ch[1] for ch in diff) > CHECK_TOLERANCE:
             problems.append(f'{name}: differs from generator')
 
-    vp_path = ROOT / 'gfx/interface/great_projects/great_project_vilnius_palace.dds'
-    want_vp = build_vilnius_palace()
-    if not vp_path.is_file():
-        problems.append(f'Missing monument image: {vp_path}')
-    else:
-        have_vp = Image.open(vp_path).convert('RGBA')
-        if have_vp.size != (300, 150):
-            problems.append(f'great_project_vilnius_palace.dds: expected 300x150, got {have_vp.size}')
-        diff = ImageChops.difference(have_vp, want_vp).getextrema()
-        if max(ch[1] for ch in diff) > CHECK_TOLERANCE:
-            problems.append('great_project_vilnius_palace.dds: differs from generator')
-
     for obsolete in OBSOLETE_RELIGION_ICONS:
         if (ROOT / obsolete).exists():
             problems.append(f'Obsolete unreferenced religion icon still present: {obsolete}')
@@ -898,7 +877,7 @@ def check_all() -> int:
         for p in problems:
             print('FAIL:', p)
         return 1
-    print(f'CORE RUTHENIA ICONS PASS: reform/privilege icons, {len(MISSION_FILES)} mission icons, modifier icons and Vilnius Palace match the generator.')
+    print(f'CORE RUTHENIA ICONS PASS: reform/privilege icons, {len(MISSION_FILES)} mission icons and modifier icons match the generator.')
     return 0
 
 

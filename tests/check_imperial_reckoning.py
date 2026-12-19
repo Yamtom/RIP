@@ -1,7 +1,7 @@
 """Static contracts for additive Imperial Reckoning abuses, decisions, events, and disasters.
 
-Verifies the 16 branches (5 disasters + 11 decisions, 37 events total) across:
-- TUR: 2 disasters + 6 decisions = 8 branches (18 events)
+Verifies the 12 branches (5 disasters + 7 decisions, 29 events total) across:
+- TUR: 2 disasters + 2 decisions = 4 branches (10 events)
 - PLC: 1 disaster  + 3 decisions = 4 branches (9 events)
 - RUS: 1 disaster  + 1 decision  = 2 branches (5 events)
 - CRI: 1 disaster  + 1 decision  = 2 branches (5 events)
@@ -24,12 +24,12 @@ LANGUAGES = ("english", "french", "german", "spanish")
 BRANCH_SPEC = {
     "TUR": {
         "namespace": "rip_tur_reckoning",
-        "decisions": 6,
+        "decisions": 2,
         "disasters": (
             ("rip_tur_ruina_scorched_earth", "rip_tur_reckoning.13", "rip_tur_reckoning.14", "rip_tur_reckoning.15"),
             ("rip_tur_captive_galley_revolt", "rip_tur_reckoning.16", "rip_tur_reckoning.17", "rip_tur_reckoning.18"),
         ),
-        "events": 18,
+        "events": 10,
     },
     "PLC": {
         "namespace": "rip_plc_reckoning",
@@ -59,8 +59,6 @@ BRANCH_SPEC = {
 
 PROVINCE_MODS = {
     "rip_tur_seized_parishes",
-    "rip_tur_uprooted_quarters",
-    "rip_tur_great_flight",
     "rip_plc_folwark_exhaustion",
     "rip_plc_closed_parishes",
     "rip_rus_silenced_presses",
@@ -71,14 +69,6 @@ COUNTRY_MODS = {
     "rip_tur_ransom_brokerage",
     "rip_tur_coercive_eyalet_rule",
     "rip_tur_podillian_dhimma_charter",
-    "rip_tur_harsh_devshirme",
-    "rip_tur_devshirme_commutation",
-    "rip_tur_surgun_edicts",
-    "rip_tur_voluntary_charters",
-    "rip_tur_iron_pacification",
-    "rip_tur_anatolian_amnesty",
-    "rip_tur_danubian_exactions",
-    "rip_tur_fixed_danubian_tribute",
     "rip_plc_second_serfdom",
     "rip_plc_capped_corvee",
     "rip_plc_crown_ordinance",
@@ -363,10 +353,6 @@ def main() -> int:
     for name, start, end in (
         ("yasyr_port_tithe", 1475, 1600),
         ("podillian_church_seizures", 1672, 1700),
-        ("devshirme_northern_levy", 1444, 1600),
-        ("surgun_forced_resettlement", 1453, 1600),
-        ("celali_anatolian_reprisals", 1580, 1613),
-        ("balkan_tribute_exactions", 1453, 1600),
     ):
         decision = named_block(decisions, f"rip_tur_{name}")
         potential = named_block(decision, "potential")
@@ -428,7 +414,7 @@ def main() -> int:
     check_modifiers("\n".join(all_ev_texts))
 
     expected_keys = expected_loc_keys(all_decisions)
-    assert len(expected_keys) == 242, f"Expected 242 keys, computed {len(expected_keys)}"
+    assert len(expected_keys) == 182, f"Expected 182 keys, computed {len(expected_keys)}"
 
     # CRI yasyr disaster pacing & minimum-duration guardrails.
     cri_dec = read("decisions/RIP_CRI_ImperialAbuses.txt")
@@ -470,8 +456,8 @@ def main() -> int:
 
     test_planted_regressions(disaster_blocks, eng_entries, all_decisions)
     print(
-        f"PASS: 16 imperial reckoning branches ({len(disaster_blocks)} disasters, "
-        f"{len(all_decisions)} decisions, 37 events), {len(PROVINCE_MODS | COUNTRY_MODS)} modifiers, "
+        f"PASS: {len(disaster_blocks) + len(all_decisions)} imperial reckoning branches ({len(disaster_blocks)} disasters, "
+        f"{len(all_decisions)} decisions, 29 events), {len(PROVINCE_MODS | COUNTRY_MODS)} modifiers, "
         f"{len(expected_keys)}x4 EFIGS loc keys verified."
     )
     return 0

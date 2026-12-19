@@ -51,7 +51,6 @@ rip_crusade_start_effect = {
 			owner = {
 				set_country_flag = $TARGET_FLAG$
 				ROOT = { add_casus_belli = { type = $CB$ target = PREV months = 120 } }
-				add_opinion = { who = ROOT modifier = declared_orthodox_crusade }
 				country_event = { id = $WARNING$ }
 			}
 		}
@@ -69,10 +68,6 @@ rip_crusade_join_effect = {
 		set_country_flag = rip_crusade_answered
 		add_patriarch_authority = -0.05
 		add_country_modifier = { name = orthodox_crusade_participant duration = 3650 }
-		every_country = {
-			limit = { has_country_modifier = orthodox_crusade_leader }
-			add_opinion = { who = ROOT modifier = joined_orthodox_crusade }
-		}
 		set_variable = { which = orthodox_crusade_contribution value = 0 }
 		every_country = {
 			limit = { has_country_flag = orthodox_crusade_target_constantinople }

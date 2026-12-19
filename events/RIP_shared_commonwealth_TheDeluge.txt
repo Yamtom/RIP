@@ -211,28 +211,6 @@ country_event = {
 		}
 		add_prestige = 10
 		add_papal_influence = -20
-		if = {
-			limit = {
-				SWE = {
-					exists = yes
-				}
-			}
-			add_opinion = {
-				who = SWE
-				modifier = deluge_league_partner
-			}
-		}
-		if = {
-			limit = {
-				RUS = {
-					exists = yes
-				}
-			}
-			add_opinion = {
-				who = RUS
-				modifier = deluge_broke_faith
-			}
-		}
 	}
 	option = {
 		# Keep the bargain with the Tsar
@@ -244,17 +222,6 @@ country_event = {
 			duration = 5475
 		}
 		add_legitimacy = 10
-		if = {
-			limit = {
-				RUS = {
-					exists = yes
-				}
-			}
-			add_opinion = {
-				who = RUS
-				modifier = deluge_kept_faith
-			}
-		}
 	}
 	option = {
 		# Treat with all and bind to none

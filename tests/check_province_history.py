@@ -168,22 +168,14 @@ def verify_live_provinces(vanilla: Path) -> None:
         and by_id["287"]["rip_1821"]["culture"] == "ruthenian",
         "287 Kouban must defer Russian annexation to 1783 and reflect Black Sea Cossack Kuban",
     )
-    req(
-        by_id["2413"]["rip_1821"]["culture"] == "crimean" and by_id["2413"]["rip_1821"]["capital"] == "Rostov",
-        "2413 Tyn must avoid ahistorical 1593 Lower Don Russification while tracking 1761 Rostov",
-    )
+    req("2413" not in by_id, "2413 Tyn must use installed vanilla history")
     req(
         by_id["2414"]["rip_1444"]["dev"] == 8
         and simulate_province(province_tree(by_id["2414"]["rip_text"]), dt.date(1783, 4, 7))["owner"] == "CRI"
         and by_id["2414"]["rip_1821"]["culture"] == "ruthenian",
         "2414 Azaraba must align steppe dev to 8, annex in 1783, and settle Black Sea Cossacks in 1793",
     )
-    req(
-        by_id["2410"]["rip_1444"]["capital"] == "Mangup"
-        and by_id["2410"]["rip_1821"]["capital"] == "Sevastopol"
-        and by_id["2410"]["rip_1821"]["culture"] == "goths",
-        "2410 Theodoro must fix Mangul typo to Mangup, preserve goths culture, and avoid 1783 Russification",
-    )
+    req("2410" not in by_id, "2410 Theodoro must use installed vanilla history")
     req(
         by_id["2447"]["rip_1821"]["capital"] == "Taman" and by_id["2447"]["rip_1821"]["culture"] == "ruthenian",
         "2447 Mantrega must record 1792.8.25 Black Sea Cossack landing at Taman",
