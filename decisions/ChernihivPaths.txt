@@ -391,12 +391,18 @@ country_decisions = {
 		allow = {
 			dip_power = 50
 			is_year = 1600
+			# One charter at a time: three presses in a single quarter (1600) drained the slobodas.
+			OR = {
+				NOT = { has_country_flag = chr_enterprise_established }
+				had_country_flag = { flag = chr_enterprise_established days = 1825 }
+			}
 			any_owned_province = {
 				has_province_modifier = chr_frontier_sloboda
 			}
 		}
 		effect = {
 			add_dip_power = -50
+			set_country_flag = chr_enterprise_established
 			random_owned_province = {
 				limit = { has_province_modifier = chr_frontier_sloboda }
 				province_event = { id = chr_flavor.201 }

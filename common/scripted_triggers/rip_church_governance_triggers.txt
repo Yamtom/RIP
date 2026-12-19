@@ -39,6 +39,8 @@ rip_church_can_negotiate_compact = {
 }
 rip_church_ai_compact_worthwhile = {
 	is_at_war = no NOT = { num_of_loans = 1 } adm_power = 150 dip_power = 100
+	# The human cooldown is two years; the AI waits ten, so a Crown does not sign a charter every other year.
+	OR = { NOT = { has_country_flag = rip_church_compact_negotiated } had_country_flag = { flag = rip_church_compact_negotiated days = 3650 } }
 	OR = {
 		any_owned_province = { rip_church_compact_parish = yes unrest = 1 }
 		num_of_owned_provinces_with = { value = 3 rip_church_compact_parish = yes }
