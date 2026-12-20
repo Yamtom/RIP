@@ -57,31 +57,9 @@ CHR — незалежна республіка Сіверського віча 
 
 ## Касимовський ланцюг
 
-`QAS` — тег із ванілі: `common/country_tags/00_countries.txt` відсилає до
-`countries/QasimKhanate.txt`, а ваніль дає йому осердя на `1778` Касимові.
-Воно радше спить, ніж відсутнє: Касимовом 1444 року володіє Москва, і жодна ванільна
-жодна подія ванілі QAS не звільняє, тож мод може це зробити сам. ID провінцій
-у ланцюгу правильні: `1778` — Касимов, `1082` — Казань.
-
-Єдина вада була в `qasim_khanate.1`: він кликав `create_subject` для країни,
-якої ще не існувало. Тепер спершу виконується `release = QAS` — так, як це вже
-було в `qasim_khanate.3`.
-
-Відтоді ланцюг переробили далі: `qasim_khanate.2` і `.3` тепер захищають себе
-прапорцями `qasim_kazan_intervention_resolved` і `qasim_kazan_fate_resolved`, а
-`.3` враховує, що Казань може вціліти як васал, а не лише бути завойованою.
-Обидві мають `fire_only_once` — для `.3` це було конче потрібно, бо її тригер
-лишається істинним після будь-якого варіанта, і подія
-was returning every six місяців.
-
-Ця переробка потрапила в `origin/main` із нерозв'язаними маркерами конфлікту
-злиття, тобто EU4 узагалі не могла розібрати `QasimKhanate.txt`. Маркери
-прибрано, а `tests/check_script_layer.py` тепер падає на них, тож тихо це вже
-не повториться.
-
-Ще два коментарі в репозиторії називають ці самі провінції неправильно, і
-довіряти їм не варто: `events/RIP_shared_steppe_SteppeRaiding.txt` зве `1082` Нижнім Яїком, а це
-не так. Розбір див. у `docs/WORKSHOP_LISTING.md`.
+`QAS` — тег із ванілі, осердя на `1778` Касимові. Події заснування, походу на Казань, долі
+Казані та прилучення ханства (`qasim_khanate.1–4`) видалено: вони не стосувалися Русі. Лишилися
+дві події про липків (`qasim_khanate.5–6`).
 
 ## Історичний контекст
 
@@ -226,31 +204,6 @@ was returning every six місяців.
 
 ### Події Касимовського ханства (простір імен qasim_khanate)
 
-#### Подія 1: заснування Касимовського ханства
-**Тригер**: Москва володіє Касимовом, 1450-1460, Казань існує й не в союзі
-**Середній час**: 24 місяці (швидше, якщо Казань — суперник або йде війна з нею)
-**Вибір A** (ШІ 80%): створити ханство → провінція дістає `qasim_khanate_capital`, країна — постійний `qasim_khanate_vassal`, QAS звільняють і роблять васалом, QAS дістає `kazan_pretender_claims`, Казань — погіршення приязні
-**Вибір B** (ШІ 20%): пряме врядування → +50 адмінсили, +1 базового податку в Касимові
-
-#### Подія 2: Касимов б'є на Казань
-**Тригер**: Москва має васала QAS із претензіями, 1467-1550, Казань існує, немає ні війни, ні союзу з нею
-**Середній час**: 120 місяців (швидше, якщо Казань — суперник або ослабла)
-**Вибір A** (ШІ 60%): підтримати військом → QAS і Москва дістають претензії на Казань, Москва — `cb_vassalize_mission` на 120 місяців, QAS -20 жаги свободи; війну гравець оголошує сам
-**Вибір B** (ШІ 30%): тиснути дипломатією → Казань дістає модифікатор погрози, -5 престижу
-**Вибір C** (ШІ 10%): стримати васала → QAS +10 жаги свободи, +25 дипломатичної сили
-
-#### Подія 3: доля завойованої Казані
-**Тригер**: Москва володіє столицею Казані, 1467-1552, QAS існує як васал, Казані немає
-**Середній час**: 6 місяців
-**Вибір A** (ШІ 40%): посадити касимовського хана → Казанська область дістає осердя QAS, QAS звільняють і роблять васалом уже в Казані, QAS дістає `muscovite_puppet_khan` і -30 жаги свободи
-**Вибір B** (ШІ 60%): прилучити напряму → Казанська область дістає `conquered_khanate` (20 років), QAS +20 жаги свободи
-
-#### Подія 4: прилучення Касимовського ханства
-**Тригер**: Москва має васала QAS, 1550-1700
-**Середній час**: 240 місяців (швидше, якщо Казань завойовано або висока адмінтехніка)
-**Вибір A** (ШІ 70%): прилучити → Москва успадковує QAS, Касимов дістає `former_qasim_khanate`, країна — постійний `tatar_nobility_integrated`
-**Вибір B** (ШІ 30%): лишити васалом → QAS -20 жаги свободи і модифікатор `loyal_tatar_vassal`
-
 #### Подія 5: липки просяться на осідок
 **Тригер**: Литва, 1440-1500, володіє провінціями в Білій Русі, Мінщині чи Прип'ятті
 **Середній час**: 60 місяців
@@ -274,9 +227,6 @@ was returning every six місяців.
 | `jagoldai_horde_settlement` | +25% local manpower, +1.5 local hostile attrition | Постійний | border_principalities.3 |
 | `glinski_appeasement` | -2 unrest, -15% local tax | 10 років | border_principalities.6.a |
 | `jagoldai_muscovite_service` | +15% manpower, +10% garrison, +1 hostile attrition | Постійний | border_principalities.10 |
-| `qasim_khanate_capital` | +20% local manpower, +10% garrison | Постійний | qasim_khanate.1 |
-| `conquered_khanate` | +5 unrest, +10% local autonomy | 20 років | qasim_khanate.3.b |
-| `former_qasim_khanate` | +10% local manpower | Постійний | qasim_khanate.4.a |
 | `lipka_tatar_settlement` | +20% local manpower, +15% garrison | Постійний | qasim_khanate.5 |
 | `lipka_tatar_privileges` | -2 unrest, +15% manpower, +20% garrison | 20 років | qasim_khanate.6.a |
 
@@ -297,11 +247,6 @@ was returning every six місяців.
 | `severian_princes_defection` | -1,0 престижу, -1 дипломатичної поваги, -0,5 легітимності | **описаний, ніде не накладається** | — |
 | `muscovite_expansion_momentum` | +1,0 престижу, +1,0 легітимності, +1 дипломатичної поваги, -10% ціни осердь | **описаний, ніде не накладається** | — |
 | `border_war_preparation` | +5% бойового духу, +10% відновлення живої сили, -15% утримання фортець | **описаний, ніде не накладається** | — |
-| `qasim_khanate_vassal` | +10% cavalry power, +1 diplomatic reputation, +20% vassal income | Постійний | qasim_khanate.1 |
-| `kazan_pretender_claims` | -10% AE impact, -15% unjustified demands | Постійний | qasim_khanate.1 |
-| `muscovite_puppet_khan` | -20 liberty desire, -1 diplomatic reputation | Постійний | qasim_khanate.3.a |
-| `tatar_nobility_integrated` | +10% cavalry power, +2 tolerance heathen, +1 diplomatic reputation | Постійний | qasim_khanate.4.a |
-| `loyal_tatar_vassal` | +15% cavalry power, -30 liberty desire | Постійний | qasim_khanate.4.b |
 
 ## Інтеграція з наявними системами
 
@@ -432,7 +377,7 @@ was returning every six місяців.
 
 ### Нові файли
 1. **events/RIP_shared_frontier_BorderPrincipalities.txt** — 12 подій про зміну зверхника
-2. **events/RIP_QAS_QasimKhanate.txt** — 6 подій про Касимов і липків
+2. **events/RIP_QAS_QasimKhanate.txt** — 2 події про липків
 3. **common/event_modifiers/border_principalities_modifiers.txt** — понад 30 модифікаторів
 4. **localisation/RIP_shared_frontier_lordships_l_english.yml** — локалізація подій і модифікаторів
 5. **localisation/RIP_QAS_realm_l_english.yml** — локалізація касимовських подій
