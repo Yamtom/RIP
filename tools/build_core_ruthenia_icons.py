@@ -154,6 +154,7 @@ AUTHORED_MISSION_ART = (
     ('rip_gfx_mission_mazepa_patronage_icon', 'mazepa_patronage'),
     ('rip_gfx_mission_dnieper_chaika_icon', 'dnieper_chaika'),
     ('rip_gfx_mission_ruthenian_granaries_icon', 'ruthenian_granaries'),
+    ('rip_gfx_mission_ruthenian_wheat_field_icon', 'ruthenian_wheat_field'),
     ('rip_gfx_mission_frontier_fortress_icon', 'frontier_fortress'),
     ('rip_gfx_mission_chumak_salt_caravan_icon', 'chumak_salt_caravan'),
     ('rip_gfx_mission_cossack_rada_icon', 'cossack_rada'),
