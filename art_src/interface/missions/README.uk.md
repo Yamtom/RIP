@@ -1,6 +1,6 @@
 # Іконки місій RIP
 
-Тека містить 15 власних іконок з PNG-майстрів у `source/` і одну іконку, складену
+Тека містить 16 власних іконок з PNG-майстрів у `source/` і одну іконку, складену
 з ванільних (див. нижче). Шість нових
 ілюстрацій доповнюють Петра Могилу, Магдебурзьке право та шість закритих
 слотів гілок Чернігова й Закарпаття.
@@ -17,6 +17,7 @@
 | `mazepa_patronage` | Книга, перо та українське бароко; меценатство Мазепи | `het_mazepa_renaissance` |
 | `dnieper_chaika` | Козацька чайка на Дніпрі | `prl_river_flotilla`, `prl_trade_dominance`, `het_dnieper_control`, `ZAZ_chaiky_raids` |
 | `ruthenian_granaries` | Сніп, збіжжя та дерев'яна комора на чорноземі | `prl_chernozem_development`, `PDL_podillian_granaries`, `chr_grain_corridors` |
+| `ruthenian_wheat_field` | Стигле пшеничне поле з копами, хата й груша на обрії | `UKR_breadbasket_of_europe`, `PDL_dniester_granaries`, `KUY_granary_of_steppe`, `sloboda_plough_the_steppe` |
 | `frontier_fortress` | Кам'яна прикордонна фортеця на невисокій скелі | `PDL_fortify_podillia`, `uz_resist_habsburgs`, `uz_huszt_rename`, `uzh_congress_border_bastion` |
 | `chumak_salt_caravan` | Воловий віз із сіллю | `uzh_salt_corridors`, `uzh_solotvynska_camera`, `VOL_conquer_moldavia`, `VOL_expand_Chumatsky_Way_mission` |
 | `cossack_rada` | Козацька рада, булава та грамота | `het_zaporizhian_liberty`, `PDL_host_assembly` |
@@ -24,6 +25,15 @@
 Разом нові ілюстрації використовують 18 місій у семи деревах. Для
 `het_cossack_host`, яка вимагає кавалерійське військо, використано наявну
 `mission_cossack_cavalry`. Умови, нагороди та розташування місій не змінено.
+
+## Пшеничне поле (грудень 2026)
+
+15 грудня чотири місії зерна, серед них `UKR_breadbasket_of_europe` з дерева Legacy of Rus,
+втратили ванільне поле `mission_pol_breadbasket_europe` і отримали чужу для них іконку комори.
+Тепер вони мають власну іконку поля `rip_gfx_mission_ruthenian_wheat_field_icon`. Її майстер
+`source/ruthenian_wheat_field.png` намальовано процедурно скриптом `tools/paint_wheat_field_master.py`
+(фіксовані сіди, тож повторний запуск відтворює той самий файл), а DDS збирає звичайний
+`tools/build_core_ruthenia_icons.py --missions-only`.
 
 ## Стиль і походження
 
