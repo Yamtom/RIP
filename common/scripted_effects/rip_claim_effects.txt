@@ -2,6 +2,16 @@ rip_add_temporary_claim_to_root = {
 	add_claim = ROOT
 }
 
+rip_add_permanent_claim_to_root_if_unowned_and_uncored = {
+	if = {
+		limit = {
+			NOT = { owned_by = ROOT }
+			NOT = { is_core = ROOT }
+		}
+		add_permanent_claim = ROOT
+	}
+}
+
 rip_kie_friend_or_foe_allied_claims = {
 	east_dniepr_area = {
 		limit = {

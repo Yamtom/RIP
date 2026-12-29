@@ -101,7 +101,10 @@ convene = named_block(read("decisions/ZaporizhiaDecisions.txt"), "zaz_convene_gr
 assert "zaz_flavor_m_3.1" in convene and "NOT = { has_country_flag = zaz_rada_course_committed }" in convene
 
 for mission in ("ZAZ_POL_politics", "ZAZ_POL_politics_2"):
-    assert "OR = { alliance_with = PLC alliance_with = POL }" in field(mission, "trigger")
+    trigger = field(mission, "trigger")
+    assert "zaz_pol_pact_or_hegemony = yes" in trigger and "alliance_with" not in trigger
+    assert "legitimacy_equivalent = 90" in trigger
+assert "dip = 3" in field("ZAZ_POL_politics", "trigger")
 assert field("ZAZ_POL_cri", "effect").count("owned_by = CRI") == 3
 independent = field("ZAZ_only_zaz", "trigger")
 assert "is_subject = no" in independent and "army_size_percentage" in independent

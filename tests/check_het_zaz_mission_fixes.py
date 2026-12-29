@@ -120,7 +120,14 @@ def check_zaz_council_without_the_bosphorus() -> None:
 
 def check_zaz_turkish_other_ally_and_polish_conversion() -> None:
     pact = mission(ZAZ, "ZAZ_TUR_convert_islam")
-    assert "alliance_with = TUR alliance_with = RUM" in normalized(named_block(pact, "trigger"))
+    helpers = read("common/scripted_triggers/zaz_het_triggers.txt")
+    for key, left, right in (("zaz_tur_pact_or_hegemony", "TUR", "RUM"),
+                             ("zaz_pol_pact_or_hegemony", "PLC", "POL")):
+        assert normalized(named_block(helpers, key)) == (
+            f"{key} = {{ OR = {{ alliance_with = {left} alliance_with = {right} "
+            f"AND = {{ NOT = {{ exists = {left} }} NOT = {{ exists = {right} }} "
+            "total_development = 300 } } }")
+    assert normalized(named_block(pact, "trigger")) == "trigger = { stability = 1 zaz_tur_pact_or_hegemony = yes }"
     assert "religion = orthodox" in named_block(pact, "effect")
     islam = events("events/RIP_ZAZ_ZAZmission.txt")["zaz_flavor_m_5.1"]
     schools, keep = [normalized(block) for _, block in keyed_blocks(islam, "option")]
@@ -132,7 +139,8 @@ def check_zaz_turkish_other_ally_and_polish_conversion() -> None:
     assert different == "trigger = { any_ally = { NOT = { tag = TUR } NOT = { tag = RUM } } }", different
 
     second = mission(ZAZ, "ZAZ_POL_politics_2")
-    assert "OR = { alliance_with = PLC alliance_with = POL }" in normalized(named_block(second, "trigger"))
+    assert normalized(named_block(second, "trigger")) == (
+        "trigger = { legitimacy_equivalent = 90 total_development = 350 zaz_pol_pact_or_hegemony = yes }")
     assert called_events(normalized(named_block(second, "effect"))) == ["zaz_flavor_m_5.2"]
     assert "religion = orthodox is_religion_enabled = greek_catholic" in normalized(named_block(second, "effect"))
 
@@ -375,7 +383,9 @@ def check_audit_p1_fixes() -> None:
     assert "sunni" not in renewal and "change_religion" not in renewal, renewal
     assert "zaz_ortho" in renewal
     trigger = normalized(named_block(mission(ZAZ, "ZAZ_TUR_convert_islam"), "trigger"))
-    assert trigger != "trigger = { }" and "alliance_with = TUR" in trigger, trigger
+    assert "zaz_tur_pact_or_hegemony = yes" in trigger, trigger
+    assert "alliance_with = TUR" in named_block(read("common/scripted_triggers/zaz_het_triggers.txt"),
+                                               "zaz_tur_pact_or_hegemony")
     # The Polish offer is the Union of the Churches, not Latin Catholicism, and only an Orthodox host is offered it.
     union = normalized(events("events/RIP_ZAZ_ZAZmission.txt")["zaz_flavor_m_5.2"])
     assert "change_religion = greek_catholic" in union and "change_religion = catholic" not in union, union

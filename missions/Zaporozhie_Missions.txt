@@ -2819,10 +2819,7 @@ ZAZ_TUR_missions_4 = {
 		required_missions = { ZAZ_TUR_brake_rus ZAZ_TUR_slave_trade }
 		trigger = {
 			stability = 1
-			OR = {
-				OR = { alliance_with = TUR alliance_with = RUM }
-				zaz_tur_pact_or_hegemony = yes
-			}
+			zaz_tur_pact_or_hegemony = yes
 		}
 		effect = {
 			if = {
@@ -4849,58 +4846,10 @@ ZAZ_GOL_missions_4 = {
 			}
 			custom_tooltip = rip_zaz_mtt_claim_284_2413_2414_287_p
 			hidden_effect = {
-				284 = {
-					if = {
-						limit = {
-							NOT = {
-								owned_by = ROOT
-							}
-							NOT = {
-								is_core = ROOT
-							}
-						}
-						add_permanent_claim = ROOT
-					}
-				}
-				2413 = {
-					if = {
-						limit = {
-							NOT = {
-								owned_by = ROOT
-							}
-							NOT = {
-								is_core = ROOT
-							}
-						}
-						add_permanent_claim = ROOT
-					}
-				}
-				2414 = {
-					if = {
-						limit = {
-							NOT = {
-								owned_by = ROOT
-							}
-							NOT = {
-								is_core = ROOT
-							}
-						}
-						add_permanent_claim = ROOT
-					}
-				}
-				287 = {
-					if = {
-						limit = {
-							NOT = {
-								owned_by = ROOT
-							}
-							NOT = {
-								is_core = ROOT
-							}
-						}
-						add_permanent_claim = ROOT
-					}
-				}
+				284 = { rip_add_permanent_claim_to_root_if_unowned_and_uncored = yes }
+				2413 = { rip_add_permanent_claim_to_root_if_unowned_and_uncored = yes }
+				2414 = { rip_add_permanent_claim_to_root_if_unowned_and_uncored = yes }
+				287 = { rip_add_permanent_claim_to_root_if_unowned_and_uncored = yes }
 			}
 		}
 	}
@@ -7332,10 +7281,7 @@ ZAZ_POL_missions_5 = {
 		trigger = {
 			dip = 3
 			legitimacy_equivalent = 90
-			OR = {
-				OR = { alliance_with = PLC alliance_with = POL }
-				zaz_pol_pact_or_hegemony = yes
-			}
+			zaz_pol_pact_or_hegemony = yes
 		}
 		effect = {
 			if = {
@@ -7362,10 +7308,7 @@ ZAZ_POL_missions_5 = {
 		trigger = {
 			legitimacy_equivalent = 90
 			total_development = 350
-			OR = {
-				OR = { alliance_with = PLC alliance_with = POL }
-				zaz_pol_pact_or_hegemony = yes
-			}
+			zaz_pol_pact_or_hegemony = yes
 		}
 		effect = {
 			add_prestige = 20
