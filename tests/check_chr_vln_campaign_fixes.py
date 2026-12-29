@@ -193,9 +193,14 @@ def check_regional_institutions_and_shared_flags() -> None:
     assert "rip_chr_cossack_regiments" in chr_events["rip_chr_regional.3"]
     assert "is_year = 1648" in chr_events["rip_chr_regional.3"]
     assert "has_estate = estate_cossacks" in chr_events["rip_chr_regional.3"]
+    seat = normalized(named_block(read("common/scripted_triggers/chr_path_state_triggers.txt"),
+                                 "chr_controlled_institution_seat"))
+    assert seat == ("chr_controlled_institution_seat = { OR = { area = chernigov_area "
+                    "province_id = 4244 } controlled_by = ROOT is_core = ROOT }")
     for regional in chr_events.values():
         assert "owns_core_province = 289" in regional and "controls = 289" in regional
-        assert "OR = { area = chernigov_area province_id = 4244 } controlled_by = ROOT is_core = ROOT" in regional
+        assert regional.count("every_owned_province = { limit = { chr_controlled_institution_seat = yes }") == 2
+    assert "num_of_owned_provinces_with = { value = 2 chr_controlled_institution_seat = yes }" in chr_events["rip_chr_regional.2"]
     deulino = read("events/RIP_MOS_RUS_TimeOfTroubles.txt")
     signatory = "rip_chr_deulino_signatory"
     assert f"set_country_flag = {signatory}" in deulino

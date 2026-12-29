@@ -14,7 +14,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from clausewitz_testlib import ROOT, matching_brace, named_block, read, vanilla_has_sprite, vanilla_root
+from clausewitz_testlib import ROOT, matching_brace, named_block, normalized, read, vanilla_has_sprite, vanilla_root
 import check_glossary
 
 
@@ -411,7 +411,20 @@ def main() -> int:
         all_errors.extend(errs)
 
     assert not all_errors, "Imperial reckoning errors:\n" + "\n".join(all_errors)
-    check_modifiers("\n".join(all_ev_texts))
+    effects = read("common/scripted_effects/rip_imperial_reckoning_effects.txt")
+    presses = normalized(named_block(effects, "rip_rus_silence_presses_effect"))
+    assert presses == ("rip_rus_silence_presses_effect = { add_unrest = 6 add_province_modifier = { "
+                       "name = rip_rus_silenced_presses duration = 7300 } }")
+    response = parse_events(read("events/RIP_RUS_ImperialAbuses.txt"))["rip_rus_reckoning.2"]
+    assert normalized(named_block(response, "option")) == (
+        "option = { name = rip_rus_reckoning.2.a "
+        "if = { limit = { owns = 280 } 280 = { rip_rus_silence_presses_effect = yes } } "
+        "else_if = { limit = { owns = 289 } 289 = { rip_rus_silence_presses_effect = yes } } "
+        "else_if = { limit = { any_owned_province = { rip_diaspora_eligible_culture_province = yes } } "
+        "random_owned_province = { limit = { rip_diaspora_eligible_culture_province = yes } "
+        "rip_rus_silence_presses_effect = yes } } "
+        "add_country_modifier = { name = rip_rus_imperial_uniformity duration = 5475 } }")
+    check_modifiers("\n".join([*all_ev_texts, effects]))
 
     expected_keys = expected_loc_keys(all_decisions)
     assert len(expected_keys) == 182, f"Expected 182 keys, computed {len(expected_keys)}"
