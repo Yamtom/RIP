@@ -1,0 +1,384 @@
+diff --git a/common/government_mechanics/rip_institutional_resolutions.txt b/common/government_mechanics/rip_institutional_resolutions.txt
+index 5a30eca4..73d67775 100644
+--- a/common/government_mechanics/rip_institutional_resolutions.txt
++++ b/common/government_mechanics/rip_institutional_resolutions.txt
+@@ -142,9 +142,7 @@ rip_chancery_resolutions_mechanic = {
+ 	alert_icon_index = 1
+ 
+ 	available = {
+-		OR = {
+-			has_reform = lit_ruthenian_chancery_reform
+-		}
++		has_reform = lit_ruthenian_chancery_reform
+ 	}
+ 
+ 	interactions = {
+diff --git a/common/scripted_effects/rip_claim_effects.txt b/common/scripted_effects/rip_claim_effects.txt
+index b06cb1a1..7b45d9d8 100644
+--- a/common/scripted_effects/rip_claim_effects.txt
++++ b/common/scripted_effects/rip_claim_effects.txt
+@@ -2,6 +2,16 @@ rip_add_temporary_claim_to_root = {
+ 	add_claim = ROOT
+ }
+ 
++rip_add_permanent_claim_to_root_if_unowned_and_uncored = {
++	if = {
++		limit = {
++			NOT = { owned_by = ROOT }
++			NOT = { is_core = ROOT }
++		}
++		add_permanent_claim = ROOT
++	}
++}
++
+ rip_kie_friend_or_foe_allied_claims = {
+ 	east_dniepr_area = {
+ 		limit = {
+diff --git a/common/scripted_effects/rip_imperial_reckoning_effects.txt b/common/scripted_effects/rip_imperial_reckoning_effects.txt
+new file mode 100644
+index 00000000..19a7a420
+--- /dev/null
++++ b/common/scripted_effects/rip_imperial_reckoning_effects.txt
+@@ -0,0 +1,7 @@
++rip_rus_silence_presses_effect = {
++	add_unrest = 6
++	add_province_modifier = {
++		name = rip_rus_silenced_presses
++		duration = 7300
++	}
++}
+diff --git a/common/scripted_triggers/chr_path_state_triggers.txt b/common/scripted_triggers/chr_path_state_triggers.txt
+index a955dde9..f828d815 100644
+--- a/common/scripted_triggers/chr_path_state_triggers.txt
++++ b/common/scripted_triggers/chr_path_state_triggers.txt
+@@ -1,5 +1,11 @@
+ # RIP - chr path state triggers.
+ 
++chr_controlled_institution_seat = {
++	OR = { area = chernigov_area province_id = 4244 }
++	controlled_by = ROOT
++	is_core = ROOT
++}
++
+ # Province scope, ROOT is the country issuing the frontier charter.
+ chr_can_organize_frontier_sloboda = {
+ 	OR = {
+diff --git a/common/scripted_triggers/pdl_regional_government_triggers.txt b/common/scripted_triggers/pdl_regional_government_triggers.txt
+index e442adf3..ae5f7d65 100644
+--- a/common/scripted_triggers/pdl_regional_government_triggers.txt
++++ b/common/scripted_triggers/pdl_regional_government_triggers.txt
+@@ -19,7 +19,8 @@ rip_rg_pdl_patrol_base_target = {
+ 
+ rip_rg_pdl_patrol_base_can = {
+ 	rip_rg_pdl = yes
+-	NOT = { has_country_flag = pdl_frontier_path } NOT = { has_country_flag = pdl_carpathian_path }
++	NOT = { has_country_flag = pdl_frontier_path }
++	NOT = { has_country_flag = pdl_carpathian_path }
+ 	custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = pdl_recent_border_policy } }
+ 	mil_power = 35
+ 	treasury = 40
+@@ -90,7 +91,8 @@ rip_rg_pdl_mobile_base_target = {
+ 
+ rip_rg_pdl_mobile_base_can = {
+ 	rip_rg_pdl = yes
+-	NOT = { has_country_flag = pdl_frontier_path } NOT = { has_country_flag = pdl_carpathian_path }
++	NOT = { has_country_flag = pdl_frontier_path }
++	NOT = { has_country_flag = pdl_carpathian_path }
+ 	custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = pdl_recent_border_policy } }
+ 	mil_power = 50
+ 	treasury = 50
+diff --git a/common/scripted_triggers/rip_church_governance_triggers.txt b/common/scripted_triggers/rip_church_governance_triggers.txt
+index 67352ff3..7f2a242d 100644
+--- a/common/scripted_triggers/rip_church_governance_triggers.txt
++++ b/common/scripted_triggers/rip_church_governance_triggers.txt
+@@ -25,6 +25,13 @@ rip_church_compact_parish = {
+ 	NOT = { has_province_flag = rip_church_compact }
+ 	NOT = { has_missionary = yes }
+ }
++rip_church_can_restore_parish = {
++	has_province_flag = rip_church_compact_broken
++	had_province_flag = { flag = rip_church_compact_broken days = 3650 }
++	controlled_by = owner
++	NOT = { has_missionary = yes }
++	OR = { religion = orthodox religion = greek_catholic }
++}
+ rip_church_compact_crown = {
+ 	OR = { religion = greek_catholic AND = { religion = catholic has_country_flag = rip_church_supports_union } }
+ }
+diff --git a/common/scripted_triggers/rip_government_review_triggers.txt b/common/scripted_triggers/rip_government_review_triggers.txt
+index b141548c..f62a0b44 100644
+--- a/common/scripted_triggers/rip_government_review_triggers.txt
++++ b/common/scripted_triggers/rip_government_review_triggers.txt
+@@ -11,15 +11,14 @@ rip_gov_has_municipal_review = {
+ }
+ 
+ rip_gov_has_chancery_review = {
+-	OR = {
+-		has_reform = lit_ruthenian_chancery_reform
+-	}
++	has_reform = lit_ruthenian_chancery_reform
+ }
+ 
+ rip_gov_has_register_review = {
+ 	OR = {
+ 		has_reform = het_regimental_system_reform
+-		OR = { has_reform = rip_cossacks_reform has_reform = rip_hetman_cossacks_reform }
++		has_reform = rip_cossacks_reform
++		has_reform = rip_hetman_cossacks_reform
+ 		has_reform = vln_cossack_host_reform
+ 	}
+ }
+diff --git a/decisions/RIP_ChurchGovernance.txt b/decisions/RIP_ChurchGovernance.txt
+index 1619e730..8cad830f 100644
+--- a/decisions/RIP_ChurchGovernance.txt
++++ b/decisions/RIP_ChurchGovernance.txt
+@@ -1,11 +1,11 @@
+ country_decisions = {
+  rip_church_restore_compact = {
+   potential = { rip_church_compact_crown = yes any_owned_province = { has_province_flag = rip_church_compact_broken } }
+-  allow = { is_at_war = no stability = 1 adm_power = 100 dip_power = 50 any_owned_province = { has_province_flag = rip_church_compact_broken had_province_flag = { flag = rip_church_compact_broken days = 3650 } controlled_by = owner NOT = { has_missionary = yes } OR = { religion = orthodox religion = greek_catholic } } }
++  allow = { is_at_war = no stability = 1 adm_power = 100 dip_power = 50 any_owned_province = { rip_church_can_restore_parish = yes } }
+   effect = {
+    add_adm_power = -100 add_dip_power = -50
+    random_owned_province = {
+-    limit = { has_province_flag = rip_church_compact_broken had_province_flag = { flag = rip_church_compact_broken days = 3650 } controlled_by = owner NOT = { has_missionary = yes } OR = { religion = orthodox religion = greek_catholic } }
++    limit = { rip_church_can_restore_parish = yes }
+     clr_province_flag = rip_church_compact_broken
+     remove_province_modifier = rip_church_compact_resistance
+    }
+diff --git a/events/RIP_CHR_RegionalInstitutions.txt b/events/RIP_CHR_RegionalInstitutions.txt
+index 4e3dc859..8ebfa680 100644
+--- a/events/RIP_CHR_RegionalInstitutions.txt
++++ b/events/RIP_CHR_RegionalInstitutions.txt
+@@ -61,9 +61,7 @@ country_event = {
+ 		}
+ 		every_owned_province = {
+ 			limit = {
+-				OR = { area = chernigov_area province_id = 4244 }
+-				controlled_by = ROOT
+-				is_core = ROOT
++				chr_controlled_institution_seat = yes
+ 			}
+ 			add_province_modifier = {
+ 				name = rip_chr_magdeburg_towns
+@@ -80,9 +78,7 @@ country_event = {
+ 		add_treasury = 60
+ 		every_owned_province = {
+ 			limit = {
+-				OR = { area = chernigov_area province_id = 4244 }
+-				controlled_by = ROOT
+-				is_core = ROOT
++				chr_controlled_institution_seat = yes
+ 			}
+ 			add_province_modifier = {
+ 				name = rip_chr_starosta_dues
+@@ -119,9 +115,7 @@ country_event = {
+ 		controls = 289
+ 		num_of_owned_provinces_with = {
+ 			value = 2
+-			OR = { area = chernigov_area province_id = 4244 }
+-			controlled_by = ROOT
+-			is_core = ROOT
++			chr_controlled_institution_seat = yes
+ 		}
+ 		289 = {
+ 			NOT = { has_province_flag = rip_chr_voivodeship_settled }
+@@ -158,9 +152,7 @@ country_event = {
+ 		}
+ 		every_owned_province = {
+ 			limit = {
+-				OR = { area = chernigov_area province_id = 4244 }
+-				controlled_by = ROOT
+-				is_core = ROOT
++				chr_controlled_institution_seat = yes
+ 			}
+ 			add_province_modifier = {
+ 				name = rip_chr_voivodeship_seat
+@@ -183,9 +175,7 @@ country_event = {
+ 		}
+ 		every_owned_province = {
+ 			limit = {
+-				OR = { area = chernigov_area province_id = 4244 }
+-				controlled_by = ROOT
+-				is_core = ROOT
++				chr_controlled_institution_seat = yes
+ 			}
+ 			add_province_modifier = {
+ 				name = rip_chr_voivodeship_burghers
+@@ -258,9 +248,7 @@ country_event = {
+ 		add_army_tradition = 5
+ 		every_owned_province = {
+ 			limit = {
+-				OR = { area = chernigov_area province_id = 4244 }
+-				controlled_by = ROOT
+-				is_core = ROOT
++				chr_controlled_institution_seat = yes
+ 			}
+ 			add_province_modifier = {
+ 				name = rip_chr_cossack_regiments
+@@ -277,9 +265,7 @@ country_event = {
+ 		add_adm_power = 35
+ 		every_owned_province = {
+ 			limit = {
+-				OR = { area = chernigov_area province_id = 4244 }
+-				controlled_by = ROOT
+-				is_core = ROOT
++				chr_controlled_institution_seat = yes
+ 			}
+ 			add_province_modifier = {
+ 				name = rip_chr_regimental_magistrats
+diff --git a/events/RIP_RUS_ImperialAbuses.txt b/events/RIP_RUS_ImperialAbuses.txt
+index 6f204ac5..7ed2c24b 100644
+--- a/events/RIP_RUS_ImperialAbuses.txt
++++ b/events/RIP_RUS_ImperialAbuses.txt
+@@ -41,37 +41,17 @@ country_event = {
+ 		name = rip_rus_reckoning.2.a
+ 		if = {
+ 			limit = { owns = 280 }
+-			280 = {
+-				add_unrest = 6
+-				add_province_modifier = {
+-					name = rip_rus_silenced_presses
+-					duration = 7300
+-				}
+-			}
++			280 = { rip_rus_silence_presses_effect = yes }
+ 		}
+-		else = {
+-			if = {
+-				limit = { owns = 289 }
+-				289 = {
+-					add_unrest = 6
+-					add_province_modifier = {
+-						name = rip_rus_silenced_presses
+-						duration = 7300
+-					}
+-				}
+-			}
+-			else = {
+-				if = {
+-					limit = { any_owned_province = { rip_diaspora_eligible_culture_province = yes } }
+-					random_owned_province = {
+-						limit = { rip_diaspora_eligible_culture_province = yes }
+-						add_unrest = 6
+-						add_province_modifier = {
+-							name = rip_rus_silenced_presses
+-							duration = 7300
+-						}
+-					}
+-				}
++		else_if = {
++			limit = { owns = 289 }
++			289 = { rip_rus_silence_presses_effect = yes }
++		}
++		else_if = {
++			limit = { any_owned_province = { rip_diaspora_eligible_culture_province = yes } }
++			random_owned_province = {
++				limit = { rip_diaspora_eligible_culture_province = yes }
++				rip_rus_silence_presses_effect = yes
+ 			}
+ 		}
+ 		add_country_modifier = {
+diff --git a/missions/Zaporozhie_Missions.txt b/missions/Zaporozhie_Missions.txt
+index 3cce0f71..214c9416 100644
+--- a/missions/Zaporozhie_Missions.txt
++++ b/missions/Zaporozhie_Missions.txt
+@@ -2819,10 +2819,7 @@ ZAZ_TUR_missions_4 = {
+ 		required_missions = { ZAZ_TUR_brake_rus ZAZ_TUR_slave_trade }
+ 		trigger = {
+ 			stability = 1
+-			OR = {
+-				OR = { alliance_with = TUR alliance_with = RUM }
+-				zaz_tur_pact_or_hegemony = yes
+-			}
++			zaz_tur_pact_or_hegemony = yes
+ 		}
+ 		effect = {
+ 			if = {
+@@ -4849,58 +4846,10 @@ ZAZ_GOL_missions_4 = {
+ 			}
+ 			custom_tooltip = rip_zaz_mtt_claim_284_2413_2414_287_p
+ 			hidden_effect = {
+-				284 = {
+-					if = {
+-						limit = {
+-							NOT = {
+-								owned_by = ROOT
+-							}
+-							NOT = {
+-								is_core = ROOT
+-							}
+-						}
+-						add_permanent_claim = ROOT
+-					}
+-				}
+-				2413 = {
+-					if = {
+-						limit = {
+-							NOT = {
+-								owned_by = ROOT
+-							}
+-							NOT = {
+-								is_core = ROOT
+-							}
+-						}
+-						add_permanent_claim = ROOT
+-					}
+-				}
+-				2414 = {
+-					if = {
+-						limit = {
+-							NOT = {
+-								owned_by = ROOT
+-							}
+-							NOT = {
+-								is_core = ROOT
+-							}
+-						}
+-						add_permanent_claim = ROOT
+-					}
+-				}
+-				287 = {
+-					if = {
+-						limit = {
+-							NOT = {
+-								owned_by = ROOT
+-							}
+-							NOT = {
+-								is_core = ROOT
+-							}
+-						}
+-						add_permanent_claim = ROOT
+-					}
+-				}
++				284 = { rip_add_permanent_claim_to_root_if_unowned_and_uncored = yes }
++				2413 = { rip_add_permanent_claim_to_root_if_unowned_and_uncored = yes }
++				2414 = { rip_add_permanent_claim_to_root_if_unowned_and_uncored = yes }
++				287 = { rip_add_permanent_claim_to_root_if_unowned_and_uncored = yes }
+ 			}
+ 		}
+ 	}
+@@ -7332,10 +7281,7 @@ ZAZ_POL_missions_5 = {
+ 		trigger = {
+ 			dip = 3
+ 			legitimacy_equivalent = 90
+-			OR = {
+-				OR = { alliance_with = PLC alliance_with = POL }
+-				zaz_pol_pact_or_hegemony = yes
+-			}
++			zaz_pol_pact_or_hegemony = yes
+ 		}
+ 		effect = {
+ 			if = {
+@@ -7362,10 +7308,7 @@ ZAZ_POL_missions_5 = {
+ 		trigger = {
+ 			legitimacy_equivalent = 90
+ 			total_development = 350
+-			OR = {
+-				OR = { alliance_with = PLC alliance_with = POL }
+-				zaz_pol_pact_or_hegemony = yes
+-			}
++			zaz_pol_pact_or_hegemony = yes
+ 		}
+ 		effect = {
+ 			add_prestige = 20

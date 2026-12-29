@@ -1,0 +1,1244 @@
+--- a/common/church_aspects/RIP_blessings.txt	
++++ b/common/church_aspects/RIP_blessings.txt	
+@@ -1,4 +1,4 @@
+-# Retired blessing save IDs. Neither custom faith registers these entries.
++# Retired blessing save IDs.
+ # Zero payloads prevent old saves retaining a second permanent religious system.
+ 
+ blessing_of_third_rome = {
+--- a/common/church_aspects/RIP_ro_holy_blessings.txt	
++++ b/common/church_aspects/RIP_ro_holy_blessings.txt	
+@@ -1,4 +1,4 @@
+-# Retired trial blessings: no live religion references them. Zero payload prevents
++# Retired trial blessings: zero payload prevents stored blessings from old test saves adding a second bonus package.
+ # stored blessings from old test saves adding a second bonus package.
+ rip_ro_blessing_sophia = {
+ 	is_blessing = yes
+--- a/common/countries/Kyivan_Confederation.txt	
++++ b/common/countries/Kyivan_Confederation.txt	
+@@ -1,4 +1,4 @@
+-# ECONOMY
++# GENERAL
+ 
+ graphical_culture = easterngfx
+ 
+--- a/common/countries/RuthenianEmpire.txt	
++++ b/common/countries/RuthenianEmpire.txt	
+@@ -1,6 +1,6 @@
+ #Country Name: Please see filename.
+-# Cosmetic tag for the tsardom that adopts the trident (see decisions/RIP_StateSymbolsDecisions.txt).
+-# Same people as UKR (Ruthenia): idea groups, historical units, monarch/leader/ship names are unchanged.
++# Cosmetic tag for the tsardom that adopts the trident.
++# Shares people data with UKR (Ruthenia).
+ 
+ graphical_culture = easterngfx
+ 
+--- a/common/disasters/kru_disasters.txt	
++++ b/common/disasters/kru_disasters.txt	
+@@ -7,7 +7,7 @@
+ # ruthenian_court_crisis.
+ # Ordered as vanilla orders a disaster: potential, can_start, can_stop,
+ # progress, can_end, modifier, on_start, on_end, on_monthly.
+-# KRU. The factional empire's court decays past the point the reform can carry it.
++# KRU. Court crisis triggered when decadence reaches 90 and Rada reform is active.
+ ruthenian_court_crisis = {
+ 	potential = {
+ 		tag = KRU
+--- a/common/disasters/uzh_disasters.txt	
++++ b/common/disasters/uzh_disasters.txt	
+@@ -1,5 +1,5 @@
+ # UZH / HLC / HUN - whoever holds Zakarpattia (province 1952)
+-# uzh_opryshky_uprising.
++# UZH / HLC / HUN - whoever holds Zakarpattia (province 1952) / uzh_opryshky_uprising. / Ordered as vanilla orders a disaster: potential, can_start, can_stop, / progress, can_end, modifier, on_start, on_end, on_monthly. / Gated on owns = 1952, so it follows the province, not one tag.
+ # Ordered as vanilla orders a disaster: potential, can_start, can_stop,
+ # progress, can_end, modifier, on_start, on_end, on_monthly.
+ 
+--- a/common/disasters/zaz_disasters.txt	
++++ b/common/disasters/zaz_disasters.txt	
+@@ -7,7 +7,7 @@
+ # zaporozhian_sich_crisis.
+ # Ordered as vanilla orders a disaster: potential, can_start, can_stop,
+ # progress, can_end, modifier, on_start, on_end, on_monthly.
+-# ZAZ. The Sich splits over the Crimean and Ottoman question.
++# ZAZ - the Zaporozhian Sich
+ zaporozhian_sich_crisis = {
+ 	ended_by_country_breaking_to_rebels = no
+ 	potential = {
+--- a/common/estate_privileges/RIP_ZAZ_privileges.txt	
++++ b/common/estate_privileges/RIP_ZAZ_privileges.txt	
+@@ -1,4 +1,4 @@
+-# RIP - Zaporozhia (ZAZ) estate privileges.
++# RIP - Zaporozhia (ZAZ) estate privileges: sich_rada, chaiky_raids, free_steppe
+ 
+ estate_cossacks_zaz_sich_rada = {
+ 	icon = rip_gfx_privilege_sich_rada_icon
+--- a/common/estates/04_cossacks.txt	
++++ b/common/estates/04_cossacks.txt	
+@@ -1,7 +1,7 @@
+ estate_cossacks = {
+ 	icon = 4
+ 
+-	# Used for when declaring independence
++	# Government type for independent Cossack estates
+ 	independence_government = republic
+ 	# RIP - independent Cossack estates use the mod's compatible base reform.
+ 	starting_reform = rip_cossacks_reform
+@@ -39,7 +39,7 @@
+ 		}
+ 	}
+ 
+-	# If true, country will get estate
++	# Conditions for country to receive Cossack estate
+ 
+ 	trigger = {
+ 		has_dlc = "The Cossacks"
+@@ -137,11 +137,11 @@
+ 		estate_cossacks_exempt_from_bureaucracy
+ 		estate_cossacks_military_service
+ 		estate_cossacks_expand_cossacks_raiders
+-		# RIP - CHR
++		# CHR: Starshyna Collegium
+ 		estate_cossacks_chr_starshyna_collegium
+-		# RIP - HET
++		# HET: Registered Host
+ 		estate_cossacks_het_registered_host
+-		# RIP - ZAZ
++		# ZAZ: Sich Rada
+ 		estate_cossacks_zaz_sich_rada
+ 		estate_cossacks_zaz_chaiky_raids
+ 		estate_cossacks_zaz_free_steppe
+--- a/common/event_modifiers/deluge_modifiers.txt	
++++ b/common/event_modifiers/deluge_modifiers.txt	
+@@ -1,5 +1,5 @@
+-# The Deluge, 1655-1660. Penalties on the Commonwealth side, opportunity on the
+-# Cossack side - the point is the shape of the decade, not a power branch.
++# Deluge modifiers: Commonwealth penalties, Cossack opportunities.
++# Deluge modifiers: Commonwealth penalties, Cossack opportunities.
+ 
+ deluge_the_flood = {
+ 	global_unrest = 2
+--- a/common/event_modifiers/RIP_BELARUS_modifiers.txt	
++++ b/common/event_modifiers/RIP_BELARUS_modifiers.txt	
+@@ -1,4 +1,4 @@
+-# Belarusian and Polesian content
++# Event modifiers for Belarusian and Polesian content (RIP mod).
+ # Split mechanically from RIP_event_modifiers.txt; modifier keys and values are unchanged.
+ 
+ polesian_marsh_tactics = {
+--- a/common/event_modifiers/RIP_church_retired_modifiers.txt	
++++ b/common/event_modifiers/RIP_church_retired_modifiers.txt	
+@@ -1,4 +1,4 @@
+-# Retired church modifiers, kept as empty stubs on purpose.
++# Retired church modifiers (empty stubs for old save compatibility)
+ # Saves made between 12 and 27 September 2026 can still carry these nine country
+ # modifiers. The one-time old-save cleanup, rip_church_retire_removed_union_mechanics_effect,
+ # removes them by name. That only runs while the names are defined: an undefined name
+--- a/common/event_modifiers/rip_church_ro_history.txt	
++++ b/common/event_modifiers/rip_church_ro_history.txt	
+@@ -1,4 +1,4 @@
+-# Installed EU4 1.37 supports both local modifiers (02_test_modifiers.txt).
++# Modifiers for Rip Church RO history.
+ rip_ro_shared_communion = {
+ 	local_tolerance_of_heretics = 3
+ 	local_religious_unity_contribution = -1
+--- a/common/event_modifiers/rip_diocesan_union_modifiers.txt	
++++ b/common/event_modifiers/rip_diocesan_union_modifiers.txt	
+@@ -1,4 +1,4 @@
+-# Renewed yearly while Greek Catholic provinces remain under Catholic owners.
++# Reduces missionary strength in this province.
+ rip_du_rite_guarantee = {
+ 	local_missionary_strength = -1
+ }
+--- a/common/event_modifiers/RIP_dual_hierarchy_modifiers.txt	
++++ b/common/event_modifiers/RIP_dual_hierarchy_modifiers.txt	
+@@ -1,4 +1,4 @@
+-# --- Coexistence of two ecclesiastical hierarchies ---
++# --- Event modifiers for dual ecclesiastical hierarchy scenarios ---
+ rip_dh_shared_sees = {
+ 	tolerance_heretic = 1.5
+ 	global_unrest = -1
+--- a/common/event_modifiers/RIP_faith_modifiers.txt	
++++ b/common/event_modifiers/RIP_faith_modifiers.txt	
+@@ -1,5 +1,5 @@
+-# Shared faith modifiers. The five old scripted icons below are save-migration
+-# placeholders only; native icon payloads live in common/religions/russian_orthodox.txt.
++# Shared faith modifiers for the mission.
++# Native icon payloads are defined in common/religions/russian_orthodox.txt.
+ 
+ rip_ro_icon_michael = {
+ 	discipline = 0
+@@ -21,8 +21,8 @@
+ 	discipline = 0
+ }
+ 
+-# --- the three zeal focuses, standing in for Reformed fervour ---------------
+-# Vanilla fervour buys one of three toggled focuses and drains while it runs.
++# Three zeal focuses.
++# These focuses are exclusive and switchable.
+ # These do the same: exclusive, switchable, and paid for out of the zeal the
+ # Sobor accumulates.
+ 
+--- a/common/event_modifiers/rip_government_review_modifiers.txt	
++++ b/common/event_modifiers/rip_government_review_modifiers.txt	
+@@ -1,4 +1,4 @@
+-# A single ten-year term is shared by all three institutional reviews.
++# Event modifiers for various institutional government reviews.
+ rip_gov_municipal_charters = {
+ 	production_efficiency = 0.05
+ 	burghers_loyalty_modifier = 0.05
+--- a/common/event_modifiers/RIP_HAIDAMAKY_modifiers.txt	
++++ b/common/event_modifiers/RIP_HAIDAMAKY_modifiers.txt	
+@@ -1,5 +1,5 @@
+ # Right-Bank Haidamaka system
+-# Split mechanically from RIP_event_modifiers.txt; modifier keys and values are unchanged.
++# Right-Bank Haidamaka modifiers
+ 
+ haidamaka_country = {
+ 	local_unrest = 3
+--- a/common/event_modifiers/RIP_POL_modifiers.txt	
++++ b/common/event_modifiers/RIP_POL_modifiers.txt	
+@@ -1,5 +1,5 @@
+ # Polish content (POL)
+-# Split mechanically from RIP_event_modifiers.txt; modifier keys and values are unchanged.
++# Polish content (POL)
+ 
+ pol_sejm_reform = {
+ 	parliament_backing_chance = 0.15
+--- a/common/event_modifiers/rip_raid_threat_modifiers.txt	
++++ b/common/event_modifiers/rip_raid_threat_modifiers.txt	
+@@ -1,4 +1,4 @@
+-# The three visible tiers of raid threat. They carry no bonuses of their own:
++# Raid threat tiers (no direct bonuses)
+ # the effect is the extra devastation in rip_raid_threat_scar_effect.
+ rip_raid_threat_low = {
+ }
+--- a/common/event_modifiers/RIP_ruthenian_contacts_modifiers.txt	
++++ b/common/event_modifiers/RIP_ruthenian_contacts_modifiers.txt	
+@@ -1,4 +1,4 @@
+-# Rewards of the Ruthenian-contact missions added to the Domination, Tatar and Austrian trees.
++# Event modifiers for Ruthenian-contact missions.
+ # See missions/DOM_Russia_Missions.txt (rip_rus_kyiv_metropolia) and
+ # missions/zzzz_Ruthenian_Contacts_Horde_Habsburg.txt.
+ 
+--- a/common/event_modifiers/VOL_alt_history_modifiers.txt	
++++ b/common/event_modifiers/VOL_alt_history_modifiers.txt	
+@@ -1,4 +1,4 @@
+-# Volyn alternative-history mission modifiers
++# Volyn alternative-history mission modifiers: Diplomatic, military, and economic bonuses for Volyn missions
+ 
+ vol_galician_brotherhood = {
+ 	diplomatic_reputation = 1
+--- a/common/event_modifiers/zaz_path_modifiers.txt	
++++ b/common/event_modifiers/zaz_path_modifiers.txt	
+@@ -1,4 +1,4 @@
+-# Modifiers for the four roads, for carrying the Host, and for the named hosts.
++# Modifiers for the four roads (zaz_road_taken, zaz_canton_charter, zaz_new_sich_camp, zaz_host_in_exile) and named hosts (cossack_host_founded, cossack_host_muster).
+ 
+ zaz_road_taken = {
+ 	prestige = 0.5
+--- a/common/factions/RIP_kru_factions.txt	
++++ b/common/factions/RIP_kru_factions.txt	
+@@ -1,4 +1,4 @@
+-# The three power blocs of the Kyivan Confederation's court - the rada.
++# The three power blocs of the Kyivan Confederation's court (the rada).
+ #
+ # ruthenian_factional_empire_reform and its two siblings are one government; the
+ # rada is the vanilla FACTION mechanic, the same one that runs the Celestial
+--- a/common/fervor/RIP_sobor_fervor.txt	
++++ b/common/fervor/RIP_sobor_fervor.txt	
+@@ -1,4 +1,4 @@
+-# Retired fervor definitions retained without payload for old saves.
++# Retired fervor definitions
+ sobor_of_war = {
+ 	cost = 8
+ 	potential = { always = no }
+--- a/common/government_mechanics/rip_ruthenian_factional_court.txt	
++++ b/common/government_mechanics/rip_ruthenian_factional_court.txt	
+@@ -19,7 +19,7 @@
+ 	alert_icon_gfx = GFX_alerticons_government_mechanics
+ 	alert_icon_index = 1
+ 
+-	# Plain triggers only: `available` is parsed before the scripted triggers exist (measured in EU4 1.37.5), so kru_holds_rada_reform cannot be used here.
++	# Plain triggers only for compatibility with early parsing stage.
+ 	available = {
+ 		OR = {
+ 			has_reform = ruthenian_factional_empire_reform
+--- a/common/government_reforms/RIP_ODS_government_reforms.txt	
++++ b/common/government_reforms/RIP_ODS_government_reforms.txt	
+@@ -1,4 +1,4 @@
+-# =============================================================================
++# RIP_ODS_government_reforms
+ # RIP_ODS_government_reforms
+ # Definitions are grouped by polity or by an explicitly shared reform family.
+ # =============================================================================
+--- a/common/government_reforms/RIP_shared_cossack_government_reforms.txt	
++++ b/common/government_reforms/RIP_shared_cossack_government_reforms.txt	
+@@ -1,6 +1,6 @@
+ # =============================================================================
+ # RIP_shared_cossack_government_reforms
+-# Definitions are grouped by polity or by an explicitly shared reform family.
++# Grouped by polity or shared reform family.
+ # =============================================================================
+ 
+ rip_cossacks_reform = {
+--- a/common/government_reforms/RIP_shared_global_government_reforms.txt	
++++ b/common/government_reforms/RIP_shared_global_government_reforms.txt	
+@@ -4,7 +4,7 @@
+ # =============================================================================
+ 
+ rip_republic_mechanic = {
+-	# Save-compatible, namespaced copy of vanilla republic_mechanic.
++	# Namespaced copy of vanilla republic_mechanic.
+ 	icon = "politician"
+ 	basic_reform = yes
+ 	republican_name = yes
+--- a/common/ideas/01_het_ideas.txt	
++++ b/common/ideas/01_het_ideas.txt	
+@@ -15,8 +15,8 @@
+ 	}
+ 	free = yes
+ 	HET_hetman_authority = {
+-		# Covers both republic (rip_cossacks_reform) and monarchical/crowned Hetman paths
+-		# while keeping the full idea set within the regional 11-19 modifier budget.
++		# Balances republican and monarchical Hetman paths within regional modifier budget.
++		# Balances republican and monarchical Hetman paths within regional modifier budget.
+ 		legitimacy = 1
+ 		republican_tradition = 0.3
+ 		max_absolutism = 10
+--- a/common/ideas/zzz_RIP_group_ideas.txt	
++++ b/common/ideas/zzz_RIP_group_ideas.txt	
+@@ -102,7 +102,7 @@
+ 		manpower_recovery_speed = 0.2
+ 	}
+ 	cossacks_hetmanate = {
+-		# Vanilla lists all five so the idea pays out whatever government took the
++		# Pays out for all government types
+ 		# Cossack reform. Narrowing it left a Cossack monarchy with nothing.
+ 		legitimacy = 1
+ 		republican_tradition = 0.5
+@@ -111,7 +111,7 @@
+ 		meritocracy = 1
+ 	}
+ 	zaz_steppe_riders = {
+-		# Vanilla ships this slot empty; the other six here were rewritten and this
++		# Movement and attrition bonuses
+ 		# one was left as it came. Half the ZAZ national idea of the same name,
+ 		# because this set is open to more countries.
+ 		movement_speed = 0.1
+--- a/common/new_diplomatic_actions/RIP_PLC_diplomatic_actions.txt	
++++ b/common/new_diplomatic_actions/RIP_PLC_diplomatic_actions.txt	
+@@ -97,7 +97,7 @@
+ 
+ 	on_decline = {
+ 		add_prestige = -5
+-		# Hadiach was offered once. A court that has refused it is not asked again
++		# Refusal blocks re-offer for 7300 days (~20 years)
+ 		# next month - the twenty years is the span between the offer and the
+ 		# generation that could have made it again.
+ 		add_country_modifier = {
+--- a/common/on_actions/RIP_Dniester_on_actions.txt	
++++ b/common/on_actions/RIP_Dniester_on_actions.txt	
+@@ -1,4 +1,4 @@
+-# Loss, occupation, subject release and recovery are reconciled within a month.
++# Activates network upkeep effect on startup and monthly pulse.
+ on_startup = {
+ 	rip_dniester_network_upkeep_effect = yes
+ }
+--- a/common/on_actions/RIP_POL_frontier_subjects_on_actions.txt	
++++ b/common/on_actions/RIP_POL_frontier_subjects_on_actions.txt	
+@@ -1,4 +1,4 @@
+-# Keep early frontier vassals on the map when the Crown is AI-controlled.
++# Keep early frontier vassals (MOL, WAL, PRU in 1525) on the map when the Crown is AI-controlled.
+ on_yearly_pulse = {
+ 	if = {
+ 		limit = {
+--- a/common/on_actions/rip_reform_mechanics_on_actions.txt	
++++ b/common/on_actions/rip_reform_mechanics_on_actions.txt	
+@@ -1,4 +1,4 @@
+-# Yearly clean-up of the button mechanics of the reform layer.
++# Yearly clean-up of the on_action effects of the reform layer.
+ #
+ # A reform's removed_effect runs when the reform is removed by remove_government_reform and does NOT
+ # run when it is dropped by a change of government type (measured in EU4 1.37.5,
+--- a/common/on_actions/RIP_religion_greek_catholic_on_actions.txt	
++++ b/common/on_actions/RIP_religion_greek_catholic_on_actions.txt	
+@@ -35,7 +35,7 @@
+ 		}
+ 		rip_faith_advance_stage_effect = yes
+ 	}
+-	# WHO OBJECTS.
++	# Trigger backlash from converted parishes during the first wave of faith advance.
+ 	# The stauropegial brotherhoods of Lviv and Vilnius, and the parishes the
+ 	# union has recently converted. The backlash is strongest during the wave's
+ 	# first step, quietest once it has settled to a quarter. See
+--- a/common/on_actions/RIP_religion_russian_orthodox_on_actions.txt	
++++ b/common/on_actions/RIP_religion_russian_orthodox_on_actions.txt	
+@@ -9,7 +9,7 @@
+ }
+ 
+ on_bi_yearly_pulse = {
+-	# Retired scripted resource/modifier cleanup is included in icon_upkeep below.
++	# Cleanup included in icon_upkeep.
+ 	# Settlement advances, but no free recurring conversion budget or trade policy.
+ 	if = {
+ 		limit = {
+@@ -19,14 +19,14 @@
+ 	}
+ 	# Compatibility cleanup for old saves with several icons.
+ 	rip_ro_icon_upkeep_effect = yes
+-	# WHO OBJECTS.
+-	# The old rite that would not follow Moscow, and - once the books have been
++	# Old Believers backlash.
++	# Old rite and Old Believers backlash.
+ 	# corrected - the Old Believers who would not follow it either. See
+ 	# common/scripted_effects/rip_faith_zeal_effects.txt.
+ 	rip_ro_zealot_backlash_effect = yes
+ }
+ 
+-# Fires for EVERY country that changes religion, not only this one - EU4 merges
++# Fires for every country that changes religion.
+ # on_action blocks across files and this hook has no faith of its own. Both
+ # effects below are written to be harmless where they do not apply.
+ on_religion_change = {
+--- a/common/on_actions/RIP_shared_capital_loss_on_actions.txt	
++++ b/common/on_actions/RIP_shared_capital_loss_on_actions.txt	
+@@ -1,4 +1,4 @@
+-# RIP - shared capital loss.
++# RIP - shared capital loss on_action hooks (merged with rip_capital_loss_effects.txt).
+ # Starts and keeps the clock of a Ruthenian realm that has lost its namesake
+ # seat (common/scripted_effects/rip_capital_loss_effects.txt). EU4 merges
+ # on_action blocks across files, so these add to the hooks elsewhere. The effect
+--- a/common/on_actions/RIP_shared_cossack_naming_on_actions.txt	
++++ b/common/on_actions/RIP_shared_cossack_naming_on_actions.txt	
+@@ -1,4 +1,4 @@
+-# RIP - shared cossack naming.
++# RIP - Shared Cossack Host Nameplate Re-derivation Triggers
+ # Re-derive the dynamic Cossack Host nameplate whenever a country's reform
+ # state could have changed. Mirrors the on_startup + on_yearly_pulse +
+ # on_government_change shape of rip_gov_review_cleanup_effect in
+--- a/common/on_actions/RIP_shared_government_review_on_actions.txt	
++++ b/common/on_actions/RIP_shared_government_review_on_actions.txt	
+@@ -1,4 +1,4 @@
+-# RIP - shared government review.
++# RIP - shared government review: cleans up forced government changes or detached terms on startup, yearly pulse, and government change.
+ # Repair a forced government change or an old save with a detached term.
+ # Ordinary reform removal has immediate cleanup in removed_effect.
+ on_startup = {
+--- a/common/on_actions/RIP_UZH_on_actions.txt	
++++ b/common/on_actions/RIP_UZH_on_actions.txt	
+@@ -1,5 +1,5 @@
+ # RIP - UZH. A victory over an equal or larger opponent strengthens the Captains.
+-# Country scope: ROOT is the winner, FROM is the loser (vanilla on_war_won).
++# ROOT: winner, FROM: loser
+ on_war_won = {
+ 	uzh_sg_war_won_effect = yes
+ }
+--- a/common/opinion_modifiers/RIP_CRI_opinion_modifiers.txt	
++++ b/common/opinion_modifiers/RIP_CRI_opinion_modifiers.txt	
+@@ -32,10 +32,10 @@
+ }
+ 
+ ##########################################################################
+-# RESERVE - defined, localised, but no script applies them.
++# RESERVE - defined, localised, but no script applies them. See common/opinion_modifiers/README.md for usage instructions.
+ # Define each one (name, opinion, duration) together with the content that would use it.
+ ##########################################################################
+ 
+ ### Reserve - the ZAZ twin is live, the HET one is not
+ 
+-# Reserve modifier crimean_alliance_het: opinion +70, expires after 25 years; held in reserve since no script applies it.
++# Reserved: crimean_alliance_het (opinion +70, 25 years). See common/opinion_modifiers/README.md for activation instructions.
+--- a/common/opinion_modifiers/RIP_HLC_opinion_modifiers.txt	
++++ b/common/opinion_modifiers/RIP_HLC_opinion_modifiers.txt	
+@@ -1,7 +1,7 @@
+ ##########################################################################
+ # WEST UKRAINE (Halych and Lviv)
+ ##########################################################################
+-# How the western lands answer their overlord on culture, church and Cossacks.
++# Opinion modifiers for West Ukraine (Halych and Lviv).
+ 
+ ### Vassalage and culture
+ 
+--- a/common/opinion_modifiers/RIP_KIE_opinion_modifiers.txt	
++++ b/common/opinion_modifiers/RIP_KIE_opinion_modifiers.txt	
+@@ -1,7 +1,7 @@
+ ##########################################################################
+ # KYIV (KIE)
+ ##########################################################################
+-# Kyiv's claim to the Rus succession and to the lead of the confederation.
++# Претензія Києва на спадок Русі та на лідерство в конфедерції
+ 
+ ### Svydrigaylo legacy: the opinion Kyiv earns when his legitimacy is restored
+ 
+--- a/common/opinion_modifiers/RIP_LIT_opinion_modifiers.txt	
++++ b/common/opinion_modifiers/RIP_LIT_opinion_modifiers.txt	
+@@ -1,7 +1,7 @@
+ ##########################################################################
+ # LITHUANIA (LIT)
+ ##########################################################################
+-# What Vilnius and Krakow think of each other while the union question is open.
++# Opinion modifiers for Lithuania (LIT) regarding the Union question and Ruthenian palatinates.
+ 
+ ### The union question
+ 
+--- a/common/opinion_modifiers/RIP_PDL_opinion_modifiers.txt	
++++ b/common/opinion_modifiers/RIP_PDL_opinion_modifiers.txt	
+@@ -1,7 +1,7 @@
+ ##########################################################################
+ # PODOLIA (POD)
+ ##########################################################################
+-# How Podolia answers the magnates who court it and the overlords who press it.
++# Podolia's reactions to magnates and overlords.
+ 
+ ### Magnates and suzerainty
+ 
+--- a/common/opinion_modifiers/rip_shared_opinion_modifiers.txt	
++++ b/common/opinion_modifiers/rip_shared_opinion_modifiers.txt	
+@@ -73,6 +73,6 @@
+ 
+ ### Reserve - no content applies these
+ 
+-# Reserve modifier opinion_supported_our_rival: opinion -40, expires after 20 years; held in reserve since no script applies it.
++# TODO: Define opinion_supported_our_rival (opinion -40, years 20) when content is added.
+ 
+-# Reserve modifier salt_fish_trade: opinion +40, expires after 10 years; held in reserve since no script applies it.
++# TODO: Define salt_fish_trade (opinion +40, years 10) when content is added.
+--- a/common/opinion_modifiers/RIP_shared_steppe_raid_opinion_modifiers.txt	
++++ b/common/opinion_modifiers/RIP_shared_steppe_raid_opinion_modifiers.txt	
+@@ -69,4 +69,4 @@
+ 
+ ### Reserve - steppe_brotherhood covers the live case
+ 
+-# Reserve modifier steppe_cooperation: opinion +20, decays by 2 a year, capped at 40; held in reserve since no script applies it.
++# Reserve modifier steppe_cooperation: held in reserve since no script applies it.
+--- a/common/opinion_modifiers/RIP_TUR_opinion_modifiers.txt	
++++ b/common/opinion_modifiers/RIP_TUR_opinion_modifiers.txt	
+@@ -37,4 +37,4 @@
+ 
+ ### Reserve - no content applies this
+ 
+-# Reserve modifier ottoman_cossack_vassals: opinion +80, expires after 30 years; held in reserve since no script applies it.
++# Reserved: no script applies this modifier.
+--- a/common/opinion_modifiers/RIP_UZH_opinion_modifiers.txt	
++++ b/common/opinion_modifiers/RIP_UZH_opinion_modifiers.txt	
+@@ -1,7 +1,7 @@
+ ##########################################################################
+ # ZAKARPATTIA (UZH)
+ ##########################################################################
+-# Uzhhorod between Pressburg and the Hungarian crown.
++# Opinion modifiers for Uzhhorod (UZH) regarding Pressburg and the Dual Crown.
+ 
+ ### Pressburg and the dual crown
+ 
+--- a/common/opinion_modifiers/RIP_VOL_opinion_modifiers.txt	
++++ b/common/opinion_modifiers/RIP_VOL_opinion_modifiers.txt	
+@@ -11,12 +11,12 @@
+ }
+ 
+ ##########################################################################
+-# RESERVE - defined, localised, but no script applies them.
++# RESERVE - defined, localised, but no script applies them. Add usage in VOL_path_events.txt or create new events.
+ # Define each one (name, opinion, duration) together with the content that would use it.
+ ##########################################################################
+ 
+ ### Reserve - VOL_path_events.txt writes the dynastic path only
+ 
+-# Reserve modifier vol_constitutional_alliance: opinion +40, decays by 1 a year; held in reserve since no script applies it.
++# vol_constitutional_alliance: opinion +40, decays by 1 a year.
+ 
+-# Reserve modifier vol_imperial_marriage: opinion +60, expires after 25 years; held in reserve since no script applies it.
++# vol_imperial_marriage: opinion +60, expires after 25 years.
+--- a/common/opinion_modifiers/RIP_WAL_opinion_modifiers.txt	
++++ b/common/opinion_modifiers/RIP_WAL_opinion_modifiers.txt	
+@@ -1,7 +1,7 @@
+ ##########################################################################
+ # WALLACHIA (WAL)
+ ##########################################################################
+-# The Wallachian principality and the Ruthenian question.
++# Wallachian principality and the Ruthenian question.
+ 
+ ### Wallachia
+ 
+--- a/common/opinion_modifiers/RIP_ZAZ_opinion_modifiers.txt	
++++ b/common/opinion_modifiers/RIP_ZAZ_opinion_modifiers.txt	
+@@ -112,15 +112,15 @@
+ }
+ 
+ ##########################################################################
+-# RESERVE - defined, localised, but no script applies them.
+-# Define each one (name, opinion, duration) together with the content that would use it.
++# Reserved modifiers for future implementation.
++# Reserved modifiers.
+ ##########################################################################
+ 
+ ### Cossacks in foreign service - needs a mercenary-contract system
+ 
+-# Reserve modifier cossack_mercenary_contract: opinion +50, expires after 10 years; held in reserve since no script applies it.
++# Reserved: cossack_mercenary_contract (+50, 10y).
+ 
+-# Reserve modifier cossack_military_aid: opinion +80, expires after 15 years; held in reserve since no script applies it.
++# Reserved: cossack_military_aid (+80, 15y).
+ 
+ # Reserve modifier cossack_refused_aid: opinion -60, expires after 15 years; held in reserve since no script applies it.
+ 
+--- a/common/province_names/UZH.txt	
++++ b/common/province_names/UZH.txt	
+@@ -1,7 +1,7 @@
+ # ZAKARPATTIA (UZH)
+-# Two provinces is all EU4 1.37 gives Transcarpathia; the rest of this file is
++# EU4 1.37 provides only two provinces for Transcarpathia; the rest of this file lists the specific provinces.
+ # the approaches. See docs/MAP_REWORK_SUGGESTIONS.md.
+-# Seven state-specific names; Presporok now falls through to rusyn.txt.
++# Seven state-specific names are defined here; Presporok uses the name from rusyn.txt.
+ #
+ # Binding: country UZH; keep this filename.
+ # Entries: 7. Format: province ID = quoted display name.
+--- a/common/religions/russian_orthodox.txt	
++++ b/common/religions/russian_orthodox.txt	
+@@ -10,11 +10,11 @@
+ 		color = { 204 51 51 }
+ 		icon = 30
+ 
+-		# Initial v3 base; 95% is a campaign-index target, not a scalar for every modifier.
++		# Базові значення для кампанії; 95% відображає цільовий рівень впливу, а не прямий множник для всіх модифікаторів.
+ 		country = {
+ 			stability_cost_modifier = -0.05
+ 			tolerance_own = 0.5
+-			# Native PA is compensated by the faith-specific five-point bands.
++			# Базова політична влада компенсується віроспівособовими п'ятибальними шкалами.
+ 		}
+ 
+ 		country_as_secondary = {
+@@ -26,7 +26,7 @@
+ 			local_missionary_strength = -0.01	# as vanilla orthodox
+ 		}
+ 
+-		# Native authority plus the scripted church pane in the religion host.
++		# Базова влада та скрипт-панель церкви в головному об'єкті релігії.
+ 		has_patriarchs = yes
+ 		misguided_heretic = yes
+ 		orthodox_icons = {
+@@ -63,7 +63,7 @@
+ 			}
+ 		}
+ 
+-		# THE SECTS THIS CHURCH ACTUALLY BRED.
++		# Секти, історично пов'язані з російською православ'ю та використані в грейплейсі.
+ 		#
+ 		# BOGOMILIST stood here, inherited from plain orthodox and wrong for a
+ 		# Muscovite church - the Bogomils were a Balkan movement three centuries
+--- a/common/religions/zz_greek_catholic.txt	
++++ b/common/religions/zz_greek_catholic.txt	
+@@ -13,7 +13,7 @@
+ 		# The estate effect represents the church's standing in the realm.
+ 		country = {
+ 			church_loyalty_modifier = 0.05
+-			# Sustain the five-year icon and ten-year synod loops without removing their costs.
++			# Додає невеликий бонус до авторитету патріарха для підтримки внутрішніх інституцій.
+ 			yearly_patriarch_authority = 0.025
+ 		}
+ 
+@@ -29,7 +29,7 @@
+ 		# Native internal authority funds local synodal institutions.
+ 		has_patriarchs = yes
+ 
+-		# Preserve the five legacy save indices with zero payloads. No selectable
++		# Запобігання конфліктам з існуючими ідентифікаторами ікон у збереженнях.
+ 		# Orthodox icons may stack with the scripted church privilege.
+ 		orthodox_icons = {
+ 			rip_gc_icon_michael = {
+@@ -64,7 +64,7 @@
+ 			}
+ 		}
+ 
+-		# This is not the Protestant HRE-heretic track: Greek Catholics remain in
++		# Greek Catholics remain in communion with Rome, while their Eastern hierarchy has its own identity.
+ 		# communion with Rome, while their Eastern hierarchy has its own identity.
+ 
+ 		# Non-uniate opposition is distinct from the Muscovite Old Believers.
+--- a/common/scripted_effects/chr_effects.txt	
++++ b/common/scripted_effects/chr_effects.txt	
+@@ -7,7 +7,7 @@
+ # CHERNIHIV (CHR)
+ #
+ # From: chr_effects.txt and chr_pantheon_effects.txt, merged - one country, one
+-# file. chr_path_effects.txt stays separate: it is the path tree, not the flavour.
++# From: chr_effects.txt and chr_pantheon_effects.txt, merged - one country, one file.
+ # ========================================================================
+ 
+ chr_left_bank_monastery_investment = {
+@@ -90,9 +90,9 @@
+ 	}
+ }
+ 
+-# Reconcile the permanent grain bonus after loading an older save. Ownership
+-# and trade-good changes are handled immediately by the vanilla on-action
+-# override; this effect is only the save-compatible backstop.
++# Backstop for grain bonus on older saves.
++# Backstop for grain bonus on older saves.
++# Backstop for grain bonus on older saves.
+ chr_refresh_grain_directorate_effect = {
+ 	if = {
+ 		limit = {
+--- a/common/scripted_effects/kru_rada_effects.txt	
++++ b/common/scripted_effects/kru_rada_effects.txt	
+@@ -1,11 +1,11 @@
+ # Generated by tools/build_kru_rada.py - edit the tables there, not this file.
+-# The Rada of Three Estates: find the pair, swap to the reform that has it, and set the States General bar. Only if-blocks are used:
++# The Rada of Three Estates: find the pair, swap to the reform that has it, and set the States General bar.
+ # inside an else_if/else body of a scripted effect the engine drops some effects without an error.
+ #
+ # Called by kru_refresh_factional_court_effect (common/scripted_effects/kru_effects.txt) from the court buttons, the monthly pulse
+ # (ruthenian_factions.21) and the yearly one (ruthenian_factions.20).
+ 
+-# Flags and modifiers of the earlier, previous-dominant version of the Rada. Cleared on every refresh; nothing reads them now.
++# Flags and modifiers of the earlier, previous-dominant version of the Rada. Cleared on every refresh; currently not read by any active effect.
+ kru_rada_forget_old_state_effect = {
+ 	clr_country_flag = kru_factional_dominance_active
+ 	clr_country_flag = kru_current_dominant_knyazi
+@@ -16,7 +16,7 @@
+ 	clr_country_flag = kru_previous_dominant_starshyna
+ }
+ 
+-# The pair into flags. Every limit below reads the OLD flags (the tie rule needs them), so the new pair goes into temporary flags first
++# The pair into flags. Every limit below reads the OLD flags, so the new pair goes into temporary flags first
+ # and replaces the old ones only when a pair was found.
+ kru_rada_rank_effect = {
+ 	if = { limit = { kru_pair_boyary_knyazi = yes } set_country_flag = kru_rada_tmp_boyary_knyazi }
+@@ -57,7 +57,7 @@
+ 	}
+ }
+ 
+-# The reform that has the pair: left end second, right end dominant. add_government_reform replaces the reform of the same tier, and that
++# Add reform if not already held. Replaces same-tier reform, but does not remove factions.
+ # is ALL it may do: remove_government_reform deletes the factions with the reform, and the next add_government_reform founds them again at
+ # 55 / 15 / 30 (measured in EU4 1.37.5), so a removal would wipe the rada's influence at every swap. A new reform is only added when it is
+ # not held already.
+--- a/common/scripted_effects/rip_church_gc_curia_effects.txt	
++++ b/common/scripted_effects/rip_church_gc_curia_effects.txt	
+@@ -1,4 +1,4 @@
+-# A diplomatic audience only: it creates no Curia vote, office, or resource.
++# Diplomatic audience effect.
+ rip_church_gc_depute_to_curia_effect = {
+ 	if = {
+ 		limit = { rip_church_gc_can_depute_to_curia = yes }
+@@ -10,7 +10,7 @@
+ 	}
+ }
+ 
+-# A modest gift to Rome is diplomacy only: it grants neither Patriarch
++# Gift to Holy See effect.
+ # Authority nor Curia votes, standing, or electoral influence.
+ rip_church_gc_offer_gift_to_holy_see_effect = {
+ 	if = {
+--- a/common/scripted_effects/rip_church_gc_gui_effects.txt	
++++ b/common/scripted_effects/rip_church_gc_gui_effects.txt	
+@@ -40,7 +40,7 @@
+ rip_church_gc_open_union_effect = {
+ 	clr_country_flag = rip_church_gc_curia_view
+ 	clr_country_flag = rip_church_gui_parishes_view
+-	# The Union header shows the Papal opinion cached by the Curia refresh; keep it current
++	# Refresh Curia data for Union header.
+ 	# instead of stale until the Curia tab is opened.
+ 	if = {
+ 		limit = { religion = greek_catholic }
+--- a/common/scripted_effects/rip_estate_effects.txt	
++++ b/common/scripted_effects/rip_estate_effects.txt	
+@@ -73,7 +73,7 @@
+ }
+ 
+ # Vanilla's generic agenda completion dispatches to this estate-specific hook.
+-# Magnates follow the noble-class agenda behavior; loyalty is awarded by the agenda.
++# Inherits noble agenda behavior.
+ on_completed_agenda_effect_estate_magnates = {
+ 	on_completed_agenda_effect_estate_nobles = yes
+ }
+--- a/common/scripted_effects/rip_faith_policy_effects.txt	
++++ b/common/scripted_effects/rip_faith_policy_effects.txt	
+@@ -1,4 +1,4 @@
+-# Each historical political settlement replaces the previous one. No native mechanics are cleared.
++# Each historical political settlement replaces the previous one. Only specific historical modifiers are cleared.
+ rip_ro_clear_historical_policy_effect = {
+ 	custom_tooltip = rip_church_policy_replaced_tt
+ 	hidden_effect = {
+--- a/common/scripted_effects/rip_faith_reform_effects.txt	
++++ b/common/scripted_effects/rip_faith_reform_effects.txt	
+@@ -78,9 +78,9 @@
+ 	}
+ }
+ 
+-# Country scope. A battle won while at war with a state of another faith feeds
++# Country scope: applies when the country is at war with a faithless state. Battle win: +1 zeal; Siege win: +2 zeal.
+ # the Zeal of the Host by 1; a siege won by 2. The war, not the battlefield, is
+-# tested: on_battle_won_country does not name the loser.
++# Country scope: applies when the country is at war with a faithless state. Battle win: +1 zeal; Siege win: +2 zeal. on_battle_won_country does not name the loser.
+ rip_zaz_zeal_battle_effect = {
+ 	if = {
+ 		limit = {
+--- a/common/scripted_effects/rip_ob_institution_effects.txt	
++++ b/common/scripted_effects/rip_ob_institution_effects.txt	
+@@ -11,7 +11,7 @@
+ rip_ob_pay_for_accord_effect = {
+ 	add_adm_power = -75
+ 	add_treasury = -100
+-	# Changing an established settlement costs stability; the first choice does not.
++	# Stability penalty applies if an accord was previously established (flags exist).
+ 	if = {
+ 		limit = {
+ 			OR = {
+--- a/common/scripted_effects/rip_parish_visit_effects.txt	
++++ b/common/scripted_effects/rip_parish_visit_effects.txt	
+@@ -1,4 +1,4 @@
+-# Country scope; amounts match rip_has_parish_action_authority.
++# Зниження авторитету патріарха залежно від релігії. Значення узгоджені з rip_has_parish_action_authority.
+ rip_pay_parish_action_authority_effect = {
+ 	if = {
+ 		limit = { religion = greek_catholic }
+@@ -10,7 +10,7 @@
+ 	}
+ }
+ 
+-# Country transaction. MODIFIER is selected by the two fixed event options.
++# Обробка оплати візиту. MODIFIER передається з події та застосовується до випадкової провінції з rip_parish_visit_target.
+ rip_fund_parish_visit_effect = {
+ 	if = {
+ 		limit = { rip_can_fund_parish_visit = yes }
+@@ -25,7 +25,7 @@
+ 	}
+ }
+ 
+-# One jurisdictional change per country. Only its already Orthodox core sees
++# Один раз на державу. Тільки російськo-православні держави отримують автоматичну підпорядкованість. Інші релігії потребують місіонерів.
+ # follow the metropolitan; conquests and other religions need missionaries.
+ rip_ro_initial_obedience_effect = {
+ 	if = {
+@@ -39,7 +39,7 @@
+ 	}
+ }
+ 
+-# Keep old canon IDs loadable without retaining their permanent stack. Do not
++# Міграція віри: встановлює флаги для уникнення повторного застосування та прибирає старі модифікатори. Не повертає гроші при зміні віри.
+ # erase payment timers when changing faith: switching religion is no refund.
+ rip_faith_balance_migration_effect = {
+ 	if = {
+--- a/common/scripted_effects/rip_ro_holy_cities_effects.txt	
++++ b/common/scripted_effects/rip_ro_holy_cities_effects.txt	
+@@ -1,5 +1,5 @@
+ # Country scope.
+-# Holy Cities 30-year myth maturation logic.
++# 30-year myth maturation: each year of protection advances myth towards 30 years (360 months).
+ # Each year of protection under Orthodox fold advances the myth towards 30 years (360 months).
+ # Upon 30 years, the city's myth completes and grants a dedicated country modifier.
+ 
+--- a/common/scripted_effects/rip_ro_icon_effects.txt	
++++ b/common/scripted_effects/rip_ro_icon_effects.txt	
+@@ -1,5 +1,5 @@
+-# Compatibility cleanup only. Native icons now own selection, price and duration.
+-# Do not remove the legacy modifier IDs: old saves may still contain them.
++# Compatibility cleanup only.
++# Do not remove legacy modifier IDs.
+ rip_ro_icon_douse_all_effect = {
+ 	remove_country_modifier = rip_ro_icon_michael
+ 	remove_country_modifier = rip_ro_icon_eleusa
+--- a/common/scripted_effects/rip_rota_effects.txt	
++++ b/common/scripted_effects/rip_rota_effects.txt	
+@@ -1,4 +1,4 @@
+-# The rota, counted rather than accumulated.
++# The rota is recalculated from scratch each time, not accumulated.
+ #
+ # A stack of one modifier cannot stay honest: an udil lost to a won independence
+ # war, to conquest, or to annexation by somebody else would leave its share of
+--- a/common/scripted_effects/rip_rus_slavic_culture_effects.txt	
++++ b/common/scripted_effects/rip_rus_slavic_culture_effects.txt	
+@@ -1,4 +1,4 @@
+-# Used by mos_rus_protect_south_slavs in the Domination mission tree.
++# Used in Domination mission tree.
+ rip_create_rus_slavic_culture_group = {
+ 	change_primary_culture = russian_new
+ 	set_ruler_culture = russian_new
+--- a/common/scripted_effects/rip_uzh_union_effects.txt	
++++ b/common/scripted_effects/rip_uzh_union_effects.txt	
+@@ -7,14 +7,14 @@
+ # one province becomes Greek Catholic under a twenty-year guarantee of its rite.
+ # Top-level ifs only. Measured in EU4 1.37.5: add_opinion and event calls are
+ # silently dropped inside an else_if / else of a scripted effect, so this file
+-# has no else branch; the owner refreshes opinions when opposition is cleared.
++# Top-level ifs only. No else branch needed as per EU4 1.37.5 behavior.
+ rip_uzh_union_accept_effect = {
+  if = {
+   limit = { rip_uzh_local_union_possible = yes }
+   set_province_flag = rip_uzh_union_accepted
+   owner = {
+    enable_religion = greek_catholic
+-   # The documented shortcut: a Catholic owner that receives the priests
++   # Internal logic: Catholic owner receiving priests becomes patron without sponsor decision.
+    # becomes the patron of local unions without the sponsor decision.
+    if = {
+     limit = { religion = catholic }
+--- a/common/scripted_triggers/het_government_triggers.txt	
++++ b/common/scripted_triggers/het_government_triggers.txt	
+@@ -46,7 +46,7 @@
+ 
+ rip_het_chronicles_compiled = {
+ 	has_country_flag = het_legacy_eras_started
+-	# The first volume's choice flags also cover saves made before the appendices
++	# Flags from legacy eras indicate completion of the first volume.
+ 	# stopped setting the completion flag themselves.
+ 	OR = {
+ 		has_country_flag = het_legacy_eras_completed
+--- a/common/scripted_triggers/rip_church_gc_curia_triggers.txt	
++++ b/common/scripted_triggers/rip_church_gc_curia_triggers.txt	
+@@ -1,4 +1,4 @@
+-# Curia access is Roman diplomacy; it never grants a Greek Catholic cardinal.
++# Curia access is Roman diplomacy; no Greek Catholic cardinal granted.
+ rip_church_gc_rome_present = {
+ 	exists = PAP
+ 	PAP = { religion = catholic }
+--- a/common/scripted_triggers/rip_church_gui_generated.txt	
++++ b/common/scripted_triggers/rip_church_gui_generated.txt	
+@@ -30,7 +30,7 @@
+ 					any_owned_province = { religion = greek_catholic }
+ 				}
+ 			}
+-			# and by sees that had Ruthenian parishes to bring with them
++			# Тригер активний, якщо існує достатня кількість православних провінцій з руською культурою для ініціювання уніатського переходу.
+ 			custom_trigger_tooltip = {
+ 				tooltip = rip_dec_union_parishes_tt
+ 				num_of_owned_provinces_with = {
+--- a/common/scripted_triggers/rip_crimean_protection_triggers.txt	
++++ b/common/scripted_triggers/rip_crimean_protection_triggers.txt	
+@@ -1,4 +1,4 @@
+-# Country scopes are explicit so the Ottoman offer and the Khan's response
++# Country scopes ensure consistent evaluation for delayed event responses.
+ # evaluate the same conditions even when an event is answered after a delay.
+ rip_cri_ottoman_protection_possible = {
+ 	is_year = 1475
+--- a/common/scripted_triggers/rip_ob_institution_triggers.txt	
++++ b/common/scripted_triggers/rip_ob_institution_triggers.txt	
+@@ -1,4 +1,4 @@
+-# Old Believer state institutions. No new resource or country-tag restriction.
++# Old Believer state institutions. Resource restrictions apply.
+ rip_ob_institution_state = {
+ 	religion = old_believer
+ 	is_year = 1666
+--- a/common/scripted_triggers/rip_ruthenian_mission_contacts.txt	
++++ b/common/scripted_triggers/rip_ruthenian_mission_contacts.txt	
+@@ -1,4 +1,4 @@
+-# Province scope. A subject can host an exchange, as can a friendly foreign court.
++# Province scope. Check if the province is held by the subject or owned by a country with 100 opinion.
+ rip_ruthenian_mission_contact = {
+ 	OR = {
+ 		country_or_non_sovereign_subject_holds = ROOT
+@@ -6,7 +6,7 @@
+ 	}
+ }
+ 
+-# Country scope. A Crimean court can hear Ruthenian petitions through a land
++# Country scope. Check for border with Ruthenia or trade share with ROOT.
+ # frontier or a meaningful share of Kyiv's trade, without first conquering it.
+ rip_cri_ruthenian_border_trade_contact = {
+ 	OR = {
+--- a/common/scripted_triggers/rip_ruthenian_protection_triggers.txt	
++++ b/common/scripted_triggers/rip_ruthenian_protection_triggers.txt	
+@@ -1,4 +1,4 @@
+-# ukr_flavor.2: scope is a would-be protector, ROOT is the country under attack.
++# scope: would-be protector, ROOT: country under attack
+ # The strength check is made against the enemy ROOT is actually fighting.
+ rip_ruthenian_protector_of_novgorod = {
+ 	exists = yes
+--- a/common/scripted_triggers/rip_tur_moldavian_compact_triggers.txt	
++++ b/common/scripted_triggers/rip_tur_moldavian_compact_triggers.txt	
+@@ -1,5 +1,5 @@
+ # Shared by the offer and both answers. A change of overlord or war
+-# while a popup is open invalidates the proposed settlement.
++# Shared by the offer and both answers.
+ rip_tur_moldavian_compact_possible = {
+ 	is_year = 1538
+ 	NOT = { is_year = 1565 }
+--- a/common/scripted_triggers/rip_vol_mission_triggers.txt	
++++ b/common/scripted_triggers/rip_vol_mission_triggers.txt	
+@@ -1,4 +1,4 @@
+-# Province scope: a voluntary Galician or Volhynian partner retains its own territory.
++# Province scope: ROOT is allied with HLC or VLN and that ally holds the province.
+ rip_vol_partner_holds_province = {
+ 	OR = {
+ 		country_or_non_sovereign_subject_holds = ROOT
+--- a/common/scripted_triggers/uzh_eparchy_triggers.txt	
++++ b/common/scripted_triggers/uzh_eparchy_triggers.txt	
+@@ -1,6 +1,6 @@
+ # =============================================================================
+ # Scripted triggers for the Zakarpattia eparchy path
+-# Gates decisions/UzhEparchyPath.txt and the theocracy reform it grants,
++# Gates decisions/UzhEparchyPath.txt and the eparchy reform it grants, uzh_mukachevo_eparchy_reform
+ # uzh_mukachevo_eparchy_reform
+ # (common/government_reforms/RIP_UZH_government_reforms.txt).
+ # =============================================================================
+--- a/decisions/RIP_DiocesanUnion.txt	
++++ b/decisions/RIP_DiocesanUnion.txt	
+@@ -1,4 +1,4 @@
+-# The random Eparchial Union is the labelled FALLBACK, alternative history. The
++# Random Eparchial Union fallback for eparchies without dated events.
+ # dated seat events (events/RIP_EparchyHistory.txt) follow the record; this
+ # decision serves the eparchies without a dated event. The chancery picks the
+ # eparchy at random among the highlighted provinces, the player does not.
+--- a/decisions/RIP_RuthenianDiaspora.txt	
++++ b/decisions/RIP_RuthenianDiaspora.txt	
+@@ -1,6 +1,6 @@
+ country_decisions = {
+ 
+-	# Unlocked once the matching "settlers" mission has been completed for at
++	# Unlocked once the matching "settlers" mission has been completed for at least one colonial region. Opens a choice event (rip_diaspora.10) letting the player pick any unlocked region with at least one unconverted province held by a friendly partner.
+ 	# least one colonial region. Opens a
+ 	# choice event (rip_diaspora.10) letting the player pick any unlocked region
+ 	# with at least one unconverted province held by a friendly partner.
+@@ -55,7 +55,7 @@
+ 		}
+ 	}
+ 
+-	# The costlier twin: also brings the chosen province to our religion, at
++	# The costlier twin: also brings the chosen province to our religion, at a higher opinion floor and a stability cost.
+ 	# a higher opinion floor and a stability cost.
+ 	rip_diaspora_colonial_settlers_faith = {
+ 		potential = {
+@@ -112,7 +112,7 @@
+ 		}
+ 	}
+ 
+-	# Mainland twin of the above pair, for the Green and Grey Wedge's own
++	# Mainland settlers decision for Green and Grey Wedge.
+ 	# "settlers" fork rather than the colonial one.
+ 	rip_diaspora_mainland_settlers = {
+ 		potential = {
+--- a/events/RIP_HET_HetmanateCossackRaids.txt	
++++ b/events/RIP_HET_HetmanateCossackRaids.txt	
+@@ -61,7 +61,7 @@
+ 		add_prestige = 10
+ 		add_years_of_income = 0.5
+ 		set_country_flag = het_conducted_major_raid
+-		# One launched raid queues exactly one spoils settlement.
++		# Queue spoils settlement
+ 		set_country_flag = het_raid_spoils_pending
+ 		country_event = {
+ 			id = het_cossack_raids.6
+@@ -168,7 +168,7 @@
+ 		add_prestige = 8
+ 		add_years_of_income = 0.3
+ 		set_country_flag = het_conducted_major_raid
+-		# One launched raid queues exactly one spoils settlement.
++		# Queues spoils settlement
+ 		set_country_flag = het_raid_spoils_pending
+ 		country_event = {
+ 			id = het_cossack_raids.6
+--- a/events/RIP_HET_HetmanElection.txt	
++++ b/events/RIP_HET_HetmanElection.txt	
+@@ -1,6 +1,6 @@
+ namespace = rip_het_election
+-# The decision has already paid and recorded its term. Do not use the
+-# autonomous ZAZ-only low-tradition crisis as the HET decision's recipient.
++# One-time event for Hetman election
++# Selects a new Hetman with specific stat changes
+ 
+ country_event = {
+ 	id = rip_het_election.1
+--- a/events/RIP_KIE_KyivShogunate.txt	
++++ b/events/RIP_KIE_KyivShogunate.txt	
+@@ -1,5 +1,5 @@
+ namespace = kyiv_shogunate
+-# Every option below used to create subject_type = princedom, though this
++# Creates senior_udil subjects for Kyiv Shogunate reform
+ # event only ever fires under kyivan_shogunate_reform (see the trigger). That
+ # left kyivan_seniorate_mechanic's three interactions - all gated
+ # on any_subject_country = { is_subject_of_type = senior_udil } - with nothing to
+@@ -162,7 +162,7 @@
+ 		name = rip_church_council.cancel
+ 	}
+ }
+-# The senior line has failed to leave an heir and no longer even holds Kyiv
++# Senior line failed to leave an heir and no longer holds Kyiv.
+ # itself - one of the senior udily does. Fired from RIP_KIE_on_actions.txt :
+ # on_monarch_death through rip_kyiv_seniorate_line_broken_trigger (common/
+ # scripted_triggers/rip_kyivan_seniorate_triggers.txt). No vanilla rule of this
+@@ -229,7 +229,7 @@
+ 					subject = ROOT
+ 				}
+ 			}
+-			# The old house keeps its name and its lands; only the seniority
++			# Seniority moved, but house and lands remain.
+ 			# has moved. principality_appanage is the same tenure-and-government
+ 			# reform rip_grant_the_udil hands to any new udil-holder.
+ 			if = {
+--- a/events/RIP_MOS_RUS_flavor_rus.txt	
++++ b/events/RIP_MOS_RUS_flavor_rus.txt	
+@@ -1,4 +1,4 @@
+-# Extends the vanilla flavor_rus namespace, so it has to be declared here too.
++# Extends vanilla flavor_rus namespace.
+ 
+ namespace = flavor_rus
+ 
+--- a/events/RIP_shared_church_FaithCanons.txt	
++++ b/events/RIP_shared_church_FaithCanons.txt	
+@@ -1,5 +1,5 @@
+ # ========================================================================
+-# The sittings: what the two faiths enact when their church is convened.
++# Події для з'єднання з політиками/ефектами при з'єднанні церкви.
+ # Authenticity: B - extrapolated from real institutions.
+ # Sources:
+ #   the Muscovite church councils and the patriarchate of 1589; the
+@@ -14,7 +14,7 @@
+ # ========================================================================
+ 
+ namespace = rip_faith
+-# One paid ten-year policy. Old queued events use the same payment gates.
++# Подія для з'єднання з політиками/ефектами при з'єднанні церкви.
+ 
+ country_event = {
+ 	id = rip_faith.1
+@@ -66,7 +66,7 @@
+ 	}
+ }
+ 
+-# Told once when the fervor pool is full (rip_church_ro_monthly_effect); it re-arms below 90.
++# Подія для з'єднання з політиками/ефектами при з'єднанні церкви.
+ country_event = {
+ 	id = rip_faith.20
+ 	title = rip_faith.20.t
+--- a/events/RIP_shared_church_FaithDisasters.txt	
++++ b/events/RIP_shared_church_FaithDisasters.txt	
+@@ -1,5 +1,5 @@
+ ##############################################################
+-# The two disasters of the faith mechanics.
++# Events for faith disasters: Raskol and Brotherhoods.
+ #
+ # rip_ro_raskol and rip_uc_brotherhoods, both in
+ # common/disasters/rip_faith_disasters.txt. The Raskol starts because the
+@@ -211,7 +211,7 @@
+ 		}
+ 	}
+ 	option = {
+-		# Let the brotherhoods keep their schools and their presses.
++		# Tolerate brotherhoods
+ 		name = rip_faith_disaster.5.b
+ 		ai_chance = {
+ 			factor = 50
+@@ -254,7 +254,7 @@
+ 	picture = UNIVERSITY_eventPicture
+ 	is_triggered_only = yes
+ 	option = {
+-		# Close the school.
++		# Close school
+ 		name = rip_faith_disaster.7.a
+ 		ai_chance = {
+ 			factor = 45
+--- a/events/RIP_shared_greek_catholic_DiocesanUnion.txt	
++++ b/events/RIP_shared_greek_catholic_DiocesanUnion.txt	
+@@ -113,7 +113,7 @@
+ 		ai_chance = {
+ 			factor = 20
+ 		}
+-		# Also available if ownership, patronage or resources changed.
++		# Available under specific conditions.
+ 	}
+ }
+ 
+--- a/events/RIP_shared_orthodox_OrthodoxAuthority.txt	
++++ b/events/RIP_shared_orthodox_OrthodoxAuthority.txt	
+@@ -1,4 +1,4 @@
+-# Drain queued events from the retired 30-day authority loop without rescheduling.
++# Cleanup for legacy pending events.
+ # Nothing fires it any more: it exists so that a save made while the old loop
+ # had an event pending can still deliver it. Keep the vanilla hidden-event shape
+ # (title/desc/picture = none and one option): without it EU4 logs four errors.
+--- a/events/RIP_shared_ruthenian_LegacyOfRus.txt	
++++ b/events/RIP_shared_ruthenian_LegacyOfRus.txt	
+@@ -1,4 +1,4 @@
+-# Called by KIE_restore_kyiv once the western Dnieper towns share a ruler.
++# Triggered by KIE_restore_kyiv when western Dnieper towns share a ruler.
+ namespace = flavor_ukr_legacy_of_rus
+ 
+ country_event = {
+--- a/history/countries/SMY - Sumy Regiment.txt	
++++ b/history/countries/SMY - Sumy Regiment.txt	
+@@ -4,7 +4,7 @@
+ technology_group = eastern
+ religion = orthodox
+ primary_culture = ruthenian
+-# The mod maps the Sumy Regiment's capital to the vanilla province of Voronezh.
++# Capital set to Voronezh province (299) per mod mapping.
+ capital = 299
+ fixed_capital = 299
+ 
+--- a/history/countries/UZH - Huszt.txt	
++++ b/history/countries/UZH - Huszt.txt	
+@@ -16,7 +16,7 @@
+ # Point of divergence: historical Duke Fedir Koriatovych died in 1414, and by
+ # 1444 Mukachevo lay in the Brankovic / Hunyadi orbit. RIP posits a collateral
+ # Koriatovych line governing Huszt and Palanok under an elective captaincy
+-# (uzh_palanok_captaincy_reform sets heir = no, so no hereditary heir starts here).
++# Еклективна капітанська система (не успадкована).
+ 1444.1.1 = {
+ 	monarch = {
+ 		name = "Mykhaylo"
+--- a/history/diplomacy/Baltic_alliances.txt	
++++ b/history/diplomacy/Baltic_alliances.txt	
+@@ -1,6 +1,6 @@
+-# RIP override of vanilla 1.37.5: only ZAZ relations are relocated to
++# Baltic alliances (RIP override)
+ # ZaporizhiaHetmanate.txt. All other vanilla records are preserved.
+-# Polish vassal
++# MAZ vassal of POL
+ vassal = {
+ 	first = POL
+ 	second = MAZ
+@@ -8,7 +8,7 @@
+ 	end_date = 1526.3.9
+ }
+ 
+-# Polish guarantee/tribute
++# MOL guarantee/tribute from POL
+ guarantee = {
+ 	first = POL
+ 	second = MOL
+@@ -16,7 +16,7 @@
+ 	end_date = 1447.12.12
+ }
+ 
+-# Polish vassal
++# MOL vassal of POL
+ march = {
+ 	first = POL
+ 	second = MOL
+--- a/history/diplomacy/KyivanProtection.txt	
++++ b/history/diplomacy/KyivanProtection.txt	
+@@ -1,4 +1,4 @@
+-# Alternative-history RIP setup, not a historical guarantee treaty.
++# Alternative-history guarantee setup.
+ # Kyiv remains independent in the mod's 1444 province setup. Lithuania's
+ # guarantee represents protection of the Olelkovych principality without
+ # turning the playable KIE into a vassal. 1471.1.1 is a year-level scenario
+--- a/history/diplomacy/PolotskVassalage.txt	
++++ b/history/diplomacy/PolotskVassalage.txt	
+@@ -1,4 +1,4 @@
+-# RIP 1444 setup, not a historical treaty: Polotsk, the last great Rus' principality absorbed by the Grand Duchy,
++# RIP 1444 setup: Polotsk starts as a one-province vassal of Lithuania.
+ # starts as a one-province vassal of Lithuania. The vassalage ends where Polotsk's own province history hands the
+ # province to the Commonwealth (1569.7.1, Union of Lublin); a later start date therefore has no PLT to bind.
+ # The dated end keeps later bookmarks from loading a vassal contract for a tag with no land.
+--- a/history/provinces/1944 - Cherkasy.txt	
++++ b/history/provinces/1944 - Cherkasy.txt	
+@@ -29,7 +29,7 @@
+ 	add_core = PLC
+ } # Union of Lublin
+ 1635.1.1 = { fort_16th = yes }
+-# Regional defence of the Cherkasy frontier. The Kodak site at the rapids
++# Kodak site is represented by province 283
+ # lies farther south, represented by province 283 on this map.
+ 
+ 1648.1.1 = {
+--- a/interface/RIP_shared_ruthenian_legacy_missions.gfx	
++++ b/interface/RIP_shared_ruthenian_legacy_missions.gfx	
+@@ -1,4 +1,4 @@
+-# Existing EU4 artwork reused for the two legacy sprite names.
++# Legacy sprite names
+ spriteTypes = {
+  spriteType = {
+   name = "petro_mohyla"

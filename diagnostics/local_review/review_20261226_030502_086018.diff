@@ -1,0 +1,41 @@
+--- a/common/scripted_effects/zaz_rada_effects.txt	
++++ b/common/scripted_effects/zaz_rada_effects.txt	
+@@ -16,7 +16,7 @@
+ zaz_rada_set_course_effect = {
+ 	zaz_rada_clear_course_effect = yes
+ 	set_country_flag = $course$
+-	# after a reviewed pact the course picked may already be behind the Host
++	# if the root mission is already completed, the course is considered committed
+ 	if = {
+ 		limit = { mission_completed = $root$ }
+ 		set_country_flag = zaz_rada_course_committed
+--- a/common/event_modifiers/lit_union_modifiers.txt	
++++ b/common/event_modifiers/lit_union_modifiers.txt	
+@@ -96,7 +96,7 @@
+ 	manpower_recovery_speed = 0.1
+ }
+ 
+-# --- lit_pany_rada_mechanic (common/government_mechanics/rip_lit_pany_rada.txt) ---
++# --- lit_pany_rada_mechanic ---
+ 
+ lit_rada_confirmed = {
+ 	nobles_influence_modifier = 0.1
+--- a/missions/zzzz_Ruthenian_Tsardom_Missions.txt	
++++ b/missions/zzzz_Ruthenian_Tsardom_Missions.txt	
+@@ -1,4 +1,4 @@
+-# These series stack beneath the inherited successor missions in slots 1 and 5.
++# Slots 1 and 5
+ rut_tsardom_civic_missions = {
+ 	slot = 1
+ 	generic = no
+--- a/decisions/UniateCrownUnion.txt	
++++ b/decisions/UniateCrownUnion.txt	
+@@ -97,7 +97,7 @@
+ 					alliance_with = ROOT
+ 				}
+ 			}
+-			# A church estate that already runs the country will fight this,
++			# Church estate influence reduces appeal.
+ 			# and the AI should feel that before it spends the embassy.
+ 			modifier = {
+ 				factor = 0.2

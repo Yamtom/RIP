@@ -1,0 +1,76 @@
+{
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "total_mib": 12288,
+    "used_mib": 10715,
+    "free_mib": 1399
+  },
+  "min_words": 50,
+  "presets": {
+    "qwen25-3b-4bit": {
+      "observer": "Qwen/Qwen2.5-3B",
+      "performer": "Qwen/Qwen2.5-3B-Instruct",
+      "vram_gb_est": 4.5,
+      "languages": "EN/FR/DE/ES/UK (multilingual, no HF login)",
+      "recommended_for": "RTX 5060M 8 GB & RTX 3060 12 GB"
+    },
+    "gemma2-2b-4bit": {
+      "observer": "google/gemma-2-2b",
+      "performer": "google/gemma-2-2b-it",
+      "vram_gb_est": 3.5,
+      "languages": "EN/FR/DE/ES/UK (requires HF license acceptance)",
+      "recommended_for": "RTX 5060M 8 GB tight VRAM"
+    },
+    "falcon-7b-4bit": {
+      "observer": "tiiuae/falcon-7b",
+      "performer": "tiiuae/falcon-7b-instruct",
+      "vram_gb_est": 8.5,
+      "languages": "EN primarily (weak on UK)",
+      "recommended_for": "RTX 3060 12 GB (Ollama unloaded)"
+    },
+    "radar-roberta": {
+      "observer": "TrustSafeAI/RADAR-Vicuna-7B",
+      "performer": null,
+      "vram_gb_est": 1.5,
+      "languages": "EN primarily (fast 512-tok RoBERTa-large classifier)",
+      "recommended_for": "Rapid EN triage alongside Ollama"
+    }
+  },
+  "corpus": {
+    "languages": {
+      "english": {
+        "vanilla_ge_min_words": 7987,
+        "rip_hand_maintained_ge_min_words": 407,
+        "rip_generator_owned_ge_min_words": 269
+      },
+      "french": {
+        "vanilla_ge_min_words": 9058,
+        "rip_hand_maintained_ge_min_words": 529,
+        "rip_generator_owned_ge_min_words": 306
+      },
+      "german": {
+        "vanilla_ge_min_words": 7422,
+        "rip_hand_maintained_ge_min_words": 410,
+        "rip_generator_owned_ge_min_words": 275
+      },
+      "spanish": {
+        "vanilla_ge_min_words": 8083,
+        "rip_hand_maintained_ge_min_words": 645,
+        "rip_generator_owned_ge_min_words": 318
+      }
+    },
+    "uk_docs_files": 113,
+    "uk_docs_paragraphs_ge_min_words": 571
+  },
+  "clausewitz_comment_surface": {
+    "script_files": 873,
+    "code_lines": 267235,
+    "editable_comment_lines": 12446,
+    "protected_generator_or_source_comments": 299
+  },
+  "safety_policy": {
+    "code_humanization": "COMMENTS ONLY (never alter Clausewitz IDs, triggers, effects, scopes, modifiers, or numbers).",
+    "localisation_humanization": "Hand-maintained files only; preserve [...], $...$, £...£, § codes, \\n, and numbers via audit_eu4_loc.preservation().",
+    "gpu_contention": "Unload Ollama (bonsai-2:27b) before running Binoculars 4-bit on RTX 3060 12 GB."
+  }
+}

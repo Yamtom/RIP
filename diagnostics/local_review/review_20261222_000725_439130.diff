@@ -1,0 +1,41 @@
+--- a/events/RIP_HLC_rip_stauropegion.txt	
++++ b/events/RIP_HLC_rip_stauropegion.txt	
+@@ -119,7 +119,7 @@
+ 		}
+ 	}
+ }
+-# The Union choice. Strife has built up, or the Reformation chain has pushed the
++# The Union choice: Strife or Reformation pressure leads to a decision between the Patriarch and Rome.
+ # country toward Rome: the bishop and the brotherhood part ways. The Union
+ # itself is not decided here; option b sets uniate_pressure_mounting, the flag
+ # that lets the existing uniate_church.1 fire, and the rest runs through the
+--- a/events/RIP_PLT_rip_sophia.txt	
++++ b/events/RIP_PLT_rip_sophia.txt	
+@@ -43,7 +43,7 @@
+ 		}
+ 	}
+ 	option = {
+-		# The city communities veto.
++		# The city communities veto and add the modifier plt_city_veto.
+ 		name = rip_sophia.1.b
+ 		ai_chance = {
+ 			factor = 60
+@@ -75,7 +75,7 @@
+ 		}
+ 	}
+ 	option = {
+-		# Seat him under the Nomocanon.
++		# Seat him under the Nomocanon and add prestige and stability.
+ 		name = rip_sophia.1.c
+ 		trigger = {
+ 			has_country_modifier = plt_nomocanon_sealed
+--- a/events/RIP_shared_church_ParishVisit.txt	
++++ b/events/RIP_shared_church_ParishVisit.txt	
+@@ -1,5 +1,5 @@
+-# Inspired by the choices in vanilla 1.30.3 orthodox_flavor.3 and .4.
+-# This is an institutional abstraction, not a claim that a dated event occurred.
++# Institutional abstraction for parish visit choices.
++# Abstraction of parish visit choices.
+ 
+ namespace = rip_parish_visit
+ 

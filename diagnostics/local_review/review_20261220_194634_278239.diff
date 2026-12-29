@@ -1,0 +1,191 @@
+--- a/common/disasters/lit_disasters.txt	
++++ b/common/disasters/lit_disasters.txt	
+@@ -7,7 +7,7 @@
+ # disorderly_princes.
+ # Ordered as vanilla orders a disaster: potential, can_start, can_stop,
+ # progress, can_end, modifier, on_start, on_end, on_monthly.
+-# LIT. Kyiv strains at the vassal's leash and the other princes take note.
++# LIT. Kyiv strains at the vassal's leash.
+ disorderly_princes = {
+ 	potential = {
+ 		tag = LIT
+--- a/common/event_modifiers/RIP_KRU_modifiers.txt	
++++ b/common/event_modifiers/RIP_KRU_modifiers.txt	
+@@ -5,10 +5,10 @@
+ 	prestige_decay = 0
+ }
+ 
+-# Retired pair and courting modifiers of the old three-pair council. Nothing adds them any more;
++# Retired modifiers from old council structure. Removed from saves by kru_clear_faction_modifiers_effect (common/scripted_effects/kru_effects.txt).
+ # kru_clear_faction_modifiers_effect (common/scripted_effects/kru_effects.txt) still removes them from
+ # old saves, and removing a modifier that is not defined is an engine error (error.log, 1.37.5).
+-# Markers only, like the cooldowns above.
++# Markers for legacy modifiers (see above).
+ KRU_pair_knyazi_boyary = {
+ 	prestige_decay = 0
+ }
+@@ -33,7 +33,7 @@
+ 	prestige_decay = 0
+ }
+ 
+-# The junior bloc's partial voice. Vanilla applies the in-power faction's full
++# Partial modifier for junior blocs when not in power but commanding rada (>=38 influence).
+ # modifier (common/factions/RIP_kru_factions.txt); this is roughly half of a
+ # bloc's own modifier, added by kru_apply_junior_blocs_effect when that bloc is
+ # not in power but still commands the rada (>=38 influence).
+@@ -140,9 +140,9 @@
+ 	stability_cost_modifier = -0.05
+ }
+ 
+-# --- kyivan_seniority_mechanic (common/government_mechanics/rip_kyivan_seniority.txt) ---
++# Kyivan seniority mechanic modifiers
+ 
+-# After a snem: the princes reaffirm the seniority of Kyiv, but leave
++# Post-snem: reaffirm Kyiv seniority, grant autonomy
+ # confirmed in their patrimonies (the Liubech settlement, +autonomy).
+ kyiv_snem_convened = {
+ 	liberty_desire_from_subject_development = -0.15
+@@ -151,7 +151,7 @@
+ 	global_autonomy = 0.025
+ }
+ 
+-# The junior princes' druzhyny in the field with the senior prince's own.
++# Junior druzhyny fielded with senior prince
+ kyiv_druzhyna_muster = {
+ 	manpower_recovery_speed = 0.2
+ 	cavalry_power = 0.1
+--- a/common/event_modifiers/RIP_PLC_ruthenian_modifiers.txt	
++++ b/common/event_modifiers/RIP_PLC_ruthenian_modifiers.txt	
+@@ -1,4 +1,4 @@
+-# Modifiers of the nine Ruthenian branches of the Commonwealth.
++# Modifiers of the Ruthenian branches of the Commonwealth.
+ 
+ rip_plc_hierarchy_proscribed = {
+ 	global_unrest = 1
+--- a/common/on_actions/RIP_religion_old_believer_on_actions.txt	
++++ b/common/on_actions/RIP_religion_old_believer_on_actions.txt	
+@@ -1,5 +1,5 @@
+ # RIP - religion old believer.
+-# Keeps the Old Believer communities current. EU4 merges on_action blocks across
++# RIP - religion old believer upkeep and refuge effects.
+ # files, so these add to the hooks in RIP_religion_russian_orthodox_on_actions.txt rather than
+ # replacing them. The effect is written to do nothing in a country that has no
+ # community and no policy.
+--- a/common/opinion_modifiers/RIP_PLC_opinion_modifiers.txt	
++++ b/common/opinion_modifiers/RIP_PLC_opinion_modifiers.txt	
+@@ -19,14 +19,14 @@
+ }
+ 
+ ##########################################################################
+-# RESERVE - defined, localised, but no script applies them.
++# RESERVE - planned modifiers, not yet defined in this file. Define each one (name, opinion, duration) together with the content that would use it.
+ # Define each one (name, opinion, duration) together with the content that would use it.
+ ##########################################################################
+ 
+ ### The register as Warsaw sees it - needs a Commonwealth Cossack-policy chain
+ 
+-# Reserve modifier plc_registered_cossacks: opinion +60, expires after 20 years; held in reserve since no script applies it.
++# TODO: Planned modifier plc_registered_cossacks: opinion +60, expires after 20 years; held in reserve since no script applies it.
+ 
+-# Reserve modifier plc_cossack_allies: opinion +80, expires after 25 years; held in reserve since no script applies it.
++# TODO: Planned modifier plc_cossack_allies: opinion +80, expires after 25 years; held in reserve since no script applies it.
+ 
+-# Reserve modifier zaz_polish_autonomy: opinion +50, decays by 2 a year; held in reserve since no script applies it.
++# TODO: Planned modifier zaz_polish_autonomy: opinion +50, decays by 2 a year; held in reserve since no script applies it.
+--- a/common/religions/zzz_old_believer.txt	
++++ b/common/religions/zzz_old_believer.txt	
+@@ -5,12 +5,12 @@
+ 
+ # Old Believers: the pre-reform Russian rite that outlives the 1666 Raskol.
+ #
+-# The faith is declared here; date = 1666.1.1 is what is_religion_enabled reads.
++# The faith is declared here with date 1666.1.1.
+ # It is reached in two ways, both after a community exists
+ # (common/scripted_effects/rip_old_believer_effects.txt): a province becomes
+ # old_believer through events/RIP_OldBelievers.txt (rip_ob.2) or a victory of
+ # the old_believer_rebels, and a state takes the faith through the decision
+-# rip_ob_adopt_old_rite in decisions/RIP_OldBelievers.txt. The model is in
++# rip_ob_adopt_old_rite in decisions/RIP_OldBelievers.txt.
+ # docs/OLD_BELIEVERS_MODEL.uk.md.
+ #
+ # State institutions: decisions/RIP_OldBelieverInstitutions.txt.
+--- a/common/scripted_triggers/rip_church_redesign_triggers.txt	
++++ b/common/scripted_triggers/rip_church_redesign_triggers.txt	
+@@ -49,7 +49,7 @@
+ 	check_variable = { which = muscovy_fervor value = 10 }
+ 	OR = { NOT = { has_country_flag = rip_church_icon_building_used } had_country_flag = { flag = rip_church_icon_building_used days = 365 } }
+ }
+-# Mission needs the price of its first node in the pool as well as its own 10: the policy is only
++# Mission can be activated if a slot is available, it is not currently active, and fervor is sufficient.
+ # worth switching on if a node can be founded at once, and its upkeep would otherwise eat the income
+ # that could save for one.
+ rip_church_can_activate_mission = {
+--- a/common/scripted_triggers/rip_sovereign_accord_triggers.txt	
++++ b/common/scripted_triggers/rip_sovereign_accord_triggers.txt	
+@@ -102,7 +102,7 @@
+ 	}
+ }
+ 
+-# Sponsor scope, for tooltips. The opinion modifier marks the signatory, so every
++# Tooltip scope: checks signatory conditions via opinion modifier.
+ # line asks about the same state and the player can see which condition failed.
+ rip_accord_signatory_meets = {
+ 	any_known_country = {
+--- a/common/scripted_triggers/rip_uniate_crown_triggers.txt	
++++ b/common/scripted_triggers/rip_uniate_crown_triggers.txt	
+@@ -1,4 +1,4 @@
+-# Country scope. Revalidate after the embassy's ninety-day journey.
++# Conditions for signing the union after embassy journey.
+ rip_ucr_can_sign_the_union = {
+ 	religion = orthodox
+ 	is_religion_enabled = greek_catholic
+--- a/decisions/RussianOrthodoxDecisions.txt	
++++ b/decisions/RussianOrthodoxDecisions.txt	
+@@ -248,7 +248,7 @@
+ 		}
+ 	}
+ 
+-	# EU4 has no province_decisions table, so the earlier version of these two
++	# Converted from province_decisions to country_decisions to avoid parsing errors.
+ 	# was parsed as a corrupt entry and dropped, which left
+ 	# force_convert_province_effect and russify_province_effect uncalled. As
+ 	# country decisions they take one qualifying province per use, which keeps
+--- a/events/RIP_HET_HetmanateRegimentalGovernance.txt	
++++ b/events/RIP_HET_HetmanateRegimentalGovernance.txt	
+@@ -1,5 +1,5 @@
+ namespace = het_regiment_governance
+-# =============================================================================
++# het_regiment_governance - Territorial Administration of the Hetmanate Regiments
+ # het_regiment_governance - Territorial Administration of the Hetmanate Regiments
+ #
+ # The Cossack Hetmanate was structured not as conventional voivodeships or
+--- a/events/RIP_shared_frontier_AppanagePrincipalities.txt	
++++ b/events/RIP_shared_frontier_AppanagePrincipalities.txt	
+@@ -139,7 +139,7 @@
+ 	picture = DIPLOMACY_eventPicture
+ 	is_triggered_only = yes
+ 	option = {
+-		# A charter and a garrison
++		# Grant charter and garrison to secure loyalty
+ 		name = appanage_principalities.3.a
+ 		add_country_modifier = {
+ 			name = appanage_eastern_clients
+--- a/events/RIP_UZH_UzhLocalUnion.txt	
++++ b/events/RIP_UZH_UzhLocalUnion.txt	
+@@ -109,7 +109,7 @@
+ 				}
+ 			}
+ 		}
+-		# Always available if patronage or local conditions changed meanwhile.
++		# Опція завжди доступна, якщо локальні умови змінюються під час події.
+ 	}
+ }
+ # Late fallback, alternative history: the patron was missing in April 1646 or
+@@ -189,6 +189,6 @@
+ 				}
+ 			}
+ 		}
+-		# Always available if patronage or local conditions changed meanwhile.
++		# Опція завжди доступна, якщо локальні умови змінюються під час події.
+ 	}
+ }

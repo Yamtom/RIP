@@ -1,0 +1,30 @@
+--- a/common/disasters/het_disasters.txt	
++++ b/common/disasters/het_disasters.txt	
+@@ -7,7 +7,7 @@
+ # hetman_succession_crisis.
+ # Ordered as vanilla orders a disaster: potential, can_start, can_stop,
+ # progress, can_end, modifier, on_start, on_end, on_monthly.
+-# HET. The Rada cannot agree on a successor and the mace changes hands by force.
++# Hetman succession crisis: The Rada cannot agree on a successor.
+ hetman_succession_crisis = {
+ 	potential = {
+ 		tag = HET
+--- a/common/event_modifiers/rip_ro_trade_missions.txt	
++++ b/common/event_modifiers/rip_ro_trade_missions.txt	
+@@ -1,4 +1,4 @@
+-# Visible network status; effects occur in the funded trade nodes themselves.
++# Sets global missionary strength for funded trade missions.
+ # No extra national bonus is stacked on top of the Mission policy.
+ rip_ro_funded_trade_missions = {
+ 	global_missionary_strength = 0
+--- a/common/scripted_effects/rip_hlc_ordinance_effects.txt	
++++ b/common/scripted_effects/rip_hlc_ordinance_effects.txt	
+@@ -131,7 +131,7 @@
+ 		}
+ 		hlc_ordinance_migrate_effect = yes
+ 	}
+-	# Dates the Austrian bureaucracy for the AI: hlc_incorporate_appanage waits
++	# Set here so saves with the reform start the clock at the next pulse.
+ 	# ten years after it (common/new_diplomatic_actions/RIP_HLC_diplomatic_actions.txt).
+ 	# Set here, not in the reform, so that a save which already holds the reform
+ 	# starts its clock at the next pulse instead of never.
