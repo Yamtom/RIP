@@ -37,10 +37,26 @@ assert len(re.findall(r'(?m)^\s*KIE_friend_or_foe\s*=\s*\{', shared)) == 1
 friend = named_block(shared, 'KIE_friend_or_foe')
 friend_trig = named_block(friend, 'trigger')
 assert 'rip_kie_friend_white_tt' not in friend_trig and 'rip_kie_friend_florence_tt' not in friend_trig
-gate = named_block(friend_trig, 'OR')
-assert 'NOT = { tag = KIE }' in gate
-for prerequisite in ('KIE_byzantine_relations', 'KIE_subjugate_white_ruthenia'):
-    assert f'mission_completed = {prerequisite}' in gate
+friend_tooltips = re.findall(r'\bcustom_trigger_tooltip = \{[^}]*\{[^}]*\}[^}]*\}', friend_trig, re.S)
+for tip_key, prerequisite in (
+    ('KIE_friend_or_foe_white_rus_tt', 'KIE_subjugate_white_ruthenia'),
+    ('KIE_friend_or_foe_florence_tt', 'KIE_byzantine_relations'),
+):
+    matches = [b for b in friend_tooltips if f'tooltip = {tip_key}' in b]
+    assert len(matches) == 1, tip_key
+    gate = named_block(matches[0], 'OR')
+    assert 'NOT = { tag = KIE }' in gate, tip_key
+    assert f'mission_completed = {prerequisite}' in gate, tip_key
+    for loc_path in (
+        'localisation/RIP_KIE_realm_l_english.yml',
+        'localisation/replace/RIP_KIE_content_l_french.yml',
+        'localisation/replace/RIP_KIE_content_l_german.yml',
+        'localisation/replace/RIP_KIE_content_l_spanish.yml',
+    ):
+        loc_text = read(loc_path)
+        m = re.search(rf'(?m)^\s*{tip_key}:\d+\s+"([^"]*)"$', loc_text)
+        assert m, (loc_path, tip_key)
+        assert '$' not in m[1], (loc_path, tip_key, 'EU4 does not expand $KEY$ in custom_trigger_tooltip')
 assert friend.count('exists = GLH') == friend.count('exists = GOL') == 1
 friend_hl = named_block(friend, 'provinces_to_highlight')
 assert 'country_or_non_sovereign_subject_holds = ROOT' in friend_hl

@@ -287,10 +287,17 @@ KIE_missions_3 = {
 		# subjects; the steppe frontier also counts when Kyiv is allied with
 		# the Crimean khan or a Horde and shares a border with them.
 		trigger = {
-			OR = {
-				NOT = { tag = KIE }
-				AND = {
+			custom_trigger_tooltip = {
+				tooltip = KIE_friend_or_foe_white_rus_tt
+				OR = {
+					NOT = { tag = KIE }
 					mission_completed = KIE_subjugate_white_ruthenia
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = KIE_friend_or_foe_florence_tt
+				OR = {
+					NOT = { tag = KIE }
 					mission_completed = KIE_byzantine_relations
 				}
 			}

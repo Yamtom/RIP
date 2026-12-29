@@ -251,6 +251,7 @@ def check_localisation():
         'KIE_crown_chancery_drift', 'desc_KIE_crown_chancery_drift',
         'KIE_dual_claim_hedging', 'desc_KIE_dual_claim_hedging',
         'KIE_friend_or_foe_left_bank_tt', 'KIE_friend_or_foe_podolia_tt', 'KIE_friend_or_foe_steppe_tt',
+        'KIE_friend_or_foe_white_rus_tt', 'KIE_friend_or_foe_florence_tt',
         'kyiv_cesar_land_integration', 'kyiv_cesar_land_integration_desc', 'kyiv_cesar_land_integration_effect_tt',
         'kyiv_cesar_estates_and_magistrates', 'kyiv_cesar_estates_and_magistrates_desc',
         'kyiv_cesar_cossack_compact', 'kyiv_cesar_cossack_compact_desc',
