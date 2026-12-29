@@ -1,0 +1,309 @@
+trv_missions_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		tag = TRV
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	trv_cyril_chair = {
+		icon = mission_early_game_buildings
+		required_missions = { }
+		position = 1
+		trigger = {
+			1941 = { owned_by = ROOT OR = { has_building = temple has_building = cathedral } }
+		}
+		effect = {
+			add_prestige = 10
+			1941 = { add_province_modifier = { name = trv_cyril_precinct duration = -1 } }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	trv_see_nomination = {
+		icon = mission_early_game_buildings
+		required_missions = { trv_cyril_chair }
+		position = 2
+		trigger = {
+			religion_group = christian
+			stability = 1
+			religious_unity = 0.9
+		}
+		effect = {
+			country_event = { id = rip_pls_rights.1 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	trv_see_settlement = {
+		icon = mission_early_game_buildings
+		required_missions = { trv_see_nomination }
+		position = 3
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = rip_trv_see_chosen_tt
+				OR = {
+					has_country_flag = rip_trv_see_elected
+					has_country_flag = rip_trv_see_named
+				}
+			}
+			OR = {
+				278 = { country_or_non_sovereign_subject_holds = ROOT }
+				1941 = { owned_by = ROOT development = 8 }
+			}
+		}
+		effect = {
+			if = {
+				limit = { has_country_flag = rip_trv_see_elected }
+				add_country_modifier = { name = trv_elected_see duration = -1 }
+			}
+			else = { add_country_modifier = { name = trv_named_see duration = -1 } }
+		}
+		ai_weight = { factor = 500 }
+	}
+}
+
+rps_missions_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		tag = RPS
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	rps_pinsk_quays = {
+		icon = mission_dominate_home_trade_node
+		required_missions = { }
+		position = 1
+		trigger = {
+			278 = { owned_by = ROOT OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange } }
+		}
+		effect = {
+			add_dip_power = 25
+			278 = { add_province_modifier = { name = rps_pinsk_staple duration = -1 } }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rps_volok_survey = {
+		icon = mission_early_game_buildings
+		required_missions = { rps_pinsk_quays }
+		position = 2
+		trigger = {
+			adm_tech = 12
+			278 = { owned_by = ROOT OR = { has_building = courthouse has_building = town_hall } }
+		}
+		effect = {
+			country_event = { id = rip_pls_rights.2 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rps_forest_statute = {
+		icon = mission_early_game_buildings
+		required_missions = { rps_volok_survey }
+		position = 3
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = rip_rps_forest_rights_chosen_tt
+				OR = {
+					has_country_flag = rip_rps_survey
+					has_country_flag = rip_rps_custom
+				}
+			}
+			stability = 1
+			num_of_owned_provinces_with = {
+				value = 2
+				OR = { has_building = courthouse has_building = town_hall }
+			}
+		}
+		effect = {
+			if = {
+				limit = { has_country_flag = rip_rps_survey }
+				add_country_modifier = { name = rps_volok_rolls duration = -1 }
+			}
+			else = { add_country_modifier = { name = rps_forest_custom duration = -1 } }
+		}
+		ai_weight = { factor = 500 }
+	}
+}
+
+pls_missions_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = { tag = RPS tag = TRV }
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	pls_pripyat_fords = {
+		icon = mission_build_up_to_force_limit
+		required_missions = { }
+		position = 1
+		trigger = {
+			OR = {
+				278 = { owned_by = ROOT fort_level = 2 }
+				1941 = { owned_by = ROOT fort_level = 2 }
+			}
+		}
+		effect = {
+			add_army_tradition = 5
+			if = {
+				limit = { 278 = { owned_by = ROOT fort_level = 2 } }
+				278 = { add_province_modifier = { name = pls_pripyat_ford duration = -1 } }
+			}
+			else = { 1941 = { add_province_modifier = { name = pls_pripyat_ford duration = -1 } } }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	pls_marsh_wardens = {
+		icon = mission_build_up_to_force_limit
+		required_missions = { pls_pripyat_fords }
+		position = 2
+		trigger = {
+			army_size_percentage = 1
+			manpower_percentage = 0.5
+		}
+		effect = {
+			add_country_modifier = { name = pls_marsh_watch duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	pls_pripyat_basin = {
+		icon = mission_build_up_to_force_limit
+		required_missions = { pls_marsh_wardens }
+		position = 3
+		trigger = {
+			278 = { country_or_non_sovereign_subject_holds = ROOT }
+			1941 = { country_or_non_sovereign_subject_holds = ROOT }
+			4537 = { country_or_non_sovereign_subject_holds = ROOT }
+			4545 = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		effect = {
+			add_prestige = 10
+			minsk_area = {
+				limit = {
+					NOT = { country_or_non_sovereign_subject_holds = ROOT }
+					NOT = { is_core = ROOT }
+					NOT = { is_claim = ROOT }
+				}
+				add_claim = ROOT
+			}
+		}
+		ai_weight = { factor = 500 }
+	}
+}
+
+pls_missions_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		OR = { tag = RPS tag = TRV }
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	pls_timber_floats = {
+		icon = mission_early_game_buildings
+		required_missions = { }
+		position = 1
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 2
+				OR = { has_building = workshop has_building = counting_house }
+			}
+		}
+		effect = {
+			add_country_modifier = { name = pls_timber_rafts duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	pls_river_markets = {
+		icon = mission_dominate_home_trade_node
+		required_missions = { pls_timber_floats }
+		position = 2
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 3
+				OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange }
+			}
+		}
+		effect = {
+			add_mercantilism = 2
+			add_country_modifier = { name = pls_river_staple duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	pls_dnieper_road = {
+		icon = mission_dominate_home_trade_node
+		required_missions = { pls_river_markets }
+		position = 3
+		trigger = {
+			4115 = { country_or_non_sovereign_subject_holds = ROOT }
+			280 = {
+				OR = {
+					country_or_non_sovereign_subject_holds = ROOT
+					owner = { alliance_with = ROOT }
+				}
+			}
+		}
+		effect = {
+			add_years_of_income = 0.5
+			add_country_modifier = { name = pls_dnieper_convoys duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+}
+
+pls_missions_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		OR = { tag = RPS tag = TRV }
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	pls_parish_schools = {
+		icon = mission_early_game_buildings
+		required_missions = { }
+		position = 1
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 2
+				OR = { has_building = temple has_building = cathedral }
+			}
+		}
+		effect = {
+			add_country_modifier = { name = pls_parish_letters duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	pls_town_charter = {
+		icon = mission_early_game_buildings
+		required_missions = { pls_parish_schools }
+		position = 2
+		trigger = {
+			adm_tech = 12
+			capital_scope = { development = 12 OR = { has_building = courthouse has_building = town_hall } }
+		}
+		effect = {
+			add_adm_power = 25
+			capital_scope = { add_province_modifier = { name = pls_town_court duration = -1 } }
+		}
+		ai_weight = { factor = 500 }
+	}
+}

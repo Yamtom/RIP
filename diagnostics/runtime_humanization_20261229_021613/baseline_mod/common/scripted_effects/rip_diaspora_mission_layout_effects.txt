@@ -1,0 +1,111 @@
+# The selected layout is stored so an ordinary mission-tree swap cannot lose
+# completed missions between a tag change and the next monthly migration.
+rip_diaspora_select_layout_effect = {
+	clr_country_flag = rip_diaspora_layout_compact
+	clr_country_flag = rip_diaspora_layout_short
+	clr_country_flag = rip_diaspora_layout_medium
+	clr_country_flag = rip_diaspora_layout_regular
+	clr_country_flag = rip_diaspora_layout_deep
+	if = {
+		limit = { rip_diaspora_compact_tree = yes }
+		set_country_flag = rip_diaspora_layout_compact
+	}
+	if = {
+		limit = { rip_diaspora_short_tree = yes }
+		set_country_flag = rip_diaspora_layout_short
+	}
+	if = {
+		limit = { rip_diaspora_medium_tree = yes }
+		set_country_flag = rip_diaspora_layout_medium
+	}
+	if = {
+		limit = { rip_diaspora_regular_tree = yes }
+		set_country_flag = rip_diaspora_layout_regular
+	}
+	if = {
+		limit = {
+			NOT = {
+				OR = {
+					rip_diaspora_compact_tree = yes
+					rip_diaspora_short_tree = yes
+					rip_diaspora_medium_tree = yes
+					rip_diaspora_regular_tree = yes
+				}
+			}
+		}
+		set_country_flag = rip_diaspora_layout_deep
+	}
+}
+
+rip_diaspora_set_visibility_flags_effect = {
+	if = {
+		limit = { has_country_flag = rip_diaspora_root_flag }
+		if = {
+			limit = { NOT = { has_country_flag = rip_diaspora_vis_overseas_direct } rip_diaspora_should_show_overseas_direct = yes }
+			set_country_flag = rip_diaspora_vis_overseas_direct
+		}
+		if = {
+			limit = { NOT = { has_country_flag = rip_diaspora_vis_overseas_settlers } rip_diaspora_should_show_overseas_settlers = yes }
+			set_country_flag = rip_diaspora_vis_overseas_settlers
+		}
+		if = {
+			limit = { NOT = { has_country_flag = rip_diaspora_vis_mainland_direct } rip_diaspora_should_show_mainland_direct = yes }
+			set_country_flag = rip_diaspora_vis_mainland_direct
+		}
+		if = {
+			limit = { NOT = { has_country_flag = rip_diaspora_vis_mainland_settlers } rip_diaspora_should_show_mainland_settlers = yes }
+			set_country_flag = rip_diaspora_vis_mainland_settlers
+		}
+		if = {
+			limit = { NOT = { has_country_flag = rip_diaspora_vis_lysianskyi } rip_diaspora_should_show_lysianskyi = yes }
+			set_country_flag = rip_diaspora_vis_lysianskyi
+		}
+		if = {
+			limit = { NOT = { has_country_flag = rip_diaspora_vis_finale } rip_diaspora_should_show_finale = yes }
+			set_country_flag = rip_diaspora_vis_finale
+		}
+	}
+}
+
+rip_diaspora_refresh_missions_effect = {
+	if = {
+		limit = {
+			rip_diaspora_metropole = yes
+			government_rank = 2
+			NOT = { map_setup = map_setup_random }
+			OR = {
+				AND = {
+					NOT = { has_country_flag = rip_diaspora_layout_v2 }
+					OR = {
+						has_mission = rip_diaspora_root
+						has_mission = rip_diaspora_root_kyiv
+						has_country_flag = rip_diaspora_root_flag
+					}
+				}
+				AND = {
+					has_country_flag = rip_diaspora_unlocked
+					NOT = { rip_diaspora_layout_current = yes }
+				}
+				AND = {
+					has_country_flag = rip_diaspora_unlocked
+					rip_diaspora_visibility_needs_update = yes
+				}
+			}
+		}
+		set_country_flag = rip_diaspora_layout_v2
+		if = {
+			limit = { has_country_flag = rip_diaspora_root_flag }
+			set_country_flag = rip_diaspora_unlocked
+		}
+		if = {
+			limit = { has_country_flag = rip_diaspora_unlocked }
+			rip_diaspora_select_layout_effect = yes
+			rip_diaspora_set_visibility_flags_effect = yes
+		}
+		swap_non_generic_missions = yes
+		if = {
+			limit = { has_country_flag = rip_diaspora_unlocked }
+			rip_diaspora_sync_missions_effect = yes
+		}
+	}
+}

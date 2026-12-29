@@ -1,0 +1,57 @@
+on_yearly_pulse = {
+	if = {
+		limit = {
+			tag = TUR
+			ai = yes
+			is_subject = no
+			is_year = 1500
+			NOT = { is_year = 1550 }
+			owns_core_province = 151
+			is_at_war = no
+			stability = 0
+			manpower_percentage = 0.5
+		}
+		if = {
+			limit = {
+				exists = MAM
+				MAM = { is_subject = no }
+				NOT = { has_country_flag = rip_tur_aleppo_frontier_claimed }
+				NOT = { alliance_with = MAM }
+			}
+			MAM = {
+				random_owned_province = {
+					limit = {
+						area = aleppo_area
+						any_neighbor_province = { owned_by = ROOT }
+						NOT = { is_claim = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					add_claim = ROOT
+					ROOT = { set_country_flag = rip_tur_aleppo_frontier_claimed }
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = HUN
+				HUN = { is_subject = no }
+				NOT = { has_country_flag = rip_tur_danube_frontier_claimed }
+				NOT = { alliance_with = HUN }
+			}
+			HUN = {
+				random_owned_province = {
+					limit = {
+						OR = { region = carpathia_region region = balkan_region }
+						any_neighbor_province = { owned_by = ROOT }
+						NOT = { is_claim = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					add_claim = ROOT
+					ROOT = { set_country_flag = rip_tur_danube_frontier_claimed }
+				}
+			}
+		}
+	}
+}

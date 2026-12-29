@@ -1,0 +1,23 @@
+rip_kie_court_active = {
+	potential = { has_country_flag = rip_kie_court }
+	trigger = {
+		has_country_modifier = rip_kie_watch
+		289 = { owned_by = ROOT controlled_by = ROOT }
+		290 = { owned_by = ROOT controlled_by = ROOT }
+		2407 = { owned_by = ROOT controlled_by = ROOT }
+	}
+	global_unrest = -1
+	global_tax_modifier = -0.05
+}
+
+rip_kie_governor_active = {
+	potential = { has_country_flag = rip_kie_governor }
+	trigger = {
+		has_country_modifier = rip_kie_watch
+		289 = { owned_by = ROOT controlled_by = ROOT }
+		290 = { owned_by = ROOT controlled_by = ROOT }
+		2407 = { owned_by = ROOT controlled_by = ROOT }
+	}
+	global_tax_modifier = 0.05
+	global_unrest = 1
+}

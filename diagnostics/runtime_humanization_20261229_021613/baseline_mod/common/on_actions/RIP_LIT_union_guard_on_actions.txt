@@ -1,0 +1,11 @@
+# RIP - the guard on the Lithuanian Ruthenian palatinates (see
+# common/scripted_triggers/lit_union_triggers.txt). EU4 merges on_action blocks
+# across files. Scope is the province, FROM is the old owner; after the hand-back
+# the hook fires again with FROM = Poland, which fails the reform check, so there
+# is no loop.
+on_province_owner_change = {
+	if = {
+		limit = { lit_union_guard_applies = yes }
+		cede_province = FROM
+	}
+}

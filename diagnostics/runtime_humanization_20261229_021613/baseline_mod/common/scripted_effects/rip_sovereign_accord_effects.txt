@@ -1,0 +1,98 @@
+# Reconcile every month. A gap in control, alliance or independence resets
+# the waiting period. A concluded treaty resumes its bonus on reconciliation.
+# If an unconcluded signatory ceases to exist, clear the signature and start
+# the five-year refusal cooldown so the sponsor can negotiate a replacement
+# rather than remaining permanently locked out.
+# Until conclusion, a five-year modifier shows the player the running count.
+rip_update_sovereign_accord = {
+	if = {
+		limit = { has_country_flag = $signed$ }
+		if = {
+			limit = { rip_sovereign_accord_active = { signed = $signed$ opinion = $opinion$ partner = $partner$ } }
+			if = {
+				limit = { NOT = { has_country_flag = $held$ } }
+				set_country_flag = $held$
+				if = {
+					limit = { NOT = { has_country_flag = $concluded$ } }
+					add_country_modifier = { name = $maturing$ duration = 1825 }
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = $concluded$
+					NOT = { has_country_modifier = $reward$ }
+				}
+				add_country_modifier = { name = $reward$ duration = -1 }
+			}
+		}
+		else = {
+			clr_country_flag = $held$
+			if = {
+				limit = { has_country_modifier = $maturing$ }
+				remove_country_modifier = $maturing$
+			}
+			if = {
+				limit = { has_country_modifier = $reward$ }
+				remove_country_modifier = $reward$
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = $concluded$ }
+					NOT = {
+						any_known_country = {
+							has_opinion_modifier = { who = ROOT modifier = $opinion$ }
+						}
+					}
+				}
+				clr_country_flag = $signed$
+				set_country_flag = $refused$
+			}
+		}
+	}
+}
+
+rip_update_sovereign_accords = {
+	if = {
+		limit = {
+			has_country_flag = rip_dniester_accord_signed
+			NOT = { has_country_flag = rip_dniester_accord_concluded }
+			owns_or_non_sovereign_subject_of = 1756
+		}
+		clr_country_flag = rip_dniester_accord_signed
+		clr_country_flag = rip_dniester_accord_held
+		if = {
+			limit = { has_country_modifier = rip_dniester_accord_maturing }
+			remove_country_modifier = rip_dniester_accord_maturing
+		}
+	}
+	rip_update_sovereign_accord = {
+		signed = rip_hadiach_accord_signed
+		opinion = rip_hadiach_accord_opinion
+		partner = rip_accord_hadiach_partner
+		held = rip_hadiach_accord_held
+		concluded = rip_hadiach_accord_concluded
+		reward = rip_hadiach_accord_reward
+		maturing = rip_hadiach_accord_maturing
+		refused = rip_hadiach_accord_refused
+	}
+	rip_update_sovereign_accord = {
+		signed = rip_kyiv_accord_signed
+		opinion = rip_kyiv_accord_opinion
+		partner = rip_accord_kyiv_partner
+		held = rip_kyiv_accord_held
+		concluded = rip_kyiv_accord_concluded
+		reward = rip_kyiv_accord_reward
+		maturing = rip_kyiv_accord_maturing
+		refused = rip_kyiv_accord_refused
+	}
+	rip_update_sovereign_accord = {
+		signed = rip_dniester_accord_signed
+		opinion = rip_dniester_accord_opinion
+		partner = rip_accord_dniester_partner
+		held = rip_dniester_accord_held
+		concluded = rip_dniester_accord_concluded
+		reward = rip_dniester_accord_reward
+		maturing = rip_dniester_accord_maturing
+		refused = rip_dniester_accord_refused
+	}
+}

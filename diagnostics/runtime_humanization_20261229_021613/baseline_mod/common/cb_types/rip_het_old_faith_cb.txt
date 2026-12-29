@@ -1,0 +1,21 @@
+# =============================================================================
+# rip_het_old_faith_cb.txt - Hetmanate (HET) war for the Orthodox lands
+#
+# Country: Hetmanate (HET)
+# Events: events/RIP_HET_HetmanateOrthodoxCrusade.txt (het_orthodox.1.a, .2.a)
+# War Goal: take_province_protect_eastern_christians
+#           (common/wargoal_types/rip_zaz_wargoals.txt)
+#
+# Granted against the Commonwealth, or against Poland where the Commonwealth was
+# never formed. The war goal is the defender's Orthodox provinces; the crusade
+# casus belli would not do, since its goal is Constantinople alone.
+# =============================================================================
+
+cb_het_defend_the_old_faith = {
+	valid_for_subject = no
+
+	is_triggered_only = yes
+	months = 120
+
+	war_goal = take_province_protect_eastern_christians
+}

@@ -1,0 +1,242 @@
+zlk_settlements_missions = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		tag = ZLK
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	rip_zlk_homes = {
+		icon = mission_early_game_buildings
+		required_missions = { }
+		position = 1
+		trigger = {
+			any_owned_province = { rip_green_wedge_province = yes }
+		}
+		effect = {
+			add_adm_power = 25
+			add_country_modifier = { name = rip_zlk_settlement_roll duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rip_zlk_workshops = {
+		icon = mission_early_game_buildings
+		required_missions = { rip_zlk_homes }
+		position = 2
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 2
+				rip_green_wedge_province = yes OR = { has_building = workshop has_building = counting_house }
+			}
+		}
+		effect = {
+			add_country_modifier = { name = rip_zlk_household_compact duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rip_zlk_charter = {
+		icon = mission_early_game_buildings
+		required_missions = { rip_zlk_workshops }
+		position = 3
+		trigger = {
+			stability = 1
+			num_of_owned_provinces_with = {
+				value = 3
+				rip_green_wedge_province = yes
+			}
+		}
+		effect = {
+			add_country_modifier = { name = rip_zlk_local_charter duration = 9125 }
+		}
+		ai_weight = { factor = 500 }
+	}
+}
+
+zlk_routes_missions = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		tag = ZLK
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	rip_zlk_routes = {
+		icon = mission_dominate_home_trade_node
+		required_missions = { }
+		position = 1
+		trigger = {
+			any_owned_province = { rip_green_wedge_province = yes OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange } }
+		}
+		effect = {
+			add_country_modifier = { name = rip_zlk_route_watch duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rip_zlk_markets = {
+		icon = mission_dominate_home_trade_node
+		required_missions = { rip_zlk_routes }
+		position = 2
+		trigger = {
+			OR = {
+				navy_size = 4
+				num_of_owned_provinces_with = {
+					value = 2
+					rip_green_wedge_province = yes OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange }
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = { name = rip_zlk_market_compact duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rip_zlk_neighbors = {
+		icon = mission_dominate_home_trade_node
+		required_missions = { rip_zlk_markets }
+		position = 3
+		trigger = {
+			is_at_war = no
+			OR = {
+				any_neighbor_country = { has_opinion = { who = ROOT value = 100 } }
+				AND = { is_subject = yes overlord = { has_opinion = { who = ROOT value = 100 } } }
+				num_of_owned_provinces_with = {
+					value = 4
+					rip_green_wedge_province = yes
+				}
+			}
+		}
+		effect = {
+			add_dip_power = 35
+			add_country_modifier = { name = rip_zlk_passage duration = 9125 }
+		}
+		ai_weight = { factor = 500 }
+	}
+}
+
+srk_settlements_missions = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		tag = SRK
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	rip_srk_homes = {
+		icon = mission_early_game_buildings
+		required_missions = { }
+		position = 1
+		trigger = {
+			any_owned_province = { rip_grey_wedge_province = yes }
+		}
+		effect = {
+			add_adm_power = 25
+			add_country_modifier = { name = rip_srk_settlement_roll duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rip_srk_workshops = {
+		icon = mission_early_game_buildings
+		required_missions = { rip_srk_homes }
+		position = 2
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 2
+				rip_grey_wedge_province = yes OR = { has_building = workshop has_building = counting_house }
+			}
+		}
+		effect = {
+			add_country_modifier = { name = rip_srk_household_compact duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rip_srk_charter = {
+		icon = mission_early_game_buildings
+		required_missions = { rip_srk_workshops }
+		position = 3
+		trigger = {
+			stability = 1
+			num_of_owned_provinces_with = {
+				value = 3
+				rip_grey_wedge_province = yes
+			}
+		}
+		effect = {
+			add_country_modifier = { name = rip_srk_local_charter duration = 9125 }
+		}
+		ai_weight = { factor = 500 }
+	}
+}
+
+srk_routes_missions = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		tag = SRK
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	rip_srk_routes = {
+		icon = mission_build_up_to_force_limit
+		required_missions = { }
+		position = 1
+		trigger = {
+			any_owned_province = { rip_grey_wedge_province = yes fort_level = 2 }
+		}
+		effect = {
+			add_country_modifier = { name = rip_srk_route_watch duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rip_srk_markets = {
+		icon = mission_dominate_home_trade_node
+		required_missions = { rip_srk_routes }
+		position = 2
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 2
+				rip_grey_wedge_province = yes OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange }
+			}
+		}
+		effect = {
+			add_country_modifier = { name = rip_srk_market_compact duration = 7300 }
+		}
+		ai_weight = { factor = 500 }
+	}
+
+	rip_srk_neighbors = {
+		icon = mission_dominate_home_trade_node
+		required_missions = { rip_srk_markets }
+		position = 3
+		trigger = {
+			is_at_war = no
+			OR = {
+				any_neighbor_country = { has_opinion = { who = ROOT value = 100 } }
+				AND = { is_subject = yes overlord = { has_opinion = { who = ROOT value = 100 } } }
+				num_of_owned_provinces_with = {
+					value = 4
+					rip_grey_wedge_province = yes
+				}
+			}
+		}
+		effect = {
+			add_dip_power = 35
+			add_country_modifier = { name = rip_srk_passage duration = 9125 }
+		}
+		ai_weight = { factor = 500 }
+	}
+}

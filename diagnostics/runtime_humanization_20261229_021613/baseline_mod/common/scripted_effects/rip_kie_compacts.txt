@@ -1,0 +1,13 @@
+# Older saves record the missions but predate the two continuity flags.
+rip_kie_record_missions_effect = {
+	hidden_effect = {
+		if = {
+			limit = { mission_completed = KIE_brotherhood_schools }
+			set_country_flag = rip_kie_city_schools
+		}
+		if = {
+			limit = { mission_completed = KIE_cossack }
+			set_country_flag = rip_kie_host_mustered
+		}
+	}
+}

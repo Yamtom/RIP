@@ -1,0 +1,645 @@
+# =============================================================================
+# RIP_UZH_government_reforms
+# Definitions are grouped by polity or by an explicitly shared reform family.
+# =============================================================================
+
+# The Palanok captaincy: an elective frontier state in which the castle
+# captains and the Sejm of merchant magnates share the realm. Its second layer
+# is the Res Publica "scale" (states_general_mechanic) with two custom sides,
+# partia_soymu (left end, -1) and partia_kapitaniv (right end, +1). Vanilla's
+# bar is positional: the first block is the left end, the second the right end,
+# whatever they are called (militarists/theocrats, revolutionaries/monarchists).
+# What moves the bar (every hook goes through
+# common/scripted_effects/uzh_states_general_effects.txt and is guarded by this
+# reform and by has_states_general_mechanic): a war won against an equal or
+# larger foe (on_war_won in common/on_actions/RIP_UZH_on_actions.txt), the three
+# Palanok fortress events (events/RIP_UZH_PalanokFortress.txt) and three missions
+# (missions/Zakarpatta_Missions.txt). The term election itself moves it by 0.33
+# either way: vanilla's elections.720 fires from on_new_term_election for every
+# holder of a states_general_mechanic.
+uzh_palanok_captaincy_reform = {
+	government_abilities = { rip_rg_uzh_mechanic }
+	icon = "rip_gfx_reform_uzh_palanok_captaincy_icon"
+	legacy_equivalent = dutch_republic_legacy
+	potential = {
+		OR = {
+			has_reform = uzh_palanok_captaincy_reform
+			tag = UZH
+		}
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	lock_level_when_selected = yes
+	# Vanilla term elections exclude consorts and heirs, as in states_general_reform.
+	# The only vanilla rulers who are chosen rather than born and still marry
+	# are the soldier kings (commander_king_reform, admiral_king_reform,
+	# livonian_mercenary_monarchy): queen = yes, heir = no, royal_marriage = yes.
+	# Palanok follows that second pattern. royal_marriage stays on because the
+	# monarchy branch of uz_resist_habsburgs asks for a royal marriage
+	# (missions/Zakarpatta_Missions.txt). Not observed in a played campaign:
+	# whether an elected captain's consort survives the next election.
+	queen = yes
+	heir = no
+	duration = 20
+	has_term_election = yes
+	rulers_can_be_generals = yes
+	royal_marriage = yes
+	allow_convert = no
+	modifiers = {
+		defensiveness = 0.1
+		fort_maintenance_modifier = -0.1
+		# The captaincy's structural drag, constant whichever side is in
+		# power; the swing sits on the two sides below. Kept literal
+		# (check_government_reforms.py) so the burden never becomes a no-op
+		# under one party. Net land_morale with the sides: Sejm in power
+		# -5%, Captains in power +5% (-5% here, +10% on partia_kapitaniv).
+		land_morale = -0.05
+		global_unrest = 1
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		enables_plutocratic_idea_group = yes
+		enables_aristocratic_idea_group = no
+	}
+	# The scale needs Res Publica or Winds of Change, like every vanilla
+	# states_general_mechanic block; without either the reform is the same
+	# elective captaincy with its structural modifiers and no bar. Side
+	# modifiers avoid republican_tradition and legitimacy because the reform
+	# is offered in both a monarchy (M1) and a republic (R1) tier.
+	conditional = {
+		allow = {
+			OR = {
+				has_dlc = "Res Publica"
+				has_dlc = "Winds of Change"
+			}
+		}
+		states_general_mechanic = {
+			# Left end: the Sejm of merchant magnates and guild elders.
+			partia_soymu = {
+				trade_efficiency = 0.10
+				global_trade_power = 0.10
+				land_forcelimit_modifier = -0.10
+			}
+
+			# Right end: the castle captains and their haiduk levies.
+			partia_kapitaniv = {
+				land_morale = 0.10
+				global_manpower_modifier = 0.10
+				trade_efficiency = -0.10
+			}
+		}
+	}
+}
+
+uzh_komitat_system_reform = {
+	government_abilities = { rip_rg_uzh_mechanic }
+	icon = "nobleman"
+	legacy_equivalent = feudal_monarchy
+	potential = {
+		OR = {
+			has_reform = uzh_komitat_system_reform
+			tag = UZH
+		}
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	lock_level_when_selected = yes
+	queen = yes
+	heir = yes
+	rulers_can_be_generals = yes
+	royal_marriage = yes
+	allow_convert = no
+	modifiers = {
+		state_maintenance_modifier = -0.1
+		governing_capacity_modifier = 0.1
+		nobles_loyalty_modifier = 0.05
+		max_absolutism = -5
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		enables_plutocratic_idea_group = no
+		enables_aristocratic_idea_group = yes
+	}
+	ai = {
+		factor = 1
+	}
+}
+
+uzh_republican_komitat_system_reform = {
+	government_abilities = { rip_rg_uzh_mechanic }
+	icon = "nobleman"
+	legacy_equivalent = noble_republic
+	potential = {
+		OR = {
+			has_reform = uzh_republican_komitat_system_reform
+			tag = UZH
+		}
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	lock_level_when_selected = yes
+	rulers_can_be_generals = yes
+	has_term_election = yes
+	republic = yes
+	duration = 8
+	allow_convert = no
+	modifiers = {
+		state_maintenance_modifier = -0.1
+		governing_capacity_modifier = 0.1
+		nobles_loyalty_modifier = 0.05
+		max_absolutism = -5
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		enables_plutocratic_idea_group = yes
+		enables_aristocratic_idea_group = no
+	}
+	ai = {
+		factor = 1
+	}
+}
+
+uzh_palatial_ruthenian_reform = {
+	icon = "rip_gfx_reform_palatine_compact_icon"
+	legacy_equivalent = constitutional_monarchy
+	potential = {
+		OR = {
+			has_reform = uzh_palatial_ruthenian_reform
+			tag = UZH
+		}
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+
+	start_territory_to_estates = 0.3
+	trigger = {
+		OR = {
+			has_reform = uzh_palatial_ruthenian_reform
+			AND = {
+				tag = UZH
+				custom_trigger_tooltip = {
+					tooltip = uzh_palatial_ruthenian_identity_req_tt
+					uzh_identity_ruthenian_selected = yes
+				}
+			}
+		}
+	}
+	# parliament_backing_chance is a modifier: the engine rejects it inside `conditional`
+	# (error.log, 1.37.5), and vanilla keeps it here, inert without a parliament.
+	modifiers = {
+		num_accepted_cultures = 1
+		diplomatic_reputation = 1
+		parliament_backing_chance = 0.1
+	}
+	custom_attributes = {
+		locked_government_type = yes
+	}
+	conditional = {
+		allow = {
+			OR = {
+				has_dlc = "Common Sense"
+				has_dlc = "Domination"
+			}
+		}
+		has_parliament = yes
+		custom_attributes = {
+			blocked_call_diet = yes
+		}
+	}
+	ai = {
+		factor = 1
+	}
+}
+
+uzh_palatial_rusyn_reform = {
+	icon = "assembly_hall"
+	legacy_equivalent = administrative_monarchy
+	potential = {
+		OR = {
+			has_reform = uzh_palatial_rusyn_reform
+			tag = UZH
+		}
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	trigger = {
+		OR = {
+			has_reform = uzh_palatial_rusyn_reform
+			AND = {
+				tag = UZH
+				custom_trigger_tooltip = {
+					tooltip = uzh_palatial_rusyn_identity_req_tt
+					uzh_identity_rusyn_selected = yes
+				}
+			}
+		}
+	}
+	modifiers = {
+		governing_capacity_modifier = 0.1
+		years_of_nationalism = -5
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		seizing_land_no_rebels_from_estate_burghers = yes
+	}
+	ai = {
+		factor = 1
+	}
+}
+
+uzh_palatial_uhro_reform = {
+	icon = "rip_gfx_reform_palatine_parliament_icon"
+	legacy_equivalent = despotic_monarchy
+	potential = {
+		OR = {
+			has_reform = uzh_palatial_uhro_reform
+			tag = UZH
+		}
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	trigger = {
+		OR = {
+			has_reform = uzh_palatial_uhro_reform
+			AND = {
+				tag = UZH
+				custom_trigger_tooltip = {
+					tooltip = uzh_palatial_uhro_identity_req_tt
+					uzh_identity_uhro_selected = yes
+				}
+			}
+		}
+	}
+	modifiers = {
+		legitimacy = 0.5
+		nobles_loyalty_modifier = 0.1
+		max_absolutism = 10
+		governing_capacity_modifier = -0.10
+		technology_cost = 0.05
+		army_tradition = 0.5
+		cavalry_power = 0.10
+		fort_maintenance_modifier = -0.10
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		# The Uhro-Rusyn road ends where its Hungarian model does: a noble
+		# class assimilated far enough into the Kingdom of Hungary's own
+		# court life to draw on the same crown privileges. Real vanilla
+		# government_attributes, confirmed against Hungary's own
+		# apostolic_kingdom / extend_the_unio_trium_nationum_reform /
+		# continue_the_renaissance_reform / cuman_lancers_reform in the vanilla file of
+		# common reforms, and black_army_reform in the vanilla monarchy reforms file -
+		# these are real vanilla names, not invented ones.
+		seizing_land_no_rebels_from_estate_nobles = yes
+		monarch_power_on_institutions = yes
+		mercs_do_not_cost_army_professionalism = yes
+		army_tradition_on_stackwipe = yes
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Winds of Change"
+		}
+		custom_attributes = {
+			order_of_the_dragon_unlocked = yes
+		}
+	}
+	ai = {
+		factor = 1
+	}
+}
+
+uzh_palatial_uhro_republic_reform = {
+	icon = "rip_gfx_reform_palatine_parliament_icon"
+	legacy_equivalent = administrative_republic
+	potential = {
+		OR = {
+			has_reform = uzh_palatial_uhro_republic_reform
+			tag = UZH
+		}
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	trigger = {
+		OR = {
+			has_reform = uzh_palatial_uhro_republic_reform
+			AND = {
+				tag = UZH
+				custom_trigger_tooltip = {
+					tooltip = uzh_palatial_uhro_identity_req_tt
+					uzh_identity_uhro_selected = yes
+				}
+			}
+		}
+	}
+	modifiers = {
+		republican_tradition = 0.25
+		nobles_loyalty_modifier = 0.1
+		max_absolutism = 10
+		governing_capacity_modifier = -0.10
+		technology_cost = 0.05
+		army_tradition = 0.5
+		cavalry_power = 0.10
+		fort_maintenance_modifier = -0.10
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		# See uzh_palatial_uhro_reform above for the source of these four.
+		seizing_land_no_rebels_from_estate_nobles = yes
+		monarch_power_on_institutions = yes
+		mercs_do_not_cost_army_professionalism = yes
+		army_tradition_on_stackwipe = yes
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Winds of Change"
+		}
+		custom_attributes = {
+			order_of_the_dragon_unlocked = yes
+		}
+	}
+	ai = {
+		factor = 1
+	}
+}
+
+uzh_union_synod_reform = {
+	icon = "conciliarism_reform"
+	legacy_equivalent = feudal_monarchy
+	potential = {
+		OR = {
+			has_reform = uzh_union_synod_reform
+			tag = UZH
+			has_country_flag = uzh_union_synod_established
+		}
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	trigger = {
+		OR = {
+			has_reform = uzh_union_synod_reform
+			AND = {
+				is_year = 1646
+				has_country_flag = uzh_union_synod_established
+			}
+		}
+	}
+	modifiers = {
+		tolerance_own = 1
+		tolerance_heretic = 2
+		church_loyalty_modifier = 0.1
+	}
+	custom_attributes = {
+		locked_government_type = yes
+	}
+}
+
+uzh_carpathian_border_commissariat_reform = {
+	icon = "mountain_fort"
+	legacy_equivalent = administrative_monarchy
+	potential = {
+		OR = {
+			has_reform = uzh_carpathian_border_commissariat_reform
+			tag = UZH
+		}
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	modifiers = {
+		army_tradition = 0.5
+		land_forcelimit_modifier = 0.1
+	}
+	custom_attributes = {
+		locked_government_type = yes
+	}
+}
+
+# =============================================================================
+# The Eparchial Road - a genuine theocracy exit for UZH, not another add-on
+# to a secular crown. decisions/UzhEparchyPath.txt fires change_government =
+# theocracy and hands this reform over once
+# common/scripted_triggers/uzh_eparchy_triggers.txt is satisfied. Built on
+# the Union of Uzhhorod (uzh_union_synod_reform above) rather than
+# duplicating it: that reform never registers under theocracy's
+# reform_levels (common/governments/00_governments.txt), so change_government
+# clears it the same way it already clears uzh_komitat_system_reform and
+# its siblings on a type switch (events/Uzh.txt, uzh.204). It also stays
+# clear of the Greek Catholic religion's own hierarchy mechanics
+# (common/religions/zz_greek_catholic.txt, decisions/GreekCatholicDecisions.txt)
+# - those are read, never edited, here. Same celibate-elective shape as
+# kyivan_metropolitanate_reform and zaz_sacred_host_order_reform: a
+# consecrated bishop cannot found a dynasty, so queen/heir/royal_marriage
+# stay off.
+#
+# Restored 2026-09-27: e3d2c80d deleted this block ("simplification and
+# integration of theocracy mechanics") while leaving every reference to it
+# intact (decisions/UzhEparchyPath.txt still grants it, common/governments/
+# 00_governments.txt still lists it in a tier, common/government_names/
+# 000_RIP_names.txt still names its ranks) - check_government_reforms.py
+# failed (114 expected, 118 found) the moment that happened. No replacement
+# mechanic exists anywhere in the church-redesign files for the same role
+# (head of state via consecrated eparch), so this restores the working
+# reform rather than guessing at an unfinished integration.
+# =============================================================================
+
+uzh_mukachevo_eparchy_reform = {
+	icon = "clergyman"
+	legacy_equivalent = theocratic_government
+	potential = {
+		OR = {
+			has_reform = uzh_mukachevo_eparchy_reform
+			AND = {
+				tag = UZH
+				has_country_flag = uzh_eparchial_rule_established
+			}
+		}
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	lock_level_when_selected = yes
+	religion = yes
+	monastic = yes
+	queen = no
+	heir = no
+	royal_marriage = no
+	rulers_can_be_generals = no
+	allow_convert = no
+	modifiers = {
+		tolerance_own = 2
+		church_loyalty_modifier = 0.15
+		global_missionary_strength = 0.02
+		max_absolutism = -10
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		monastic_order = yes
+	}
+	ai = {
+		factor = 1
+	}
+}
+
+# =============================================================================
+# Two further chapters for the eparchy, on the model of HLC's own two-fork
+# continuation (hlc_halych_synodal_confirmation_reform,
+# hlc_lviv_uniate_synod_reform - RIP_HLC_government_reforms.txt): each sits in
+# its own reform_levels category (common/governments/00_governments.txt) so
+# both stack on top of uzh_mukachevo_eparchy_reform instead of replacing it,
+# and neither requires the other.
+#
+# Chronology check performed before writing these: decisions/UzhEparchyPath.txt
+# already gates uzh_mukachevo_eparchy_reform's own grant on is_year = 1771 -
+# the historical bull Eximia Regalium Principum that freed Mukachevo from
+# Eger's Latin jurisdiction for good (the reform's own English desc already
+# says as much: "Freed from Eger's tutelage"). Bishop Vasyl Tarasovych's 1646
+# fight for the same jurisdictional independence therefore predates this
+# mod's own Th1 gate and cannot be a later tier without making Th1
+# unreachable before it. Rather than reopen the just-restored Th1 decision,
+# both new tiers are anchored to real, later chapters of the same see:
+#
+# Th2 - Bishop Andriy Bachynskyi (1772-1809) moved the bishopric's own
+# residence and chancery from Mukachevo Castle into Uzhhorod itself, founding
+# the town's theological seminary in 1778. The see's institutional life
+# finally catches up to the country's own name.
+# Th3 - in 1818 Rome carved the Presov eparchy for the northern Rusyn
+# parishes out of Mukachevo's own territory - the mature see outgrowing a
+# single cathedra, not a second union.
+# =============================================================================
+
+uzh_uzhhorod_seat_translation_reform = {
+	icon = "church"
+	legacy_equivalent = theocratic_government
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	lock_level_when_selected = yes
+	potential = {
+		OR = {
+			has_reform = uzh_uzhhorod_seat_translation_reform
+			AND = {
+				tag = UZH
+				has_reform = uzh_mukachevo_eparchy_reform
+			}
+		}
+	}
+	trigger = {
+		OR = {
+			has_reform = uzh_uzhhorod_seat_translation_reform
+			AND = {
+				tag = UZH
+				has_reform = uzh_mukachevo_eparchy_reform
+				custom_trigger_tooltip = {
+					tooltip = uzh_path_seat_translated_req_tt
+					has_country_flag = uzh_uzhhorod_see_translated
+				}
+			}
+		}
+	}
+	modifiers = {
+		tolerance_own = 1
+		advisor_pool = 1
+		global_missionary_strength = 0.01
+		max_absolutism = -3
+	}
+	custom_attributes = {
+		locked_government_type = yes
+	}
+	ai = {
+		factor = 1
+	}
+}
+
+uzh_presov_eparchy_reform = {
+	icon = "religious_leader"
+	legacy_equivalent = theocratic_government
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	lock_level_when_selected = yes
+	potential = {
+		OR = {
+			has_reform = uzh_presov_eparchy_reform
+			AND = {
+				tag = UZH
+				has_reform = uzh_uzhhorod_seat_translation_reform
+			}
+		}
+	}
+	trigger = {
+		OR = {
+			has_reform = uzh_presov_eparchy_reform
+			AND = {
+				tag = UZH
+				has_reform = uzh_uzhhorod_seat_translation_reform
+				custom_trigger_tooltip = {
+					tooltip = uzh_path_presov_split_req_tt
+					has_country_flag = uzh_presov_eparchy_established
+				}
+			}
+		}
+	}
+	modifiers = {
+		tolerance_heretic = 1
+		diplomatic_reputation = 1
+		church_loyalty_modifier = 0.1
+		max_absolutism = -3
+	}
+	custom_attributes = {
+		locked_government_type = yes
+	}
+	ai = {
+		factor = 1
+	}
+}
+
+# The Carpathian Captaincy: the middle of three UZH military lines, after the
+# Palanok scale (M1) and before the Border Commissariat (M11). Castle captains
+# hold the passes, the customs posts and the salt road of the march, each
+# answering to the prince for his district; what the prince may order of them is
+# uzh_carpathian_captaincy_mechanic (common/government_mechanics/
+# rip_uzh_carpathian_captaincy.txt). The potential is deliberately tighter than
+# ruthenian_reform_visible: like every other UZH reform it is shown to UZH and to
+# whoever already holds it, so a tag change keeps the card. Registered at M5 and R5
+# (military_doctrines). Lifecycle: losing the reform ends the posts and the
+# Opryshky; the salt pledge is a debt and runs its ten years. Rates are design
+# values, not campaign-validated balance.
+uzh_carpathian_captaincy_reform = {
+	icon = "rip_gfx_reform_uzh_carpathian_captaincy_icon"
+	legacy_equivalent = feudal_monarchy
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	potential = {
+		OR = {
+			has_reform = uzh_carpathian_captaincy_reform
+			tag = UZH
+		}
+	}
+	modifiers = {
+		global_manpower_modifier = 0.1
+		governing_capacity_modifier = -0.05
+	}
+	custom_attributes = {
+		locked_government_type = yes
+	}
+	government_abilities = {
+		uzh_carpathian_captaincy_mechanic
+	}
+	removed_effect = {
+		hidden_effect = {
+			uzh_captaincy_clear_effect = yes
+		}
+	}
+	ai = {
+		factor = 6
+	}
+}

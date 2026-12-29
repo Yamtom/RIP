@@ -1,0 +1,150 @@
+# RIP - Shared Magnates estate.
+# Country access is grouped below: Commonwealth, Halych, Podillia, Volhynia.
+
+estate_magnates = {
+	icon = 16
+
+	trigger = {
+		exists = yes
+		OR = {
+			# Commonwealth crowns
+			AND = {
+				OR = {
+					tag = PLC
+					tag = POL
+					tag = LIT
+				}
+				OR = {
+					has_reform = polish_elective_monarchy
+					has_reform = polish_great_sejm
+					has_reform = grand_duchy_reform
+					has_reform = lit_union_of_two_nations_reform
+					has_reform = lit_separate_crown_reform
+				}
+			}
+			# Halych
+			has_reform = hlc_magnate_assembly_reform
+			has_reform = hlc_boyar_republic_reform
+			has_reform = hlc_boyar_oligarchy_reform
+			# Podillia
+			# The Magnate Compact retains the crown. Its reform ID predates the current design.
+			has_reform = pdl_magnate_republic_reform
+			has_reform = pdl_magnate_dominion_reform
+			# Volhynia: the voivode's council, and the sejmik republic in which
+			# the magnate senate elects the voivode
+			has_reform = vln_voivode_council
+			has_reform = vln_sejmik_republic_reform
+		}
+		NOT = { has_estate = estate_vaisyas }
+		NOT = { has_estate = estate_jains }
+		NOT = { has_estate = estate_brahmins }
+		is_nomad = no
+		is_colonial_nation = no
+		# Access outside a monarchy requires one of the listed reforms.
+		OR = {
+			government = monarchy
+			has_reform = pdl_magnate_republic_reform
+			has_reform = hlc_boyar_republic_reform
+			has_reform = hlc_boyar_oligarchy_reform
+			has_reform = vln_sejmik_republic_reform
+		}
+	}
+
+	# The magnates are worth having and expensive to keep. Angry, they are the
+	# reason a levy does not arrive.
+	country_modifier_happy = {
+		production_efficiency = 0.1
+		yearly_corruption = -0.1
+		cavalry_power = 0.05
+	}
+	country_modifier_neutral = {
+		production_efficiency = 0.05
+	}
+	country_modifier_angry = {
+		global_unrest = 2
+		stability_cost_to_declare_war = 2
+		global_trade_goods_size_modifier = -0.1
+	}
+
+	land_ownership_modifier = {
+		magnates_loyalty_modifier = 0.2
+	}
+
+	province_independence_weight = {
+		factor = 1
+		modifier = {
+			factor = 0.1
+			NOT = { development = 5 }
+		}
+		modifier = {
+			factor = 2
+			development = 20
+		}
+		modifier = {
+			factor = 1.5
+			region = ruthenia_region
+		}
+		modifier = {
+			factor = 0.5
+			is_territorial_core = owner
+		}
+	}
+
+	base_influence = 10
+
+	influence_modifier = {
+		desc = EST_HIGH_DEVELOPMENT_PROVINCE
+		trigger = {
+			any_owned_province = {
+				development = 30
+			}
+		}
+		influence = 5
+	}
+
+	influence_modifier = {
+		desc = rip_est_magnates_latifundia
+		trigger = {
+			num_of_owned_provinces_with = {
+				value = 5
+				region = ruthenia_region
+				base_production = 5
+			}
+		}
+		influence = 10
+	}
+
+	loyalty_modifier = {
+		desc = rip_est_magnates_the_offices_are_ours
+		trigger = {
+			has_country_modifier = lit_offices_closed
+		}
+		loyalty = 10
+	}
+
+	loyalty_modifier = {
+		desc = rip_est_magnates_the_crown_presses
+		trigger = {
+			absolutism = 60
+		}
+		loyalty = -15
+	}
+
+	color = { 175 35 196 }
+
+	privileges = {
+		estate_magnates_land_rights
+		estate_magnates_folwarks
+		estate_magnates_private_banners
+		estate_magnates_supremacy_over_szlachta
+		estate_magnates_anti_absolutism
+		estate_magnates_curtail_cossacks
+	}
+
+	agendas = {
+		estate_magnates_agenda_develop_latifundium
+		estate_magnates_agenda_hire_advisor
+	}
+
+	influence_from_dev_modifier = 1
+}

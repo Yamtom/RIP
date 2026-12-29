@@ -1,0 +1,458 @@
+# =============================================================================
+# RIP_shared_ruthenian_government_reforms
+# Definitions are grouped by polity or by an explicitly shared reform family.
+# =============================================================================
+
+ruthenian_principality_reform = {
+	icon = "rip_gfx_reform_ruthenian_banner_icon"
+	legacy_equivalent = principality_legacy
+	potential = {
+		ruthenian_reform_visible = yes
+	}
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	lock_level_when_selected = yes
+	allow_convert = no
+	queen = yes
+	heir = yes
+	rulers_can_be_generals = no
+	royal_marriage = yes
+	modifiers = {
+		state_governing_cost = -0.1
+		vassal_income = 0.25
+		liberty_desire_from_subject_development = -0.15
+	}
+	custom_attributes = {
+		locked_government_type = yes
+	}
+}
+
+# The udil as a government, not only as a tenure.
+#
+# Granted by script only, which is what potential = { has_reform = <itself> }
+# means - vanilla writes fourteen reforms that way, kalmar_union among them. It
+# has two grant sites.
+#
+# The first is trade_city_reform inside kyivan_rus_reform (twice, one per Mare
+# Nostrum conditional): the engine hands it to the country that a Kyivan Rus
+# realm turns out of a province as a trading city, and on_country_released in
+# common/on_actions/RIP_KIE_on_actions.txt then makes that country a princedom
+# of the realm. That was the original design: Kyivan Rus makes a trading city
+# and the new subject comes out an appanage. An earlier comment here said it can
+# never fire because only a merchant republic makes trading cities. That is
+# wrong as to the conditional: vanilla monarchies (plutocratic_reform,
+# livonian_trade_monarchy) carry the same can_form_trade_league + trade_city_reform
+# pair. Run in the game (1.37.5, 21 Nov 2026): a country that gained
+# kyivan_rus_reform gained can_form_trade_league and can_use_trade_post, and a
+# scripted `release` did NOT fire on_country_released. Not checked: whether such a
+# country can lead a Trade League (the vanilla text says "Leader must also be a
+# Merchant Republic"), create a trading city, have this reform accepted as the
+# city's, and fire the hook for it.
+#
+# The first is trade_city_reform, the engine hook that fires when a country turns
+# a province into a trading city: kyivan_rus_reform and kyivan_shogunate_reform
+# both carry it under Mare Nostrum, so Kyivan Rus makes a trading city and the
+# new country is born an appanage; the event kyiv_trade_cities.1
+# (events/RIP_KIE_KyivTradeCities.txt, booked by on_province_owner_change in
+# common/on_actions/RIP_KIE_on_actions.txt) then makes it the founder's udil
+# (a princedom, or a senior_udil under the Seniorate). This is the original design
+# of the mod, restored on the author's instruction after the 1512b9da rebalance
+# had taken it out of the Seniorate. Measured in 1.37.5 (2026-11-21, in the game):
+# Both reforms allow trade leagues without granting merchant republic status.
+# A league leader sees Create Trading City in its provinces; the tooltip and
+# confirmation identify this appanage reform. The engine fires neither
+# on_country_released nor on_create_client_state for the new country, and at the
+# change of owner of its capital the country holds no reform yet, so the hook
+# listens for that change and books the event for the next day.
+#
+# The second grant site is rip_grant_the_udil in
+# common/new_diplomatic_actions/RIP_KIE_diplomatic_actions.txt, which turns
+# an ordinary vassal into an udil - the subject type from
+# common/subject_types/RIP_shared_ruthenian_subject_types.txt and this government together.
+# Once a kyiv_path_* reform replaces kyivan_rus_reform, the first site is gone with it.
+# common/subject_types/RIP_shared_ruthenian_subject_types.txt and this government
+# together. That one needs no league.
+#
+# The payload used to be the trading city's - trade efficiency, burgher influence,
+# plutocratic ideas, the free city icon - because that is where it came from. It
+# is the udil's now. What an udil is for is putting men in the field for the
+# senior prince, and what holds it is the family, so that is what it pays:
+# force limit and manpower for the levy, noble influence for the backing, and no
+# absolutism at all, because a prince holding of a prince has none. The cheaper
+# development is the one thing kept from the trading-city origin, since a portion
+# granted to be settled is still a portion granted to be settled.
+#
+# All five values sit inside the range vanilla uses for the same modifiers in its
+# own reforms - force limit 0.15 against a vanilla span of -0.33 to 0.25, manpower
+# 0.15 at vanilla's median, noble influence 0.1 under vanilla's 0.15 ceiling - and
+# five modifiers is inside vanilla's own median of three and maximum of eight.
+principality_appanage = {
+	icon = "nobleman"
+	legacy_equivalent = principality_legacy
+	allow_normal_conversion = no
+	potential = {
+		has_reform = principality_appanage
+	}
+	replacement_on_independence_war = feudalism_reform
+	lock_level_when_selected = yes
+	queen = yes
+	heir = yes
+	royal_marriage = yes
+	maintain_dynasty = yes
+	rulers_can_be_generals = yes
+	modifiers = {
+		land_forcelimit_modifier = 0.15
+		global_manpower_modifier = 0.15
+		nobles_influence_modifier = 0.1
+		development_cost = -0.1
+		max_absolutism = -20
+	}
+	fixed_rank = 1
+	custom_attributes = {
+		locked_government_type = yes
+		# The other way round from the trading city it used to be. A portion held
+		# by a kinsman and kept by his family is the aristocratic case, not the
+		# plutocratic one.
+		enables_aristocratic_idea_group = yes
+		enables_plutocratic_idea_group = no
+	}
+}
+
+elected_assemblies_reform = {
+	icon = "rip_gfx_reform_veche_icon"
+	legacy_equivalent = constitutional_monarchy
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			has_reform = elected_assemblies_reform
+			has_reform = kyivan_rus_reform
+		}
+	}
+	modifiers = {
+		min_autonomy_in_territories = -0.1
+		reform_progress_growth = 0.10
+		max_absolutism = -10
+	}
+}
+
+boyar_elite_reform = {
+	icon = "rip_gfx_reform_princes_council_icon"
+	legacy_equivalent = feudal_monarchy
+	potential = {
+		OR = {
+			has_reform = boyar_elite_reform
+			ruthenian_reform_visible = yes
+		}
+	}
+	allow_normal_conversion = yes
+	modifiers = {
+		army_tradition = 0.5
+		land_attrition = -0.1
+		nobles_influence_modifier = 0.1
+	}
+}
+
+sacred_regulation_reform = {
+	icon = "rip_gfx_reform_sacred_law_icon"
+	legacy_equivalent = enlightened_despotism
+	potential = {
+		OR = {
+			has_reform = sacred_regulation_reform
+			AND = {
+				ruthenian_reform_visible = yes
+				OR = {
+					religion = orthodox
+					religion = russian_orthodox
+					religion = greek_catholic
+				}
+			}
+		}
+	}
+	allow_normal_conversion = yes
+	modifiers = {
+		tolerance_own = 1
+		stability_cost_modifier = -0.1
+		max_absolutism = 5
+		yearly_patriarch_authority = 0.005
+	}
+}
+
+patriarch_engagement_reform = {
+	icon = "clergyman"
+	legacy_equivalent = feudal_monarchy
+	potential = {
+		OR = {
+			has_reform = patriarch_engagement_reform
+			AND = {
+				ruthenian_reform_visible = yes
+				OR = {
+					religion = orthodox
+					religion = russian_orthodox
+					religion = greek_catholic
+				}
+			}
+		}
+	}
+	allow_normal_conversion = yes
+	modifiers = {
+		missionary_maintenance_cost = -0.25
+		yearly_patriarch_authority = 0.005
+		church_loyalty_modifier = 0.1
+		max_absolutism = -5
+	}
+}
+
+merchant_nobility_reform = {
+	icon = "merchant"
+	legacy_equivalent = administrative_monarchy
+	potential = {
+		OR = {
+			has_reform = merchant_nobility_reform
+			ruthenian_reform_visible = yes
+		}
+	}
+	allow_normal_conversion = yes
+	modifiers = {
+		merchants = 1
+		burghers_influence_modifier = 0.1
+	}
+}
+
+open_trading_ports_reform = {
+	icon = "paper_money_map"
+	legacy_equivalent = administrative_monarchy
+	potential = {
+		OR = {
+			has_reform = open_trading_ports_reform
+			ruthenian_reform_visible = yes
+		}
+	}
+	allow_normal_conversion = yes
+	modifiers = {
+		global_own_trade_power = 0.1
+		center_of_trade_upgrade_cost = -0.15
+	}
+}
+
+assembly_houses_reform = {
+	icon = "man_on_podium"
+	legacy_equivalent = constitutional_monarchy
+	potential = {
+		OR = {
+			has_reform = assembly_houses_reform
+			ruthenian_reform_visible = yes
+		}
+	}
+	allow_normal_conversion = yes
+	different_religion_acceptance = 25
+	modifiers = {
+		global_unrest = -1
+		max_absolutism = -5
+	}
+	conditional = {
+		allow = {
+			OR = {
+				has_dlc = "Common Sense"
+				has_dlc = "Domination"
+			}
+		}
+		has_parliament = yes
+	}
+}
+
+considerable_bloodline_reform = {
+	icon = "king_highlighted"
+	legacy_equivalent = despotic_monarchy
+	potential = {
+		OR = {
+			has_reform = considerable_bloodline_reform
+			ruthenian_reform_visible = yes
+		}
+	}
+	allow_normal_conversion = yes
+	maintain_dynasty = yes
+	modifiers = {
+		max_absolutism = 5
+		legitimacy = 1
+	}
+}
+
+representation_monarchy_reform = {
+	icon = "legislative_sejm_reform"
+	legacy_equivalent = constitutional_monarchy
+	allow_normal_conversion = no
+	potential = {
+		OR = {
+			has_reform = representation_monarchy_reform
+			AND = {
+				has_reform = boyar_elite_reform
+				has_reform = kyivan_rus_reform
+			}
+		}
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Res Publica"
+		}
+		duration = 4
+		has_term_election = yes
+	}
+	# The boyar and princely interests as a real vanilla FACTION contest
+	# (base-game, no DLC gate - the states_general scale used to fake this),
+	# same pattern as common/factions/RIP_kru_factions.txt.
+	# common/factions/RIP_representation_monarchy_factions.txt. No dedicated
+	# button mechanic: kyivan_rus_reform (this reform's own prerequisite)
+	# already carries kyivan_seniority_mechanic's three buttons, and a second
+	# panel on the same country is exactly the stacking to avoid.
+	factions = {
+		rep_boyary
+		rep_knyazi
+	}
+	modifiers = {
+		global_unrest = -0.5
+		max_absolutism = -10
+	}
+}
+
+legislative_rada_reform = {
+	icon = "assembly_hall"
+	legacy_equivalent = constitutional_monarchy
+	potential = {
+		OR = {
+			has_reform = legislative_rada_reform
+			has_reform = representation_monarchy_reform
+			ruthenian_reform_visible = yes
+		}
+	}
+	allow_normal_conversion = yes
+	conditional = {
+		allow = {
+			OR = {
+				has_dlc = "Common Sense"
+				has_dlc = "Domination"
+			}
+		}
+		has_parliament = yes
+	}
+	modifiers = {
+		yearly_corruption = -0.05
+		advisor_cost = -0.1
+		max_absolutism = -5
+	}
+}
+
+divine_tsyisar_reform = {
+	icon = "king_highlighted"
+	legacy_equivalent = despotic_monarchy
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			has_reform = divine_tsyisar_reform
+			has_reform = considerable_bloodline_reform
+			has_reform = sacred_regulation_reform
+			has_reform = kyivan_rus_reform
+		}
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Third Rome"
+		}
+		claim_states = yes
+	}
+	modifiers = {
+		legitimacy = 1
+		global_unrest = -1
+		max_absolutism = 5
+	}
+}
+
+# Regional municipal charter. The historical institution was not uniquely
+# Volhynian, so the saved reform ID is retained while access follows culture.
+vln_magdeburg_rights = {
+	icon = "free_city"
+	legacy_equivalent = administrative_monarchy
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			has_reform = vln_magdeburg_rights
+			ruthenian_reform_visible = yes
+		}
+	}
+	trigger = {
+		OR = {
+			has_reform = vln_magdeburg_rights
+			AND = {
+				num_of_owned_provinces_with = {
+					value = 5
+					development = 10
+				}
+			}
+		}
+	}
+	modifiers = {
+		global_autonomy = -0.025
+		state_governing_cost = -0.05
+	}
+	government_abilities = {
+		rip_municipal_resolutions_mechanic
+	}
+	removed_effect = {
+		rip_gov_clear_municipal_effect = yes
+	}
+}
+
+rip_srodna_pratsia_reform = {
+	icon = "rip_gfx_reform_skovoroda_icon"
+	allow_normal_conversion = yes
+	valid_for_nation_designer = no
+	potential = {
+		OR = {
+			has_reform = rip_srodna_pratsia_reform
+			rip_diaspora_eligible_culture = yes
+		}
+	}
+	trigger = {
+		OR = {
+			has_reform = rip_srodna_pratsia_reform
+			has_institution = enlightenment
+		}
+	}
+	modifiers = {
+		advisor_pool = 1
+		production_efficiency = 0.10
+	}
+}
+
+# Regional cultural flowering; the old vln_ prefix remains for save safety.
+vln_ruthenian_renaissance_reform = {
+	icon = "man_on_podium"
+	legacy_equivalent = enlightened_despotism
+	allow_normal_conversion = yes
+	potential = {
+		OR = {
+			has_reform = vln_ruthenian_renaissance_reform
+			ruthenian_reform_visible = yes
+		}
+	}
+	trigger = {
+		OR = {
+			has_reform = vln_ruthenian_renaissance_reform
+			AND = {
+				has_institution = renaissance
+				custom_trigger_tooltip = {
+					tooltip = rip_three_developed_ruthenian_towns_tt
+					num_of_owned_provinces_with = {
+						value = 3
+						development = 20
+						rip_diaspora_eligible_culture_province = yes
+					}
+				}
+			}
+		}
+	}
+	modifiers = {
+		development_cost = -0.05
+		idea_cost = -0.025
+		prestige = 0.5
+	}
+}

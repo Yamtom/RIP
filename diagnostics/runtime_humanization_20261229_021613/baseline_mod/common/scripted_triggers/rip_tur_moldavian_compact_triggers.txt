@@ -1,0 +1,26 @@
+# Shared by the offer and both answers. A change of overlord or war
+# while a popup is open invalidates the proposed settlement.
+rip_tur_moldavian_compact_possible = {
+	is_year = 1538
+	NOT = { is_year = 1565 }
+	exists = TUR
+	exists = MOL
+	TUR = {
+		is_subject = no
+		is_at_war = no
+		owns_core_province = 151
+		owns_core_province = 1756
+		controls = 1756
+		is_neighbor_of = MOL
+	}
+	MOL = {
+		is_subject = yes
+		is_at_war = no
+		owns_core_province = 268
+		controls = 268
+		overlord = {
+			OR = { tag = POL tag = PLC }
+			is_at_war = no
+		}
+	}
+}

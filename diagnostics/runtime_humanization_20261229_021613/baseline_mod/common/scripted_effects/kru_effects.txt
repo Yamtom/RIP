@@ -1,0 +1,215 @@
+# =========================================================================
+# SCRIPTED EFFECTS: Kyivan Confederation / Ruthenian Empire Core
+# Country Scope: KRU, KIE (Kyiv, Ruthenia)
+# =========================================================================
+
+# Country scope, KRU only. Founding flags also identify the routes in old saves.
+rip_kru_set_realm_name = {
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = kyiv_path_factional_ruthenia
+				has_country_flag = kru_confederation_invitation_sent
+				kru_holds_rada_reform = yes
+			}
+		}
+		override_country_name = RIP_KRU_CONFEDERATION
+	}
+	else_if = {
+		limit = { has_country_flag = kyiv_path_veche_republic }
+		override_country_name = RIP_KRU_VECHE
+	}
+	else_if = {
+		limit = { has_country_flag = kyiv_path_metropolitanate }
+		override_country_name = RIP_KRU_METROPOLIA
+	}
+	else = { restore_country_name = yes }
+}
+
+# ========================================================================
+# KRU - the Kyivan Confederation.
+#
+# The rada is the vanilla FACTION mechanic. common/factions/RIP_kru_factions.txt
+# defines the three blocs (kru_knyazi / kru_boyary / kru_starshyna); the six
+# ruthenian_factional_empire_*_reform ids turn it on with `factions = { ... }`.
+# Vanilla accrues the influence, names the bloc in power and applies its
+# modifier, and draws the panel. With Res Publica or Winds of Change the native
+# States General bar shows the two leading blocs: the one that is second by
+# influence on the LEFT, the dominant one on the RIGHT.
+#
+# The pair, the reform swap and the bar are generated
+# (tools/build_kru_rada.py -> common/scripted_effects/kru_rada_effects.txt and
+# common/scripted_triggers/kru_rada_triggers.txt). This file only:
+#   - drifts influence slightly toward the bloc the country's state favours,
+#   - gives the runner-up its junior voice if it keeps 38 influence,
+#   - runs the refresh that ties these together; the court buttons call it
+#     right after they change a bloc's influence.
+# Earlier versions tracked the PREVIOUS dominant bloc and centred the bar at
+# every change; that is gone, and kru_rada_forget_old_state_effect clears the
+# flags it left in a save.
+# ========================================================================
+
+# A small yearly nudge, on top of vanilla drift, events and the court buttons.
+kru_faction_state_drift_effect = {
+	if = { limit = { legitimacy_equivalent = 60 } add_faction_influence = { faction = kru_knyazi influence = 1 } }
+	if = { limit = { num_of_subjects = 2 } add_faction_influence = { faction = kru_knyazi influence = 1 } }
+	if = { limit = { stability = 2 } add_faction_influence = { faction = kru_boyary influence = 1 } }
+	if = { limit = { treasury = 300 } add_faction_influence = { faction = kru_boyary influence = 1 } }
+	if = { limit = { army_tradition = 40 } add_faction_influence = { faction = kru_starshyna influence = 1 } }
+	if = { limit = { is_at_war = yes } add_faction_influence = { faction = kru_starshyna influence = 1 } }
+}
+
+kru_clear_faction_modifiers_effect = {
+	remove_country_modifier = KRU_junior_knyazi
+	remove_country_modifier = KRU_junior_boyary
+	remove_country_modifier = KRU_junior_starshyna
+	remove_country_modifier = KRU_factional_pair_shift_cooldown
+}
+
+# Only the runner-up - the bloc on the left of the bar - sits in the coalition
+# as a junior partner, and only while it keeps 38 influence and is not itself
+# in power. Its influence and the leader's are separate: this effect never
+# drifts either value.
+kru_apply_junior_blocs_effect = {
+	kru_clear_faction_modifiers_effect = yes
+	if = {
+		limit = {
+			has_country_flag = kru_rada_second_knyazi
+			NOT = { faction_in_power = kru_knyazi }
+			faction_influence = { faction = kru_knyazi influence = 38 }
+		}
+		add_country_modifier = { name = KRU_junior_knyazi duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = kru_rada_second_boyary
+			NOT = { faction_in_power = kru_boyary }
+			faction_influence = { faction = kru_boyary influence = 38 }
+		}
+		add_country_modifier = { name = KRU_junior_boyary duration = -1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = kru_rada_second_starshyna
+			NOT = { faction_in_power = kru_starshyna }
+			faction_influence = { faction = kru_starshyna influence = 38 }
+		}
+		add_country_modifier = { name = KRU_junior_starshyna duration = -1 }
+	}
+}
+
+# The whole refresh: forget the old flags, find the pair, swap to the reform
+# that has it, set the bar, give the runner-up its voice. The court buttons call
+# it right after they move a bloc's influence, so that the bar answers at once.
+# The whole body is a hidden_effect: seen in EU4 1.37.5 (2026-10-19), without it a
+# court button's tooltip and the event window that runs the refresh list the bar
+# moves as "Strengthen Starshyna by 1000.00%", "Strengthen Knyazi by 100.00%" and
+# "Strengthen Knyazi by 50.00%" - the centring -10 / +1 and the grip - which the
+# player cannot make sense of. The effects themselves run exactly as before.
+kru_refresh_factional_court_effect = {
+	hidden_effect = {
+		kru_rada_forget_old_state_effect = yes
+		kru_rada_rank_effect = yes
+		kru_rada_select_reform_effect = yes
+		kru_rada_bar_effect = yes
+		kru_apply_junior_blocs_effect = yes
+	}
+}
+
+kru_update_dominant_pair_effect = {
+	kru_faction_state_drift_effect = yes
+	kru_refresh_factional_court_effect = yes
+}
+
+kru_confederation_recognised_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = kru_confederation_recognised } }
+		set_country_flag = kru_confederation_recognised
+
+		# The former overlords have to answer first - they are the ones losing
+		# the palatinates.
+		if = {
+			limit = { exists = LIT }
+			LIT = { country_event = { id = svydrigaylo.300 days = 5 } }
+		}
+		if = {
+			limit = { exists = PLC }
+			PLC = { country_event = { id = svydrigaylo.301 days = 5 } }
+		}
+		if = {
+			limit = { exists = POL NOT = { exists = PLC } }
+			POL = { country_event = { id = svydrigaylo.301 days = 5 } }
+		}
+
+		# Moscow holds the rival claim to the Rus succession.
+		if = {
+			limit = { exists = RUS }
+			RUS = { country_event = { id = svydrigaylo.302 days = 10 } }
+		}
+		if = {
+			limit = { exists = MOS NOT = { exists = RUS } }
+			MOS = { country_event = { id = svydrigaylo.302 days = 10 } }
+		}
+
+		# The southern powers weigh a Ruthenian state against Poland.
+		if = {
+			limit = { exists = TUR }
+			TUR = { country_event = { id = svydrigaylo.303 days = 15 } }
+		}
+		if = {
+			limit = { exists = CRI }
+			CRI = { country_event = { id = svydrigaylo.304 days = 15 } }
+		}
+		if = {
+			limit = { exists = MOL }
+			MOL = { country_event = { id = svydrigaylo.305 days = 20 } }
+		}
+		if = {
+			limit = { exists = WAL }
+			WAL = { country_event = { id = svydrigaylo.306 days = 20 } }
+		}
+
+		# Everyone else settles into one of two positions without an event:
+		# the Orthodox world accepts Kyiv as the senior seat of the Rus, and
+		# whoever already favours us backs the confederation politically.
+		every_known_country = {
+			limit = {
+				NOT = { tag = ROOT }
+				religion = orthodox
+				NOT = { tag = MOS }
+				NOT = { tag = RUS }
+				NOT = { tag = ZAZ }
+				NOT = { tag = HET }
+				NOT = { tag = CHR }
+				NOT = { tag = KIE }
+			}
+			add_opinion = {
+				who = ROOT
+				modifier = kyivan_confederation_successor
+			}
+		}
+		every_known_country = {
+			limit = {
+				NOT = { tag = ROOT }
+				NOT = { religion = orthodox }
+				NOT = { tag = LIT }
+				NOT = { tag = POL }
+				NOT = { tag = PLC }
+				NOT = { tag = MOS }
+				NOT = { tag = RUS }
+				NOT = { tag = TUR }
+				NOT = { tag = CRI }
+				NOT = { tag = MOL }
+				NOT = { tag = WAL }
+				has_opinion = {
+					who = ROOT
+					value = 50
+				}
+			}
+			add_opinion = {
+				who = ROOT
+				modifier = supports_ruthenian_confederation
+			}
+		}
+	}
+}

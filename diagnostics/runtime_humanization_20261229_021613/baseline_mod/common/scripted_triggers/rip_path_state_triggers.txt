@@ -1,0 +1,26 @@
+# RIP - rip path state triggers.
+
+west_ukraine_shared_starter = {
+	OR = {
+		tag = HLC
+		tag = VOL
+		AND = {
+			tag = VLN
+			NOT = { exists = HLC }
+		}
+	}
+}
+
+west_ukraine_austrian_path = {
+	OR = {
+		AND = { hlc_has_austria_path = yes NOT = { vol_has_constitutional_path = yes } }
+		vol_has_austrian_path = yes
+	}
+}
+
+west_ukraine_constitutional_path = {
+	OR = {
+		AND = { hlc_has_poland_path = yes NOT = { vol_has_austrian_path = yes } }
+		vol_has_constitutional_path = yes
+	}
+}

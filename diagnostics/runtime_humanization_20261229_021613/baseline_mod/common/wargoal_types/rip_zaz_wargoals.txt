@@ -1,0 +1,42 @@
+# =============================================================================
+# rip_zaz_wargoals.txt - Zaporozhian Host (ZAZ) exclusive war goals
+#
+# Country: Zaporozhian Host (ZAZ)
+# Mechanic: Holy Military Patronage (common/government_mechanics/rip_zaz_holy_patronage.txt)
+# Casus Belli: cb_protect_eastern_christians (common/cb_types/rip_zaz_protect_eastern_christians_cb.txt)
+#
+# The war goal of cb_protect_eastern_christians: the Orthodox provinces of the
+# defender, the lands whose bishops the Host has escorted.
+# cb_het_defend_the_old_faith (common/cb_types/rip_het_old_faith_cb.txt) uses
+# the same war goal.
+# =============================================================================
+
+take_province_protect_eastern_christians = {
+	type = take_province
+
+	attacker = {
+		allowed_provinces = {
+			OR = {
+				religion = orthodox
+				religion = russian_orthodox
+			}
+		}
+		badboy_factor = 0.75
+		prestige_factor = 1.25
+		peace_cost_factor = 0.8
+		peace_options = {
+			po_demand_provinces
+			po_gold
+			po_concede_defeat
+		}
+	}
+
+	defender = {
+		badboy_factor = 1
+		prestige_factor = 1
+		peace_cost_factor = 1
+		peace_options = {
+			po_demand_provinces
+		}
+	}
+}

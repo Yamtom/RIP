@@ -1,0 +1,814 @@
+# VLN | Volyn and successors with its mission legacy.
+# Loaded after Volhynia_Missions.txt and Kyiv_Successors_Missions.txt so VLN
+# starts at row 1 and stacks cleanly below VOL/UKR columns after formation.
+
+VLN_alt_history_path_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		west_ukraine_vln_alt_paths = yes
+	}
+	has_country_shield = yes
+
+	VLN_galician_alliance = {
+		icon = mission_alliances
+		required_missions = { }
+		position = 1
+		provinces_to_highlight = {
+			OR = {
+				area = red_ruthenia_area
+				area = podolia_volhynia_area
+				area = volhynia_area
+			}
+			NOT = { rip_vol_partner_holds_province = yes }
+		}
+		trigger = {
+			vln_declare_independence_done = yes
+			is_subject = no
+			dip_power = 50
+			OR = {
+				AND = {
+					alliance_with = HLC
+					HLC = {
+						is_subject = no
+						num_of_owned_provinces_with = {
+							value = 5
+						}
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = vln_galician_alliance_autonomous_req_tt
+					AND = {
+						total_development = 180
+						num_of_subjects = 1
+						is_subject = no
+					}
+				}
+			}
+		}
+		effect = {
+			set_country_flag = rip_vol_eastern_path
+			if = {
+				limit = {
+					exists = HLC
+					alliance_with = HLC
+					HLC = { is_subject = no }
+				}
+				add_dip_power = -50
+				HLC = {
+					add_trust = {
+						who = ROOT
+						value = 20
+					}
+					add_favors = {
+						who = ROOT
+						amount = 10
+					}
+				}
+				add_trust = {
+					who = HLC
+					value = 20
+				}
+				add_favors = {
+					who = HLC
+					amount = 10
+				}
+				red_ruthenia_area = {
+					limit = {
+						NOT = { rip_vol_partner_holds_province = yes }
+						NOT = { is_core = HLC }
+					}
+					add_claim = HLC
+				}
+			}
+			else = {
+				red_ruthenia_area = {
+					limit = {
+						NOT = { owned_by = ROOT }
+						NOT = { is_core = ROOT }
+						NOT = { rip_vol_partner_holds_province = yes }
+					}
+					add_claim = ROOT
+				}
+			}
+		}
+		ai_weight = {
+			factor = 100
+		}
+	}
+
+	VLN_carpathian_federation_eastern = {
+		icon = mission_unite_home_region
+		required_missions = { VLN_galician_alliance }
+		position = 2
+		provinces_to_highlight = {
+			OR = {
+				area = podolia_volhynia_area
+				area = red_ruthenia_area
+				area = volhynia_area
+			}
+			NOT = { rip_vol_partner_holds_province = yes }
+		}
+		trigger = {
+			vln_unite_galicia_done = yes
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = vln_eastern_path_req_tt
+					vol_has_eastern_path = yes
+				}
+				custom_trigger_tooltip = {
+					tooltip = vln_carpathian_route_fallback_req_tt
+					AND = {
+						total_development = 220
+						army_size = 40
+						is_subject = no
+					}
+				}
+			}
+			OR = {
+				AND = {
+					alliance_with = HLC
+					HLC = {
+						is_subject = no
+						has_opinion = {
+							who = ROOT
+							value = 125
+						}
+					}
+					trust = {
+						who = HLC
+						value = 65
+					}
+					red_ruthenia_area = {
+						type = all
+						rip_vol_partner_holds_province = yes
+					}
+					podolia_volhynia_area = {
+						type = all
+						rip_vol_partner_holds_province = yes
+					}
+					volhynia_area = {
+						type = all
+						rip_vol_partner_holds_province = yes
+					}
+					dip_power = 75
+					treasury = 100
+				}
+				custom_trigger_tooltip = {
+					tooltip = vln_carpathian_federation_autonomous_req_tt
+					AND = {
+						num_of_subjects = 1
+						red_ruthenia_area = {
+							type = all
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+						dip_power = 75
+						treasury = 100
+					}
+				}
+			}
+			total_development = 150
+			is_subject = no
+		}
+		effect = {
+			add_dip_power = -75
+			add_treasury = -100
+			set_country_flag = rip_vol_carpathian_federation
+			add_prestige = 25
+			add_legitimacy = 10
+			if = {
+				limit = {
+					exists = HLC
+					alliance_with = HLC
+					HLC = { is_subject = no }
+				}
+				add_trust = {
+					who = HLC
+					value = 15
+				}
+				add_favors = {
+					who = HLC
+					amount = 15
+				}
+				add_country_modifier = {
+					name = rip_vol_carpathian_compact
+					duration = 7300
+				}
+				HLC = {
+					add_trust = {
+						who = ROOT
+						value = 15
+					}
+					add_favors = {
+						who = ROOT
+						amount = 15
+					}
+					add_country_modifier = {
+						name = rip_vol_carpathian_compact
+						duration = 7300
+					}
+				}
+			}
+		}
+		ai_weight = {
+			factor = 150
+		}
+	}
+
+	VLN_eastern_partnership_culmination = {
+		icon = mission_eastern_european_city
+		required_missions = { VLN_carpathian_federation_eastern }
+		position = 3
+		trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = vln_carpathian_federation_req_tt
+					vol_has_carpathian_federation = yes
+				}
+				custom_trigger_tooltip = {
+					tooltip = vln_eastern_culmination_fallback_req_tt
+					AND = {
+						total_development = 320
+						government_rank = 2
+						stability = 2
+					}
+				}
+			}
+			capital_scope = { development = 35 }
+			stability = 2
+			total_development = 250
+		}
+		effect = {
+			add_prestige = 40
+			add_legitimacy = 20
+			add_adm_power = 150
+			country_event = {
+				id = rip_vol_alt_history.1
+			}
+		}
+		ai_weight = {
+			factor = 200
+		}
+	}
+}
+
+VLN_alt_history_path_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		west_ukraine_vln_alt_paths = yes
+	}
+	has_country_shield = yes
+
+	VLN_baltic_aspirations = {
+		icon = mission_conquer_5_states
+		required_missions = { }
+		position = 1
+		provinces_to_highlight = {
+			OR = {
+				area = lithuania_area
+				area = samogitia_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		trigger = {
+			vln_declare_independence_done = yes
+			OR = {
+				NOT = { exists = LIT }
+				LIT = { is_subject = yes }
+				LIT = {
+					NOT = { any_owned_province = { region = ruthenia_region } }
+					NOT = { is_great_power = yes }
+					NOT = {
+						army_strength = {
+							who = ROOT
+							value = 0.5
+						}
+					}
+				}
+			}
+			num_of_owned_provinces_with = {
+				value = 5
+				OR = {
+					area = lithuania_area
+					area = samogitia_area
+				}
+			}
+			prestige = 30
+		}
+		effect = {
+			set_country_flag = rip_vol_baltic_path
+			lithuania_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			samogitia_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+					NOT = { is_core = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			add_prestige = 15
+			add_mil_power = 50
+		}
+		ai_weight = {
+			factor = 80
+		}
+	}
+
+	VLN_grand_ruthenia_baltic = {
+		icon = mission_unite_home_region
+		required_missions = { VLN_baltic_aspirations }
+		position = 2
+		provinces_to_highlight = {
+			OR = {
+				area = lithuania_area
+				area = samogitia_area
+				area = red_ruthenia_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		trigger = {
+			vln_unite_galicia_done = yes
+			custom_trigger_tooltip = {
+				tooltip = vln_baltic_path_req_tt
+				vol_has_baltic_path = yes
+			}
+			lithuania_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			samogitia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			red_ruthenia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			set_country_flag = rip_vol_grand_ruthenia
+			add_prestige = 50
+			add_legitimacy = 25
+			set_government_rank = 3
+			add_accepted_culture = lithuanian
+			add_mil_power = 150
+		}
+		ai_weight = {
+			factor = 150
+		}
+	}
+
+	VLN_baltic_partnership_culmination = {
+		icon = mission_eastern_european_city
+		required_missions = { VLN_grand_ruthenia_baltic }
+		position = 3
+		trigger = {
+			vln_integrate_north_done = yes
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = vln_grand_ruthenia_req_tt
+					vol_has_grand_ruthenia = yes
+				}
+				custom_trigger_tooltip = {
+					tooltip = vln_baltic_culmination_fallback_req_tt
+					AND = {
+						total_development = 350
+						navy_size = 20
+						stability = 2
+					}
+				}
+			}
+			capital_scope = { development = 35 }
+			stability = 2
+			total_development = 300
+		}
+		effect = {
+			add_prestige = 30
+			add_power_projection = {
+				type = mission_rewards_power_projection
+				amount = 15
+			}
+			add_dip_power = 100
+			country_event = {
+				id = rip_vol_alt_history.2
+			}
+		}
+		ai_weight = {
+			factor = 200
+		}
+	}
+}
+
+VLN_alt_history_galician_synergy = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		west_ukraine_vln_alt_paths = yes
+	}
+	has_country_shield = yes
+
+	VLN_confessional_balance = {
+		icon = rip_gfx_mission_confessional_balance_icon
+		required_missions = { }
+		position = 1
+		trigger = {
+			vln_unite_galicia_done = yes
+			OR = {
+				HLC = {
+					custom_trigger_tooltip = {
+						tooltip = vln_confessional_balance_hlc_req_tt
+						hlc_has_confessional_settlement = yes
+					}
+				}
+				has_estate = estate_church
+			}
+			religious_unity = 0.5
+		}
+		effect = {
+			if = {
+				limit = { alliance_with = HLC HLC = { hlc_has_confessional_settlement = yes } }
+				set_country_flag = rip_vol_confessional_allied
+				rip_faith_mission_resource_effect = { PA = 0.1 GC = 0.03 PI = 25 ADM = 25 }
+			}
+			country_event = {
+				id = rip_vol_alt_history.3
+			}
+		}
+		ai_weight = {
+			factor = 100
+		}
+	}
+
+	VLN_constitutional_assembly = {
+		icon = mission_noble_council
+		required_missions = { VLN_confessional_balance }
+		position = 2
+		trigger = {
+			adm_tech = 10
+			stability = 1
+			custom_trigger_tooltip = {
+				tooltip = vln_constitutional_assembly_path_req_tt
+				OR = {
+					vol_has_carpathian_federation = yes
+					vol_has_grand_ruthenia = yes
+					AND = {
+						total_development = 280
+						government_rank = 2
+						stability = 2
+					}
+				}
+			}
+		}
+		effect = {
+			set_country_flag = rip_vol_constitution_done
+			add_adm_power = 100
+			add_legitimacy = 15
+			country_event = {
+				id = rip_vol_alt_history.4
+			}
+		}
+		ai_weight = {
+			factor = 120
+		}
+	}
+
+	VLN_ruthenian_renaissance = {
+		icon = mission_early_modern_university
+		required_missions = { VLN_constitutional_assembly }
+		position = 3
+		trigger = {
+			has_institution = renaissance
+			capital_scope = { development = 30 }
+			prestige = 50
+		}
+		effect = {
+			add_adm_power = 200
+			add_prestige = 30
+		}
+		ai_weight = {
+			factor = 100
+		}
+	}
+
+	VLN_ostrozkyi_patrons = {
+		icon = mission_early_modern_university
+		required_missions = { VLN_ruthenian_renaissance }
+		position = 4
+		provinces_to_highlight = {
+			province_id = 2962
+		}
+		trigger = {
+			OR = {
+				has_institution = renaissance
+				is_institution_enabled = printing_press
+			}
+			2962 = {
+				owned_by = ROOT
+				has_tax_building_trigger = yes
+				OR = {
+					has_building = university
+					num_of_times_improved = 8
+				}
+				if = {
+					limit = { has_dlc = "Mandate of Heaven" }
+					NOT = { devastation = 1 }
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = { 2962 = { NOT = { has_province_flag = rip_ostroh_academy_established } } }
+				2962 = {
+					set_province_flag = rip_ostroh_academy_established
+					if = {
+						limit = { NOT = { has_building = university } }
+						add_building = university
+					}
+					else = {
+						add_base_production = 2
+					}
+					add_base_tax = 1
+				}
+			}
+			add_prestige_or_monarch_power = { amount = 15 }
+			add_country_modifier = {
+				name = vln_ostrozkyi_patronage
+				duration = 9125
+			}
+		}
+		ai_weight = {
+			factor = 100
+		}
+	}
+}
+
+VLN_alt_history_independence_arch = {
+	slot = 4
+	generic = no
+	ai = yes
+	# Only Volyn itself, and only while Halych exists. A VOL formed from Volyn
+	# (or a Volyn with no Halych to partner) already has the shared VOL rows
+	# for independence, Galicia, the north and Ruthenia; showing this arch as
+	# well drew every one of them twice. Triggers elsewhere in this file read
+	# the vln_*_done scripted triggers, which accept either spelling.
+	potential = {
+		tag = VLN
+		exists = HLC
+	}
+	has_country_shield = yes
+
+	VLN_declare_independence = {
+		icon = mission_have_two_subjects
+		required_missions = { }
+		position = 1
+		trigger = {
+			is_subject = no
+		}
+		effect = {
+			add_stability = 1
+			add_legitimacy = 20
+			add_prestige = 10
+		}
+		ai_weight = {
+			factor = 500
+		}
+	}
+
+	VLN_defend_lutsk_crossings = {
+		icon = mission_build_up_to_force_limit
+		required_missions = { VLN_declare_independence }
+		position = 2
+		provinces_to_highlight = {
+			OR = {
+				province_id = 279
+				area = volhynia_area
+			}
+			NOT = { owned_by = ROOT }
+		}
+		trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = vln_defend_lutsk_primary_tt
+					AND = {
+						279 = {
+							owned_by = ROOT
+							controlled_by = ROOT
+							OR = {
+								has_fort_building_trigger = yes
+								development = 14
+							}
+						}
+						army_size_percentage = 0.75
+						OR = {
+							num_of_allies = 1
+							manpower_percentage = 0.6
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = vln_defend_lutsk_fallback_tt
+					AND = {
+						NOT = { owns_core_province = 279 }
+						any_owned_province = {
+							OR = {
+								area = volhynia_area
+								is_capital = yes
+							}
+							controlled_by = ROOT
+						}
+						army_size_percentage = 0.75
+						OR = {
+							num_of_allies = 1
+							any_owned_province = { has_fort_building_trigger = yes }
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			add_yearly_manpower = 0.75
+			add_country_modifier = {
+				name = vln_lutsk_crossings_defense
+				duration = 5475
+			}
+			if = {
+				limit = {
+					exists = HLC
+					alliance_with = HLC
+				}
+				add_trust = {
+					who = HLC
+					value = 10
+				}
+				add_favors = {
+					who = HLC
+					amount = 5
+				}
+				HLC = {
+					add_trust = {
+						who = ROOT
+						value = 10
+					}
+					add_country_modifier = {
+						name = vln_lutsk_crossings_aid
+						duration = 1825
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					any_ally = { always = yes }
+				}
+				random_ally = {
+					add_trust = {
+						who = ROOT
+						value = 10
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = { owns_core_province = 279 }
+				}
+				279 = {
+					if = {
+						limit = {
+							NOT = { is_permanent_claim = ROOT }
+							NOT = { is_core = ROOT }
+						}
+						add_permanent_claim = ROOT
+					}
+				}
+				capital_scope = {
+					add_province_modifier = {
+						name = vln_rallied_seat_defense
+						duration = 3650
+					}
+				}
+			}
+			else = {
+				279 = {
+					add_province_modifier = {
+						name = vln_lutsk_garrison_works
+						duration = 5475
+					}
+				}
+			}
+		}
+		ai_weight = {
+			factor = 400
+		}
+	}
+
+	VLN_unite_galicia = {
+		icon = mission_conquer_50_development
+		required_missions = { VLN_defend_lutsk_crossings }
+		position = 3
+		provinces_to_highlight = {
+			OR = {
+				area = podolia_volhynia_area
+				area = red_ruthenia_area
+				area = volhynia_area
+			}
+			NOT = { rip_vol_partner_holds_province = yes }
+		}
+		trigger = {
+			podolia_volhynia_area = {
+				type = all
+				rip_vol_partner_holds_province = yes
+			}
+			red_ruthenia_area = {
+				type = all
+				rip_vol_partner_holds_province = yes
+			}
+			volhynia_area = {
+				type = all
+				rip_vol_partner_holds_province = yes
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = { government_rank = 2 }
+				}
+				set_government_rank = 2
+			}
+			add_dip_power = 50
+			add_prestige = 25
+		}
+		ai_weight = {
+			factor = 500
+		}
+	}
+
+	VLN_integrate_north = {
+		icon = mission_assemble_an_army
+		required_missions = { VLN_unite_galicia }
+		position = 4
+		provinces_to_highlight = {
+			OR = {
+				area = minsk_area
+				area = white_ruthenia_area
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		trigger = {
+			minsk_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			white_ruthenia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_accepted_culture = byelorussian
+			add_adm_power = 75
+			add_prestige = 15
+		}
+		ai_weight = {
+			factor = 100
+		}
+	}
+
+	VLN_restore_ruthenia = {
+		icon = mission_eastern_european_city
+		required_missions = { VLN_integrate_north }
+		position = 5
+		trigger = {
+			west_dniepr_area = {
+				type = all
+				owned_by = ROOT
+			}
+			east_dniepr_area = {
+				type = all
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = rip_vol_restored_ruthenia_country
+				duration = -1
+			}
+			add_adm_power = 100
+			add_prestige = 50
+		}
+		ai_weight = {
+			factor = 150
+		}
+	}
+}

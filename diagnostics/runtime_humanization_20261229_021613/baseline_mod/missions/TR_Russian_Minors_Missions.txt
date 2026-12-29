@@ -1,0 +1,967 @@
+# Third Rome | Full-file override for the Russian minor principalities.
+
+tr_russian_minors_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Third Rome"
+	}
+	potential = {
+		OR = {
+			tag = OKA
+			tag = PSK
+			tag = RYA
+			tag = TVE
+			tag = YAR
+			tag = PRM
+			tag = BLO
+			tag = RSO
+			tag = NZH
+			AND = {
+				is_playing_custom_nation = yes
+				capital_scope = {
+					region = russia_region
+				}
+				NOT = {
+					technology_group = nomad_group
+				}
+			}
+		}
+		has_dlc = "Third Rome"
+		NOT = {
+			map_setup = map_setup_random
+		}
+	}
+	has_country_shield = yes
+
+	tr_conquer_mos = {
+		icon = mission_conquer_moscow
+		required_missions = { tr_independence }
+		position = 2
+		provinces_to_highlight = {
+			area = moscow_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			moscow_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = nov_defeated_muscovy
+				duration = 7300
+			}
+			oka_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			ryazan_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			vladimir_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			suzdal_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			yaroslavl_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			tver_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			tambov_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+		}
+	}
+}
+
+tr_russian_minors_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Third Rome"
+	}
+	potential = {
+		OR = {
+			tag = OKA
+			tag = PSK
+			tag = RYA
+			tag = TVE
+			tag = YAR
+			tag = PRM
+			tag = BLO
+			tag = RSO
+			tag = NZH
+			AND = {
+				is_playing_custom_nation = yes
+				capital_scope = {
+					region = russia_region
+				}
+				NOT = {
+					technology_group = nomad_group
+				}
+			}
+		}
+		has_dlc = "Third Rome"
+		NOT = {
+			map_setup = map_setup_random
+		}
+	}
+	has_country_shield = yes
+
+	tr_independence = {
+		icon = mission_sovereign_principality
+		required_missions = { }
+		position = 1
+		provinces_to_highlight = {
+			area_for_scope_province = {
+				is_capital_of = ROOT
+			}
+			NOT = {
+				owned_by = ROOT
+			}
+		}
+		trigger = {
+			is_subject = no
+			capital_scope = {
+				fort_level = 3
+				area_for_scope_province = {
+					type = all
+					owned_by = ROOT
+				}
+			}
+		}
+		effect = {
+			add_stability_or_adm_power = yes
+			add_legitimacy = 20
+			novgorod_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			moscow_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+		}
+	}
+
+	tr_conquer_russia = {
+		icon = mission_unite_the_princes
+		required_missions = { tr_conquer_mos tr_conquer_nov }
+		position = 3
+		provinces_to_highlight = {
+			region = russia_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			russia_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_adm_power = 100
+			add_dip_power = 100
+			add_mil_power = 100
+			add_country_modifier = {
+				name = tr_united_russia
+				duration = 7300
+			}
+		}
+	}
+
+	tr_rip_volga_marches = {
+		icon = mission_steppe_warriors
+		required_missions = { tr_conquer_russia }
+		position = 4
+		provinces_to_highlight = {
+			OR = {
+				region = ural_region
+				region = crimea_region
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			OR = {
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 6
+					region = ural_region
+				}
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 5
+					region = crimea_region
+				}
+			}
+		}
+		effect = {
+			add_army_tradition = 10
+			add_country_modifier = {
+				name = tr_rip_steppe_vanguard
+				duration = 7300
+			}
+			crimea_region = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+		}
+	}
+
+	tr_tatar_yoke = {
+		icon = mission_break_the_tatar_yoke
+		required_missions = { tr_rip_volga_marches tr_cossacks }
+		position = 5
+		provinces_to_highlight = {
+			region = crimea_region
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			crimea_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_mil_power = 100
+			add_country_modifier = {
+				name = tr_ended_tatar_yoke
+				duration = 7300
+			}
+		}
+	}
+}
+
+tr_russian_minors_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Third Rome"
+	}
+	potential = {
+		OR = {
+			tag = OKA
+			tag = PSK
+			tag = RYA
+			tag = TVE
+			tag = YAR
+			tag = PRM
+			tag = BLO
+			tag = RSO
+			tag = NZH
+			AND = {
+				is_playing_custom_nation = yes
+				capital_scope = {
+					region = russia_region
+				}
+				NOT = {
+					technology_group = nomad_group
+				}
+			}
+		}
+		has_dlc = "Third Rome"
+		NOT = {
+			map_setup = map_setup_random
+		}
+	}
+	has_country_shield = yes
+
+	tr_conquer_nov = {
+		icon = mission_conquer_novgorod
+		required_missions = { tr_independence }
+		position = 2
+		provinces_to_highlight = {
+			area = novgorod_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			novgorod_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = tr_conquered_nov
+				duration = 7300
+			}
+			pskov_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			beloozero_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			pomor_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			karelia_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			north_karelia = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			arkhangelsk_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			vologda_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+		}
+	}
+
+	tr_cossacks = {
+		icon = mission_recruit_the_cossacks
+		required_missions = { tr_dniepr }
+		position = 4
+		provinces_to_highlight = {
+			area = zaporizhia_area
+			NOT = {
+				owned_by = ROOT
+			}
+		}
+		trigger = {
+			zaporizhia_area = {
+				type = all
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_estate = estate_cossacks
+				}
+				add_estate_loyalty = {
+					estate = estate_cossacks
+					loyalty = 20
+				}
+			}
+			else = {
+				add_army_tradition = 15
+			}
+			sloboda_ukraine_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			podolia_volhynia_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			crimea_region = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+		}
+	}
+
+	tr_rip_gather_rus = {
+		icon = mission_unite_home_region
+		required_missions = { tr_tatar_yoke tr_ruthenia }
+		position = 6
+		provinces_to_highlight = { }
+		trigger = {
+			is_subject = no
+			stability = 2
+			total_development = 600
+			OR = {
+				government_rank = 3
+				prestige = 75
+			}
+		}
+		effect = {
+			add_prestige = 25
+			add_legitimacy = 25
+			add_country_modifier = {
+				name = tr_rip_sovereign_of_all_rus
+				duration = -1
+			}
+		}
+	}
+}
+
+tr_russian_minors_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Third Rome"
+	}
+	potential = {
+		OR = {
+			tag = OKA
+			tag = PSK
+			tag = RYA
+			tag = TVE
+			tag = YAR
+			tag = PRM
+			tag = BLO
+			tag = RSO
+			tag = NZH
+			AND = {
+				is_playing_custom_nation = yes
+				capital_scope = {
+					region = russia_region
+				}
+				NOT = {
+					technology_group = nomad_group
+				}
+			}
+		}
+		has_dlc = "Third Rome"
+		NOT = {
+			map_setup = map_setup_random
+		}
+	}
+	has_country_shield = yes
+
+	tr_stability = {
+		icon = mission_consolidate_the_state
+		required_missions = { }
+		position = 1
+		provinces_to_highlight = { }
+		trigger = {
+			stability = 2
+			if = {
+				limit = {
+					OR = {
+						has_reform = principality
+						has_reform = veche_republic
+						has_reform = tsardom
+					}
+				}
+				num_of_streltsy = 5
+			}
+			else = {
+				army_size_percentage = 1
+			}
+			num_of_states = 3
+		}
+		effect = {
+			add_prestige = 10
+			add_adm_power = 50
+			capital_scope = {
+				region = {
+					limit = {
+						NOT = {
+							is_core = ROOT
+						}
+						NOT = {
+							is_claim = ROOT
+						}
+					}
+					add_claim = ROOT
+				}
+			}
+		}
+	}
+
+	tr_rip_frontier_marches = {
+		icon = mission_assemble_an_army
+		required_missions = { tr_stability }
+		position = 2
+		provinces_to_highlight = {
+			OR = {
+				area = smolensk_area
+				area = oka_area
+				area = ryazan_area
+				area = chernigov_area
+				area = east_dniepr_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			is_subject = no
+			army_size = 15
+			OR = {
+				total_development = 120
+				num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+					value = 6
+					OR = {
+						area = smolensk_area
+						area = oka_area
+						area = ryazan_area
+						area = chernigov_area
+						area = east_dniepr_area
+					}
+				}
+			}
+		}
+		effect = {
+			add_mil_power = 50
+			add_country_modifier = {
+				name = tr_rip_frontier_mobilization
+				duration = 5475
+			}
+			east_dniepr_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			smolensk_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			chernigov_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+		}
+	}
+
+	tr_dniepr = {
+		icon = mission_advance_to_the_dnieper
+		required_missions = { tr_rip_frontier_marches }
+		position = 3
+		provinces_to_highlight = {
+			area = east_dniepr_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			east_dniepr_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_army_tradition = 20
+			west_dniepr_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			zaporizhia_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+		}
+	}
+
+	tr_ruthenia = {
+		icon = mission_rule_ruthenia
+		required_missions = { tr_cossacks tr_kiev }
+		position = 5
+		provinces_to_highlight = {
+			OR = {
+				region = ruthenia_region
+				area = red_ruthenia_area
+			}
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			ruthenia_region = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			red_ruthenia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_adm_power = 100
+			add_dip_power = 100
+			add_mil_power = 100
+			ruthenia_region = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_province_modifier = {
+					name = ruthenian_integration
+					duration = 7300
+				}
+			}
+		}
+	}
+}
+
+tr_russian_minors_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential_on_load = {
+		has_dlc = "Third Rome"
+	}
+	potential = {
+		OR = {
+			tag = OKA
+			tag = PSK
+			tag = RYA
+			tag = TVE
+			tag = YAR
+			tag = PRM
+			tag = BLO
+			tag = RSO
+			tag = NZH
+			AND = {
+				is_playing_custom_nation = yes
+				capital_scope = {
+					region = russia_region
+				}
+				NOT = {
+					technology_group = nomad_group
+				}
+			}
+		}
+		has_dlc = "Third Rome"
+		NOT = {
+			map_setup = map_setup_random
+		}
+	}
+	has_country_shield = yes
+
+	tr_rip_princely_domains = {
+		icon = mission_eastern_european_city
+		required_missions = { tr_stability }
+		position = 2
+		provinces_to_highlight = {
+			is_capital_of = ROOT
+		}
+		trigger = {
+			capital_scope = {
+				development = 20
+				OR = {
+					has_building = temple
+					has_building = cathedral
+				}
+				OR = {
+					has_building = workshop
+					has_building = counting_house
+				}
+			}
+			num_of_owned_provinces_with = {
+				value = 5
+				development = 10
+			}
+		}
+		effect = {
+			add_adm_power = 50
+			add_dip_power = 50
+			capital_scope = {
+				add_base_tax = 1
+				add_base_production = 1
+				add_base_manpower = 1
+			}
+			add_country_modifier = {
+				name = tr_rip_princely_charter
+				duration = 7300
+			}
+		}
+	}
+
+	tr_kiev = {
+		icon = mission_restore_kiev
+		required_missions = { tr_dniepr }
+		position = 4
+		provinces_to_highlight = {
+			area = west_dniepr_area
+			NOT = {
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		trigger = {
+			west_dniepr_area = {
+				type = all
+				owned_by = ROOT
+			}
+		}
+		effect = {
+			add_prestige = 20
+			country_event = {
+				id = flavor_rus.2002
+			}
+			white_ruthenia_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			pripyat_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			smolensk_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			minsk_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+			red_ruthenia_area = {
+				limit = {
+					NOT = {
+						is_core = ROOT
+					}
+					NOT = {
+						is_claim = ROOT
+					}
+				}
+				add_claim = ROOT
+			}
+		}
+	}
+
+	tr_rip_ruthenian_charters = {
+		icon = mission_monarch_in_throne_room
+		required_missions = { tr_kiev }
+		position = 5
+		provinces_to_highlight = {
+			rip_diaspora_eligible_culture_province = yes
+			NOT = { owned_by = ROOT }
+		}
+		trigger = {
+			is_subject = no
+			stability = 1
+			num_of_owned_provinces_with = {
+				value = 3
+				rip_diaspora_eligible_culture_province = yes
+				development = 8
+			}
+		}
+		effect = {
+			add_adm_power = 50
+			if = {
+				limit = {
+					NOT = { accepted_culture = ruthenian }
+				}
+				add_accepted_culture = ruthenian
+			}
+			add_country_modifier = {
+				name = tr_rip_ruthenian_charters
+				duration = 7300
+			}
+		}
+	}
+}

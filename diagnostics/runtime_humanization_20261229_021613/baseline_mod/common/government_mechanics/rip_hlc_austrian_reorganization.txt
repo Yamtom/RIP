@@ -1,0 +1,317 @@
+# =============================================================================
+# rip_hlc_austrian_reorganization - the Austrian fork of the Galician
+# Voivodeship (hlc_centralized_voivodeship_reform -> hlc_austrian_bureaucracy_
+# reform -> hlc_crown_authority_reform) never had a mechanic of its own; the
+# Poland fork already did (rip_hlc_boyar_council.txt's hlc_boyar_council_
+# mechanic, plus has_polish_election on hlc_magnate_assembly_reform). This is
+# the Austria fork's counterpart, built the same way the boyar council was.
+#
+# SIX DIFFERENT ORDINANCES, one button each. The author asked for six
+# abilities. An earlier revision gave three ordinances an "enact" and a
+# "rescind" button apiece and called that six; on screen it was two identical
+# rows of three, the same three pictures twice. There is no rescind button any
+# more: every ordinance is a term, not a switch.
+#
+#   top row     Chancery   (diplomatic power)  clerks seconded to the chancellor
+#               Settlement (administrative)    settlers on the conversion rolls
+#               Cadastral  (administrative)    the surveyors' land registers
+#   bottom row  Urbarial   (administrative)    what each village owes its lord
+#               Toleration (diplomatic)        the faiths of the marches
+#               Frontier   (military)          watchmen on the Carpathian passes
+#  - The Chancery Ordinance seconds trained clerks to the chancellor's
+#    staff - a standing diplomatic bonus while enacted. Vanilla has no
+#    scripted effect that changes a ruler's raw skill number outside of
+#    ruler generation and add_ruler_personality (which grants a fixed
+#    personality, not arbitrary points, and personalities themselves carry
+#    no adm/dip/mil fields - checked in common/ruler_personalities/00_core.
+#    txt); the honest substitute is a persistent chancery-flavoured country
+#    modifier, not a literal ruler stat.
+#  - The Settlement Ordinance answers on_province_culture_converted
+#    (common/on_actions/00_on_actions.txt) while enacted: culture conversion
+#    is cheaper, and the first manual conversion each year steadies the
+#    nobles who receive the land - see hlc_settlement_ordinance_conversion_
+#    effect (common/scripted_effects/rip_estate_effects.txt) and the on_action
+#    hook in common/on_actions/RIP_HLC_on_actions.txt. Vanilla fires that
+#    hook only for a MANUAL conversion.
+#  - The Cadastral Ordinance sends the chancery's surveyors through every
+#    holding, the way the Josephine land survey of the 1780s did, so the
+#    treasury collects on what each estate truly holds - and the nobles,
+#    counted for the first time, resent it. A standing tax bonus paid for
+#    with noble loyalty.
+#
+# What makes them a choice and not six free bonuses:
+#
+#  - PRICE. Enacting costs 50 monarch power of the kind the ordinance's trade
+#    suggests, as in the sibling mechanics and vanilla's own buttons
+#    (rip_vln_magnate_senate.txt, 06_devshirme.txt): `<kind>_power_cost` in the
+#    trigger block puts the price in the tooltip and checks it can be paid, in
+#    the effect block the same name pays it.
+#  - A TERM. An enacted ordinance is a country modifier of 3650 days. The
+#    modifier is the single record of "in force": no flag, no sweep, no way for
+#    the state to drift from the button, and every button refuses itself while
+#    its own modifier stands (custom_trigger_tooltip ..._not_in_force_tt). The
+#    crown cannot take an ordinance back; it waits it out.
+#    NO ENGINE COOLDOWN (cooldown_years = 0 on every button). An earlier revision
+#    put a ten-year cooldown_token of its own on each button so the tooltip would
+#    name the date. Seen in EU4 1.37.5 on 2026-10-22: enacting ONE ordinance put
+#    the red line "This Ordinance can only be used once every 10 years" on the
+#    other five and turned all six icons grey, while the status panel still said
+#    "Ready" - the engine did not keep the tokens apart, so only one ordinance
+#    could be had per ten years and the three slots were a fiction. The modifier's
+#    own end date is shown in the button tooltip ("Halych gets ... until ...").
+#  - THREE SLOTS. At most three of the six can be in force. hlc_ordinance_slot_
+#    free (common/scripted_triggers/rip_hlc_ordinance_triggers.txt) counts the
+#    modifiers and every button requires it, so a fourth ordinance can be had
+#    only when one of the three has run its course.
+#  - THE AI. Every button has an ai_chance: it enacts what its realm needs
+#    (settlement when several owned cities hold a culture that is neither
+#    primary nor accepted, the cadastre when short of money and the nobles are
+#    loyal, the urbarial dues where the land is restless, toleration where
+#    other faiths fill the towns, the frontier guard in war, the chancery
+#    otherwise). The situations are the *_wanted triggers in the same file.
+#  - CLEAN-UP. hlc_crown_authority_reform.removed_effect and a yearly sweep
+#    (hlc_ordinance_sweep_effect, common/scripted_effects/rip_hlc_ordinance_
+#    effects.txt) take every ordinance out of force once the crown authority
+#    that enacted them is gone, and move the permanent ordinances of an older
+#    save onto the ten-year term.
+#
+# Layout: SIX buttons, two full rows of three, the order below. The bottom row
+# sits below the fold of vanilla's mechanics list at small window heights; the
+# wheel scrolls to it. That is a limit of the vanilla window which the author
+# has been told about, not something this file can change. Each button has its
+# own sprite (interface/RIP_shared_government_ability_icons.gfx), drawn by
+# tools/build_government_ability_icons.py. The status panel in the government
+# window (tools/build_government_status_ui.py) gives each ordinance a row that
+# says whether it is in force, ready or why it is not.
+#
+# Buttons-only, same as rip_hlc_boyar_council.txt: no powers, no .gui, no DLC
+# gate.
+# =============================================================================
+
+hlc_austrian_reorganization_mechanic = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 1
+
+	available = {
+		has_reform = hlc_crown_authority_reform
+	}
+
+	interactions = {
+		# Top row.
+		hlc_enact_chancery_ordinance = {
+			icon = GFX_rip_chancery_ordinance
+			trigger = {
+				has_reform = hlc_crown_authority_reform
+				custom_trigger_tooltip = {
+					tooltip = hlc_chancery_ordinance_not_in_force_tt
+					NOT = { has_country_modifier = hlc_chancery_ordinance_modifier }
+				}
+				custom_trigger_tooltip = {
+					tooltip = hlc_ordinance_slot_free_tt
+					hlc_ordinance_slot_free = yes
+				}
+				dip_power_cost = 50
+			}
+			effect = {
+				dip_power_cost = 50
+				add_country_modifier = {
+					name = hlc_chancery_ordinance_modifier
+					duration = 3650
+				}
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 4
+				# The plainest of the six: a realm that needs settlers, a
+				# survey, lighter dues, other faiths seen to or the passes
+				# watched reaches for those first.
+				modifier = {
+					factor = 0.25
+					OR = {
+						hlc_ordinance_settlement_wanted = yes
+						hlc_ordinance_cadastre_wanted = yes
+						hlc_ordinance_urbarial_wanted = yes
+						hlc_ordinance_toleration_wanted = yes
+						hlc_ordinance_frontier_wanted = yes
+					}
+				}
+			}
+		}
+		hlc_enact_settlement_ordinance = {
+			icon = GFX_rip_settlement_ordinance
+			trigger = {
+				has_reform = hlc_crown_authority_reform
+				custom_trigger_tooltip = {
+					tooltip = hlc_settlement_ordinance_not_in_force_tt
+					NOT = { has_country_modifier = hlc_settlement_ordinance_modifier }
+				}
+				custom_trigger_tooltip = {
+					tooltip = hlc_ordinance_slot_free_tt
+					hlc_ordinance_slot_free = yes
+				}
+				adm_power_cost = 50
+			}
+			effect = {
+				adm_power_cost = 50
+				add_country_modifier = {
+					name = hlc_settlement_ordinance_modifier
+					duration = 3650
+				}
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 1
+				# Nothing to settle, nothing to enact.
+				modifier = {
+					factor = 0
+					NOT = { hlc_ordinance_settlement_wanted = yes }
+				}
+				# A realm full of unaccepted communities needs it more.
+				modifier = {
+					factor = 4
+					num_of_owned_provinces_with = {
+						value = 6
+						is_city = yes
+						has_owner_culture = no
+						has_owner_accepted_culture = no
+					}
+				}
+			}
+		}
+		hlc_enact_cadastral_ordinance = {
+			icon = GFX_rip_cadastre_ordinance
+			trigger = {
+				has_reform = hlc_crown_authority_reform
+				custom_trigger_tooltip = {
+					tooltip = hlc_cadastral_ordinance_not_in_force_tt
+					NOT = { has_country_modifier = hlc_cadastral_ordinance_modifier }
+				}
+				custom_trigger_tooltip = {
+					tooltip = hlc_ordinance_slot_free_tt
+					hlc_ordinance_slot_free = yes
+				}
+				adm_power_cost = 50
+			}
+			effect = {
+				adm_power_cost = 50
+				add_country_modifier = {
+					name = hlc_cadastral_ordinance_modifier
+					duration = 3650
+				}
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 3
+				# The survey costs noble loyalty: only a crown that is short of
+				# money and whose nobles are loyal sends the surveyors out.
+				modifier = {
+					factor = 0
+					NOT = { hlc_ordinance_cadastre_wanted = yes }
+				}
+			}
+		}
+		# Bottom row.
+		hlc_enact_urbarial_ordinance = {
+			icon = GFX_rip_urbarial_ordinance
+			trigger = {
+				has_reform = hlc_crown_authority_reform
+				custom_trigger_tooltip = {
+					tooltip = hlc_urbarial_ordinance_not_in_force_tt
+					NOT = { has_country_modifier = hlc_urbarial_ordinance_modifier }
+				}
+				custom_trigger_tooltip = {
+					tooltip = hlc_ordinance_slot_free_tt
+					hlc_ordinance_slot_free = yes
+				}
+				adm_power_cost = 50
+			}
+			effect = {
+				adm_power_cost = 50
+				add_country_modifier = {
+					name = hlc_urbarial_ordinance_modifier
+					duration = 3650
+				}
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 2
+				# Written dues are for a restless countryside whose lords can
+				# bear them.
+				modifier = {
+					factor = 0
+					NOT = { hlc_ordinance_urbarial_wanted = yes }
+				}
+			}
+		}
+		hlc_enact_toleration_ordinance = {
+			icon = GFX_rip_toleration_ordinance
+			trigger = {
+				has_reform = hlc_crown_authority_reform
+				custom_trigger_tooltip = {
+					tooltip = hlc_toleration_ordinance_not_in_force_tt
+					NOT = { has_country_modifier = hlc_toleration_ordinance_modifier }
+				}
+				custom_trigger_tooltip = {
+					tooltip = hlc_ordinance_slot_free_tt
+					hlc_ordinance_slot_free = yes
+				}
+				dip_power_cost = 50
+			}
+			effect = {
+				dip_power_cost = 50
+				add_country_modifier = {
+					name = hlc_toleration_ordinance_modifier
+					duration = 3650
+				}
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 2
+				# No other faith in the towns, nothing to tolerate.
+				modifier = {
+					factor = 0
+					NOT = { hlc_ordinance_toleration_wanted = yes }
+				}
+				modifier = {
+					factor = 3
+					num_of_owned_provinces_with = {
+						value = 8
+						is_city = yes
+						has_owner_religion = no
+					}
+				}
+			}
+		}
+		hlc_enact_frontier_ordinance = {
+			icon = GFX_rip_frontier_ordinance
+			trigger = {
+				has_reform = hlc_crown_authority_reform
+				custom_trigger_tooltip = {
+					tooltip = hlc_frontier_ordinance_not_in_force_tt
+					NOT = { has_country_modifier = hlc_frontier_ordinance_modifier }
+				}
+				custom_trigger_tooltip = {
+					tooltip = hlc_ordinance_slot_free_tt
+					hlc_ordinance_slot_free = yes
+				}
+				mil_power_cost = 50
+			}
+			effect = {
+				mil_power_cost = 50
+				add_country_modifier = {
+					name = hlc_frontier_ordinance_modifier
+					duration = 3650
+				}
+			}
+			cooldown_years = 0
+			ai_chance = {
+				factor = 3
+				# Watchmen are for a frontier at war.
+				modifier = {
+					factor = 0
+					NOT = { hlc_ordinance_frontier_wanted = yes }
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,592 @@
+# ROOT/FROM contracts follow common/custom_gui/example.txt in EU4 1.37.
+custom_text_box = { name = rip_church_ro_heading potential = { exists = yes } }
+custom_text_box = { name = rip_church_ro_status potential = { exists = yes } tooltip = rip_church_ro_status_tt }
+custom_text_box = { name = rip_church_ro_fervor_label potential = { exists = yes } tooltip = rip_church_ro_fervor_label_tt }
+custom_text_box = { name = rip_church_ro_fervor_value potential = { exists = yes } tooltip = rip_church_ro_fervor_value_tt }
+custom_text_box = { name = rip_church_ro_fervor_sub potential = { exists = yes } tooltip = rip_church_ro_fervor_sub_tt }
+custom_text_box = { name = rip_church_ro_nodes_label potential = { exists = yes } tooltip = rip_church_ro_nodes_label_tt }
+custom_text_box = { name = rip_church_ro_nodes_value potential = { exists = yes } tooltip = rip_church_ro_nodes_value_tt }
+custom_text_box = { name = rip_church_ro_nodes_sub potential = { exists = yes } tooltip = rip_church_ro_nodes_sub_tt }
+custom_text_box = { name = rip_church_ro_policies_label potential = { exists = yes } tooltip = rip_church_ro_policies_label_tt }
+custom_text_box = { name = rip_church_ro_policies_value potential = { exists = yes } tooltip = rip_church_ro_policies_value_tt }
+custom_text_box = { name = rip_church_ro_policies_sub potential = { exists = yes } tooltip = rip_church_ro_policies_sub_tt }
+custom_button = {
+ name = rip_church_icon_war_button potential = { exists = yes } trigger = { rip_church_ro_jurisdiction = yes OR = { has_country_flag = rip_church_icon_war rip_church_can_activate_war = yes } }
+ effect = { rip_church_toggle_war_effect = yes } tooltip = rip_church_icon_war_button_tt
+}
+custom_icon = { name = rip_church_war_active_frame potential = { exists = yes has_country_flag = rip_church_icon_war } }
+custom_text_box = { name = rip_church_icon_war_label potential = { exists = yes } }
+custom_text_box = { name = rip_church_icon_war_state potential = { exists = yes } }
+custom_text_box = { name = rip_church_icon_war_benefit potential = { exists = yes } tooltip = rip_church_icon_war_benefit_tt }
+custom_text_box = { name = rip_church_icon_war_benefit_second potential = { exists = yes } tooltip = rip_church_icon_war_benefit_second_tt }
+custom_button = {
+ name = rip_church_icon_mercy_button potential = { exists = yes } trigger = { rip_church_ro_jurisdiction = yes OR = { has_country_flag = rip_church_icon_mercy rip_church_can_activate_mercy = yes } }
+ effect = { rip_church_toggle_mercy_effect = yes } tooltip = rip_church_icon_mercy_button_tt
+}
+custom_icon = { name = rip_church_mercy_active_frame potential = { exists = yes has_country_flag = rip_church_icon_mercy } }
+custom_text_box = { name = rip_church_icon_mercy_label potential = { exists = yes } }
+custom_text_box = { name = rip_church_icon_mercy_state potential = { exists = yes } }
+custom_text_box = { name = rip_church_icon_mercy_benefit potential = { exists = yes } tooltip = rip_church_icon_mercy_benefit_tt }
+custom_text_box = { name = rip_church_icon_mercy_benefit_second potential = { exists = yes } tooltip = rip_church_icon_mercy_benefit_second_tt }
+custom_button = {
+ name = rip_church_icon_building_button potential = { exists = yes } trigger = { rip_church_ro_jurisdiction = yes OR = { has_country_flag = rip_church_icon_building rip_church_can_activate_building = yes } }
+ effect = { rip_church_toggle_building_effect = yes } tooltip = rip_church_icon_building_button_tt
+}
+custom_icon = { name = rip_church_building_active_frame potential = { exists = yes has_country_flag = rip_church_icon_building } }
+custom_text_box = { name = rip_church_icon_building_label potential = { exists = yes } }
+custom_text_box = { name = rip_church_icon_building_state potential = { exists = yes } }
+custom_text_box = { name = rip_church_icon_building_benefit potential = { exists = yes } tooltip = rip_church_icon_building_benefit_tt }
+custom_text_box = { name = rip_church_icon_building_benefit_second potential = { exists = yes } tooltip = rip_church_icon_building_benefit_second_tt }
+custom_button = {
+ name = rip_church_icon_mission_button potential = { exists = yes } trigger = { rip_church_ro_jurisdiction = yes OR = { has_country_flag = rip_church_icon_mission rip_church_can_activate_mission = yes } }
+ effect = { rip_church_toggle_mission_effect = yes } tooltip = rip_church_icon_mission_button_tt
+}
+custom_icon = { name = rip_church_mission_active_frame potential = { exists = yes has_country_flag = rip_church_icon_mission } }
+custom_text_box = { name = rip_church_icon_mission_label potential = { exists = yes } }
+custom_text_box = { name = rip_church_icon_mission_state potential = { exists = yes } }
+custom_text_box = { name = rip_church_icon_mission_benefit potential = { exists = yes } tooltip = rip_church_icon_mission_benefit_tt }
+custom_text_box = { name = rip_church_icon_mission_benefit_second potential = { exists = yes } tooltip = rip_church_icon_mission_benefit_second_tt }
+custom_button = {
+ name = rip_church_nodes_button potential = { exists = yes } trigger = { rip_church_ro_can_open_network_menu = yes }
+ effect = { country_event = { id = rip_church_nodes.1 } } tooltip = rip_church_nodes_button_tt
+}
+custom_button = {
+ name = rip_church_reconcile_button potential = { exists = yes has_country_flag = rip_church_ro_schismatic } trigger = { rip_church_can_reconcile = yes }
+ effect = { rip_church_ro_begin_reconciliation_effect = yes } tooltip = rip_church_reconcile_button_tt
+}
+custom_icon = { name = rip_ro_holy_cities_open_symbol potential = { exists = yes } frame = { number = 30 trigger = { always = yes } } }
+custom_button = {
+ name = rip_ro_holy_cities_open potential = { exists = yes rip_church_ro_jurisdiction = yes } trigger = { rip_church_ro_jurisdiction = yes }
+ effect = {
+  if = {
+   limit = { has_country_flag = rip_ro_holy_city_register_open }
+   clr_country_flag = rip_ro_holy_city_register_open
+  }
+  else = {
+   set_country_flag = rip_ro_holy_city_register_open
+  }
+ }
+ tooltip = rip_ro_holy_cities_open_tt
+}
+custom_text_box = { name = rip_ro_holy_cities_heading potential = { exists = yes } }
+custom_text_box = { name = rip_ro_holy_cities_intro potential = { exists = yes } }
+custom_text_box = { name = rip_ro_holy_cities_sites_title potential = { exists = yes } }
+custom_icon = {
+ name = rip_ro_holy_city_novgorod_faith_icon potential = { exists = yes }
+ frame = { number = 30 trigger = { 310 = { religion = russian_orthodox } } }
+ frame = { number = 4 trigger = { 310 = { religion = orthodox } } }
+ frame = { number = 31 trigger = { 310 = { religion = greek_catholic } } }
+ frame = { number = 1 trigger = { 310 = { religion = catholic } } }
+ frame = { number = 5 trigger = { 310 = { religion = sunni } } }
+ frame = { number = 6 trigger = { 310 = { religion = shiite } } }
+ frame = { number = 14 trigger = { 310 = { religion = coptic } } }
+ frame = { number = 2 trigger = { 310 = { religion = protestant } } }
+ frame = { number = 3 trigger = { 310 = { religion = reformed } } }
+ frame = { number = 28 trigger = { 310 = { religion = anglican } } }
+ frame = { number = 22 trigger = { 310 = { religion = hussite } } }
+ frame = { number = 32 trigger = { 310 = { religion = old_believer } } }
+ frame = { number = 16 trigger = { 310 = { religion = ibadi } } }
+ frame = { number = 20 trigger = { 310 = { religion = jewish } } }
+ frame = { number = 8 trigger = { 310 = { religion = hinduism } } }
+ frame = { number = 15 trigger = { 310 = { religion = sikhism } } }
+ frame = { number = 24 trigger = { 310 = { religion = buddhism } } }
+ frame = { number = 23 trigger = { 310 = { religion = mahayana } } }
+ frame = { number = 25 trigger = { 310 = { religion = vajrayana } } }
+ frame = { number = 9 trigger = { 310 = { religion = confucianism } } }
+ frame = { number = 10 trigger = { 310 = { religion = shinto } } }
+ frame = { number = 26 trigger = { 310 = { religion = zoroastrian } } }
+ frame = { number = 11 trigger = { 310 = { religion = animism } } }
+ frame = { number = 12 trigger = { 310 = { religion = shamanism } } }
+ frame = { number = 13 trigger = { 310 = { religion = totemism } } }
+ frame = { number = 17 trigger = { 310 = { religion = nahuatl } } }
+ frame = { number = 18 trigger = { 310 = { religion = inti } } }
+ frame = { number = 19 trigger = { 310 = { religion = mesoamerican_religion } } }
+ frame = { number = 21 trigger = { 310 = { religion = norse_pagan_reformed } } }
+ frame = { number = 27 trigger = { 310 = { religion = tengri_pagan_reformed } } }
+ frame = { number = 29 trigger = { 310 = { religion = dreamtime } } }
+}
+custom_text_box = { name = rip_ro_holy_city_novgorod_name potential = { exists = yes } }
+custom_text_box = { name = rip_ro_holy_city_novgorod_owner potential = { exists = yes } }
+custom_text_box = { name = rip_ro_holy_city_novgorod_faith potential = { exists = yes } }
+custom_text_box = { name = rip_ro_holy_city_novgorod_myth_progress potential = { exists = yes } tooltip = rip_ro_holy_city_novgorod_myth_progress_tt }
+custom_text_box = { name = rip_ro_holy_city_novgorod_myth_state potential = { exists = yes } tooltip = rip_ro_holy_city_novgorod_myth_state_tt }
+custom_icon = {
+ name = rip_ro_holy_city_novgorod_myth_bar potential = { exists = yes } tooltip = rip_ro_holy_city_novgorod_myth_progress_tt
+ frame = { number = 31 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 30 } } }
+ frame = { number = 30 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 29 } } }
+ frame = { number = 29 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 28 } } }
+ frame = { number = 28 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 27 } } }
+ frame = { number = 27 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 26 } } }
+ frame = { number = 26 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 25 } } }
+ frame = { number = 25 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 24 } } }
+ frame = { number = 24 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 23 } } }
+ frame = { number = 23 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 22 } } }
+ frame = { number = 22 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 21 } } }
+ frame = { number = 21 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 20 } } }
+ frame = { number = 20 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 19 } } }
+ frame = { number = 19 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 18 } } }
+ frame = { number = 18 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 17 } } }
+ frame = { number = 17 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 16 } } }
+ frame = { number = 16 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 15 } } }
+ frame = { number = 15 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 14 } } }
+ frame = { number = 14 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 13 } } }
+ frame = { number = 13 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 12 } } }
+ frame = { number = 12 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 11 } } }
+ frame = { number = 11 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 10 } } }
+ frame = { number = 10 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 9 } } }
+ frame = { number = 9 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 8 } } }
+ frame = { number = 8 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 7 } } }
+ frame = { number = 7 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 6 } } }
+ frame = { number = 6 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 5 } } }
+ frame = { number = 5 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 4 } } }
+ frame = { number = 4 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 3 } } }
+ frame = { number = 3 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 2 } } }
+ frame = { number = 2 trigger = { check_variable = { which = rip_ro_myth_years_novgorod value = 1 } } }
+ frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = { name = rip_ro_holy_city_novgorod_bonus_0 potential = { exists = yes } tooltip = rip_ro_holy_city_novgorod_bonus_tt }
+custom_icon = { name = rip_ro_holy_city_novgorod_bonus_1 potential = { exists = yes } tooltip = rip_ro_holy_city_novgorod_bonus_tt }
+custom_icon = { name = rip_ro_holy_city_novgorod_bonus_pending potential = { exists = yes NOT = { has_country_flag = rip_ro_myth_complete_novgorod } } }
+custom_icon = { name = rip_ro_holy_city_novgorod_bonus_active_0 potential = { exists = yes has_country_flag = rip_ro_myth_complete_novgorod } }
+custom_icon = { name = rip_ro_holy_city_novgorod_bonus_active_1 potential = { exists = yes has_country_flag = rip_ro_myth_complete_novgorod } }
+custom_icon = {
+ name = rip_ro_holy_city_moscow_faith_icon potential = { exists = yes }
+ frame = { number = 30 trigger = { 295 = { religion = russian_orthodox } } }
+ frame = { number = 4 trigger = { 295 = { religion = orthodox } } }
+ frame = { number = 31 trigger = { 295 = { religion = greek_catholic } } }
+ frame = { number = 1 trigger = { 295 = { religion = catholic } } }
+ frame = { number = 5 trigger = { 295 = { religion = sunni } } }
+ frame = { number = 6 trigger = { 295 = { religion = shiite } } }
+ frame = { number = 14 trigger = { 295 = { religion = coptic } } }
+ frame = { number = 2 trigger = { 295 = { religion = protestant } } }
+ frame = { number = 3 trigger = { 295 = { religion = reformed } } }
+ frame = { number = 28 trigger = { 295 = { religion = anglican } } }
+ frame = { number = 22 trigger = { 295 = { religion = hussite } } }
+ frame = { number = 32 trigger = { 295 = { religion = old_believer } } }
+ frame = { number = 16 trigger = { 295 = { religion = ibadi } } }
+ frame = { number = 20 trigger = { 295 = { religion = jewish } } }
+ frame = { number = 8 trigger = { 295 = { religion = hinduism } } }
+ frame = { number = 15 trigger = { 295 = { religion = sikhism } } }
+ frame = { number = 24 trigger = { 295 = { religion = buddhism } } }
+ frame = { number = 23 trigger = { 295 = { religion = mahayana } } }
+ frame = { number = 25 trigger = { 295 = { religion = vajrayana } } }
+ frame = { number = 9 trigger = { 295 = { religion = confucianism } } }
+ frame = { number = 10 trigger = { 295 = { religion = shinto } } }
+ frame = { number = 26 trigger = { 295 = { religion = zoroastrian } } }
+ frame = { number = 11 trigger = { 295 = { religion = animism } } }
+ frame = { number = 12 trigger = { 295 = { religion = shamanism } } }
+ frame = { number = 13 trigger = { 295 = { religion = totemism } } }
+ frame = { number = 17 trigger = { 295 = { religion = nahuatl } } }
+ frame = { number = 18 trigger = { 295 = { religion = inti } } }
+ frame = { number = 19 trigger = { 295 = { religion = mesoamerican_religion } } }
+ frame = { number = 21 trigger = { 295 = { religion = norse_pagan_reformed } } }
+ frame = { number = 27 trigger = { 295 = { religion = tengri_pagan_reformed } } }
+ frame = { number = 29 trigger = { 295 = { religion = dreamtime } } }
+}
+custom_text_box = { name = rip_ro_holy_city_moscow_name potential = { exists = yes } }
+custom_text_box = { name = rip_ro_holy_city_moscow_owner potential = { exists = yes } }
+custom_text_box = { name = rip_ro_holy_city_moscow_faith potential = { exists = yes } }
+custom_text_box = { name = rip_ro_holy_city_moscow_myth_progress potential = { exists = yes } tooltip = rip_ro_holy_city_moscow_myth_progress_tt }
+custom_text_box = { name = rip_ro_holy_city_moscow_myth_state potential = { exists = yes } tooltip = rip_ro_holy_city_moscow_myth_state_tt }
+custom_icon = {
+ name = rip_ro_holy_city_moscow_myth_bar potential = { exists = yes } tooltip = rip_ro_holy_city_moscow_myth_progress_tt
+ frame = { number = 31 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 30 } } }
+ frame = { number = 30 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 29 } } }
+ frame = { number = 29 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 28 } } }
+ frame = { number = 28 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 27 } } }
+ frame = { number = 27 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 26 } } }
+ frame = { number = 26 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 25 } } }
+ frame = { number = 25 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 24 } } }
+ frame = { number = 24 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 23 } } }
+ frame = { number = 23 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 22 } } }
+ frame = { number = 22 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 21 } } }
+ frame = { number = 21 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 20 } } }
+ frame = { number = 20 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 19 } } }
+ frame = { number = 19 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 18 } } }
+ frame = { number = 18 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 17 } } }
+ frame = { number = 17 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 16 } } }
+ frame = { number = 16 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 15 } } }
+ frame = { number = 15 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 14 } } }
+ frame = { number = 14 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 13 } } }
+ frame = { number = 13 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 12 } } }
+ frame = { number = 12 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 11 } } }
+ frame = { number = 11 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 10 } } }
+ frame = { number = 10 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 9 } } }
+ frame = { number = 9 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 8 } } }
+ frame = { number = 8 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 7 } } }
+ frame = { number = 7 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 6 } } }
+ frame = { number = 6 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 5 } } }
+ frame = { number = 5 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 4 } } }
+ frame = { number = 4 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 3 } } }
+ frame = { number = 3 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 2 } } }
+ frame = { number = 2 trigger = { check_variable = { which = rip_ro_myth_years_moscow value = 1 } } }
+ frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = { name = rip_ro_holy_city_moscow_bonus_0 potential = { exists = yes } tooltip = rip_ro_holy_city_moscow_bonus_tt }
+custom_icon = { name = rip_ro_holy_city_moscow_bonus_1 potential = { exists = yes } tooltip = rip_ro_holy_city_moscow_bonus_tt }
+custom_icon = { name = rip_ro_holy_city_moscow_bonus_pending potential = { exists = yes NOT = { has_country_flag = rip_ro_myth_complete_moscow } } }
+custom_icon = { name = rip_ro_holy_city_moscow_bonus_active_0 potential = { exists = yes has_country_flag = rip_ro_myth_complete_moscow } }
+custom_icon = { name = rip_ro_holy_city_moscow_bonus_active_1 potential = { exists = yes has_country_flag = rip_ro_myth_complete_moscow } }
+custom_icon = {
+ name = rip_ro_holy_city_kyiv_faith_icon potential = { exists = yes }
+ frame = { number = 30 trigger = { 280 = { religion = russian_orthodox } } }
+ frame = { number = 4 trigger = { 280 = { religion = orthodox } } }
+ frame = { number = 31 trigger = { 280 = { religion = greek_catholic } } }
+ frame = { number = 1 trigger = { 280 = { religion = catholic } } }
+ frame = { number = 5 trigger = { 280 = { religion = sunni } } }
+ frame = { number = 6 trigger = { 280 = { religion = shiite } } }
+ frame = { number = 14 trigger = { 280 = { religion = coptic } } }
+ frame = { number = 2 trigger = { 280 = { religion = protestant } } }
+ frame = { number = 3 trigger = { 280 = { religion = reformed } } }
+ frame = { number = 28 trigger = { 280 = { religion = anglican } } }
+ frame = { number = 22 trigger = { 280 = { religion = hussite } } }
+ frame = { number = 32 trigger = { 280 = { religion = old_believer } } }
+ frame = { number = 16 trigger = { 280 = { religion = ibadi } } }
+ frame = { number = 20 trigger = { 280 = { religion = jewish } } }
+ frame = { number = 8 trigger = { 280 = { religion = hinduism } } }
+ frame = { number = 15 trigger = { 280 = { religion = sikhism } } }
+ frame = { number = 24 trigger = { 280 = { religion = buddhism } } }
+ frame = { number = 23 trigger = { 280 = { religion = mahayana } } }
+ frame = { number = 25 trigger = { 280 = { religion = vajrayana } } }
+ frame = { number = 9 trigger = { 280 = { religion = confucianism } } }
+ frame = { number = 10 trigger = { 280 = { religion = shinto } } }
+ frame = { number = 26 trigger = { 280 = { religion = zoroastrian } } }
+ frame = { number = 11 trigger = { 280 = { religion = animism } } }
+ frame = { number = 12 trigger = { 280 = { religion = shamanism } } }
+ frame = { number = 13 trigger = { 280 = { religion = totemism } } }
+ frame = { number = 17 trigger = { 280 = { religion = nahuatl } } }
+ frame = { number = 18 trigger = { 280 = { religion = inti } } }
+ frame = { number = 19 trigger = { 280 = { religion = mesoamerican_religion } } }
+ frame = { number = 21 trigger = { 280 = { religion = norse_pagan_reformed } } }
+ frame = { number = 27 trigger = { 280 = { religion = tengri_pagan_reformed } } }
+ frame = { number = 29 trigger = { 280 = { religion = dreamtime } } }
+}
+custom_text_box = { name = rip_ro_holy_city_kyiv_name potential = { exists = yes } }
+custom_text_box = { name = rip_ro_holy_city_kyiv_owner potential = { exists = yes } }
+custom_text_box = { name = rip_ro_holy_city_kyiv_faith potential = { exists = yes } }
+custom_text_box = { name = rip_ro_holy_city_kyiv_myth_progress potential = { exists = yes } tooltip = rip_ro_holy_city_kyiv_myth_progress_tt }
+custom_text_box = { name = rip_ro_holy_city_kyiv_myth_state potential = { exists = yes } tooltip = rip_ro_holy_city_kyiv_myth_state_tt }
+custom_icon = {
+ name = rip_ro_holy_city_kyiv_myth_bar potential = { exists = yes } tooltip = rip_ro_holy_city_kyiv_myth_progress_tt
+ frame = { number = 31 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 30 } } }
+ frame = { number = 30 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 29 } } }
+ frame = { number = 29 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 28 } } }
+ frame = { number = 28 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 27 } } }
+ frame = { number = 27 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 26 } } }
+ frame = { number = 26 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 25 } } }
+ frame = { number = 25 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 24 } } }
+ frame = { number = 24 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 23 } } }
+ frame = { number = 23 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 22 } } }
+ frame = { number = 22 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 21 } } }
+ frame = { number = 21 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 20 } } }
+ frame = { number = 20 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 19 } } }
+ frame = { number = 19 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 18 } } }
+ frame = { number = 18 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 17 } } }
+ frame = { number = 17 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 16 } } }
+ frame = { number = 16 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 15 } } }
+ frame = { number = 15 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 14 } } }
+ frame = { number = 14 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 13 } } }
+ frame = { number = 13 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 12 } } }
+ frame = { number = 12 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 11 } } }
+ frame = { number = 11 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 10 } } }
+ frame = { number = 10 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 9 } } }
+ frame = { number = 9 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 8 } } }
+ frame = { number = 8 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 7 } } }
+ frame = { number = 7 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 6 } } }
+ frame = { number = 6 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 5 } } }
+ frame = { number = 5 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 4 } } }
+ frame = { number = 4 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 3 } } }
+ frame = { number = 3 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 2 } } }
+ frame = { number = 2 trigger = { check_variable = { which = rip_ro_myth_years_kyiv value = 1 } } }
+ frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = { name = rip_ro_holy_city_kyiv_bonus_0 potential = { exists = yes } tooltip = rip_ro_holy_city_kyiv_bonus_tt }
+custom_icon = { name = rip_ro_holy_city_kyiv_bonus_1 potential = { exists = yes } tooltip = rip_ro_holy_city_kyiv_bonus_tt }
+custom_icon = { name = rip_ro_holy_city_kyiv_bonus_pending potential = { exists = yes NOT = { has_country_flag = rip_ro_myth_complete_kyiv } } }
+custom_icon = { name = rip_ro_holy_city_kyiv_bonus_active_0 potential = { exists = yes has_country_flag = rip_ro_myth_complete_kyiv } }
+custom_icon = { name = rip_ro_holy_city_kyiv_bonus_active_1 potential = { exists = yes has_country_flag = rip_ro_myth_complete_kyiv } }
+custom_icon = {
+ name = rip_ro_holy_city_constantinople_faith_icon potential = { exists = yes }
+ frame = { number = 30 trigger = { 151 = { religion = russian_orthodox } } }
+ frame = { number = 4 trigger = { 151 = { religion = orthodox } } }
+ frame = { number = 31 trigger = { 151 = { religion = greek_catholic } } }
+ frame = { number = 1 trigger = { 151 = { religion = catholic } } }
+ frame = { number = 5 trigger = { 151 = { religion = sunni } } }
+ frame = { number = 6 trigger = { 151 = { religion = shiite } } }
+ frame = { number = 14 trigger = { 151 = { religion = coptic } } }
+ frame = { number = 2 trigger = { 151 = { religion = protestant } } }
+ frame = { number = 3 trigger = { 151 = { religion = reformed } } }
+ frame = { number = 28 trigger = { 151 = { religion = anglican } } }
+ frame = { number = 22 trigger = { 151 = { religion = hussite } } }
+ frame = { number = 32 trigger = { 151 = { religion = old_believer } } }
+ frame = { number = 16 trigger = { 151 = { religion = ibadi } } }
+ frame = { number = 20 trigger = { 151 = { religion = jewish } } }
+ frame = { number = 8 trigger = { 151 = { religion = hinduism } } }
+ frame = { number = 15 trigger = { 151 = { religion = sikhism } } }
+ frame = { number = 24 trigger = { 151 = { religion = buddhism } } }
+ frame = { number = 23 trigger = { 151 = { religion = mahayana } } }
+ frame = { number = 25 trigger = { 151 = { religion = vajrayana } } }
+ frame = { number = 9 trigger = { 151 = { religion = confucianism } } }
+ frame = { number = 10 trigger = { 151 = { religion = shinto } } }
+ frame = { number = 26 trigger = { 151 = { religion = zoroastrian } } }
+ frame = { number = 11 trigger = { 151 = { religion = animism } } }
+ frame = { number = 12 trigger = { 151 = { religion = shamanism } } }
+ frame = { number = 13 trigger = { 151 = { religion = totemism } } }
+ frame = { number = 17 trigger = { 151 = { religion = nahuatl } } }
+ frame = { number = 18 trigger = { 151 = { religion = inti } } }
+ frame = { number = 19 trigger = { 151 = { religion = mesoamerican_religion } } }
+ frame = { number = 21 trigger = { 151 = { religion = norse_pagan_reformed } } }
+ frame = { number = 27 trigger = { 151 = { religion = tengri_pagan_reformed } } }
+ frame = { number = 29 trigger = { 151 = { religion = dreamtime } } }
+}
+custom_text_box = { name = rip_ro_holy_city_constantinople_name potential = { exists = yes } }
+custom_text_box = { name = rip_ro_holy_city_constantinople_owner potential = { exists = yes } }
+custom_text_box = { name = rip_ro_holy_city_constantinople_faith potential = { exists = yes } }
+custom_text_box = { name = rip_ro_holy_city_constantinople_myth_progress potential = { exists = yes } tooltip = rip_ro_holy_city_constantinople_myth_progress_tt }
+custom_text_box = { name = rip_ro_holy_city_constantinople_myth_state potential = { exists = yes } tooltip = rip_ro_holy_city_constantinople_myth_state_tt }
+custom_icon = {
+ name = rip_ro_holy_city_constantinople_myth_bar potential = { exists = yes } tooltip = rip_ro_holy_city_constantinople_myth_progress_tt
+ frame = { number = 31 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 30 } } }
+ frame = { number = 30 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 29 } } }
+ frame = { number = 29 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 28 } } }
+ frame = { number = 28 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 27 } } }
+ frame = { number = 27 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 26 } } }
+ frame = { number = 26 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 25 } } }
+ frame = { number = 25 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 24 } } }
+ frame = { number = 24 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 23 } } }
+ frame = { number = 23 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 22 } } }
+ frame = { number = 22 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 21 } } }
+ frame = { number = 21 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 20 } } }
+ frame = { number = 20 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 19 } } }
+ frame = { number = 19 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 18 } } }
+ frame = { number = 18 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 17 } } }
+ frame = { number = 17 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 16 } } }
+ frame = { number = 16 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 15 } } }
+ frame = { number = 15 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 14 } } }
+ frame = { number = 14 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 13 } } }
+ frame = { number = 13 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 12 } } }
+ frame = { number = 12 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 11 } } }
+ frame = { number = 11 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 10 } } }
+ frame = { number = 10 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 9 } } }
+ frame = { number = 9 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 8 } } }
+ frame = { number = 8 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 7 } } }
+ frame = { number = 7 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 6 } } }
+ frame = { number = 6 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 5 } } }
+ frame = { number = 5 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 4 } } }
+ frame = { number = 4 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 3 } } }
+ frame = { number = 3 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 2 } } }
+ frame = { number = 2 trigger = { check_variable = { which = rip_ro_myth_years_constantinople value = 1 } } }
+ frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = { name = rip_ro_holy_city_constantinople_bonus_0 potential = { exists = yes } tooltip = rip_ro_holy_city_constantinople_bonus_tt }
+custom_icon = { name = rip_ro_holy_city_constantinople_bonus_1 potential = { exists = yes } tooltip = rip_ro_holy_city_constantinople_bonus_tt }
+custom_icon = { name = rip_ro_holy_city_constantinople_bonus_pending potential = { exists = yes NOT = { has_country_flag = rip_ro_myth_complete_constantinople } } }
+custom_icon = { name = rip_ro_holy_city_constantinople_bonus_active_0 potential = { exists = yes has_country_flag = rip_ro_myth_complete_constantinople } }
+custom_icon = { name = rip_ro_holy_city_constantinople_bonus_active_1 potential = { exists = yes has_country_flag = rip_ro_myth_complete_constantinople } }
+custom_icon = {
+ name = rip_ro_holy_city_jerusalem_faith_icon potential = { exists = yes }
+ frame = { number = 30 trigger = { 379 = { religion = russian_orthodox } } }
+ frame = { number = 4 trigger = { 379 = { religion = orthodox } } }
+ frame = { number = 31 trigger = { 379 = { religion = greek_catholic } } }
+ frame = { number = 1 trigger = { 379 = { religion = catholic } } }
+ frame = { number = 5 trigger = { 379 = { religion = sunni } } }
+ frame = { number = 6 trigger = { 379 = { religion = shiite } } }
+ frame = { number = 14 trigger = { 379 = { religion = coptic } } }
+ frame = { number = 2 trigger = { 379 = { religion = protestant } } }
+ frame = { number = 3 trigger = { 379 = { religion = reformed } } }
+ frame = { number = 28 trigger = { 379 = { religion = anglican } } }
+ frame = { number = 22 trigger = { 379 = { religion = hussite } } }
+ frame = { number = 32 trigger = { 379 = { religion = old_believer } } }
+ frame = { number = 16 trigger = { 379 = { religion = ibadi } } }
+ frame = { number = 20 trigger = { 379 = { religion = jewish } } }
+ frame = { number = 8 trigger = { 379 = { religion = hinduism } } }
+ frame = { number = 15 trigger = { 379 = { religion = sikhism } } }
+ frame = { number = 24 trigger = { 379 = { religion = buddhism } } }
+ frame = { number = 23 trigger = { 379 = { religion = mahayana } } }
+ frame = { number = 25 trigger = { 379 = { religion = vajrayana } } }
+ frame = { number = 9 trigger = { 379 = { religion = confucianism } } }
+ frame = { number = 10 trigger = { 379 = { religion = shinto } } }
+ frame = { number = 26 trigger = { 379 = { religion = zoroastrian } } }
+ frame = { number = 11 trigger = { 379 = { religion = animism } } }
+ frame = { number = 12 trigger = { 379 = { religion = shamanism } } }
+ frame = { number = 13 trigger = { 379 = { religion = totemism } } }
+ frame = { number = 17 trigger = { 379 = { religion = nahuatl } } }
+ frame = { number = 18 trigger = { 379 = { religion = inti } } }
+ frame = { number = 19 trigger = { 379 = { religion = mesoamerican_religion } } }
+ frame = { number = 21 trigger = { 379 = { religion = norse_pagan_reformed } } }
+ frame = { number = 27 trigger = { 379 = { religion = tengri_pagan_reformed } } }
+ frame = { number = 29 trigger = { 379 = { religion = dreamtime } } }
+}
+custom_text_box = { name = rip_ro_holy_city_jerusalem_name potential = { exists = yes } }
+custom_text_box = { name = rip_ro_holy_city_jerusalem_owner potential = { exists = yes } }
+custom_text_box = { name = rip_ro_holy_city_jerusalem_faith potential = { exists = yes } }
+custom_text_box = { name = rip_ro_holy_city_jerusalem_myth_progress potential = { exists = yes } tooltip = rip_ro_holy_city_jerusalem_myth_progress_tt }
+custom_text_box = { name = rip_ro_holy_city_jerusalem_myth_state potential = { exists = yes } tooltip = rip_ro_holy_city_jerusalem_myth_state_tt }
+custom_icon = {
+ name = rip_ro_holy_city_jerusalem_myth_bar potential = { exists = yes } tooltip = rip_ro_holy_city_jerusalem_myth_progress_tt
+ frame = { number = 31 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 30 } } }
+ frame = { number = 30 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 29 } } }
+ frame = { number = 29 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 28 } } }
+ frame = { number = 28 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 27 } } }
+ frame = { number = 27 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 26 } } }
+ frame = { number = 26 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 25 } } }
+ frame = { number = 25 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 24 } } }
+ frame = { number = 24 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 23 } } }
+ frame = { number = 23 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 22 } } }
+ frame = { number = 22 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 21 } } }
+ frame = { number = 21 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 20 } } }
+ frame = { number = 20 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 19 } } }
+ frame = { number = 19 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 18 } } }
+ frame = { number = 18 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 17 } } }
+ frame = { number = 17 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 16 } } }
+ frame = { number = 16 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 15 } } }
+ frame = { number = 15 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 14 } } }
+ frame = { number = 14 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 13 } } }
+ frame = { number = 13 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 12 } } }
+ frame = { number = 12 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 11 } } }
+ frame = { number = 11 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 10 } } }
+ frame = { number = 10 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 9 } } }
+ frame = { number = 9 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 8 } } }
+ frame = { number = 8 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 7 } } }
+ frame = { number = 7 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 6 } } }
+ frame = { number = 6 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 5 } } }
+ frame = { number = 5 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 4 } } }
+ frame = { number = 4 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 3 } } }
+ frame = { number = 3 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 2 } } }
+ frame = { number = 2 trigger = { check_variable = { which = rip_ro_myth_years_jerusalem value = 1 } } }
+ frame = { number = 1 trigger = { always = yes } }
+}
+custom_icon = { name = rip_ro_holy_city_jerusalem_bonus_0 potential = { exists = yes } tooltip = rip_ro_holy_city_jerusalem_bonus_tt }
+custom_icon = { name = rip_ro_holy_city_jerusalem_bonus_1 potential = { exists = yes } tooltip = rip_ro_holy_city_jerusalem_bonus_tt }
+custom_icon = { name = rip_ro_holy_city_jerusalem_bonus_pending potential = { exists = yes NOT = { has_country_flag = rip_ro_myth_complete_jerusalem } } }
+custom_icon = { name = rip_ro_holy_city_jerusalem_bonus_active_0 potential = { exists = yes has_country_flag = rip_ro_myth_complete_jerusalem } }
+custom_icon = { name = rip_ro_holy_city_jerusalem_bonus_active_1 potential = { exists = yes has_country_flag = rip_ro_myth_complete_jerusalem } }
+custom_text_box = { name = rip_ro_holy_cities_footer potential = { exists = yes } }
+custom_button = {
+ name = rip_ro_holy_cities_close potential = { exists = yes has_country_flag = rip_ro_holy_city_register_open } trigger = { has_country_flag = rip_ro_holy_city_register_open }
+ effect = { clr_country_flag = rip_ro_holy_city_register_open } tooltip = rip_ro_holy_cities_close_tt
+}
+custom_text_box = { name = rip_church_gc_heading potential = { exists = yes } }
+custom_text_box = { name = rip_church_gui_shared_status potential = { exists = yes } tooltip = rip_church_gui_shared_status_tt }
+custom_button = {
+ name = rip_church_gc_union_tab_union potential = { exists = yes } trigger = { OR = { religion = greek_catholic religion = catholic } }
+ effect = { rip_church_gc_open_union_effect = yes } tooltip = rip_church_gc_union_tab_union_tt frame = { number = 2 trigger = { always = yes } }
+}
+custom_button = {
+ name = rip_church_gc_curia_tab_union potential = { exists = yes } trigger = { religion = greek_catholic }
+ effect = { rip_church_gc_open_curia_effect = yes } tooltip = rip_church_gc_curia_tab_union_tt frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = rip_church_gui_status_title potential = { exists = yes } }
+custom_text_box = { name = rip_church_gui_communion_cell potential = { exists = yes } tooltip = rip_church_gui_communion_cell_tt }
+custom_text_box = { name = rip_church_gui_rite_cell potential = { exists = yes } tooltip = rip_church_gui_rite_cell_tt }
+custom_text_box = { name = rip_church_gui_count_value potential = { exists = yes } tooltip = rip_church_gui_count_value_tt }
+custom_text_box = { name = rip_church_gui_institutions_title potential = { exists = yes } }
+custom_text_box = { name = rip_church_gui_slot_state potential = { exists = yes } tooltip = rip_church_gui_slot_state_tt }
+custom_icon = { name = rip_church_synod_active_frame potential = { exists = yes rip_church_gc_has_privilege = yes } tooltip = rip_church_gui_synod_active_tt }
+custom_button = {
+ name = rip_church_gc_native_privileges_button potential = { exists = yes } trigger = { religion = greek_catholic }
+ effect = { rip_church_gc_open_synod_effect = yes } tooltip = rip_church_gc_native_privileges_button_tt
+}
+custom_text_box = { name = rip_church_gui_synod_active potential = { exists = yes } tooltip = rip_church_gui_synod_active_tt }
+custom_text_box = { name = rip_church_gui_ecumenism_state potential = { exists = yes } tooltip = rip_church_gui_ecumenism_state_tt }
+custom_icon = { name = rip_church_ecumenism_status_ready potential = { exists = yes OR = { has_country_flag = rip_church_ecumenical rip_church_can_ecumenism = yes } } tooltip = rip_church_gui_ecumenism_reason_tt }
+custom_icon = { name = rip_church_ecumenism_status_blocked potential = { exists = yes NOT = { OR = { has_country_flag = rip_church_ecumenical rip_church_can_ecumenism = yes } } } tooltip = rip_church_gui_ecumenism_reason_tt }
+custom_button = {
+ name = rip_church_gui_ecumenism potential = { exists = yes } trigger = { rip_church_can_ecumenism = yes }
+ effect = { rip_church_achieve_ecumenism_effect = yes } tooltip = rip_church_gui_ecumenism_tt
+}
+custom_text_box = { name = rip_church_gui_ecumenism_reason potential = { exists = yes } tooltip = rip_church_gui_ecumenism_reason_tt }
+custom_button = {
+ name = rip_church_gc_union_tab_parishes potential = { exists = yes } trigger = { OR = { religion = greek_catholic religion = catholic } }
+ effect = { rip_church_gc_open_union_effect = yes } tooltip = rip_church_gc_union_tab_parishes_tt frame = { number = 1 trigger = { always = yes } }
+}
+custom_button = {
+ name = rip_church_gc_curia_tab_parishes potential = { exists = yes } trigger = { religion = greek_catholic }
+ effect = { rip_church_gc_open_curia_effect = yes } tooltip = rip_church_gc_curia_tab_parishes_tt frame = { number = 1 trigger = { always = yes } }
+}
+custom_text_box = { name = rip_church_gui_parish_list_title potential = { exists = yes } }
+custom_text_box = { name = rip_church_gui_register_columns potential = { exists = yes } }
+custom_text_box = { name = rip_church_gui_parish_empty_state potential = { exists = yes } tooltip = rip_church_gui_parish_empty_state_tt }
+custom_text_box = { name = rip_church_gui_recognition_cost potential = { exists = yes } }
+custom_text_box = { name = rip_church_gui_recognition_reason potential = { exists = yes } }
+custom_button = {
+ name = rip_church_gui_recognize_parish potential = { exists = yes } trigger = { always = no }
+ effect = { rip_church_gui_open_parishes_effect = yes } tooltip = rip_church_gui_recognize_parish_tt
+}
+custom_button = {
+ name = rip_church_gc_union_tab_curia potential = { exists = yes } trigger = { OR = { religion = greek_catholic religion = catholic } }
+ effect = { rip_church_gc_open_union_effect = yes } tooltip = rip_church_gc_union_tab_curia_tt frame = { number = 1 trigger = { always = yes } }
+}
+custom_button = {
+ name = rip_church_gc_curia_tab_curia potential = { exists = yes } trigger = { religion = greek_catholic }
+ effect = { rip_church_gc_open_curia_effect = yes } tooltip = rip_church_gc_curia_tab_curia_tt frame = { number = 2 trigger = { always = yes } }
+}
+custom_text_box = { name = rip_church_gc_curia_heading potential = { exists = yes } }
+custom_shield = {
+ name = rip_church_gc_pope_shield potential = { exists = yes has_global_flag = rip_church_gc_rome_known rip_church_gc_rome_present = yes } trigger = { always = yes }
+ global_event_target = rip_church_gc_rome open_country = yes tooltip = rip_church_gc_pope_shield_tt
+}
+custom_shield = {
+ name = rip_church_gc_controller_shield potential = { exists = yes has_global_flag = rip_church_gc_controller_known event_target:rip_church_gc_controller = { is_papal_controller = yes } } trigger = { always = yes }
+ global_event_target = rip_church_gc_controller open_country = yes tooltip = rip_church_gc_controller_shield_tt
+}
+custom_text_box = { name = rip_church_gc_controller_readout potential = { exists = yes } tooltip = rip_church_gc_controller_readout_tt }
+custom_text_box = { name = rip_church_gc_contact_title potential = { exists = yes } }
+custom_icon = { name = rip_church_deputation_status_ready potential = { exists = yes rip_church_gc_can_depute_to_curia = yes } tooltip = rip_church_gui_contact_history_tt }
+custom_icon = { name = rip_church_deputation_status_blocked potential = { exists = yes NOT = { rip_church_gc_can_depute_to_curia = yes } } tooltip = rip_church_gui_contact_history_tt }
+custom_text_box = { name = rip_church_gui_contact_cost potential = { exists = yes } tooltip = rip_church_gui_contact_cost_tt }
+custom_text_box = { name = rip_church_gui_contact_history potential = { exists = yes } tooltip = rip_church_gui_contact_history_tt }
+custom_icon = { name = rip_church_gift_status_ready potential = { exists = yes rip_church_gc_can_offer_gift_to_holy_see = yes } tooltip = rip_church_gc_holy_see_gift_state_tt }
+custom_icon = { name = rip_church_gift_status_blocked potential = { exists = yes NOT = { rip_church_gc_can_offer_gift_to_holy_see = yes } } tooltip = rip_church_gc_holy_see_gift_state_tt }
+custom_text_box = { name = rip_church_gc_holy_see_gift_summary potential = { exists = yes } tooltip = rip_church_gc_holy_see_gift_summary_tt }
+custom_text_box = { name = rip_church_gc_holy_see_gift_state potential = { exists = yes } tooltip = rip_church_gc_holy_see_gift_state_tt }
+custom_window = { name = rip_ro_holy_cities_panel potential = { exists = yes rip_church_ro_jurisdiction = yes has_country_flag = rip_ro_holy_city_register_open } }
+custom_window = { name = rip_church_ro_panel potential = { exists = yes rip_church_ro_jurisdiction = yes NOT = { has_country_flag = rip_church_ro_window_hidden } NOT = { has_country_flag = rip_ro_holy_city_register_open } } }
+custom_window = { name = rip_church_gc_panel potential = { exists = yes religion = greek_catholic has_country_flag = rip_church_gc_window_open NOT = { has_country_flag = rip_church_gc_curia_view } NOT = { has_country_flag = rip_church_gui_parishes_view } } }
+custom_window = { name = rip_church_gc_curia_panel potential = { exists = yes religion = greek_catholic has_country_flag = rip_church_gc_window_open has_country_flag = rip_church_gc_curia_view NOT = { has_country_flag = rip_church_gui_parishes_view } } }
+custom_window = { name = rip_church_gc_parishes_panel potential = { exists = yes OR = { AND = { religion = greek_catholic has_country_flag = rip_church_gc_window_open } rip_church_union_supporter = yes } has_country_flag = rip_church_gui_parishes_view } }
+custom_text_box = { name = rip_church_rite_heading potential = { always = yes } tooltip = rip_church_rite_heading_tt }
+custom_button = {
+ name = rip_church_rite_panel_hide_button potential = { always = yes } trigger = { owned_by = FROM }
+ effect = { set_province_flag = rip_church_rite_panel_hidden } tooltip = rip_church_rite_panel_hide_button_tt
+}
+custom_text_box = { name = rip_church_rite_state potential = { always = yes } tooltip = rip_church_rite_state_tt }
+custom_text_box = { name = rip_church_rite_effects_title potential = { always = yes } }
+custom_text_box = { name = rip_church_rite_effects potential = { always = yes } tooltip = rip_church_rite_effects_tt }
+custom_button = {
+ name = rip_church_recognize_rite_button potential = { NOT = { has_province_flag = rip_church_rite_recognized } } trigger = { owned_by = FROM rip_church_can_recognize_rite = yes }
+ effect = { rip_church_recognize_rite_effect = yes } tooltip = rip_church_recognize_rite_button_tt
+}
+custom_button = {
+ name = rip_church_revoke_rite_button potential = { has_province_flag = rip_church_rite_recognized } trigger = { owned_by = FROM rip_church_can_revoke_rite = yes }
+ effect = { rip_church_revoke_rite_effect = yes } tooltip = rip_church_revoke_rite_button_tt
+}
+custom_text_box = { name = rip_church_rite_note potential = { always = yes } tooltip = rip_church_rite_note_tt }
+custom_window = { name = rip_church_rite_panel potential = { owned_by = FROM FROM = { religion = greek_catholic } OR = { has_province_flag = rip_church_rite_recognized AND = { is_city = yes controlled_by = owner OR = { religion = orthodox religion = russian_orthodox religion = catholic } } } NOT = { has_province_flag = rip_church_rite_panel_hidden } } }
+custom_window = { name = rip_church_rite_reopen_panel potential = { owned_by = FROM FROM = { religion = greek_catholic } OR = { has_province_flag = rip_church_rite_recognized AND = { is_city = yes controlled_by = owner OR = { religion = orthodox religion = russian_orthodox religion = catholic } } } has_province_flag = rip_church_rite_panel_hidden } }
+custom_window = { name = rip_church_gc_state_cover potential = { owned_by = FROM FROM = { religion = greek_catholic } OR = { has_province_flag = rip_church_rite_recognized AND = { is_city = yes controlled_by = owner OR = { religion = orthodox religion = russian_orthodox religion = catholic } } } has_province_flag = rip_church_rite_panel_hidden } }
+custom_button = {
+ name = rip_church_rite_panel_show_button potential = { always = yes } trigger = { owned_by = FROM }
+ effect = { clr_province_flag = rip_church_rite_panel_hidden } tooltip = rip_church_rite_panel_show_button_tt
+}
+custom_window = { name = rip_church_gc_native_controls potential = { exists = yes religion = greek_catholic } }
+custom_icon = { name = low_patriarch_authority potential = { exists = yes NOT = { religion = greek_catholic } } }
+custom_icon = { name = rip_church_gc_capacity_low_icon potential = { exists = yes religion = greek_catholic } tooltip = rip_church_gc_capacity_hover_tt }
+custom_icon = { name = high_patriarch_authority potential = { exists = yes NOT = { religion = greek_catholic } } }
+custom_icon = { name = rip_church_gc_capacity_high_icon potential = { exists = yes religion = greek_catholic } tooltip = rip_church_gc_capacity_hover_tt }
+custom_text_box = { name = current_patriarch_authority_text potential = { exists = yes NOT = { religion = greek_catholic } NOT = { rip_church_ro_jurisdiction = yes } } }
+custom_text_box = { name = rip_church_gc_capacity_heading potential = { exists = yes religion = greek_catholic } tooltip = rip_church_authority_heading_tt }
+custom_icon = { name = rip_church_ro_selector_symbol potential = { exists = yes rip_church_ro_jurisdiction = yes } frame = { number = 30 trigger = { always = yes } } }
+custom_icon = { name = rip_church_gc_union_symbol potential = { exists = yes NOT = { has_country_modifier = rip_church_gc_infrastructure } NOT = { has_country_modifier = rip_church_gc_coexistence } } frame = { number = 31 trigger = { always = yes } } }
+custom_icon = { name = rip_church_gc_synod_infrastructure_symbol potential = { exists = yes has_country_modifier = rip_church_gc_infrastructure } frame = { number = 1 trigger = { always = yes } } }
+custom_icon = { name = rip_church_gc_synod_coexistence_symbol potential = { exists = yes has_country_modifier = rip_church_gc_coexistence } frame = { number = 1 trigger = { always = yes } } }
+custom_button = {
+ name = rip_church_gc_window_toggle potential = { exists = yes religion = greek_catholic } trigger = { religion = greek_catholic }
+ effect = { if = { limit = { has_country_flag = rip_church_gc_window_open } clr_country_flag = rip_church_gc_window_open } else = { set_country_flag = rip_church_gc_window_open } } tooltip = rip_church_gc_window_toggle_tt
+}
+custom_window = { name = rip_church_ro_native_controls potential = { exists = yes rip_church_ro_jurisdiction = yes } }
+custom_text_box = { name = rip_church_ro_authority_label potential = { exists = yes rip_church_ro_jurisdiction = yes } tooltip = rip_church_ro_authority_label_tt }
+custom_button = {
+ name = rip_church_ro_window_toggle potential = { exists = yes } trigger = { rip_church_ro_jurisdiction = yes }
+ effect = { if = { limit = { has_country_flag = rip_church_ro_window_hidden } clr_country_flag = rip_church_ro_window_hidden } else = { set_country_flag = rip_church_ro_window_hidden } } tooltip = rip_church_ro_window_toggle_tt
+}

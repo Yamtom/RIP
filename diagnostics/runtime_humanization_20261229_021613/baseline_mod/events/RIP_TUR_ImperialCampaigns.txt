@@ -1,0 +1,230 @@
+namespace = rip_tur_camp
+
+# 1. Selim's Campaign for the Levant and Egypt (1512-1545).
+country_event = {
+	id = rip_tur_camp.1
+	title = rip_tur_camp.1.t
+	desc = rip_tur_camp.1.d
+	picture = MONGOL_BANNERS_eventPicture
+	trigger = {
+		tag = TUR
+		is_subject = no
+		is_year = 1512
+		NOT = { is_year = 1545 }
+		NOT = { has_country_flag = rip_tur_egypt_1517_launched }
+		owns_core_province = 151
+		num_of_cities = 30
+		exists = MAM
+		MAM = {
+			is_subject = no
+			owns = 361
+			NOT = { alliance_with = TUR }
+			NOT = { war_with = TUR }
+		}
+		OR = {
+			is_neighbor_of = MAM
+			any_owned_province = { region = anatolia_region }
+		}
+	}
+	mean_time_to_happen = {
+		months = 30
+		modifier = { factor = 0.4 is_year = 1516 }
+		modifier = { factor = 0.6 is_neighbor_of = MAM }
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = rip_tur_egypt_1517_launched
+		}
+	}
+	option = {
+		name = rip_tur_camp.1.a
+		ai_chance = { factor = 90 }
+		every_province = {
+			limit = {
+				OR = {
+					area = aleppo_area
+					area = syria_area
+					area = palestine_area
+					area = delta_area
+					area = bahari_area
+				}
+				is_empty = no
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		add_country_modifier = {
+			name = rip_tur_selim_egypt_campaign
+			duration = 3650
+		}
+		if = {
+			limit = { has_dlc = "Domination" }
+			add_casus_belli = {
+				target = MAM
+				type = cb_ottoman_invasion
+				months = 180
+			}
+		}
+		else = {
+			add_casus_belli = {
+				target = MAM
+				type = cb_conquest
+				months = 180
+			}
+		}
+		if = {
+			limit = {
+				ai = yes
+				is_at_war = no
+				manpower_percentage = 0.35
+				NOT = { truce_with = MAM }
+				NOT = { alliance_with = MAM }
+				NOT = { war_with = MAM }
+			}
+			if = {
+				limit = { has_dlc = "Domination" }
+				declare_war_with_cb = {
+					who = MAM
+					casus_belli = cb_ottoman_invasion
+				}
+			}
+			else = {
+				declare_war_with_cb = {
+					who = MAM
+					casus_belli = cb_conquest
+				}
+			}
+		}
+	}
+	option = {
+		name = rip_tur_camp.1.b
+		ai_chance = { factor = 10 }
+		add_prestige = 10
+		add_mil_power = 50
+	}
+}
+
+# 2. Fall of Cairo and the Eyalet of Egypt (AI-vs-AI 1517 Ridaniya resolution).
+country_event = {
+	id = rip_tur_camp.2
+	title = rip_tur_camp.2.t
+	desc = rip_tur_camp.2.d
+	picture = SIEGE_eventPicture
+	trigger = {
+		tag = TUR
+		ai = yes
+		is_year = 1512
+		NOT = { is_year = 1560 }
+		has_country_flag = rip_tur_egypt_1517_launched
+		NOT = { has_country_flag = rip_tur_egypt_1517_resolved }
+		war_with = MAM
+		MAM = {
+			ai = yes
+			is_subject = no
+		}
+		361 = {
+			owned_by = MAM
+			controlled_by = TUR
+		}
+		OR = {
+			377 = { controlled_by = TUR }
+			382 = { controlled_by = TUR }
+			358 = { controlled_by = TUR }
+			war_score_against = { who = MAM value = 40 }
+		}
+	}
+	mean_time_to_happen = { months = 3 }
+	immediate = {
+		hidden_effect = {
+			set_country_flag = rip_tur_egypt_1517_resolved
+		}
+	}
+	option = {
+		name = rip_tur_camp.2.a
+		ai_chance = { factor = 95 }
+		MAM = {
+			every_owned_province = {
+				limit = {
+					is_capital = no
+					OR = {
+						area = aleppo_area
+						area = syria_area
+						area = palestine_area
+					}
+				}
+				add_core = TUR
+				cede_province = TUR
+			}
+		}
+		white_peace = MAM
+		if = {
+			limit = { has_dlc = "Domination" }
+			create_subject = {
+				subject_type = eyalet
+				subject = MAM
+			}
+		}
+		else = {
+			vassalize = MAM
+		}
+		add_prestige = 25
+		add_legitimacy = 15
+	}
+	option = {
+		name = rip_tur_camp.2.b
+		ai_chance = { factor = 5 }
+		add_army_tradition = 10
+	}
+}
+
+# 3. AI Constantinople Bosphorus Garrison (1600-1750).
+country_event = {
+	id = rip_tur_camp.3
+	title = rip_tur_camp.3.t
+	desc = rip_tur_camp.3.d
+	picture = FORT_eventPicture
+	trigger = {
+		tag = TUR
+		ai = yes
+		is_year = 1600
+		NOT = { is_year = 1750 }
+		NOT = { has_country_flag = rip_tur_ai_bosphorus_fortified }
+		151 = {
+			owned_by = ROOT
+			is_capital = yes
+		}
+	}
+	mean_time_to_happen = { months = 12 }
+	immediate = {
+		hidden_effect = {
+			set_country_flag = rip_tur_ai_bosphorus_fortified
+		}
+	}
+	option = {
+		name = rip_tur_camp.3.a
+		ai_chance = { factor = 100 }
+		151 = {
+			if = {
+				limit = {
+					NOT = { has_building = fort_16th }
+					NOT = { has_building = fort_17th }
+					NOT = { has_building = fort_18th }
+				}
+				if = {
+					limit = { ROOT = { mil_tech = 14 } }
+					add_building = fort_16th
+				}
+				else_if = {
+					limit = { NOT = { has_building = fort_15th } }
+					add_building = fort_15th
+				}
+			}
+			add_province_modifier = {
+				name = rip_tur_bosphorus_garrison
+				duration = 18250
+			}
+		}
+	}
+}

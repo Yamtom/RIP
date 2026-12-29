@@ -1,0 +1,35 @@
+# Province scope, with the affected country as ROOT. Starodub sits outside
+# chernigov_area on the EU4 map. Sloboda's refugee aftermath has its own events.
+rip_ruina_state_core = {
+	is_state_core = ROOT
+	OR = {
+		area = east_dniepr_area
+		area = chernigov_area
+		province_id = 4244 # Starodub
+		area = west_dniepr_area
+		area = podolia_volhynia_area
+		area = zaporizhia_area
+	}
+}
+
+# Country scope. These powers can intervene without taking the disaster.
+rip_ruina_foreign_power = {
+	OR = {
+		tag = POL
+		tag = PLC
+		tag = MOS
+		tag = RUS
+		tag = CRI
+		tag = TUR
+	}
+}
+
+# Neighbour scope with the country facing the Ruin as ROOT.
+rip_ruina_intervention_candidate = {
+	rip_ruina_foreign_power = yes
+	is_subject = no
+	NOT = { alliance_with = ROOT }
+	NOT = { truce_with = ROOT }
+	NOT = { war_with = ROOT }
+	NOT = { has_casus_belli = { target = ROOT type = cb_vassalize_mission } }
+}

@@ -1,0 +1,203 @@
+country_decisions = {
+	rip_kie_sees = {
+		potential = {
+			OR = { tag = KIE tag = KRU tag = UKR tag = RUT }
+			is_year = 1620
+			religion = greek_catholic
+			owns = 280
+			owns = 289
+			NOT = { has_country_flag = rip_kie_sees_settled }
+		}
+		allow = {
+			is_subject = no
+			280 = { controlled_by = ROOT religion = greek_catholic }
+			289 = { controlled_by = ROOT religion = orthodox }
+			treasury = 100
+		}
+		effect = {
+			add_treasury = -100
+			set_country_flag = rip_kie_sees_settled
+			280 = { add_province_modifier = { name = rip_kie_parish_titles duration = 7300 } }
+			289 = { add_province_modifier = { name = rip_kie_parish_titles duration = 7300 } }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { treasury = 200 } adm_power = 150 }
+		}
+	}
+
+	rip_kie_inventory = {
+		potential = {
+			OR = { tag = KIE tag = KRU tag = UKR tag = RUT }
+			is_year = 1620
+			religion = greek_catholic
+			owns = 280
+			owns = 289
+			NOT = { has_country_flag = rip_kie_sees_settled }
+		}
+		allow = {
+			is_subject = no
+			280 = { controlled_by = ROOT religion = greek_catholic }
+			289 = { controlled_by = ROOT religion = orthodox }
+			adm_power = 75
+		}
+		effect = {
+			add_adm_power = -75
+			set_country_flag = rip_kie_sees_settled
+			280 = { add_province_modifier = { name = rip_kie_joint_registry duration = 7300 } }
+			289 = { add_province_modifier = { name = rip_kie_joint_registry duration = 7300 } }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 treasury = 100 OR = { treasury = 200 NOT = { adm_power = 150 } } }
+		}
+	}
+
+	rip_kie_school_pact = {
+		potential = {
+			OR = { tag = KIE tag = KRU tag = UKR tag = RUT }
+			is_year = 1615
+			owns = 280
+			OR = { mission_completed = KIE_brotherhood_schools has_country_flag = rip_kie_city_schools }
+			NOT = { has_country_flag = rip_kie_school_pact }
+		}
+		allow = {
+			is_subject = no
+			280 = { owned_by = ROOT controlled_by = ROOT }
+			treasury = 100
+			dip_power = 25
+			custom_trigger_tooltip = {
+				tooltip = rip_kie_school_pact_host_tt
+				OR = { mission_completed = KIE_cossack has_country_flag = rip_kie_host_mustered alliance_with = ZAZ has_estate = estate_cossacks }
+			}
+		}
+		effect = {
+			add_treasury = -100
+			add_dip_power = -25
+			set_country_flag = rip_kie_school_pact
+			280 = { add_province_modifier = { name = rip_kie_school_board duration = 7300 } }
+			280 = {
+				if = {
+					limit = { NOT = { has_province_modifier = kyiv_mohyla_academy } NOT = { has_province_modifier = kyiv_brotherhood_collegium } }
+					add_province_modifier = { name = kyiv_brotherhood_collegium duration = -1 }
+				}
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	rip_kie_bindery = {
+		potential = {
+			owns = 280
+			280 = { has_province_modifier = KIE_lavra_printing_press has_province_modifier = orthodox_printing_press }
+		}
+		allow = { 280 = { controlled_by = ROOT } }
+		effect = {
+			280 = { remove_province_modifier = orthodox_printing_press }
+			set_country_flag = kyiv_orthodox_printing
+			add_adm_power = 25
+		}
+		ai_will_do = { factor = 1 }
+	}
+	rip_kie_press = {
+		potential = {
+			OR = { tag = KIE tag = KRU tag = UKR tag = RUT }
+			has_country_flag = rip_kie_school_pact
+			owns = 280
+			280 = { NOT = { has_province_modifier = orthodox_printing_press } NOT = { has_province_modifier = KIE_lavra_printing_press } }
+		}
+		allow = {
+			is_subject = no
+			280 = { owned_by = ROOT controlled_by = ROOT }
+			is_year = 1616
+			has_institution = printing_press
+			treasury = 150
+		}
+		effect = {
+			add_treasury = -150
+			set_country_flag = kyiv_orthodox_printing
+			280 = { add_province_modifier = { name = orthodox_printing_press duration = -1 } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	rip_kie_court = {
+		potential = {
+			OR = { tag = KIE tag = KRU tag = UKR tag = RUT }
+			is_year = 1648
+			has_country_flag = kyiv_path_cesarstvo
+			OR = { mission_completed = KIE_cossack has_country_flag = rip_kie_host_mustered }
+			NOT = { has_country_flag = rip_kie_court }
+			NOT = { has_country_flag = rip_kie_governor }
+		}
+		allow = {
+			is_subject = no
+			289 = { owned_by = ROOT controlled_by = ROOT }
+			290 = { owned_by = ROOT controlled_by = ROOT }
+			2407 = { owned_by = ROOT controlled_by = ROOT }
+			treasury = 75
+			mil_power = 50
+		}
+		effect = {
+			add_treasury = -75
+			add_mil_power = -50
+			set_country_flag = rip_kie_court
+			add_country_modifier = { name = rip_kie_watch duration = 3650 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 stability = 2 }
+		}
+	}
+
+	rip_kie_governor = {
+		potential = {
+			OR = { tag = KIE tag = KRU tag = UKR tag = RUT }
+			is_year = 1648
+			has_country_flag = kyiv_path_cesarstvo
+			OR = { mission_completed = KIE_cossack has_country_flag = rip_kie_host_mustered }
+			NOT = { has_country_flag = rip_kie_court }
+			NOT = { has_country_flag = rip_kie_governor }
+		}
+		allow = {
+			is_subject = no
+			289 = { owned_by = ROOT controlled_by = ROOT }
+			290 = { owned_by = ROOT controlled_by = ROOT }
+			2407 = { owned_by = ROOT controlled_by = ROOT }
+			treasury = 75
+			mil_power = 50
+		}
+		effect = {
+			add_treasury = -75
+			add_mil_power = -50
+			set_country_flag = rip_kie_governor
+			add_country_modifier = { name = rip_kie_watch duration = 3650 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { stability = 2 } }
+		}
+	}
+
+	rip_kie_renew = {
+		potential = {
+			OR = { tag = KIE tag = KRU tag = UKR tag = RUT }
+			OR = { has_country_flag = rip_kie_court has_country_flag = rip_kie_governor }
+			NOT = { has_country_modifier = rip_kie_watch }
+		}
+		allow = {
+			is_subject = no
+			289 = { owned_by = ROOT controlled_by = ROOT }
+			290 = { owned_by = ROOT controlled_by = ROOT }
+			2407 = { owned_by = ROOT controlled_by = ROOT }
+			treasury = 75
+			mil_power = 50
+		}
+		effect = {
+			add_treasury = -75
+			add_mil_power = -50
+			add_country_modifier = { name = rip_kie_watch duration = 3650 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

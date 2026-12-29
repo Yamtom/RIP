@@ -1,0 +1,25 @@
+# Keep early frontier vassals on the map when the Crown is AI-controlled.
+on_yearly_pulse = {
+	if = {
+		limit = {
+			ai = yes
+			OR = { tag = POL tag = PLC }
+			has_dlc = "Art of War"
+			is_at_war = no
+			NOT = { is_year = 1550 }
+		}
+		every_subject_country = {
+			limit = {
+				ai = yes
+				is_subject_of = ROOT
+				is_subject_of_type = vassal
+				OR = {
+					tag = MOL
+					tag = WAL
+					AND = { tag = PRU is_year = 1525 }
+				}
+			}
+			ROOT = { create_march = PREV }
+		}
+	}
+}

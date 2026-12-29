@@ -1,0 +1,20 @@
+# RIP - prl legacy triggers.
+
+# the date half of the era; callers add OR has_institution = global_trade (the engine cannot validate it in here)
+prl_regimental_era = {
+	is_year = 1648
+}
+
+prl_has_legacy_missions = {
+	OR = {
+		tag = PRL
+		AND = {
+			tag = HET
+			OR = {
+				has_country_flag = rip_hetmanate_origin_prl
+				mission_completed = prl_build_army
+				mission_completed = prl_consolidate_left_bank
+			}
+		}
+	}
+}

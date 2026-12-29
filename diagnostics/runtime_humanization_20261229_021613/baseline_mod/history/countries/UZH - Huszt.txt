@@ -1,0 +1,29 @@
+government = monarchy
+add_government_reform = uzh_palanok_captaincy_reform
+government_rank = 1
+technology_group = eastern
+religion = orthodox
+primary_culture = rusyn
+capital = 1952	
+fixed_capital = 1952
+historical_friend = SER
+historical_friend = CRO
+historical_friend = POL
+historical_friend = SLO
+historical_friend = HUN
+
+
+# Point of divergence: historical Duke Fedir Koriatovych died in 1414, and by
+# 1444 Mukachevo lay in the Brankovic / Hunyadi orbit. RIP posits a collateral
+# Koriatovych line governing Huszt and Palanok under an elective captaincy
+# (uzh_palanok_captaincy_reform sets heir = no, so no hereditary heir starts here).
+1444.1.1 = {
+	monarch = {
+		name = "Mykhaylo"
+		dynasty = Koriatovych
+		religion = orthodox
+		adm = 3
+		dip = 6
+		mil = 6
+	}
+}

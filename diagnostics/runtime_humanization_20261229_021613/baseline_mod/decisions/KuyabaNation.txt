@@ -1,0 +1,165 @@
+country_decisions = {
+
+	kuyaba_nation = {
+		major = yes
+		potential = {
+			normal_or_historical_nations = yes
+			was_never_end_game_tag_trigger = yes
+			religion_group = muslim
+			is_colonial_nation = no
+			NOT = { has_country_flag = formed_kuyaba_nation_flag }
+			NOT = { has_country_flag = formed_ruthenia_flag }
+			NOT = { has_country_flag = formed_hetmanate_nation_flag }
+			NOT = { tag = PAP }
+			NOT = { tag = HLR }
+			NOT = { exists = UKR }
+			NOT = { exists = HET }
+			NOT = { exists = KUY }
+			NOT = { exists = KRU }
+			OR = {
+				primary_culture = byelorussian
+				primary_culture = byelorussian_new
+				primary_culture = byelorussian_west_ruthenian
+				primary_culture = byelorussian_west_slavic
+				primary_culture = ruthenian
+				primary_culture = ruthenian_west_ruthenian
+				primary_culture = ruthenian_west_slavic
+			}
+			OR = {
+				ai = no
+				AND = {
+					ai = yes
+					num_of_cities = 3
+				}
+			}
+			OR = {
+				ai = no
+				is_playing_custom_nation = yes
+			}
+			OR = {
+				is_former_colonial_nation = no
+				AND = {
+					is_former_colonial_nation = yes
+					ai = no
+				}
+			}
+			calc_true_if = {
+				amount = 3
+				owns = 280
+				owns = 283
+				owns = 261
+				owns = 279
+				owns = 289
+				owns = 291
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 280
+				province_id = 283
+				AND = {
+					ROOT = { NOT = { dip = 5 } }
+					OR = {
+						province_id = 261
+						province_id = 279
+						province_id = 289
+						AND = { province_id = 291 ROOT = { NOT = { is_year = 1775 } } }
+					}
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+				AND = { province_id = 280 is_state = no }
+			}
+		}
+		allow = {
+			adm_tech = 10
+			is_free_or_tributary_trigger = yes
+			is_nomad = no
+			is_at_war = no
+
+			owns_core_province = 280 # Kyiv
+			owns_core_province = 283 # Zaporizhzhia
+			280 = { is_state = yes }
+			if = {
+				limit = { NOT = { dip = 5 } }
+				owns_core_province = 261 # Halych
+				owns_core_province = 279 # Volhynia
+				owns_core_province = 289 # Chernihiv
+				if = {
+					limit = { NOT = { is_year = 1775 } }
+					owns_core_province = 291 # Kharkiv
+				}
+			}
+		}
+		effect = {
+			280 = {
+				move_capital_effect = yes
+			}
+			change_tag = KUY
+			ruthenia_region = {
+				limit = {
+					NOT = { owned_by = ROOT }
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = KUY
+			}
+			red_ruthenia_area = {
+				limit = {
+					NOT = { owned_by = ROOT }
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = KUY
+			}
+			add_prestige = 25
+			set_country_flag = formed_kuyaba_nation_flag
+			swap_non_generic_missions = yes
+			on_change_tag_effect = yes
+			set_government_rank = 3
+			if = {
+				limit = {
+					technology_group = nomad_group
+				}
+				change_technology_group = eastern
+				change_unit_type = eastern
+			}
+			if = {
+				limit = {
+					is_part_of_hre = yes
+					is_elector = no
+					is_emperor = no
+				}
+				every_owned_province = {
+					limit = {
+						is_part_of_hre = yes
+					}
+					set_in_empire = no
+				}
+			}
+			if = {
+				limit = {
+					government = monarchy
+					is_revolutionary = no
+					OR = {
+						has_reform = principality
+						has_reform = tsardom
+						has_reform = ruthenian_tsardom
+					}
+				}
+				add_government_reform = iqta
+			}
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			remove_non_electors_emperors_from_empire_effect = yes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 500		
+	}
+}

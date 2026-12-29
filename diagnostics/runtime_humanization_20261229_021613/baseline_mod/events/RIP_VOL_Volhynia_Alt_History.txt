@@ -1,0 +1,214 @@
+namespace = rip_vol_alt_history
+
+country_event = {
+	id = rip_vol_alt_history.1
+	title = rip_vol_alt_history.1.t
+	desc = rip_vol_alt_history.1.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = rip_vol_alt_history.1.a
+		trigger = { exists = HLC alliance_with = HLC HLC = { is_subject = no } }
+		# Propose a binding bilateral Carpathian compact to Halych
+		HLC = { country_event = { id = rip_vol_alt_history.9 } }
+	}
+	option = {
+		name = rip_vol_alt_history.1.b
+		# Reclaim full fiscal and executive sovereignty instead of shared upkeep
+		set_country_flag = rip_vol_sovereign_crown
+		remove_country_modifier = rip_vol_carpathian_compact
+		remove_country_modifier = rip_vol_federal_compact
+		add_country_modifier = { name = rip_vol_sovereign_crown_modifier duration = -1 }
+		add_absolutism = 10
+		if = {
+			limit = { has_estate = estate_nobles }
+			add_estate_loyalty = { estate = estate_nobles loyalty = -5 }
+		}
+	}
+}
+
+country_event = {
+	id = rip_vol_alt_history.2
+	title = rip_vol_alt_history.2.t
+	desc = rip_vol_alt_history.2.d
+	picture = CONQUEST_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = rip_vol_alt_history.2.a
+		# Grand Ruthenia: multi-peopled imperial administration with stronger magnate houses
+		set_country_flag = rip_vol_grand_ruthenia_doctrine_adopted
+		add_country_modifier = { name = rip_vol_grand_ruthenia_doctrine duration = -1 }
+		if = {
+			limit = { has_estate = estate_nobles }
+			add_estate_loyalty = { estate = estate_nobles loyalty = 10 }
+		}
+	}
+	option = {
+		name = rip_vol_alt_history.2.b
+		# Regional Hegemon: tighter core state backed by marches and Baltic trade
+		set_country_flag = rip_vol_baltic_hegemon_doctrine_adopted
+		add_country_modifier = { name = rip_vol_baltic_hegemon_doctrine duration = -1 }
+		if = {
+			limit = { has_estate = estate_burghers }
+			add_estate_loyalty = { estate = estate_burghers loyalty = 10 }
+		}
+	}
+}
+
+country_event = {
+	id = rip_vol_alt_history.3
+	title = rip_vol_alt_history.3.t
+	desc = rip_vol_alt_history.3.d
+	picture = RELIGION_eventPicture
+	is_triggered_only = yes
+	# Alternative history: the synod is a game model, not a recorded council.
+	# Every option leaves rip_vol_synod_held behind and enacts a permanent
+	# confessional rule with distinct estate and tolerance trade-offs.
+	option = {
+		name = rip_vol_alt_history.3.a
+		# Orthodox Foundation
+		set_country_flag = rip_vol_synod_held
+		set_country_flag = rip_vol_synod_orthodox
+		rip_faith_mission_resource_effect = {
+			PA = 0.1
+			GC = 0.03
+			PI = 15
+			ADM = 25
+		}
+		add_country_modifier = { name = rip_vol_synod_orthodox_settlement duration = -1 }
+		if = {
+			limit = { has_estate = estate_church }
+			add_estate_loyalty = { estate = estate_church loyalty = 15 }
+		}
+		if = {
+			limit = { has_estate = estate_burghers }
+			add_estate_loyalty = { estate = estate_burghers loyalty = -5 }
+		}
+	}
+	option = {
+		name = rip_vol_alt_history.3.b
+		# Uniate Concord
+		set_country_flag = rip_vol_synod_held
+		set_country_flag = rip_vol_synod_uniate
+		rip_faith_mission_resource_effect = {
+			PA = 0.1
+			GC = 0.03
+			PI = 25
+			ADM = 25
+		}
+		add_country_modifier = { name = rip_vol_synod_uniate_settlement duration = -1 }
+		if = {
+			limit = { has_estate = estate_church }
+			add_estate_loyalty = { estate = estate_church loyalty = 5 }
+		}
+		if = {
+			limit = { has_estate = estate_nobles }
+			add_estate_loyalty = { estate = estate_nobles loyalty = 5 }
+		}
+	}
+	option = {
+		name = rip_vol_alt_history.3.c
+		# Charter of Tolerance
+		set_country_flag = rip_vol_synod_held
+		set_country_flag = rip_vol_synod_pluralist
+		add_country_modifier = { name = rip_vol_synod_pluralist_settlement duration = -1 }
+		if = {
+			limit = { has_estate = estate_burghers }
+			add_estate_loyalty = { estate = estate_burghers loyalty = 15 }
+		}
+		if = {
+			limit = { has_estate = estate_church }
+			add_estate_loyalty = { estate = estate_church loyalty = -10 }
+		}
+	}
+}
+
+country_event = {
+	id = rip_vol_alt_history.4
+	title = rip_vol_alt_history.4.t
+	desc = rip_vol_alt_history.4.d
+	picture = DEBATE_REPUBLICAN_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = rip_vol_alt_history.4.a
+		# Estate Compact (Sejmik representation and noble land share)
+		set_country_flag = rip_vol_constitution_sejmik
+		add_country_modifier = { name = rip_vol_sejmik_compact duration = -1 }
+		if = {
+			limit = { has_estate = estate_nobles }
+			change_estate_land_share = { estate = estate_nobles share = 5 }
+			add_estate_loyalty = { estate = estate_nobles loyalty = 15 }
+		}
+		add_legitimacy_equivalent = { amount = 10 republican_tradition = 5 }
+		change_government_reform_progress = 30
+	}
+	option = {
+		name = rip_vol_alt_history.4.b
+		# Frontier Chancery (Crown centralization and higher state upkeep)
+		set_country_flag = rip_vol_constitution_voivode
+		add_country_modifier = { name = rip_vol_voivode_compact duration = -1 }
+		change_estate_land_share = { estate = all share = -5 }
+		add_absolutism = 10
+		if = {
+			limit = { has_estate = estate_nobles }
+			add_estate_loyalty = { estate = estate_nobles loyalty = -10 }
+		}
+	}
+	option = {
+		name = rip_vol_alt_history.4.c
+		# Cossack Liberties (Frontier Host empowerment against magnates)
+		set_country_flag = rip_vol_constitution_cossack
+		add_country_modifier = { name = rip_vol_cossack_compact duration = -1 }
+		if = {
+			limit = { has_estate = estate_cossacks }
+			change_estate_land_share = { estate = estate_cossacks share = 5 }
+			add_estate_loyalty = { estate = estate_cossacks loyalty = 15 }
+		}
+		if = {
+			limit = { has_estate = estate_nobles }
+			add_estate_loyalty = { estate = estate_nobles loyalty = -15 }
+		}
+		add_stability = -1
+	}
+}
+
+country_event = {
+	id = rip_vol_alt_history.9
+	title = rip_vol_alt_history.9.t
+	desc = rip_vol_alt_history.9.d
+	picture = DIPLOMACY_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = rip_vol_alt_history.9.a
+		trigger = { is_subject = no FROM = { exists = yes alliance_with = ROOT is_subject = no } }
+		ai_chance = { factor = 70 }
+		add_dip_power = -50
+		remove_country_modifier = rip_vol_carpathian_compact
+		add_country_modifier = { name = rip_vol_federal_compact duration = -1 }
+		add_historical_friend = FROM
+		add_trust = { who = FROM value = 10 }
+		add_favors = { who = FROM amount = 15 }
+		FROM = {
+			set_country_flag = rip_vol_federal_compact_accepted
+			add_dip_power = -50
+			remove_country_modifier = rip_vol_carpathian_compact
+			add_country_modifier = { name = rip_vol_federal_compact duration = -1 }
+			add_historical_friend = ROOT
+			add_trust = { who = ROOT value = 10 }
+			add_favors = { who = ROOT amount = 15 }
+		}
+	}
+	option = {
+		name = rip_vol_alt_history.9.b
+		ai_chance = { factor = 30 }
+		remove_country_modifier = rip_vol_carpathian_compact
+		add_country_modifier = { name = rip_vol_sovereign_alliance_modifier duration = 7300 }
+		add_trust = { who = FROM value = 5 }
+		FROM = {
+			set_country_flag = rip_vol_sovereign_alliance
+			remove_country_modifier = rip_vol_carpathian_compact
+			add_country_modifier = { name = rip_vol_sovereign_alliance_modifier duration = 7300 }
+			add_trust = { who = ROOT value = 5 }
+		}
+	}
+}

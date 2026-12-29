@@ -1,0 +1,60 @@
+country_decisions = {
+
+	adopt_the_trident = {
+		major = yes
+		potential = {
+			tag = UKR
+			NOT = { exists = RUT }
+		}
+		allow = {
+			has_reform = ruthenian_tsardom
+			is_at_war = no
+			is_free_or_tributary_trigger = yes
+		}
+		effect = {
+			rip_kie_record_missions_effect = yes
+			change_tag = RUT
+			on_change_tag_effect = yes
+			add_government_reform = rip_rut_tsardom_reform
+			swap_non_generic_missions = yes
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 }
+			}
+			set_country_flag = rip_adopted_the_trident_flag
+			add_prestige = 25
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 100
+	}
+
+	proclaim_ruthenian_empire = {
+		major = yes
+		potential = {
+			tag = RUT
+			NOT = { has_country_flag = rip_proclaimed_ruthenian_empire_flag }
+		}
+		allow = {
+			OR = {
+				government_rank = 3
+				custom_trigger_tooltip = {
+					tooltip = rip_diaspora_of_rus_title
+					has_country_flag = rip_diaspora_of_rus_completed_flag
+				}
+				mission_completed = rip_diaspora_of_rus
+				mission_completed = rip_diaspora_of_rus_kyiv
+			}
+		}
+		effect = {
+			override_country_name = RIP_RUTHENIAN_EMPIRE_STRING
+			set_country_flag = rip_proclaimed_ruthenian_empire_flag
+			add_prestige = 25
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 100
+	}
+}

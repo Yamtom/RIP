@@ -1,0 +1,727 @@
+namespace = het_enhanced
+
+country_event = {
+	id = het_enhanced.1
+	title = "het_enhanced.1.t"
+	desc = "het_enhanced.1.d"
+	picture = ELECTION_REPUBLICAN_eventPicture
+	trigger = {
+		tag = HET
+		has_reform = het_starshyna_oligarchy_reform
+		NOT = {
+			has_country_flag = hetman_election_crisis
+		}
+		is_year = 1660
+		NOT = {
+			is_year = 1760
+		}
+	}
+	mean_time_to_happen = {
+		months = 120
+	}
+	option = {
+		name = "het_enhanced.1.a"
+		add_republican_tradition = 10
+		add_country_modifier = {
+			name = "competitive_hetman_elections"
+			duration = 7300
+		}
+		add_stability = -1
+		set_country_flag = hetman_election_crisis
+	}
+	option = {
+		name = "het_enhanced.1.b"
+		add_republican_tradition = -10
+		add_legitimacy_equivalent = {
+			amount = 15
+			republican_tradition = 8
+		}
+		add_country_modifier = {
+			name = "hereditary_hetman_succession"
+			duration = 7300
+		}
+		set_country_flag = hetman_election_crisis
+	}
+	option = {
+		name = "het_enhanced.1.c"
+		add_republican_tradition = -5
+		add_legitimacy_equivalent = {
+			amount = 10
+			republican_tradition = 5
+		}
+		add_stability_or_adm_power = yes
+		set_country_flag = hetman_election_crisis
+	}
+}
+
+country_event = {
+	id = het_enhanced.2
+	title = "het_enhanced.2.t"
+	desc = "het_enhanced.2.d"
+	picture = COURT_eventPicture
+	trigger = {
+		tag = HET
+		estate_influence = {
+			estate = estate_nobles
+			influence = 50
+		}
+		NOT = {
+			has_country_flag = starshyna_demands_recent
+		}
+	}
+	mean_time_to_happen = {
+		months = 60
+	}
+	option = {
+		name = "het_enhanced.2.a"
+		add_estate_influence_modifier = {
+			estate = estate_nobles
+			influence = 10
+			duration = 7300
+		}
+		add_country_modifier = {
+			name = "starshyna_privileges_granted"
+			duration = 7300
+		}
+		set_country_flag = starshyna_demands_recent
+	}
+	option = {
+		name = "het_enhanced.2.b"
+		add_estate_loyalty_modifier = {
+			estate = estate_nobles
+			desc = het_resists_oligarchy_desc
+			loyalty = -15
+			duration = 3650
+		}
+		add_legitimacy_equivalent = {
+			amount = 10
+			republican_tradition = 5
+		}
+		add_country_modifier = {
+			name = "hetman_resists_oligarchy"
+			duration = 3650
+		}
+		set_country_flag = starshyna_demands_recent
+	}
+}
+
+country_event = {
+	id = het_enhanced.3
+	title = "het_enhanced.3.t"
+	desc = "het_enhanced.3.d"
+	picture = BORDER_TENSION_eventPicture
+	trigger = {
+		tag = HET
+		is_year = 1667
+		NOT = {
+			is_year = 1680
+		}
+		NOT = {
+			has_country_flag = bank_division_crisis
+		}
+		any_owned_province = {
+			area = east_dniepr_area
+		}
+		any_owned_province = {
+			area = west_dniepr_area
+		}
+	}
+	mean_time_to_happen = {
+		months = 24
+	}
+	option = {
+		name = "het_enhanced.3.a"
+		east_dniepr_area = {
+			limit = { owned_by = ROOT }
+			add_province_modifier = {
+				name = "left_bank_priority"
+				duration = -1
+			}
+		}
+		if = {
+			limit = {
+				overlord = {
+					tag = RUS
+				}
+			}
+			overlord = {
+				add_opinion = {
+					who = ROOT
+					modifier = het_left_bank_loyalty
+				}
+			}
+		}
+		set_country_flag = bank_division_crisis
+	}
+	option = {
+		name = "het_enhanced.3.b"
+		add_adm_power = -50
+		add_country_modifier = {
+			name = "unified_hetmanate_policy"
+			duration = 7300
+		}
+		set_country_flag = bank_division_crisis
+	}
+	option = {
+		name = "het_enhanced.3.c"
+		west_dniepr_area = {
+			limit = { owned_by = ROOT }
+			add_province_modifier = {
+				name = "right_bank_priority"
+				duration = -1
+			}
+		}
+		if = {
+			limit = {
+				overlord = {
+					tag = PLC
+				}
+			}
+			overlord = {
+				add_opinion = {
+					who = ROOT
+					modifier = het_right_bank_loyalty
+				}
+			}
+		}
+		set_country_flag = bank_division_crisis
+	}
+}
+
+country_event = {
+	id = het_enhanced.4
+	title = "het_enhanced.4.t"
+	desc = "het_enhanced.4.d"
+	picture = BORDER_TENSION_eventPicture
+	trigger = {
+		tag = HET
+		overlord = {
+			tag = RUS
+		}
+		is_year = 1680
+		NOT = {
+			is_year = 1760
+		}
+		NOT = {
+			has_country_flag = russian_interference_recent
+		}
+	}
+	mean_time_to_happen = {
+		months = 80
+	}
+	option = {
+		name = "het_enhanced.4.a"
+		add_liberty_desire = -10
+		overlord = {
+			add_opinion = {
+				who = ROOT
+				modifier = accepted_russian_candidate
+			}
+		}
+		add_legitimacy_equivalent = {
+			amount = -5
+			republican_tradition = -3
+		}
+		add_republican_tradition = -5
+		set_country_flag = russian_interference_recent
+	}
+	option = {
+		name = "het_enhanced.4.b"
+		add_liberty_desire = 15
+		overlord = {
+			add_opinion = {
+				who = ROOT
+				modifier = rejected_russian_candidate
+			}
+		}
+		add_legitimacy_equivalent = {
+			amount = 10
+			republican_tradition = 5
+		}
+		add_republican_tradition = 5
+		set_country_flag = russian_interference_recent
+	}
+}
+
+country_event = {
+	id = het_enhanced.5
+	title = "het_enhanced.5.t"
+	desc = "het_enhanced.5.d"
+	picture = DIPLOMACY_eventPicture
+	trigger = {
+		tag = HET
+		is_subject = yes
+		OR = {
+			has_reform = het_mazepist_autocracy_reform
+			is_year = 1687
+		}
+		NOT = {
+			is_year = 1740
+		}
+		OR = {
+			is_subject_of = RUS
+			is_subject_of = MOS
+		}
+		exists = SWE
+		SWE = {
+			OR = {
+				AND = {
+					ROOT = { is_subject_of = RUS }
+					OR = {
+						war_with = RUS
+						is_rival = RUS
+					}
+				}
+				AND = {
+					ROOT = { is_subject_of = MOS }
+					OR = {
+						war_with = MOS
+						is_rival = MOS
+					}
+				}
+			}
+		}
+		NOT = {
+			has_country_flag = mazepa_crisis_resolved
+		}
+	}
+	mean_time_to_happen = {
+		months = 36
+	}
+	option = {
+		name = "het_enhanced.5.a"
+		trigger = {
+			legitimacy_equivalent = 60
+		}
+		overlord = {
+			add_opinion = {
+				who = ROOT
+				modifier = het_mazepa_treason
+			}
+		}
+		SWE = {
+			add_opinion = {
+				who = ROOT
+				modifier = hetmanate_swedish_alliance
+			}
+			create_alliance = ROOT
+		}
+		add_prestige = 20
+		add_country_modifier = {
+			name = "mazepist_gambit"
+			duration = 3650
+		}
+		set_country_flag = mazepa_allied_sweden
+		set_country_flag = mazepa_crisis_resolved
+	}
+	option = {
+		name = "het_enhanced.5.b"
+		overlord = {
+			add_opinion = {
+				who = ROOT
+				modifier = hetmanate_remained_loyal
+			}
+		}
+		add_liberty_desire = -15
+		add_legitimacy_equivalent = {
+			amount = 10
+			republican_tradition = 5
+		}
+		add_dip_power = 50
+		add_country_modifier = {
+			name = "het_loyal_hetmanate_charter"
+			duration = 7300
+		}
+		set_country_flag = mazepa_remained_loyal
+		set_country_flag = mazepa_crisis_resolved
+	}
+}
+
+country_event = {
+	id = het_enhanced.6
+	title = "het_enhanced.6.t"
+	desc = "het_enhanced.6.d"
+	picture = COURT_eventPicture
+	trigger = {
+		tag = HET
+		overlord = {
+			tag = RUS
+		}
+		is_year = 1722
+		NOT = {
+			is_year = 1765
+		}
+		NOT = {
+			has_country_flag = collegium_established
+		}
+	}
+	mean_time_to_happen = {
+		months = 48
+	}
+	option = {
+		name = "het_enhanced.6.a"
+		add_liberty_desire = -20
+		add_country_modifier = {
+			name = "little_russian_collegium"
+			duration = -1
+		}
+		overlord = {
+			add_opinion = {
+				who = ROOT
+				modifier = accepted_collegium
+			}
+		}
+		set_country_flag = collegium_established
+	}
+	option = {
+		name = "het_enhanced.6.b"
+		add_liberty_desire = 20
+		overlord = {
+			add_opinion = {
+				who = ROOT
+				modifier = resisted_collegium
+			}
+		}
+		add_country_modifier = {
+			name = "resisting_russian_control"
+			duration = 3650
+		}
+		set_country_flag = collegium_established
+	}
+}
+
+country_event = {
+	id = het_enhanced.7
+	title = "het_enhanced.7.t"
+	desc = "het_enhanced.7.d"
+	picture = REFORM_eventPicture
+	trigger = {
+		tag = HET
+		overlord = {
+			tag = RUS
+		}
+		is_at_war = no
+		NOT = {
+			has_country_modifier = rip_het_autonomy_defended
+		}
+		OR = {
+			AND = {
+				is_year = 1764
+				NOT = {
+					is_year = 1770
+				}
+				NOT = {
+					has_country_flag = abolition_threatened
+				}
+			}
+			AND = {
+				has_country_flag = rip_het_abolition_deferred
+				hetmanate_autonomy_ending = yes
+			}
+		}
+	}
+	mean_time_to_happen = {
+		months = 12
+	}
+	immediate = {
+		# Consume every response, including resistance, before showing options.
+		set_country_flag = abolition_threatened
+		clr_country_flag = rip_het_abolition_deferred
+	}
+	option = {
+		name = "het_enhanced.7.a"
+		overlord = {
+			inherit = ROOT
+		}
+	}
+	option = {
+		name = "het_enhanced.7.b"
+		trigger = {
+			liberty_desire = 40
+			is_subject_of = RUS
+			is_at_war = no
+		}
+		add_liberty_desire = 30
+		declare_war_with_cb = {
+			who = RUS
+			casus_belli = cb_independence_war
+		}
+		add_country_modifier = {
+			name = "fighting_for_hetmanate"
+			duration = -1
+		}
+	}
+	option = {
+		name = "het_enhanced.7.c"
+		add_country_modifier = {
+			name = "limited_hetmanate_autonomy"
+			duration = -1
+		}
+		overlord = {
+			add_opinion = {
+				who = ROOT
+				modifier = negotiated_autonomy
+			}
+		}
+		set_country_flag = abolition_threatened
+	}
+}
+
+country_event = {
+	id = het_enhanced.8
+	title = "het_enhanced.8.t"
+	desc = "het_enhanced.8.d"
+	picture = REVOLUTION_eventPicture
+	trigger = {
+		tag = HET
+		is_year = 1775
+		NOT = {
+			is_year = 1800
+		}
+		is_subject = no
+		NOT = {
+			has_country_flag = cossack_revival_movement
+		}
+	}
+	mean_time_to_happen = {
+		months = 60
+	}
+	option = {
+		name = "het_enhanced.8.a"
+		add_country_modifier = {
+			name = "cossack_traditions_revival"
+			duration = -1
+		}
+		add_army_tradition = 20
+		add_republican_tradition = 10
+		set_country_flag = cossack_revival_movement
+	}
+	option = {
+		name = "het_enhanced.8.b"
+		add_country_modifier = {
+			name = "hetmanate_modernization"
+			duration = -1
+		}
+		add_adm_power = 50
+		add_dip_power = 50
+		set_country_flag = cossack_revival_movement
+	}
+}
+
+country_event = {
+	id = het_enhanced.9
+	title = "het_enhanced.9.t"
+	desc = "het_enhanced.9.d"
+	picture = RELIGION_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = "het_enhanced.9.a"
+		ai_chance = {
+			factor = 40
+		}
+		if = {
+			limit = { owns = 280 }
+			280 = {
+				add_province_modifier = {
+					name = kyiv_orthodox_metropolitanate
+					duration = -1
+				}
+				add_base_tax = 1
+				add_base_production = 1
+			}
+		}
+		else = {
+			add_country_modifier = {
+				name = orthodox_protector
+				duration = 5475
+			}
+		}
+		rip_grant_authority_effect = { PA = 0.1 GC = 0.03 }
+		if = {
+			limit = { has_estate = estate_church }
+			add_estate_loyalty = {
+				estate = estate_church
+				loyalty = 15
+			}
+		}
+	}
+	option = {
+		name = "het_enhanced.9.b"
+		ai_chance = {
+			factor = 30
+		}
+		add_country_modifier = {
+			name = orthodox_brotherhoods
+			duration = 7300
+		}
+		set_country_flag = orthodox_brotherhoods_supported
+		add_adm_power = 50
+		add_dip_power = 50
+		if = {
+			limit = {
+				owns = 280
+				280 = {
+					NOT = { has_province_modifier = kyiv_brotherhood_collegium }
+					NOT = { has_province_modifier = kyiv_mohyla_academy }
+				}
+			}
+			280 = {
+				add_province_modifier = {
+					name = kyiv_brotherhood_collegium
+					duration = -1
+				}
+			}
+		}
+	}
+	option = {
+		name = "het_enhanced.9.c"
+		ai_chance = {
+			factor = 30
+		}
+		add_country_modifier = {
+			name = het_registered_cossacks_integrated
+			duration = 7300
+		}
+		add_mil_power = 100
+		if = {
+			limit = { has_estate = estate_cossacks }
+			add_estate_loyalty = {
+				estate = estate_cossacks
+				loyalty = 15
+			}
+		}
+	}
+}
+
+country_event = {
+	id = het_enhanced.10
+	title = "het_enhanced.10.t"
+	desc = "het_enhanced.10.d"
+	picture = UNIVERSITY_eventPicture
+	is_triggered_only = yes
+	option = {
+		name = "het_enhanced.10.a"
+		ai_chance = {
+			factor = 40
+		}
+		trigger = {
+			OR = {
+				treasury = 200
+				has_country_flag = academy_expanded
+				has_country_flag = kyiv_mohyla_academy_founded
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = academy_expanded }
+				NOT = { has_country_flag = kyiv_mohyla_academy_founded }
+			}
+			add_treasury = -200
+		}
+		if = {
+			limit = { owns = 280 }
+			280 = {
+				if = {
+					limit = { NOT = { has_building = university } }
+					add_building = university
+				}
+				else = {
+					add_base_tax = 2
+					add_base_production = 1
+				}
+				if = {
+					limit = { NOT = { has_province_modifier = kyiv_mohyla_academy } }
+					remove_province_modifier = kyiv_brotherhood_collegium
+					add_province_modifier = {
+						name = kyiv_mohyla_academy
+						duration = -1
+					}
+				}
+			}
+		}
+		else = {
+			capital_scope = {
+				if = {
+					limit = { NOT = { has_building = university } }
+					add_building = university
+				}
+				else = {
+					add_base_tax = 2
+					add_base_production = 1
+				}
+			}
+		}
+		capital_scope = {
+			add_province_modifier = {
+				name = het_cultural_center
+				duration = -1
+			}
+		}
+		add_innovativeness_small_effect = yes
+	}
+	option = {
+		name = "het_enhanced.10.b"
+		ai_chance = {
+			factor = 40
+		}
+		trigger = {
+			treasury = 200
+		}
+		add_treasury = -200
+		if = {
+			limit = { owns = 280 }
+			280 = {
+				if = {
+					limit = { NOT = { has_building = cathedral } }
+					add_building = cathedral
+				}
+				else = {
+					add_base_tax = 2
+					add_base_production = 1
+				}
+				add_province_modifier = {
+					name = het_kyiv_mazepa_golden_age
+					duration = -1
+				}
+			}
+		}
+		else = {
+			capital_scope = {
+				if = {
+					limit = { NOT = { has_building = cathedral } }
+					add_building = cathedral
+				}
+				else = {
+					add_base_tax = 2
+					add_base_production = 1
+				}
+				add_province_modifier = {
+					name = het_kyiv_mazepa_golden_age
+					duration = -1
+				}
+			}
+		}
+		capital_scope = {
+			add_province_modifier = {
+				name = het_cultural_center
+				duration = -1
+			}
+		}
+		rip_faith_mission_resource_effect = { PA = 0.1 GC = 0.03 PI = 10 ADM = 25 }
+		add_prestige = 15
+	}
+	option = {
+		name = "het_enhanced.10.c"
+		ai_chance = {
+			factor = 20
+		}
+		capital_scope = {
+			add_base_tax = 1
+			add_province_modifier = {
+				name = het_cultural_center
+				duration = 7300
+			}
+		}
+		add_adm_power = 50
+	}
+}

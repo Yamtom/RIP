@@ -1,0 +1,16 @@
+on_yearly_pulse = {
+	if = {
+		limit = {
+			tag = TUR
+			ai = yes
+			is_year = 1600
+			has_government_mechanic = ottoman_decadence_mechanic
+			has_any_disaster = yes
+		}
+		add_government_power = {
+			mechanic_type = ottoman_decadence_mechanic
+			power_type = ottoman_decadence
+			value = -2
+		}
+	}
+}

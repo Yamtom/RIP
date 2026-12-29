@@ -1,0 +1,705 @@
+# Regional contacts are shared by Poland and the Commonwealth. The constitutional settlement opens on formation.
+# Sort after both vanilla Polish trees; positions are minima within each column.
+
+rip_polish_rusyn_contacts = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		OR = { tag = POL tag = PLC }
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	rip_pol_carpathian_passes = {
+		icon = mission_alliances
+		position = 11
+		required_missions = { }
+		trigger = {
+			if = {
+				limit = { has_dlc = "Lions of the North" }
+				mission_completed = pol_moldavia
+			}
+			else = { mission_completed = annex_mazovia }
+			1952 = { rip_ruthenian_mission_contact = yes } # Maramaros
+			owns_core_province = 261 # Halych
+		}
+		effect = { add_dip_power = 35 }
+	}
+}
+
+rip_polish_rusyn_markets = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		OR = { tag = POL tag = PLC }
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	rip_pol_rusyn_fairs = {
+		icon = mission_dominate_home_trade_node
+		position = 12
+		required_missions = { rip_pol_carpathian_passes }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 261
+				province_id = 2424
+				province_id = 2961
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				AND = {
+					NOT = { has_building = marketplace }
+					NOT = { has_building = trade_depot }
+					NOT = { has_building = stock_exchange }
+					NOT = { has_building = workshop }
+					NOT = { has_building = counting_house }
+					NOT = { development = 15 }
+				}
+			}
+		}
+		trigger = {
+			261 = {
+				owned_by = ROOT
+				OR = {
+					has_building = marketplace
+					has_building = trade_depot
+					has_building = stock_exchange
+					has_building = workshop
+					has_building = counting_house
+					development = 15
+				}
+			}
+			2424 = {
+				owned_by = ROOT
+				OR = {
+					has_building = marketplace
+					has_building = trade_depot
+					has_building = stock_exchange
+					has_building = workshop
+					has_building = counting_house
+					development = 15
+				}
+			}
+			OR = {
+				261 = {
+					owned_by = ROOT
+					OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange }
+				}
+				2424 = {
+					owned_by = ROOT
+					OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange }
+				}
+				2961 = {
+					owned_by = ROOT
+					OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange }
+				}
+			}
+		}
+		effect = { 261 = { add_base_production = 1 } }
+	}
+
+	rip_pol_lviv_charters = {
+		icon = mission_noble_council
+		position = 13
+		required_missions = { rip_pol_rusyn_fairs }
+		trigger = {
+			stability = 1
+			1952 = { rip_ruthenian_mission_contact = yes }
+			2961 = {
+				owned_by = ROOT
+				base_tax = 6
+				NOT = { local_autonomy = 30 }
+			}
+		}
+		effect = { 2961 = { add_base_tax = 1 } add_prestige = 10 }
+	}
+
+	rip_pol_ruthenian_palatinates = {
+		icon = mission_early_game_buildings
+		required_missions = { rip_pol_lviv_charters }
+		position = 14
+		provinces_to_highlight = {
+			OR = {
+				area = red_ruthenia_area
+				AND = {
+					region = ruthenia_region
+					rip_diaspora_eligible_culture_province = yes
+				}
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				local_autonomy = 30
+			}
+		}
+		trigger = {
+			2961 = {
+				owned_by = ROOT
+				development = 18
+				rip_diaspora_eligible_culture_province = yes
+			}
+			num_of_owned_provinces_with = {
+				value = 6
+				OR = {
+					area = red_ruthenia_area
+					region = ruthenia_region
+				}
+				rip_diaspora_eligible_culture_province = yes
+				NOT = { local_autonomy = 30 }
+			}
+			OR = {
+				accepted_culture = ruthenian
+				accepted_culture = ruthenian_new
+				accepted_culture = ruthenian_west_ruthenian
+				accepted_culture = ruthenian_west_slavic
+				accepted_culture = rusyn
+				accepted_culture = rusyn_new
+				accepted_culture = rusyn_new_new
+				accepted_culture = rusyn_west_ruthenian
+				accepted_culture = rusyn_west_slavic
+				num_of_owned_provinces_with = {
+					value = 3
+					OR = {
+						area = red_ruthenia_area
+						region = ruthenia_region
+					}
+					rip_diaspora_eligible_culture_province = yes
+					OR = {
+						has_building = temple
+						has_building = cathedral
+						has_building = university
+					}
+				}
+			}
+		}
+		effect = {
+			add_adm_power = 50
+			add_dip_power = 50
+			2961 = {
+				add_base_production = 1
+				add_base_tax = 1
+			}
+			add_country_modifier = {
+				name = rip_pol_ruthenian_palatinates_mod
+				duration = 9125
+			}
+		}
+	}
+}
+
+POL_re_missions_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		tag = PLC
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	pol_restore_sejm_discipline = {
+		icon = mission_noble_council
+		required_missions = { rip_pol_carpathian_passes }
+		position = 12
+		trigger = {
+			government = monarchy
+			has_parliament = yes
+			stability = 1
+			crown_land_share = 30
+		}
+		effect = {
+			change_government_reform_progress = 50
+			add_country_modifier = {
+				name = "pol_sejm_reform"
+				duration = 5475
+			}
+			hidden_effect = {
+				set_country_flag = pol_sejm_reformed
+			}
+		}
+		ai_weight = {
+			factor = 400
+		}
+	}
+
+	pol_reaffirm_union = {
+		icon = mission_alliances
+		required_missions = { pol_restore_sejm_discipline }
+		position = 13
+		trigger = {
+			272 = { country_or_non_sovereign_subject_holds = ROOT } # Vilnius
+			owns = 262 # Kraków
+		}
+		effect = {
+			add_country_modifier = {
+				name = "pol_commonwealth_legacy"
+				duration = 9125
+			}
+			if = {
+				limit = { LIT = { exists = yes } }
+				LIT = {
+					every_owned_province = {
+						limit = { NOT = { owned_by = ROOT } }
+						add_permanent_claim = ROOT
+					}
+				}
+			}
+			hidden_effect = {
+				set_country_flag = pol_union_reaffirmed
+			}
+		}
+		ai_weight = {
+			factor = 450
+		}
+	}
+
+	pol_ruthenian_compact = {
+		icon = mission_conquer_novgorod
+		required_missions = { pol_reaffirm_union }
+		position = 14
+		provinces_to_highlight = {
+			region = ruthenia_region
+			NOT = { owned_by = ROOT }
+		}
+		trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = POL_hadiach_sovereign_accord_tt
+					rip_hadiach_accord_live = yes
+				}
+				AND = {
+					num_of_owned_provinces_with = {
+						region = ruthenia_region
+						value = 6
+					}
+					num_of_owned_provinces_with = {
+						region = ruthenia_region
+						culture = ruthenian
+						value = 3
+					}
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = "pol_ruthenian_pact"
+				duration = 9125
+			}
+			add_dip_power = 100
+			add_legitimacy = 10
+		}
+		ai_weight = {
+			factor = 420
+		}
+	}
+
+	pol_guardian_of_frontier = {
+		icon = mission_build_up_to_force_limit
+		required_missions = { pol_ruthenian_compact }
+		position = 15
+		trigger = {
+			army_size_percentage = 0.6
+			281 = { country_or_non_sovereign_subject_holds = ROOT } # Podillia (Kamianets)
+			1943 = { country_or_non_sovereign_subject_holds = ROOT } # Bratslav
+			4540 = { country_or_non_sovereign_subject_holds = ROOT } # Vinnytsia
+		}
+		effect = {
+			add_country_modifier = {
+				name = "pol_frontier_commissariat"
+				duration = 9125
+			}
+			add_mil_power = 75
+			add_army_tradition = 5
+		}
+		ai_weight = {
+			factor = 420
+		}
+	}
+
+	pol_crown_ruthenian_integration = {
+		icon = mission_conquer_5_states
+		required_missions = { pol_codify_hadiach_privileges }
+		position = 17
+		provinces_to_highlight = {
+			region = ruthenia_region
+			OR = {
+				NOT = { owned_by = ROOT }
+				local_autonomy = 40
+			}
+		}
+		trigger = {
+			has_country_flag = pol_hadiach_privileges_codified
+			custom_trigger_tooltip = {
+				tooltip = POL_not_triatomic_federation_tt
+				NOT = { has_country_flag = pol_triatomic_commonwealth_realized }
+			}
+			custom_trigger_tooltip = {
+				tooltip = POL_no_ruthenian_princedom_tt
+				NOT = {
+					any_subject_country = {
+						is_subject_of_type = princedom
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = POL_triatomic_integration_tt
+				num_of_owned_provinces_with = {
+					region = ruthenia_region
+					value = 10
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = POL_triatomic_autonomy_tt
+				NOT = {
+					any_owned_province = {
+						region = ruthenia_region
+						local_autonomy = 40
+					}
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = pol_crown_integration_choice_tt
+			add_country_modifier = {
+				name = "pol_crown_ruthenian_palatinates"
+				duration = -1
+			}
+			add_adm_power = 100
+			change_government_reform_progress = 75
+			every_owned_province = {
+				limit = {
+					region = ruthenia_region
+				}
+				add_local_autonomy = -5
+			}
+			hidden_effect = {
+				set_country_flag = pol_crown_ruthenia_integrated
+			}
+		}
+		ai_weight = {
+			factor = 340
+		}
+	}
+}
+
+POL_re_missions_3 = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		tag = PLC
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	pol_hadiach_commission = {
+		icon = mission_alliances
+		required_missions = { pol_ruthenian_compact }
+		position = 15
+		trigger = {
+			has_country_flag = pol_union_reaffirmed
+			has_parliament = yes
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = POL_hadiach_sovereign_accord_tt
+					rip_hadiach_accord_live = yes
+				}
+				AND = {
+					# Hadiach belongs to the Cossack century: a Ruthenian subject
+					# alone is not enough in 1608.
+					custom_trigger_tooltip = {
+						tooltip = POL_hadiach_commission_era_tt
+						OR = {
+							is_year = 1648
+							has_disaster = khmelnytsky_uprising
+							has_country_flag = survived_khmelnytsky_uprising
+							has_country_flag = deluge_underway
+						}
+					}
+					custom_trigger_tooltip = {
+						tooltip = POL_hadiach_commission_subject_tt
+						any_subject_country = {
+							NOT = { liberty_desire = 50 }
+							OR = {
+								tag = ZAZ
+								tag = HET
+								primary_culture = ruthenian
+								primary_culture = ruthenian_new
+								primary_culture = ruthenian_west_ruthenian
+								primary_culture = ruthenian_west_slavic
+								primary_culture = rusyn
+								primary_culture = rusyn_new
+								primary_culture = rusyn_west_ruthenian
+								primary_culture = rusyn_west_slavic
+							}
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = "pol_hadiach_commission"
+				duration = 5475
+			}
+			add_dip_power = 100
+			hidden_effect = {
+				set_country_flag = pol_hadiach_commission_signed
+			}
+		}
+		ai_weight = {
+			factor = 400
+			# Hadiach was an offer made from weakness: a third partner in
+			# the union was unthinkable until the Deluge emptied the
+			# treasury and the field armies. See events/RIP_shared_commonwealth_TheDeluge.txt.
+			modifier = {
+				factor = 3
+				has_country_flag = deluge_underway
+			}
+			modifier = {
+				factor = 2
+				has_country_flag = deluge_choice_made
+			}
+		}
+	}
+
+	pol_codify_hadiach_privileges = {
+		icon = mission_noble_council
+		required_missions = { pol_hadiach_commission }
+		position = 16
+		trigger = {
+			has_country_flag = pol_hadiach_commission_signed
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = POL_hadiach_crown_charters_tt
+					num_accepted_cultures = 4
+					num_of_owned_provinces_with = {
+						value = 3
+						region = ruthenia_region
+						has_seat_in_parliament = yes
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = POL_hadiach_sovereign_charters_tt
+					rip_hadiach_accord_live = yes
+					has_parliament = yes
+					stability = 2
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = "pol_hadiach_charters"
+				duration = -1
+			}
+			change_government_reform_progress = 75
+			if = {
+				limit = {
+					NOT = { accepted_culture = ruthenian }
+				}
+				add_accepted_culture = ruthenian
+			}
+			hidden_effect = {
+				set_country_flag = pol_hadiach_privileges_codified
+			}
+		}
+		ai_weight = {
+			factor = 380
+		}
+	}
+
+	pol_triatomic_commonwealth = {
+		icon = mission_empire
+		required_missions = { pol_codify_hadiach_privileges }
+		position = 17
+		provinces_to_highlight = {
+			owner = { has_opinion_modifier = { who = ROOT modifier = rip_hadiach_accord_opinion } }
+		}
+		trigger = {
+			has_country_flag = pol_hadiach_privileges_codified
+			is_at_war = no
+			stability = 2
+			custom_trigger_tooltip = {
+				tooltip = POL_not_crown_integration_tt
+				NOT = { has_country_flag = pol_crown_ruthenia_integrated }
+			}
+			OR = {
+				AND = {
+					rip_hadiach_accord_status = yes
+					custom_trigger_tooltip = {
+						tooltip = POL_hadiach_sovereign_border_tt
+						rip_hadiach_accord_live = yes
+						had_country_flag = { flag = rip_hadiach_accord_held days = 1825 }
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = POL_triatomic_partner_preserved_tt
+					any_subject_country = {
+						NOT = { liberty_desire = 35 }
+						has_opinion = {
+							who = ROOT
+							value = 125
+						}
+						num_of_owned_provinces_with = {
+							value = 5
+							OR = {
+								region = ruthenia_region
+								area = red_ruthenia_area
+							}
+						}
+						OR = {
+							is_subject_of_type = princedom
+							tag = ZAZ
+							tag = HET
+							primary_culture = ruthenian
+							primary_culture = ruthenian_new
+							primary_culture = ruthenian_west_ruthenian
+							primary_culture = ruthenian_west_slavic
+							primary_culture = rusyn
+							primary_culture = rusyn_new
+							primary_culture = rusyn_west_ruthenian
+							primary_culture = rusyn_west_slavic
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = pol_triatomic_union_choice_tt
+			if = {
+				limit = {
+					rip_hadiach_accord_live = yes
+					had_country_flag = { flag = rip_hadiach_accord_held days = 1825 }
+				}
+				set_country_flag = rip_hadiach_accord_concluded
+				rip_update_sovereign_accords = yes
+			}
+			else = {
+				add_country_modifier = {
+					name = "pol_triatomic_compact"
+					duration = -1
+				}
+			}
+			add_prestige = 15
+			add_legitimacy = 10
+			change_government_reform_progress = 100
+			every_subject_country = {
+				limit = {
+					OR = {
+						is_subject_of_type = princedom
+						tag = ZAZ
+						tag = HET
+						primary_culture = ruthenian
+						primary_culture = ruthenian_new
+						primary_culture = ruthenian_west_ruthenian
+						primary_culture = ruthenian_west_slavic
+						primary_culture = rusyn
+						primary_culture = rusyn_new
+						primary_culture = rusyn_west_ruthenian
+						primary_culture = rusyn_west_slavic
+					}
+				}
+				add_liberty_desire = -15
+				add_trust = {
+					who = ROOT
+					value = 10
+					mutual = yes
+				}
+			}
+			hidden_effect = {
+				set_country_flag = pol_triatomic_commonwealth_realized
+			}
+		}
+		ai_weight = {
+			factor = 360
+		}
+	}
+}
+
+POL_re_missions_4 = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		tag = PLC
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	pol_secure_grain_trade = {
+		icon = rip_gfx_mission_ruthenian_granaries_icon
+		required_missions = { rip_pol_lviv_charters }
+		position = 14
+		trigger = {
+			num_of_merchants = 3
+			owns = 43 # Danzig
+			num_of_owned_provinces_with = {
+				trade_goods = grain
+				value = 6
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = "pol_grain_headlands"
+				duration = 9125
+			}
+			add_mercantilism = 1
+		}
+		ai_weight = {
+			factor = 390
+		}
+	}
+}
+
+POL_re_missions_2 = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		tag = PLC
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	pol_professionalize_army = {
+		icon = mission_build_up_to_force_limit
+		required_missions = { pol_hadiach_commission }
+		position = 16
+		trigger = {
+			army_professionalism = 0.2
+		}
+		effect = {
+			add_country_modifier = {
+				name = "pol_army_commission"
+				duration = 5475
+			}
+			add_mil_power = 50
+		}
+		ai_weight = {
+			factor = 380
+		}
+	}
+
+	pol_hussar_reform = {
+		icon = mission_build_up_to_force_limit
+		required_missions = { pol_professionalize_army }
+		position = 17
+		trigger = {
+			army_tradition = 30
+			num_of_cavalry = 20
+		}
+		effect = {
+			add_country_modifier = {
+				name = "pol_winged_hussars"
+				duration = 9125
+			}
+			add_army_professionalism = 0.05
+		}
+		ai_weight = {
+			factor = 400
+		}
+	}
+}

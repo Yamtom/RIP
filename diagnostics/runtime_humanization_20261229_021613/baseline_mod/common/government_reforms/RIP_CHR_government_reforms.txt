@@ -1,0 +1,615 @@
+# =============================================================================
+# RIP_CHR_government_reforms
+# Definitions are grouped by polity or by an explicitly shared reform family.
+# =============================================================================
+
+siversk_veche_reform = {
+	government_abilities = { rip_rg_chr_mechanic }
+	icon = "merchant"
+	legacy_equivalent = veche_republic_legacy
+	boost_income = yes
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	lock_level_when_selected = yes
+	queen = no
+	heir = no
+	duration = 4
+	has_term_election = yes
+	rulers_can_be_generals = yes
+	royal_marriage = no
+	republic = yes
+	allow_force_tributary = yes
+	potential = {
+		OR = {
+			tag = CHR
+			has_reform = siversk_veche_reform
+		}
+	}
+	modifiers = {
+		merchants = 1
+		global_trade_power = 0.1
+		burghers_loyalty_modifier = 0.05
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		enables_plutocratic_idea_group = yes
+		enables_aristocratic_idea_group = no
+		elections_increase_factions_influence = yes
+	}
+	conditional = {
+		allow = {
+			OR = {
+				has_dlc = "Common Sense"
+				has_dlc = "Domination"
+			}
+		}
+		has_parliament = yes
+	}
+	conditional = {
+		allow = { has_dlc = "The Cossacks" }
+		custom_attributes = {
+			enables_estate_cossacks = yes
+		}
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Res Publica"
+			NOT = { has_dlc = "Mare Nostrum" }
+		}
+		can_use_trade_post = yes
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Mare Nostrum"
+			NOT = { has_dlc = "Res Publica" }
+		}
+		can_form_trade_league = yes
+		trade_city_reform = trading_city
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Res Publica"
+			has_dlc = "Mare Nostrum"
+		}
+		can_use_trade_post = yes
+		can_form_trade_league = yes
+		trade_city_reform = trading_city
+	}
+}
+
+chr_grain_directorate_reform = {
+	icon = "paper_money_map"
+	legacy_equivalent = administrative_republic
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	rulers_can_be_generals = yes
+	potential = {
+		OR = {
+			tag = CHR
+			has_reform = chr_grain_directorate_reform
+		}
+	}
+	trigger = {
+		OR = {
+			has_reform = chr_grain_directorate_reform
+			AND = {
+				tag = CHR
+				custom_trigger_tooltip = {
+					tooltip = chr_grain_consortium_complete_req_tt
+					chr_grain_consortium_completed = yes
+				}
+			}
+		}
+	}
+	modifiers = {
+		global_unrest = -1
+		burghers_loyalty_modifier = 0.05
+	}
+	custom_attributes = {
+		locked_government_type = yes
+	}
+	effect = {
+		custom_tooltip = chr_grain_directorate_reform_tt
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					trade_goods = grain
+				}
+				add_province_modifier = {
+					name = chr_grain_directorate_province
+					duration = -1
+					hidden = yes
+				}
+			}
+		}
+	}
+	removed_effect = {
+		hidden_effect = {
+			every_owned_province = {
+				limit = {
+					has_province_modifier = chr_grain_directorate_province
+				}
+				remove_province_modifier = chr_grain_directorate_province
+			}
+		}
+	}
+	ai = {
+		factor = 1
+	}
+}
+
+chr_desna_staple_reform = {
+	government_abilities = { rip_rg_chr_mechanic }
+	icon = "trading_city"
+	legacy_equivalent = merchant_republic
+	potential = {
+		chr_desna_staple_visible = yes
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	lock_level_when_selected = yes
+	republic = yes
+	republican_name = yes
+	has_term_election = yes
+	duration = 4
+	queen = no
+	heir = no
+	royal_marriage = no
+	rulers_can_be_generals = yes
+	boost_income = yes
+	modifiers = {
+		merchants = 1
+		trade_efficiency = 0.05
+		max_absolutism = -10
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		enables_plutocratic_idea_group = yes
+		enables_aristocratic_idea_group = no
+		is_merchant_republic = yes
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Res Publica"
+			NOT = { has_dlc = "Mare Nostrum" }
+		}
+		can_use_trade_post = yes
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Mare Nostrum"
+			NOT = { has_dlc = "Res Publica" }
+		}
+		can_form_trade_league = yes
+		trade_city_reform = trading_city
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Res Publica"
+			has_dlc = "Mare Nostrum"
+		}
+		can_use_trade_post = yes
+		can_form_trade_league = yes
+		trade_city_reform = trading_city
+	}
+	conditional = {
+		allow = {
+			OR = {
+				has_dlc = "Common Sense"
+				has_dlc = "Domination"
+			}
+		}
+		has_parliament = yes
+	}
+	effect = {
+		hidden_effect = {
+			chr_charter_the_staple_effect = yes
+		}
+	}
+	removed_effect = {
+		hidden_effect = {
+			chr_clear_staple_charter_if_left_road_effect = yes
+		}
+	}
+}
+
+chr_town_union_reform = {
+	government_abilities = { rip_rg_chr_mechanic }
+	icon = "states_general"
+	legacy_equivalent = dutch_republic_legacy
+	potential = {
+		chr_town_union_visible = yes
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	lock_level_when_selected = yes
+	republic = yes
+	republican_name = yes
+	has_term_election = yes
+	duration = 5
+	queen = no
+	heir = no
+	royal_marriage = no
+	rulers_can_be_generals = yes
+	boost_income = yes
+	modifiers = {
+		governing_capacity = 100
+		trade_efficiency = 0.05
+		defensiveness = 0.1
+		republican_tradition = 0.1
+		province_warscore_cost = 0.1
+		max_absolutism = -20
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		enables_plutocratic_idea_group = yes
+		enables_aristocratic_idea_group = no
+	}
+	conditional = {
+		allow = {
+			OR = {
+				has_dlc = "Common Sense"
+				has_dlc = "Domination"
+			}
+		}
+		has_parliament = yes
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Res Publica"
+			NOT = { has_dlc = "Mare Nostrum" }
+		}
+		can_use_trade_post = yes
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Mare Nostrum"
+			NOT = { has_dlc = "Res Publica" }
+		}
+		can_form_trade_league = yes
+		trade_city_reform = trading_city
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Res Publica"
+			has_dlc = "Mare Nostrum"
+		}
+		can_use_trade_post = yes
+		can_form_trade_league = yes
+		trade_city_reform = trading_city
+	}
+	effect = {
+		hidden_effect = {
+			chr_charter_the_staple_effect = yes
+		}
+	}
+	removed_effect = {
+		hidden_effect = {
+			chr_clear_staple_charter_if_left_road_effect = yes
+		}
+	}
+}
+
+chr_rada_of_lands_reform = {
+	government_abilities = { rip_rg_chr_mechanic }
+	icon = "assembly_hall"
+	legacy_equivalent = veche_republic_legacy
+	potential = {
+		chr_rada_of_lands_visible = yes
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	lock_level_when_selected = yes
+	republic = yes
+	republican_name = yes
+	has_term_election = yes
+	duration = 6
+	queen = no
+	heir = no
+	royal_marriage = no
+	rulers_can_be_generals = yes
+	boost_income = yes
+	modifiers = {
+		governing_capacity = 100
+		global_unrest = -1
+		global_autonomy = -0.025
+		max_absolutism = -20
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		enables_plutocratic_idea_group = yes
+		enables_aristocratic_idea_group = no
+	}
+	conditional = {
+		allow = {
+			OR = {
+				has_dlc = "Common Sense"
+				has_dlc = "Domination"
+			}
+		}
+		has_parliament = yes
+	}
+	effect = {
+		hidden_effect = {
+			chr_charter_the_staple_effect = yes
+		}
+	}
+	removed_effect = {
+		hidden_effect = {
+			chr_clear_staple_charter_if_left_road_effect = yes
+		}
+	}
+}
+
+chr_magistrat_rule_reform = {
+	government_abilities = { rip_rg_chr_mechanic }
+	icon = "plutocracy_reform"
+	legacy_equivalent = oligarchic_republic
+	potential = {
+		chr_magistrat_rule_visible = yes
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	lock_level_when_selected = yes
+	republic = yes
+	republican_name = yes
+	has_term_election = yes
+	duration = 6
+	queen = no
+	heir = no
+	royal_marriage = no
+	rulers_can_be_generals = yes
+	modifiers = {
+		global_tax_modifier = 0.1
+		interest = -0.25
+		burghers_influence_modifier = 0.1
+		nobles_influence_modifier = 0.1
+		global_unrest = 1
+		republican_tradition = -0.1
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		enables_plutocratic_idea_group = yes
+		enables_aristocratic_idea_group = no
+	}
+	effect = {
+		hidden_effect = {
+			chr_open_the_ledger_effect = yes
+		}
+	}
+	removed_effect = {
+		hidden_effect = {
+			chr_clear_house_ledger_if_left_road_effect = yes
+		}
+	}
+}
+
+chr_siversk_principality_reform = {
+	icon = "russian_principality"
+	legacy_equivalent = principality_legacy
+	potential = {
+		chr_siversk_principality_visible = yes
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	lock_level_when_selected = yes
+	monarchy = yes
+	fixed_rank = 2
+	modifiers = {
+		governing_capacity = 100
+		global_tax_modifier = 0.05
+		nobles_loyalty_modifier = 0.05
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		enables_aristocratic_idea_group = yes
+	}
+	conditional = {
+		allow = {
+			OR = {
+				has_dlc = "Third Rome"
+				has_dlc = "Domination"
+			}
+		}
+		government_abilities = {
+			siversk_patrimony_mechanic
+		}
+	}
+	effect = {
+		hidden_effect = {
+			chr_open_the_ledger_effect = yes
+		}
+	}
+	removed_effect = {
+		hidden_effect = {
+			chr_clear_house_ledger_if_left_road_effect = yes
+			remove_country_modifier = rip_siversk_patrimonial_compact
+			remove_country_modifier = rip_siversk_town_compact
+			remove_country_modifier = rip_siversk_retinue_muster
+		}
+	}
+}
+
+chr_prykaz_tsardom_reform = {
+	icon = "rip_gfx_reform_prikaz_chancery_icon"
+	legacy_equivalent = tsardom_legacy
+	potential = {
+		chr_prykaz_tsardom_visible = yes
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	lock_level_when_selected = yes
+	monarchy = yes
+	fixed_rank = 3
+	modifiers = {
+		governing_capacity = 200
+		global_autonomy = -0.025
+		global_manpower_modifier = 0.1
+		global_unrest = 1
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		enables_aristocratic_idea_group = yes
+	}
+	conditional = {
+		allow = {
+			has_dlc = "Third Rome"
+		}
+		claim_states = yes
+	}
+	conditional = {
+		allow = {
+			OR = {
+				has_dlc = "Third Rome"
+				has_dlc = "Domination"
+			}
+		}
+		government_abilities = {
+			russian_mechanic
+		}
+	}
+	effect = {
+		hidden_effect = {
+			chr_open_the_ledger_effect = yes
+		}
+	}
+	removed_effect = {
+		hidden_effect = {
+			chr_clear_house_ledger_if_left_road_effect = yes
+		}
+	}
+}
+
+chr_kanceliaryst_republic_reform = {
+	government_abilities = { rip_rg_chr_mechanic }
+	icon = "rip_gfx_reform_prikaz_chancery_icon"
+	legacy_equivalent = administrative_republic
+	potential = {
+		chr_kanceliaryst_republic_visible = yes
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	lock_level_when_selected = yes
+	republic = yes
+	republican_name = yes
+	has_term_election = yes
+	duration = 5
+	queen = no
+	heir = no
+	royal_marriage = no
+	rulers_can_be_generals = yes
+	modifiers = {
+		advisor_cost = -0.1
+		advisor_pool = 1
+		republican_tradition = 0.1
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		enables_plutocratic_idea_group = yes
+		enables_aristocratic_idea_group = no
+	}
+	removed_effect = {
+		# Clear legacy chancery resolutions from saves predating the regional mechanic.
+		rip_gov_clear_chancery_effect = yes
+	}
+}
+
+chr_dzhura_corps_reform = {
+	icon = "rip_gfx_reform_rus_host_icon"
+	legacy_equivalent = feudal_monarchy
+	potential = {
+		chr_dzhura_corps_visible = yes
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	lock_level_when_selected = yes
+	monarchy = yes
+	fixed_rank = 2
+	queen = yes
+	heir = no
+	royal_marriage = yes
+	rulers_can_be_generals = yes
+	modifiers = {
+		num_accepted_cultures = 1
+		same_culture_advisor_cost = -0.1
+		army_tradition = 0.5
+		legitimacy = -0.5
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		enables_aristocratic_idea_group = yes
+		generals_become_rulers = yes
+	}
+}
+
+chr_many_nations_union_reform = {
+	icon = "map_2"
+	legacy_equivalent = feudal_monarchy
+	potential = {
+		chr_many_nations_union_visible = yes
+	}
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	lock_level_when_selected = yes
+	monarchy = yes
+	fixed_rank = 3
+	queen = yes
+	heir = yes
+	royal_marriage = yes
+	rulers_can_be_generals = yes
+	modifiers = {
+		num_accepted_cultures = 2
+		governing_capacity = 150
+		tolerance_heretic = 1
+		promote_culture_cost = -0.1
+		max_absolutism = -10
+	}
+	custom_attributes = {
+		locked_government_type = yes
+		enables_aristocratic_idea_group = yes
+	}
+}
+
+# Starodub, Vetka and the forests of the Desna became the main refuge of the
+# Old Believers fleeing Moscow. The local authorities took them gladly for
+# their industry, their money and their loyalty. The reform makes that policy
+# an institution; refugees arrive by rip_vetka.1 and are settled by the
+# decision chr_grant_sloboda_to_old_believers (decisions/ChernihivPaths.txt).
+# The price is the Orthodox metropolitanate's displeasure (rip_vetka.2).
+# Rates are design values.
+chr_vetka_asylum_reform = {
+	icon = "organising_our_religion_reform"
+	legacy_equivalent = merchant_republic
+	allow_normal_conversion = no
+	valid_for_nation_designer = no
+	valid_for_new_country = no
+	potential = {
+		chr_vetka_visible = yes
+	}
+	trigger = {
+		chr_vetka_eligible = yes
+	}
+	modifiers = {
+		tolerance_heretic = 2
+		trade_efficiency = 0.05
+		merchants = 1
+		church_loyalty_modifier = -0.05
+	}
+	custom_attributes = {
+		locked_government_type = yes
+	}
+	ai = {
+		factor = 6
+	}
+}

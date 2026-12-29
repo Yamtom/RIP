@@ -1,0 +1,115 @@
+namespace = qasim_khanate
+
+country_event = {
+	id = qasim_khanate.5
+	title = qasim_khanate.5.t
+	desc = qasim_khanate.5.d
+	picture = DIPLOMACY_eventPicture
+	fire_only_once = yes
+	trigger = {
+		tag = LIT
+		is_year = 1440
+		NOT = {
+			is_year = 1500
+		}
+		any_owned_province = {
+			OR = {
+				area = white_ruthenia_area
+				area = minsk_area
+				area = pripyat_area
+			}
+		}
+	}
+	mean_time_to_happen = {
+		months = 60
+	}
+	option = {
+		# Welcome Lipka Tatars
+		name = qasim_khanate.5.a
+		ai_chance = {
+			factor = 80
+		}
+		random_owned_province = {
+			limit = {
+				OR = {
+					area = white_ruthenia_area
+					area = minsk_area
+					area = pripyat_area
+				}
+			}
+			add_province_modifier = {
+				name = lipka_tatar_settlement
+				duration = -1
+			}
+			add_base_manpower = 1
+		}
+		add_country_modifier = {
+			name = lipka_tatar_cavalry_tradition
+			duration = -1
+		}
+	}
+	option = {
+		# Refuse their settlement
+		name = qasim_khanate.5.b
+		ai_chance = {
+			factor = 20
+		}
+		add_prestige = 5
+		add_adm_power = 25
+	}
+}
+
+country_event = {
+	id = qasim_khanate.6
+	title = qasim_khanate.6.t
+	desc = qasim_khanate.6.d
+	picture = HORDE_ON_HORSEBACK_eventPicture
+	fire_only_once = yes
+	trigger = {
+		tag = PLC
+		is_year = 1569
+		NOT = {
+			is_year = 1700
+		}
+		NOT = {
+			has_country_flag = lipka_loyalty_settled
+		}
+		any_owned_province = {
+			has_province_modifier = lipka_tatar_settlement
+		}
+	}
+	mean_time_to_happen = {
+		months = 120
+	}
+	option = {
+		# Reward their loyalty
+		name = qasim_khanate.6.a
+		ai_chance = {
+			factor = 70
+		}
+		set_country_flag = lipka_loyalty_settled
+		add_years_of_income = -0.2
+		every_owned_province = {
+			limit = {
+				has_province_modifier = lipka_tatar_settlement
+			}
+			add_province_modifier = {
+				name = lipka_tatar_privileges
+				duration = 7300
+			}
+		}
+		add_country_modifier = {
+			name = tatar_nobility_service
+			duration = 9125
+		}
+	}
+	option = {
+		# Maintain current arrangement
+		name = qasim_khanate.6.b
+		ai_chance = {
+			factor = 30
+		}
+		set_country_flag = lipka_loyalty_settled
+		add_mil_power = 25
+	}
+}

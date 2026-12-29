@@ -1,0 +1,44 @@
+# RIP - religion greek catholic.
+on_yearly_pulse = {
+	# Keep Eastern-rite protection only while the province remains Greek Catholic under a Catholic owner.
+	every_owned_province = {
+		if = {
+			limit = {
+				religion = greek_catholic
+				owner = {
+					religion = catholic
+				}
+			}
+			remove_province_modifier = rip_du_rite_guarantee
+			add_province_modifier = {
+				name = rip_du_rite_guarantee
+				duration = 7300
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					has_province_modifier = rip_du_rite_guarantee
+				}
+				remove_province_modifier = rip_du_rite_guarantee
+			}
+		}
+	}
+}
+
+on_bi_yearly_pulse = {
+	# The native See and paid parish visits support ordinary missionaries.
+	# Retire the duplicate free development-budget conversion engine.
+	if = {
+		limit = {
+			religion = greek_catholic
+		}
+		rip_faith_advance_stage_effect = yes
+	}
+	# WHO OBJECTS.
+	# The stauropegial brotherhoods of Lviv and Vilnius, and the parishes the
+	# union has recently converted. The backlash is strongest during the wave's
+	# first step, quietest once it has settled to a quarter. See
+	# common/scripted_effects/rip_faith_zeal_effects.txt.
+	rip_uc_zealot_backlash_effect = yes
+}

@@ -1,0 +1,341 @@
+country_decisions = {
+	rip_rg_chr_bell_decision = {
+		color = { 185 140 30 }
+		potential = { rip_rg_chr = yes }
+		allow = {
+			custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = rip_rg_chr_term } }
+			adm_power = 50
+			custom_trigger_tooltip = { tooltip = rip_rg_chr_bell_land_tt any_owned_province = { rip_rg_chr_bell_target = yes } }
+		}
+		provinces_to_highlight = { OR = { rip_rg_chr_bell_target = yes } }
+		effect = {
+			custom_tooltip = rip_rg_chr_bell_tt
+			hidden_effect = {
+				if = { limit = { rip_rg_chr_bell_can = yes any_owned_province = { rip_rg_chr_bell_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_chr_bell_target = yes } save_event_target_as = rip_rg_target } rip_rg_chr_bell_commit_effect = yes }
+				if = { limit = { rip_rg_chr_bell_can = yes any_owned_province = { rip_rg_chr_bell_target = yes } ai = no } country_event = { id = rip_rg.100 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	
+	rip_rg_chr_staple_decision = {
+		color = { 185 140 30 }
+		potential = { rip_rg_chr = yes }
+		allow = {
+			custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = rip_rg_chr_term } }
+			dip_power = 50
+			custom_trigger_tooltip = { tooltip = rip_rg_chr_staple_land_tt any_owned_province = { rip_rg_chr_staple_target = yes } }
+		}
+		provinces_to_highlight = { OR = { rip_rg_chr_staple_target = yes } }
+		effect = {
+			custom_tooltip = rip_rg_chr_staple_tt
+			hidden_effect = {
+				if = { limit = { rip_rg_chr_staple_can = yes any_owned_province = { rip_rg_chr_staple_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_chr_staple_target = yes } save_event_target_as = rip_rg_target } rip_rg_chr_staple_commit_effect = yes }
+				if = { limit = { rip_rg_chr_staple_can = yes any_owned_province = { rip_rg_chr_staple_target = yes } ai = no } country_event = { id = rip_rg.120 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	
+	rip_rg_chr_militia_decision = {
+		color = { 185 140 30 }
+		potential = { rip_rg_chr = yes }
+		allow = {
+			custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = rip_rg_chr_term } }
+			mil_power = 50
+			custom_trigger_tooltip = { tooltip = rip_rg_chr_militia_land_tt any_owned_province = { rip_rg_chr_militia_target = yes } }
+		}
+		provinces_to_highlight = { OR = { rip_rg_chr_militia_target = yes } }
+		effect = {
+			custom_tooltip = rip_rg_chr_militia_tt
+			hidden_effect = {
+				if = { limit = { rip_rg_chr_militia_can = yes any_owned_province = { rip_rg_chr_militia_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_chr_militia_target = yes } save_event_target_as = rip_rg_target } rip_rg_chr_militia_commit_effect = yes }
+				if = { limit = { rip_rg_chr_militia_can = yes any_owned_province = { rip_rg_chr_militia_target = yes } ai = no } country_event = { id = rip_rg.140 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	
+	rip_rg_uzh_salt_decision = {
+		color = { 185 140 30 }
+		potential = { rip_rg_uzh = yes }
+		allow = {
+			custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = rip_rg_uzh_term } }
+			dip_power = 50
+			custom_trigger_tooltip = { tooltip = rip_rg_uzh_salt_land_tt any_owned_province = { rip_rg_uzh_salt_target = yes } }
+		}
+		provinces_to_highlight = { OR = { rip_rg_uzh_salt_target = yes } }
+		effect = {
+			custom_tooltip = rip_rg_uzh_salt_tt
+			hidden_effect = {
+				if = { limit = { rip_rg_uzh_salt_can = yes any_owned_province = { rip_rg_uzh_salt_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_uzh_salt_target = yes } save_event_target_as = rip_rg_target } rip_rg_uzh_salt_commit_effect = yes }
+				if = { limit = { rip_rg_uzh_salt_can = yes any_owned_province = { rip_rg_uzh_salt_target = yes } ai = no } country_event = { id = rip_rg.160 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	
+	rip_rg_uzh_guides_decision = {
+		color = { 185 140 30 }
+		potential = { rip_rg_uzh = yes }
+		allow = {
+			custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = rip_rg_uzh_term } }
+			mil_power = 50
+			treasury = 30
+			custom_trigger_tooltip = { tooltip = rip_rg_uzh_guides_land_tt any_owned_province = { rip_rg_uzh_guides_target = yes } }
+		}
+		provinces_to_highlight = { OR = { rip_rg_uzh_guides_target = yes } }
+		effect = {
+			custom_tooltip = rip_rg_uzh_guides_tt
+			hidden_effect = {
+				if = { limit = { rip_rg_uzh_guides_can = yes any_owned_province = { rip_rg_uzh_guides_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_uzh_guides_target = yes } save_event_target_as = rip_rg_target } rip_rg_uzh_guides_commit_effect = yes }
+				if = { limit = { rip_rg_uzh_guides_can = yes any_owned_province = { rip_rg_uzh_guides_target = yes } ai = no } country_event = { id = rip_rg.180 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	
+	rip_rg_uzh_pass_decision = {
+		color = { 185 140 30 }
+		potential = { rip_rg_uzh = yes }
+		allow = {
+			custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = rip_rg_uzh_term } }
+			adm_power = 50
+			treasury = 50
+			custom_trigger_tooltip = { tooltip = rip_rg_uzh_pass_land_tt any_owned_province = { rip_rg_uzh_pass_target = yes } }
+		}
+		provinces_to_highlight = { OR = { rip_rg_uzh_pass_target = yes } }
+		effect = {
+			custom_tooltip = rip_rg_uzh_pass_tt
+			hidden_effect = {
+				if = { limit = { rip_rg_uzh_pass_can = yes any_owned_province = { rip_rg_uzh_pass_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_uzh_pass_target = yes } save_event_target_as = rip_rg_target } rip_rg_uzh_pass_commit_effect = yes }
+				if = { limit = { rip_rg_uzh_pass_can = yes any_owned_province = { rip_rg_uzh_pass_target = yes } ai = no } country_event = { id = rip_rg.200 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	
+	rip_rg_pdl_patrol_decision = {
+		color = { 185 140 30 }
+		potential = { rip_rg_pdl = yes }
+		allow = {
+			if = {
+				limit = { has_country_flag = pdl_frontier_path has_country_flag = pdl_carpathian_path }
+				OR = { AND = { rip_rg_pdl_patrol_base_can = yes any_owned_province = { rip_rg_pdl_patrol_base_target = yes } } AND = { rip_rg_pdl_patrol_frontier_can = yes any_owned_province = { rip_rg_pdl_patrol_frontier_target = yes } } AND = { rip_rg_pdl_patrol_carpathian_can = yes any_owned_province = { rip_rg_pdl_patrol_carpathian_target = yes } } }
+			}
+			else_if = {
+				limit = { has_country_flag = pdl_frontier_path }
+				custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = pdl_recent_border_policy } }
+				mil_power = 25
+				treasury = 30
+				custom_trigger_tooltip = { tooltip = rip_rg_pdl_patrol_frontier_land_tt any_owned_province = { rip_rg_pdl_patrol_frontier_target = yes } }
+			}
+			else_if = {
+				limit = { has_country_flag = pdl_carpathian_path }
+				custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = pdl_recent_border_policy } }
+				mil_power = 35
+				treasury = 60
+				custom_trigger_tooltip = { tooltip = rip_rg_pdl_patrol_carpathian_land_tt any_owned_province = { rip_rg_pdl_patrol_carpathian_target = yes } }
+			}
+			else = {
+				custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = pdl_recent_border_policy } }
+				mil_power = 35
+				treasury = 40
+				custom_trigger_tooltip = { tooltip = rip_rg_pdl_patrol_base_land_tt any_owned_province = { rip_rg_pdl_patrol_base_target = yes } }
+			}
+		}
+		provinces_to_highlight = { OR = { rip_rg_pdl_patrol_base_target = yes rip_rg_pdl_patrol_frontier_target = yes rip_rg_pdl_patrol_carpathian_target = yes } }
+		effect = {
+			custom_tooltip = rip_rg_pdl_patrol_tt
+			hidden_effect = {
+				if = { limit = { rip_rg_pdl_patrol_base_can = yes any_owned_province = { rip_rg_pdl_patrol_base_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_pdl_patrol_base_target = yes } save_event_target_as = rip_rg_target } rip_rg_pdl_patrol_base_commit_effect = yes }
+				if = { limit = { rip_rg_pdl_patrol_base_can = yes any_owned_province = { rip_rg_pdl_patrol_base_target = yes } ai = no } country_event = { id = rip_rg.220 } }
+				if = { limit = { NOT = { AND = { rip_rg_pdl_patrol_base_can = yes any_owned_province = { rip_rg_pdl_patrol_base_target = yes } } } rip_rg_pdl_patrol_frontier_can = yes any_owned_province = { rip_rg_pdl_patrol_frontier_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_pdl_patrol_frontier_target = yes } save_event_target_as = rip_rg_target } rip_rg_pdl_patrol_frontier_commit_effect = yes }
+				if = { limit = { NOT = { AND = { rip_rg_pdl_patrol_base_can = yes any_owned_province = { rip_rg_pdl_patrol_base_target = yes } } } rip_rg_pdl_patrol_frontier_can = yes any_owned_province = { rip_rg_pdl_patrol_frontier_target = yes } ai = no } country_event = { id = rip_rg.240 } }
+				if = { limit = { NOT = { AND = { rip_rg_pdl_patrol_base_can = yes any_owned_province = { rip_rg_pdl_patrol_base_target = yes } } } NOT = { AND = { rip_rg_pdl_patrol_frontier_can = yes any_owned_province = { rip_rg_pdl_patrol_frontier_target = yes } } } rip_rg_pdl_patrol_carpathian_can = yes any_owned_province = { rip_rg_pdl_patrol_carpathian_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_pdl_patrol_carpathian_target = yes } save_event_target_as = rip_rg_target } rip_rg_pdl_patrol_carpathian_commit_effect = yes }
+				if = { limit = { NOT = { AND = { rip_rg_pdl_patrol_base_can = yes any_owned_province = { rip_rg_pdl_patrol_base_target = yes } } } NOT = { AND = { rip_rg_pdl_patrol_frontier_can = yes any_owned_province = { rip_rg_pdl_patrol_frontier_target = yes } } } rip_rg_pdl_patrol_carpathian_can = yes any_owned_province = { rip_rg_pdl_patrol_carpathian_target = yes } ai = no } country_event = { id = rip_rg.260 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	
+	rip_rg_pdl_charter_decision = {
+		color = { 185 140 30 }
+		potential = { rip_rg_pdl = yes }
+		allow = {
+			if = {
+				limit = { has_country_flag = pdl_magnate_path }
+				custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = pdl_recent_border_policy } }
+				adm_power = 35
+				treasury = 30
+				custom_trigger_tooltip = { tooltip = rip_rg_pdl_charter_magnate_land_tt any_owned_province = { rip_rg_pdl_charter_magnate_target = yes } }
+			}
+			else = {
+				custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = pdl_recent_border_policy } }
+				adm_power = 50
+				treasury = 30
+				custom_trigger_tooltip = { tooltip = rip_rg_pdl_charter_base_land_tt any_owned_province = { rip_rg_pdl_charter_base_target = yes } }
+			}
+		}
+		provinces_to_highlight = { OR = { rip_rg_pdl_charter_base_target = yes rip_rg_pdl_charter_magnate_target = yes } }
+		effect = {
+			custom_tooltip = rip_rg_pdl_charter_tt
+			hidden_effect = {
+				if = { limit = { rip_rg_pdl_charter_base_can = yes any_owned_province = { rip_rg_pdl_charter_base_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_pdl_charter_base_target = yes } save_event_target_as = rip_rg_target } rip_rg_pdl_charter_base_commit_effect = yes }
+				if = { limit = { rip_rg_pdl_charter_base_can = yes any_owned_province = { rip_rg_pdl_charter_base_target = yes } ai = no } country_event = { id = rip_rg.280 } }
+				if = { limit = { NOT = { AND = { rip_rg_pdl_charter_base_can = yes any_owned_province = { rip_rg_pdl_charter_base_target = yes } } } rip_rg_pdl_charter_magnate_can = yes any_owned_province = { rip_rg_pdl_charter_magnate_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_pdl_charter_magnate_target = yes } save_event_target_as = rip_rg_target } rip_rg_pdl_charter_magnate_commit_effect = yes }
+				if = { limit = { NOT = { AND = { rip_rg_pdl_charter_base_can = yes any_owned_province = { rip_rg_pdl_charter_base_target = yes } } } rip_rg_pdl_charter_magnate_can = yes any_owned_province = { rip_rg_pdl_charter_magnate_target = yes } ai = no } country_event = { id = rip_rg.300 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	
+	rip_rg_pdl_mobile_decision = {
+		color = { 185 140 30 }
+		potential = { rip_rg_pdl = yes }
+		allow = {
+			if = {
+				limit = { has_country_flag = pdl_frontier_path has_country_flag = pdl_carpathian_path }
+				OR = { AND = { rip_rg_pdl_mobile_base_can = yes any_owned_province = { rip_rg_pdl_mobile_base_target = yes } } AND = { rip_rg_pdl_mobile_frontier_can = yes any_owned_province = { rip_rg_pdl_mobile_frontier_target = yes } } AND = { rip_rg_pdl_mobile_carpathian_can = yes any_owned_province = { rip_rg_pdl_mobile_carpathian_target = yes } } }
+			}
+			else_if = {
+				limit = { has_country_flag = pdl_frontier_path }
+				custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = pdl_recent_border_policy } }
+				mil_power = 35
+				treasury = 50
+				manpower = 1
+				custom_trigger_tooltip = { tooltip = rip_rg_pdl_mobile_frontier_land_tt any_owned_province = { rip_rg_pdl_mobile_frontier_target = yes } }
+			}
+			else_if = {
+				limit = { has_country_flag = pdl_carpathian_path }
+				custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = pdl_recent_border_policy } }
+				mil_power = 50
+				treasury = 75
+				custom_trigger_tooltip = { tooltip = rip_rg_pdl_mobile_carpathian_land_tt any_owned_province = { rip_rg_pdl_mobile_carpathian_target = yes } }
+			}
+			else = {
+				custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = pdl_recent_border_policy } }
+				mil_power = 50
+				treasury = 50
+				custom_trigger_tooltip = { tooltip = rip_rg_pdl_mobile_base_land_tt any_owned_province = { rip_rg_pdl_mobile_base_target = yes } }
+			}
+		}
+		provinces_to_highlight = { OR = { rip_rg_pdl_mobile_base_target = yes rip_rg_pdl_mobile_frontier_target = yes rip_rg_pdl_mobile_carpathian_target = yes } }
+		effect = {
+			custom_tooltip = rip_rg_pdl_mobile_tt
+			hidden_effect = {
+				if = { limit = { rip_rg_pdl_mobile_base_can = yes any_owned_province = { rip_rg_pdl_mobile_base_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_pdl_mobile_base_target = yes } save_event_target_as = rip_rg_target } rip_rg_pdl_mobile_base_commit_effect = yes }
+				if = { limit = { rip_rg_pdl_mobile_base_can = yes any_owned_province = { rip_rg_pdl_mobile_base_target = yes } ai = no } country_event = { id = rip_rg.320 } }
+				if = { limit = { NOT = { AND = { rip_rg_pdl_mobile_base_can = yes any_owned_province = { rip_rg_pdl_mobile_base_target = yes } } } rip_rg_pdl_mobile_frontier_can = yes any_owned_province = { rip_rg_pdl_mobile_frontier_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_pdl_mobile_frontier_target = yes } save_event_target_as = rip_rg_target } rip_rg_pdl_mobile_frontier_commit_effect = yes }
+				if = { limit = { NOT = { AND = { rip_rg_pdl_mobile_base_can = yes any_owned_province = { rip_rg_pdl_mobile_base_target = yes } } } rip_rg_pdl_mobile_frontier_can = yes any_owned_province = { rip_rg_pdl_mobile_frontier_target = yes } ai = no } country_event = { id = rip_rg.340 } }
+				if = { limit = { NOT = { AND = { rip_rg_pdl_mobile_base_can = yes any_owned_province = { rip_rg_pdl_mobile_base_target = yes } } } NOT = { AND = { rip_rg_pdl_mobile_frontier_can = yes any_owned_province = { rip_rg_pdl_mobile_frontier_target = yes } } } rip_rg_pdl_mobile_carpathian_can = yes any_owned_province = { rip_rg_pdl_mobile_carpathian_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_pdl_mobile_carpathian_target = yes } save_event_target_as = rip_rg_target } rip_rg_pdl_mobile_carpathian_commit_effect = yes }
+				if = { limit = { NOT = { AND = { rip_rg_pdl_mobile_base_can = yes any_owned_province = { rip_rg_pdl_mobile_base_target = yes } } } NOT = { AND = { rip_rg_pdl_mobile_frontier_can = yes any_owned_province = { rip_rg_pdl_mobile_frontier_target = yes } } } rip_rg_pdl_mobile_carpathian_can = yes any_owned_province = { rip_rg_pdl_mobile_carpathian_target = yes } ai = no } country_event = { id = rip_rg.360 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	
+	rip_rg_prl_patrol_decision = {
+		color = { 185 140 30 }
+		potential = { rip_rg_prl = yes }
+		allow = {
+			custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = pdl_recent_border_policy } }
+			mil_power = 35
+			treasury = 40
+			custom_trigger_tooltip = { tooltip = rip_rg_prl_patrol_base_land_tt any_owned_province = { rip_rg_prl_patrol_base_target = yes } }
+		}
+		provinces_to_highlight = { OR = { rip_rg_prl_patrol_base_target = yes } }
+		effect = {
+			custom_tooltip = rip_rg_prl_patrol_tt
+			hidden_effect = {
+				if = { limit = { rip_rg_prl_patrol_base_can = yes any_owned_province = { rip_rg_prl_patrol_base_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_prl_patrol_base_target = yes } save_event_target_as = rip_rg_target } rip_rg_prl_patrol_base_commit_effect = yes }
+				if = { limit = { rip_rg_prl_patrol_base_can = yes any_owned_province = { rip_rg_prl_patrol_base_target = yes } ai = no } country_event = { id = rip_rg.380 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	
+	rip_rg_prl_charter_decision = {
+		color = { 185 140 30 }
+		potential = { rip_rg_prl = yes }
+		allow = {
+			custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = pdl_recent_border_policy } }
+			adm_power = 50
+			treasury = 30
+			custom_trigger_tooltip = { tooltip = rip_rg_prl_charter_base_land_tt any_owned_province = { rip_rg_prl_charter_base_target = yes } }
+		}
+		provinces_to_highlight = { OR = { rip_rg_prl_charter_base_target = yes } }
+		effect = {
+			custom_tooltip = rip_rg_prl_charter_tt
+			hidden_effect = {
+				if = { limit = { rip_rg_prl_charter_base_can = yes any_owned_province = { rip_rg_prl_charter_base_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_prl_charter_base_target = yes } save_event_target_as = rip_rg_target } rip_rg_prl_charter_base_commit_effect = yes }
+				if = { limit = { rip_rg_prl_charter_base_can = yes any_owned_province = { rip_rg_prl_charter_base_target = yes } ai = no } country_event = { id = rip_rg.400 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	
+	rip_rg_prl_mobile_decision = {
+		color = { 185 140 30 }
+		potential = { rip_rg_prl = yes }
+		allow = {
+			custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = pdl_recent_border_policy } }
+			mil_power = 50
+			treasury = 50
+			custom_trigger_tooltip = { tooltip = rip_rg_prl_mobile_base_land_tt any_owned_province = { rip_rg_prl_mobile_base_target = yes } }
+		}
+		provinces_to_highlight = { OR = { rip_rg_prl_mobile_base_target = yes } }
+		effect = {
+			custom_tooltip = rip_rg_prl_mobile_tt
+			hidden_effect = {
+				if = { limit = { rip_rg_prl_mobile_base_can = yes any_owned_province = { rip_rg_prl_mobile_base_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_prl_mobile_base_target = yes } save_event_target_as = rip_rg_target } rip_rg_prl_mobile_base_commit_effect = yes }
+				if = { limit = { rip_rg_prl_mobile_base_can = yes any_owned_province = { rip_rg_prl_mobile_base_target = yes } ai = no } country_event = { id = rip_rg.420 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	
+	rip_rg_ods_freight_decision = {
+		color = { 185 140 30 }
+		potential = { rip_rg_ods = yes }
+		allow = {
+			is_at_war = no
+			num_of_light_ship = 3
+			custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = rip_rg_ods_term } }
+			dip_power = 50
+			treasury = 30
+			custom_trigger_tooltip = { tooltip = rip_rg_ods_freight_land_tt any_owned_province = { rip_rg_ods_freight_target = yes } }
+		}
+		provinces_to_highlight = { OR = { rip_rg_ods_freight_target = yes } }
+		effect = {
+			custom_tooltip = rip_rg_ods_freight_tt
+			hidden_effect = {
+				if = { limit = { rip_rg_ods_freight_can = yes any_owned_province = { rip_rg_ods_freight_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_ods_freight_target = yes } save_event_target_as = rip_rg_target } rip_rg_ods_freight_commit_effect = yes }
+				if = { limit = { rip_rg_ods_freight_can = yes any_owned_province = { rip_rg_ods_freight_target = yes } ai = no } country_event = { id = rip_rg.440 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	
+	rip_rg_ods_corsairs_decision = {
+		color = { 185 140 30 }
+		potential = { rip_rg_ods = yes }
+		allow = {
+			num_of_light_ship = 3
+			OR = { has_dlc = "Wealth of Nations" has_dlc = "El Dorado" }
+			custom_trigger_tooltip = { tooltip = rip_rg_term_tt NOT = { has_country_modifier = rip_rg_ods_term } }
+			mil_power = 50
+			treasury = 50
+			custom_trigger_tooltip = { tooltip = rip_rg_ods_corsairs_land_tt any_owned_province = { rip_rg_ods_corsairs_target = yes } }
+		}
+		provinces_to_highlight = { OR = { rip_rg_ods_corsairs_target = yes } }
+		effect = {
+			custom_tooltip = rip_rg_ods_corsairs_tt
+			hidden_effect = {
+				if = { limit = { rip_rg_ods_corsairs_can = yes any_owned_province = { rip_rg_ods_corsairs_target = yes } ai = yes } random_owned_province = { limit = { rip_rg_ods_corsairs_target = yes } save_event_target_as = rip_rg_target } rip_rg_ods_corsairs_commit_effect = yes }
+				if = { limit = { rip_rg_ods_corsairs_can = yes any_owned_province = { rip_rg_ods_corsairs_target = yes } ai = no } country_event = { id = rip_rg.460 } }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

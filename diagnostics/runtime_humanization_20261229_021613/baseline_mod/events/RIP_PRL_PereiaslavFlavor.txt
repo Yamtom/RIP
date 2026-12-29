@@ -1,0 +1,432 @@
+namespace = prl_flavor
+
+country_event = {
+	id = prl_flavor.1
+	title = "prl_flavor.1.t"
+	desc = "prl_flavor.1.d"
+	picture = DIPLOMACY_eventPicture
+	fire_only_once = yes
+	trigger = {
+		prl_has_legacy_missions = yes
+		NOT = { has_country_flag = pereiaslav_treaty_signed }
+		NOT = { has_country_flag = rip_pereiaslav_council_declined }
+		owns = 2407
+		is_year = 1654
+		NOT = {
+			is_year = 1656
+		}
+		is_at_war = yes
+		OR = {
+			war_with = PLC
+			war_with = POL
+		}
+		OR = {
+			AND = {
+				exists = RUS
+				RUS = {
+					is_subject = no
+					NOT = {
+						war_with = ROOT
+					}
+				}
+			}
+			AND = {
+				exists = MOS
+				MOS = {
+					is_subject = no
+					NOT = {
+						war_with = ROOT
+					}
+				}
+			}
+		}
+		NOT = {
+			is_subject = yes
+		}
+	}
+	mean_time_to_happen = {
+		months = 6
+		modifier = {
+			factor = 0.25
+			has_country_flag = prl_pereiaslav_council_prepared
+		}
+	}
+	option = {
+		name = "prl_flavor.1.a"
+		set_country_flag = prl_pereiaslav_oath
+		set_country_flag = pereiaslav_treaty_signed
+		if = {
+			limit = {
+				exists = RUS
+				RUS = {
+					is_subject = no
+					NOT = {
+						war_with = ROOT
+					}
+				}
+			}
+			RUS = {
+				create_subject = {
+					subject_type = vassal
+					subject = ROOT
+				}
+				add_opinion = {
+					who = ROOT
+					modifier = het_pereiaslav_oath
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					NOT = {
+						exists = RUS
+					}
+					RUS = {
+						OR = {
+							is_subject = yes
+							war_with = ROOT
+						}
+					}
+				}
+				exists = MOS
+				MOS = {
+					is_subject = no
+					NOT = {
+						war_with = ROOT
+					}
+				}
+			}
+			MOS = {
+				create_subject = {
+					subject_type = vassal
+					subject = ROOT
+				}
+				add_opinion = {
+					who = ROOT
+					modifier = het_pereiaslav_oath
+				}
+			}
+		}
+		add_country_modifier = {
+			name = prl_russian_protection
+			duration = -1
+		}
+		add_prestige = -5
+		clr_country_flag = prl_pereiaslav_council_prepared
+	}
+	option = {
+		name = "prl_flavor.1.b"
+		set_country_flag = rip_pereiaslav_council_declined
+		add_prestige = 15
+		add_legitimacy_equivalent = {
+			amount = 10
+			republican_tradition = 5
+		}
+		add_war_exhaustion = -1
+		add_country_modifier = {
+			name = prl_defiant_council
+			duration = 3650
+		}
+		clr_country_flag = prl_pereiaslav_council_prepared
+	}
+}
+
+country_event = {
+	id = prl_flavor.2
+	title = "prl_flavor.2.t"
+	desc = "prl_flavor.2.d"
+	picture = LAND_MILITARY_eventPicture
+	fire_only_once = yes
+	trigger = {
+		prl_has_legacy_missions = yes
+		owns = 2407
+		army_tradition = 25
+		OR = { prl_regimental_era = yes has_institution = global_trade }
+		OR = {
+			has_reform = prl_regimental_republic_reform
+			has_reform = prl_border_fortress_reform
+			AND = {
+				tag = HET
+				has_country_flag = prl_statute_prepared
+			}
+		}
+	}
+	mean_time_to_happen = {
+		months = 120
+		modifier = {
+			factor = 0.25
+			has_country_flag = prl_statute_prepared
+		}
+	}
+	option = {
+		name = "prl_flavor.2.a"
+		add_country_modifier = {
+			name = prl_sotnya_statute
+			duration = 5475
+		}
+		add_army_tradition = 5
+		add_mil_power = 50
+		clr_country_flag = prl_statute_prepared
+	}
+	option = {
+		name = "prl_flavor.2.b"
+		add_country_modifier = {
+			name = prl_central_command
+			duration = 5475
+		}
+		add_absolutism = 5
+		add_legitimacy_equivalent = {
+			amount = 10
+			republican_tradition = 5
+		}
+		clr_country_flag = prl_statute_prepared
+	}
+}
+
+country_event = {
+	id = prl_flavor.3
+	title = "prl_flavor.3.t"
+	desc = "prl_flavor.3.d"
+	picture = ORTHODOX_eventPicture
+	fire_only_once = yes
+	trigger = {
+		prl_has_legacy_missions = yes
+		owns = 2407
+		religion = orthodox
+		2407 = {
+			has_tax_building_trigger = yes
+		}
+		OR = {
+			has_reform = prl_episcopal_authority_reform
+			has_estate_privilege = estate_church_statutory_rights
+			AND = {
+				tag = HET
+				has_country_flag = prl_brotherhood_prepared
+			}
+		}
+	}
+	mean_time_to_happen = {
+		months = 120
+		modifier = {
+			factor = 0.25
+			has_country_flag = prl_brotherhood_prepared
+		}
+	}
+	option = {
+		name = "prl_flavor.3.a"
+		ai_chance = {
+			factor = 55
+		}
+		add_country_modifier = {
+			name = prl_brotherhood_schools
+			duration = 5475
+		}
+		add_adm_power = 50
+		add_treasury = -50
+		2407 = {
+			add_base_tax = 1
+		}
+		rip_estate_mood_effect = {
+			ESTATE = estate_burghers
+			LOYALTY = 10
+		}
+		rip_estate_mood_effect = {
+			ESTATE = estate_church
+			LOYALTY = -5
+		}
+		clr_country_flag = prl_brotherhood_prepared
+	}
+	option = {
+		name = "prl_flavor.3.b"
+		ai_chance = {
+			factor = 45
+		}
+		add_country_modifier = {
+			name = prl_monastic_patronage
+			duration = 5475
+		}
+		add_patriarch_authority = 0.05
+		2407 = {
+			add_base_manpower = 1
+		}
+		rip_estate_mood_effect = {
+			ESTATE = estate_church
+			LOYALTY = 10
+		}
+		rip_estate_mood_effect = {
+			ESTATE = estate_burghers
+			LOYALTY = -5
+		}
+		clr_country_flag = prl_brotherhood_prepared
+	}
+}
+
+country_event = {
+	id = prl_flavor.4
+	title = "prl_flavor.4.t"
+	desc = "prl_flavor.4.d"
+	picture = TRADEGOODS_eventPicture
+	fire_only_once = yes
+	trigger = {
+		prl_has_legacy_missions = yes
+		owns = 2407
+		2407 = {
+			has_trade_building_trigger = yes
+		}
+		home_trade_node = {
+			trade_share = {
+				country = ROOT
+				share = 15
+			}
+		}
+	}
+	mean_time_to_happen = {
+		months = 120
+		modifier = {
+			factor = 0.25
+			has_country_flag = prl_trubizh_prepared
+		}
+	}
+	option = {
+		name = "prl_flavor.4.a"
+		2407 = {
+			add_province_modifier = {
+				name = prl_trubizh_tolls
+				duration = -1
+			}
+		}
+		add_treasury = 75
+		clr_country_flag = prl_trubizh_prepared
+	}
+	option = {
+		name = "prl_flavor.4.b"
+		add_country_modifier = {
+			name = prl_open_crossings
+			duration = 3650
+		}
+		add_prestige = 5
+		clr_country_flag = prl_trubizh_prepared
+	}
+}
+
+country_event = {
+	id = prl_flavor.5
+	title = "prl_flavor.5.t"
+	desc = "prl_flavor.5.d"
+	picture = TRADEGOODS_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = "prl_flavor.5.a"
+		add_country_modifier = {
+			name = prl_river_control
+			duration = -1
+		}
+		add_navy_tradition = 15
+		add_mercantilism = 2
+		2407 = {
+			if = {
+				limit = { owned_by = ROOT }
+				if = {
+					limit = { has_building = marketplace }
+					add_building = trade_depot
+				}
+				else_if = {
+					limit = { has_building = trade_depot }
+					add_building = stock_exchange
+				}
+				else_if = {
+					limit = { NOT = { has_building = stock_exchange } }
+					add_building = marketplace
+				}
+				else = {
+					add_base_production = 2
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "prl_flavor.5.b"
+		add_country_modifier = {
+			name = prl_river_control
+			duration = 9125
+		}
+		add_mil_power = 75
+		east_dniepr_area = {
+			limit = { owned_by = ROOT }
+			add_base_production = 1
+		}
+		2407 = {
+			if = {
+				limit = { owned_by = ROOT }
+				if = {
+					limit = { has_building = workshop }
+					add_building = counting_house
+				}
+				else_if = {
+					limit = { NOT = { has_building = counting_house } }
+					add_building = workshop
+				}
+				else = {
+					add_base_production = 2
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = prl_flavor.6
+	title = "prl_flavor.6.t"
+	desc = "prl_flavor.6.d"
+	picture = LAND_MILITARY_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = "prl_flavor.6.a"
+		if = {
+			limit = { has_estate = estate_cossacks }
+			add_estate_loyalty = {
+				estate = estate_cossacks
+				loyalty = 15
+			}
+		}
+		else = {
+			add_army_tradition = 10
+		}
+		define_advisor = {
+			type = army_reformer
+			skill = 2
+			culture = ROOT
+			religion = ROOT
+			cost_multiplier = 0.5
+		}
+		add_yearly_manpower = 1.0
+	}
+
+	option = {
+		name = "prl_flavor.6.b"
+		if = {
+			limit = { has_dlc = "Cradle of Civilization" }
+			add_army_professionalism = 0.05
+		}
+		else = {
+			add_army_tradition = 10
+		}
+		define_advisor = {
+			type = commandant
+			skill = 2
+			culture = ROOT
+			religion = ROOT
+			cost_multiplier = 0.5
+		}
+		2407 = {
+			if = {
+				limit = { owned_by = ROOT }
+				add_base_manpower = 2
+			}
+		}
+	}
+}

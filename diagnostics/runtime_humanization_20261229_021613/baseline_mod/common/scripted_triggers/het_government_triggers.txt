@@ -1,0 +1,57 @@
+# RIP - het government triggers.
+
+het_is_autonomous = {
+	tag = HET
+	OR = {
+		is_subject = no
+		AND = {
+			is_subject = yes
+			liberty_desire = 30
+		}
+		has_reform = het_mazepist_autocracy_reform
+	}
+}
+
+can_establish_regiment = {
+	is_city = yes
+	OR = {
+		area = west_dniepr_area
+		area = east_dniepr_area
+		area = sloboda_ukraine_area
+	}
+	development = 8
+	owner = {
+		exists = yes
+		OR = {
+			tag = HET
+			has_reform = het_regimental_system_reform
+		}
+	}
+}
+
+het_succession_crisis_imminent = {
+	tag = HET
+	OR = {
+		NOT = { legitimacy_equivalent = 50 }
+		ruler_age = 60
+		is_subject = yes
+		AND = {
+			estate_influence = {
+				estate = estate_nobles
+				influence = 60
+			}
+		}
+	}
+}
+
+rip_het_chronicles_compiled = {
+	has_country_flag = het_legacy_eras_started
+	# The first volume's choice flags also cover saves made before the appendices
+	# stopped setting the completion flag themselves.
+	OR = {
+		has_country_flag = het_legacy_eras_completed
+		has_country_flag = het_legacy_commonwealth
+		has_country_flag = het_legacy_regimental
+		has_country_flag = het_legacy_cultural
+	}
+}

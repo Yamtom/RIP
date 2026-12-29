@@ -1,0 +1,1499 @@
+guiTypes = {
+
+	#x is minimum resolution height for this country view to increase to large size
+	#y is the size increase for lists and distance to move for buttons at the bottom of the country view
+	positionType = {
+		name = "gov_view_scaling_large_min_inc"
+		position = { x= 900 y = 152 }
+	}
+	positionType = {
+		name = "gov_view_scaling_huge_min_inc"
+		position = { x= 1080 y = 330 }
+	}
+
+	positionType = {
+		name = "specific_governments_list_position"
+		position = { x = 32 y = 230 }
+	}
+
+	windowType = {
+		name = "countrygovernmentview"
+		#position = { x=0 y=140 }
+		position = { x=-600 y=140 }
+		show_position = { x=0 y =140 }
+		hide_position = { x=-600 y =140 }
+		animation_type = "decelerated"
+		animation_time = 300
+		size = { x=1024 y=100 }
+		moveable = 0
+		Orientation = "UPPER_LEFT"
+		upsound = tab_government
+
+		iconType =
+		{
+			name ="bg_top"
+			spriteType = "GFX_country_gov_view_bg_top"
+			position = { x= -7 y = -10 }
+			Orientation = "UPPER_LEFT"
+		}
+
+		
+
+		iconType =
+		{
+			name ="background"
+			spriteType = "GFX_local_government_view_bg"
+			position = { x= -7 y = -10 }
+			Orientation = "UPPER_LEFT"
+		}
+
+		guiButtonType = {
+			name = "close_button"
+			position = { x = 514 y = -1 }
+			quadTextureSprite ="GFX_closebutton2"
+			shortcut = "ESCAPE"
+			Orientation = "UPPER_LEFT"
+			clicksound = close_window
+		}
+
+		instantTextBoxType = {
+			name = "window_title"
+			position = { x = 15 y = 78 }
+			textureFile = ""
+			font = "vic_29s"
+			borderSize = {x = 4 y = 4}
+			text = "CATEGORY_GOVERNMENT"
+			maxWidth = 512
+			maxHeight = 32
+			format = centre
+		}
+
+		iconType =
+		{
+			name ="government_mechanics_bg"
+			spriteType = "GFX_government_mechanics_bg"
+			position = { x= 8 y = 218 }
+		}
+
+		### ------- Government -------
+
+		iconType =
+		{
+			name ="revolution_target_icon"
+			spriteType = "GFX_revolution_target"
+			position = { x= 483  y = 72 }
+		}
+
+		iconType =
+		{
+			name ="claim_revolution_icon"
+			spriteType = "GFX_claim_revolution_target"
+			position = { x= 483  y = 72 }
+		}
+
+		guiButtonType =
+		{
+			name ="claim_revolution_button"
+			quadTextureSprite = "GFX_claim_revolution_target"
+			position = { x= 483  y = 72 }
+		}
+
+		guiButtonType =
+		{
+			name ="government_change"
+			quadTextureSprite= "GFX_change_government_type_button"
+			position = { x= 10  y = 104 }
+			Orientation = "UPPER_LEFT"
+			hint_tag = "hint_changegov"
+		}
+
+		iconType =
+		{
+			name ="government_type_icon"
+			spriteType = "GFX_government_type_icon_big"
+			position = { x = 60 y = 116 }
+			Orientation = "UPPER_LEFT"
+			scale = 0.8
+			hint_tag = "hint_govtype"
+		}
+
+		instantTextBoxType = {
+			name = "government_name"
+			position = { x = 95 y =118 }
+			textureFile = ""
+			font = "vic_22"
+			borderSize = {x = 4 y = 4}
+			text = "GOVERNMENTYPE"
+			maxWidth = 200
+			maxHeight = 32
+			format = left
+			hint_tag = "hint_govname"
+			fixedsize = yes
+		}
+
+		guiButtonType =
+		{
+			name ="government_upgrade"
+			quadTextureSprite= "GFX_government_upgrade_strip"
+			position = { x = 3  y = 150 }
+			Orientation = "UPPER_LEFT"
+		}
+
+		iconType =
+		{
+			name ="icon_government_desc_1"
+			spriteType = "GFX_idea_empty"
+			position = { x= 47 y = 155 }
+			Orientation = "UPPER_LEFT"
+			scale = 0.5
+		}
+		instantTextBoxType = {
+			name = "government_desc_1"
+			position = { x = 72 y = 159 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y = 4}
+			text = ""
+			maxWidth = 64
+			maxHeight = 32
+			format = left
+		}
+
+		iconType =
+		{
+			name ="icon_government_desc_2"
+			spriteType = "GFX_idea_empty"
+			position = { x= 129 y = 155 }
+			Orientation = "UPPER_LEFT"
+			scale = 0.5
+		}
+
+		instantTextBoxType = {
+			name = "government_desc_2"
+			position = { x = 155 y = 159 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y = 4}
+			text = ""
+			maxWidth = 64
+			maxHeight = 32
+			format = left
+		}
+
+		iconType =
+		{
+			name ="icon_government_desc_3"
+			spriteType = "GFX_idea_empty"
+			position = { x= 210 y = 155 }
+			Orientation = "UPPER_LEFT"
+			scale = 0.5
+
+		}
+
+		instantTextBoxType = {
+			name = "government_desc_3"
+			position = { x = 235 y = 159 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y = 4}
+			text = ""
+			maxWidth = 64
+			maxHeight = 32
+			format = left
+		}
+
+		guiButtonType =
+		{
+			name ="strengthen_government"
+			quadTextureSprite= "GFX_standard_button_224"
+			position = { x= 56 y = 188 }
+			buttonText = "STRENGTHEN_GOVERNMENT"
+			buttonFont = "vic_18"
+		}
+
+		iconType =
+		{
+			name ="absolutism_icon"
+			spriteType = "GFX_icon_absolutism"
+			position = { x= 294 y = 160 }
+			Orientation = "UPPER_LEFT"
+			scale = 1
+
+		}
+		instantTextBoxType = {
+			name = "absolutism_value"
+			position = { x = 320 y = 160 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y = 4}
+			text = ""
+			maxWidth = 42
+			maxHeight = 32
+			format = right
+		}
+
+		iconType =
+		{
+			name ="max_absolutism_icon"
+			spriteType = "GFX_icon_max_absolutism"
+			position = { x= 294 y = 192 }
+			Orientation = "UPPER_LEFT"
+			scale = 1
+
+		}
+		instantTextBoxType = {
+			name = "max_absolutism_value"
+			position = { x = 320 y = 192 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y = 4}
+			text = ""
+			maxWidth = 42
+			maxHeight = 32
+			format = right
+		}
+
+		iconType =
+		{
+			name ="revolutionary_zeal_icon"
+			spriteType = "GFX_icon_revolutionary_zeal"
+			position = { x= 288 y = 152 }
+			Orientation = "UPPER_LEFT"
+			scale = 0.6
+
+		}
+		instantTextBoxType = {
+			name = "revolutionary_zeal_value"
+			position = { x = 320 y = 160 }
+			font = "vic_18"
+			borderSize = {x = 4 y = 4}
+			maxWidth = 42
+			maxHeight = 32
+			format = right
+		}
+		iconType =
+		{
+			name ="max_revolutionary_zeal_icon"
+			spriteType = "GFX_icon_max_revolutionary_zeal"
+			position = { x= 288 y = 184 }
+			Orientation = "UPPER_LEFT"
+			scale = 0.6
+		}
+		instantTextBoxType = {
+			name = "max_revolutionary_zeal_value"
+			position = { x = 320 y = 192 }
+			font = "vic_18"
+			borderSize = {x = 4 y = 4}
+			maxWidth = 42
+			maxHeight = 32
+			format = right
+		}
+
+		guiButtonType = {
+			name ="revolution_spread_button"
+			quadTextureSprite = "GFX_government_revolution_icon"
+			position = { x= 426 y = 289 }
+			Orientation = "UPPER_LEFT"
+			scale = 0.6
+		}
+
+		iconType = {
+			name ="revolution_spread_icon"
+			spriteType = "GFX_government_revolution_icon_medium"
+			position = { x= 426 y = 289 }
+			Orientation = "UPPER_LEFT"
+		}
+
+		iconType = {
+			name ="revolution_spread_bad_bar"
+			spriteType = "GFX_government_revolution_bad_bar"
+			position = { x = 415 y = 350 }
+			Orientation = "UPPER_LEFT"
+		}
+
+		iconType = {
+			name ="revolution_spread_good_bar"
+			spriteType = "GFX_government_revolution_good_bar"
+			position = { x = 415 y = 350 }
+			Orientation = "UPPER_LEFT"
+		}
+
+		iconType = {
+			name ="revolution_spread_frame"
+			spriteType = "GFX_government_revolution_bar_frame"
+			position = { x = 402 y = 347 }
+			Orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "election_info"
+			position = { x = 10 y = 263 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y = 4}
+			text = ""
+			maxWidth = 300
+			maxHeight = 16
+			format = centre
+		}
+
+
+		######################################################################################################
+		
+		smoothListboxType = {
+			name = "specific_governments_list"
+			position = { x = 32 y = 228 } #do not set position here, set it above in specific_governments_list_position
+			size = { x = 300 y = 122 }
+			scrollbartype = "standardlistbox_slider"
+		}
+
+		### -----------
+
+		iconType =
+		{
+			name ="primary_culture"
+			spriteType = "GFX_primary_culture_icon"
+			position = { x = 15 y = 362 }
+			Orientation = "UPPER_LEFT"
+			frame = 1
+		}
+
+		instantTextBoxType = {
+			name = "monarch_cultures"
+			position = { x = 50 y = 365 }
+			textureFile = ""
+			font = "vic_22"
+			borderSize = {x = 4 y = 4}
+			text = "Castillian"
+			maxWidth = 350
+			maxHeight = 40
+			format = left
+			fixedsize = yes
+			hint_tag = "hint_acceptculture"
+		}
+
+#		iconType =
+#		{
+#			name ="accepted_culture"
+#			spriteType = "GFX_icon_accepted_culture"
+#			position = { x = 15 y = 350 }
+#			Orientation = "UPPER_LEFT"
+#			frame = 1
+#		}
+
+		windowType = {
+			name = "cultures_window"
+			position = { x = 0 y = 0 }
+
+			instantTextBoxType = {
+				name = "accepted_cultures_label"
+				position = { x = 57 y = 400 }
+				format = centre
+				font = "vic_18"
+				maxWidth = 180
+				maxHeight = 32
+				text = "MAPMODE_ACCEPTEDCULTURES"
+			}
+
+			guiButtonType = {
+				name = "accepted_sort_name_btn"
+				position = { x=27 y =430 }
+				quadTextureSprite ="GFX_culture_name_sort"
+				tooltip = ""
+				tooltipText =""
+				delayedTooltipText = ""
+				buttonFont = "vic_18"
+				Orientation = "UPPER_LEFT"
+				clicksound = back_click
+				text = "NAME"
+			}
+
+			guiButtonType = {
+				name = "accepted_sort_union_btn"
+				position = { x=136 y =430}
+				quadTextureSprite ="GFX_culture_star_sort"
+				tooltip = ""
+				tooltipText =""
+				delayedTooltipText = ""
+				buttonFont = "vic_18"
+				Orientation = "UPPER_LEFT"
+				clicksound = back_click
+			}
+
+			guiButtonType = {
+				name = "accepted_sort_dev_btn"
+				position = { x = 157 y = 430}
+				quadTextureSprite ="GFX_culture_dev_sort"
+				tooltip = ""
+				tooltipText =""
+				delayedTooltipText = ""
+				buttonFont = "vic_18"
+				Orientation = "UPPER_LEFT"
+				clicksound = back_click
+			}
+
+			listboxType =
+			{
+				name ="accepted_cultures_listbox"
+				position = { x = 25 y = 450 }
+				size = { x=226 y =100}
+				backGround=""
+				Orientation = "UPPER_LEFT"
+				horizontal = 0
+				spacing = 2
+				scrollbartype = "standardlistbox_slider"
+				#borderSize = {x = 10 y = 10}
+			}
+
+			instantTextBoxType = {
+				name = "non_accepted_cultures_label"
+				position = { x = 317 y = 400 }
+				format = centre
+				font = "vic_18"
+				maxWidth = 180
+				maxHeight = 32
+				text = "NON_ACCEPTED_CULTURES"
+			}
+
+			guiButtonType = {
+				name = "non_accepted_sort_name_btn"
+				position = { x=288 y =430}
+				quadTextureSprite ="GFX_culture_name_sort"
+				tooltip = ""
+				tooltipText =""
+				delayedTooltipText = ""
+				buttonFont = "vic_18"
+				Orientation = "UPPER_LEFT"
+				clicksound = back_click
+				text = "NAME"
+			}
+
+			guiButtonType = {
+				name = "non_accepted_sort_brother_btn"
+				position = { x=397 y =430}
+				quadTextureSprite ="GFX_culture_star_sort"
+				tooltip = ""
+				tooltipText =""
+				delayedTooltipText = ""
+				buttonFont = "vic_18"
+				Orientation = "UPPER_LEFT"
+				clicksound = back_click
+			}
+
+			guiButtonType = {
+				name = "non_accepted_sort_dev_btn"
+				position = { x = 418 y = 430}
+				quadTextureSprite ="GFX_culture_dev_sort"
+				tooltip = ""
+				tooltipText =""
+				delayedTooltipText = ""
+				buttonFont = "vic_18"
+				Orientation = "UPPER_LEFT"
+				clicksound = back_click
+			}
+
+			listboxType =
+			{
+				name ="non_accepted_cultures_listbox"
+				position = { x = 286 y = 450}
+				size = { x=226 y =100}
+				backGround=""
+				Orientation = "UPPER_LEFT"
+				horizontal = 0
+				spacing = 2
+				scrollbartype = "standardlistbox_slider"
+				#borderSize = {x = 10 y = 10}
+			}
+
+			instantTextBoxType = {
+				name = "accepted_culture_slots"
+				position = { x = 57 y =547 }
+				format = center
+				font = "vic_18"
+				maxWidth = 180
+				maxHeight = 32
+				Orientation = "UPPER_LEFT"
+			}
+		}
+
+		windowType = {
+			name = "assimilated_cultures_window"
+			position = { x = 0 y = 48 }
+
+			instantTextBoxType = {
+				name = "assimilated_cultures_label"
+				position = { x = 57 y = 352 }
+				format = centre
+				font = "vic_18"
+				maxWidth = 180
+				maxHeight = 32
+				text = "ASSIMILATED_CULTURES"
+			}
+
+			guiButtonType = {
+				name = "accepted_sort_name_btn"
+				position = { x=27 y =377}
+				quadTextureSprite ="GFX_culture_name_sort"
+				tooltip = ""
+				tooltipText =""
+				delayedTooltipText = ""
+				buttonFont = "vic_18"
+				Orientation = "UPPER_LEFT"
+				clicksound = back_click
+				text = "NAME"
+			}
+
+			guiButtonType = {
+				name = "assimilated_sort_status_btn"
+				position = { x=136 y =377}
+				quadTextureSprite ="GFX_culture_star_sort"
+				tooltip = ""
+				tooltipText =""
+				delayedTooltipText = ""
+				buttonFont = "vic_18"
+				Orientation = "UPPER_LEFT"
+				clicksound = back_click
+			}
+
+			guiButtonType = {
+				name = "accepted_sort_dev_btn"
+				position = { x = 157 y = 377}
+				quadTextureSprite ="GFX_culture_dev_sort_big"
+				tooltip = ""
+				tooltipText =""
+				delayedTooltipText = ""
+				buttonFont = "vic_18"
+				Orientation = "UPPER_LEFT"
+				clicksound = back_click
+			}
+
+			listboxType =
+			{
+				name ="assimilated_cultures_listbox"
+				position = { x = 25 y = 397}
+				backGround=""
+				Orientation = "UPPER_LEFT"
+				horizontal = 0
+				spacing = 2
+				scrollbartype = "standardlistbox_slider"
+				#borderSize = {x = 10 y = 10}
+
+				if_resolution = {
+					max_height = 867
+					size = { x=226 y =102}
+				}
+				if_resolution = {
+					min_height = 868
+					max_height = 1051
+					size = { x = 226 y = 253 }
+				}
+				if_resolution = {
+					min_height = 1052
+					size = { x = 226 y = 432 }
+				}
+			}
+
+			instantTextBoxType = {
+				name = "assimilated_culture_groups_label"
+				position = { x = 317 y = 352 }
+				format = centre
+				font = "vic_18"
+				maxWidth = 180
+				maxHeight = 32
+				text = "ASSIMILATED_CULTURE_GROUPS"
+			}
+
+			guiButtonType = {
+				name = "non_accepted_sort_name_btn"
+				position = { x=288 y =377}
+				quadTextureSprite ="GFX_culture_name_sort"
+				tooltip = ""
+				tooltipText =""
+				delayedTooltipText = ""
+				buttonFont = "vic_18"
+				Orientation = "UPPER_LEFT"
+				clicksound = back_click
+				text = "NAME"
+			}
+
+			guiButtonType = {
+				name = "non_accepted_sort_bonus_btn"
+				position = { x=432 y =377}
+				quadTextureSprite ="GFX_culture_bonus_sort"
+				tooltip = ""
+				tooltipText =""
+				delayedTooltipText = ""
+				buttonFont = "vic_18"
+				Orientation = "UPPER_LEFT"
+				clicksound = back_click
+				text = "Bonus"
+			}
+
+			guiButtonType = {
+				name = "non_accepted_sort_dev_btn"
+				position = { x = 397 y = 377}
+				quadTextureSprite ="GFX_culture_dev_sort"
+				tooltip = ""
+				tooltipText =""
+				delayedTooltipText = ""
+				buttonFont = "vic_18"
+				Orientation = "UPPER_LEFT"
+				clicksound = back_click
+			}
+
+			listboxType =
+			{
+				name ="assimilated_culture_groups_listbox"
+				position = { x = 286 y = 397}
+				backGround=""
+				Orientation = "UPPER_LEFT"
+				horizontal = 0
+				spacing = 2
+				scrollbartype = "standardlistbox_slider"
+				#borderSize = {x = 10 y = 10}
+
+				if_resolution = {
+					max_height = 867
+					size = { x=226 y =102}
+				}
+				if_resolution = {
+					min_height = 868
+					max_height = 1051
+					size = { x = 226 y = 253 }
+				}
+				if_resolution = {
+					min_height = 1052
+					size = { x = 226 y = 432 }
+				}
+			}
+		}
+
+
+		### -----------
+
+		instantTextBoxType = {
+			name = "modifiers_title"
+			position = { x = 390 y = 120 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y = 4}
+			text = "COUNTRY_MODIFIERS"
+			maxWidth = 136
+			maxHeight = 32
+			format = left
+			fixedsize = yes
+			hint_tag = "hint_countrymod"
+		}
+
+		# more modifier boxes can be added/removed, they need to be named modifiers_box_x in order and there needs to be at least one!
+		
+		OverlappingElementsBoxType = {
+			name = "modifiers_box_1"
+			position = { x = 380 y = 159 }
+			size = { x = 156 y = 32 }
+			Orientation = "UPPER_LEFT"
+			format = left
+			spacing = 0
+		}
+
+		OverlappingElementsBoxType = {
+			name = "modifiers_box_2"
+			position = { x = 380 y = 190 }
+			size = { x = 156 y = 32 }
+			Orientation = "UPPER_LEFT"
+			format = left
+			spacing = 0
+		}
+
+		OverlappingElementsBoxType = {
+			name = "modifiers_box_3"
+			position = { x = 380 y = 221 }
+			size = { x = 156 y = 32 }
+			Orientation = "UPPER_LEFT"
+			format = left
+			spacing = 0
+		}
+
+		OverlappingElementsBoxType = {
+			name = "modifiers_box_4"
+			position = { x = 380 y = 251 }
+			size = { x = 156 y = 32 }
+			Orientation = "UPPER_LEFT"
+			format = left
+			spacing = 0
+		}
+
+		guiButtonType = {
+			name = "modifier_view_button"
+			position = { x = 510 y = 113 }
+			quadTextureSprite ="GFX_country_modifier_button"
+			shortcut = "m"
+			Orientation = "UPPER_LEFT"
+			clicksound = close_window
+		}
+
+		### -----------
+
+
+		### MODIFIER VIEW
+		windowType = {
+			name = "modifier_view"
+			backGround=""
+			position = { x=-7 y=0 }
+			size = { x=1024 y=100 }
+			moveable = 0
+			dontRender = ""
+			horizontalBorder= ""
+			verticalBorder= ""
+			fullScreen = yes
+
+			iconType =
+			{
+				name ="gov_panel_overlay"
+				spriteType = "GFX_court_view_select_advisor_bg"
+				position = { x= 0 y = -10 }
+				Orientation = "UPPER_LEFT"
+
+			}
+
+			instantTextBoxType = {
+				name = "description"
+				position = { x = 70 y =139 }
+				format = centre
+				font = "vic_22"
+				maxWidth = 420
+				maxHeight = 32
+				Orientation = "UPPER_LEFT"
+				text = ""
+				format = center
+			}
+
+			listboxType =
+			{
+				name ="modifier_listbox"
+				position = { x=86 y =170}
+				backGround=""
+				size = { x=382 y =350}
+				Orientation = "UPPER_LEFT"
+				horizontal = 0
+				spacing = 2
+				scrollbartype = "standardlistbox_slider"
+				borderSize = {x = 10 y = 10}
+			}
+
+			guiButtonType = {
+				name = "back_button"
+				position = { x=240 y =531}
+				quadTextureSprite ="GFX_standard_button_71"
+				tooltip = ""
+				tooltipText =""
+				delayedTooltipText = ""
+				buttonText = "DOMESTIC_BACK"
+				buttonFont = "vic_18"
+				shortcut = "z"
+				extra_shortcut = "ESCAPE"
+				clicksound = back_click
+			}
+		}
+	
+# Generated read-only RIP government explanations.
+windowType = { name = "rip_gov_cesar_panel" scripted = yes position = { x=550 y=12 } size = { x=470 y=320 } moveable = 0
+ iconType = { name = "background" spriteType = "GFX_rip_government_status_bg" position = { x=0 y=0 } }
+ iconType = { name = "surface" spriteType = "GFX_rip_government_status_bg_surface" position = { x=13 y=13 } }
+ iconType = { name = "cesar_header_seal" spriteType = "GFX_rip_kyiv_grants" position = { x=20 y=16 } scale = 0.34 }
+instantTextBoxType = { name = "rip_gov_cesar_title" scripted = yes position = { x=58 y=16 } font = "vic_18" text = "rip_gov_cesar_title" maxWidth = 390 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_cesar_purpose" scripted = yes position = { x=58 y=38 } font = "vic_18" text = "rip_gov_cesar_purpose" maxWidth = 390 maxHeight = 22 format = left }
+iconType = { name = "cesar_culture_icon" spriteType = "GFX_primary_culture_icon" position = { x=20 y=60 } scale = 0.72 }
+instantTextBoxType = { name = "rip_gov_cesar_minority" scripted = yes position = { x=48 y=62 } font = "vic_18" text = "rip_gov_cesar_minority" maxWidth = 398 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_cesar_excluded" scripted = yes position = { x=22 y=84 } font = "vic_18" text = "rip_gov_cesar_excluded" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_cesar_eligible" scripted = yes position = { x=22 y=106 } font = "vic_18" text = "rip_gov_cesar_eligible" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_cesar_growth" scripted = yes position = { x=22 y=130 } font = "vic_18" text = "rip_gov_cesar_growth" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_cesar_concord" scripted = yes position = { x=53 y=152 } font = "vic_18" text = "rip_gov_cesar_concord" maxWidth = 393 maxHeight = 36 format = left }
+instantTextBoxType = { name = "rip_gov_cesar_gather" scripted = yes position = { x=53 y=190 } font = "vic_18" text = "rip_gov_cesar_gather" maxWidth = 393 maxHeight = 36 format = left }
+instantTextBoxType = { name = "rip_gov_cesar_crisis" scripted = yes position = { x=22 y=230 } font = "vic_18" text = "rip_gov_cesar_crisis" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_cesar_breakdown" scripted = yes position = { x=22 y=252 } font = "vic_18" text = "rip_gov_cesar_breakdown" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_cesar_recovery" scripted = yes position = { x=22 y=274 } font = "vic_18" text = "rip_gov_cesar_recovery" maxWidth = 426 maxHeight = 36 format = left }
+iconType = { name = "cesar_throne_seal" spriteType = "GFX_rip_concord" position = { x=21 y=154 } scale = 0.28 }
+iconType = { name = "cesar_peoples_seal" spriteType = "GFX_rip_prosperity" position = { x=21 y=192 } scale = 0.28 }
+}
+windowType = { name = "rip_gov_kru_panel" scripted = yes position = { x=550 y=12 } size = { x=470 y=320 } moveable = 0
+ iconType = { name = "background" spriteType = "GFX_rip_government_status_bg" position = { x=0 y=0 } }
+ iconType = { name = "surface" spriteType = "GFX_rip_government_status_bg_surface" position = { x=13 y=13 } }
+ instantTextBoxType = { name = "rip_gov_kru_title" scripted = yes position = { x=22 y=16 } font = "vic_18" text = "rip_gov_kru_title" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_kru_purpose" scripted = yes position = { x=22 y=38 } font = "vic_18" text = "rip_gov_kru_purpose" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_kru_leader" scripted = yes position = { x=22 y=66 } font = "vic_18" text = "rip_gov_kru_leader" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_kru_second" scripted = yes position = { x=22 y=90 } font = "vic_18" text = "rip_gov_kru_second" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_kru_opposition" scripted = yes position = { x=22 y=114 } font = "vic_18" text = "rip_gov_kru_opposition" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_kru_voice" scripted = yes position = { x=22 y=138 } font = "vic_18" text = "rip_gov_kru_voice" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_kru_bar" scripted = yes position = { x=22 y=162 } font = "vic_18" text = "rip_gov_kru_bar" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_kru_domestic" scripted = yes position = { x=22 y=194 } font = "vic_18" text = "rip_gov_kru_domestic" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_kru_decay" scripted = yes position = { x=22 y=218 } font = "vic_18" text = "rip_gov_kru_decay" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_kru_annual" scripted = yes position = { x=22 y=244 } font = "vic_18" text = "rip_gov_kru_annual" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_kru_crisis" scripted = yes position = { x=22 y=270 } font = "vic_18" text = "rip_gov_kru_crisis" maxWidth = 426 maxHeight = 40 format = left }
+}
+windowType = { name = "rip_gov_hlc_crown_panel" scripted = yes position = { x=550 y=12 } size = { x=470 y=320 } moveable = 0
+ iconType = { name = "background" spriteType = "GFX_rip_government_status_bg" position = { x=0 y=0 } }
+ iconType = { name = "surface" spriteType = "GFX_rip_government_status_bg_surface" position = { x=13 y=13 } }
+ instantTextBoxType = { name = "rip_gov_hlc_crown_title" scripted = yes position = { x=22 y=16 } font = "vic_18" text = "rip_gov_hlc_crown_title" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_crown_purpose" scripted = yes position = { x=22 y=38 } font = "vic_18" text = "rip_gov_hlc_crown_purpose" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_crown_slots" scripted = yes position = { x=22 y=62 } font = "vic_18" text = "rip_gov_hlc_crown_slots" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_crown_chancery" scripted = yes position = { x=22 y=88 } font = "vic_18" text = "rip_gov_hlc_crown_chancery" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_crown_chancery_effect" scripted = yes position = { x=22 y=105 } font = "vic_18" text = "rip_gov_hlc_crown_chancery_effect" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_crown_settlement" scripted = yes position = { x=22 y=124 } font = "vic_18" text = "rip_gov_hlc_crown_settlement" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_crown_settlement_effect" scripted = yes position = { x=22 y=141 } font = "vic_18" text = "rip_gov_hlc_crown_settlement_effect" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_crown_cadastral" scripted = yes position = { x=22 y=160 } font = "vic_18" text = "rip_gov_hlc_crown_cadastral" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_crown_cadastral_effect" scripted = yes position = { x=22 y=177 } font = "vic_18" text = "rip_gov_hlc_crown_cadastral_effect" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_crown_urbarial" scripted = yes position = { x=22 y=196 } font = "vic_18" text = "rip_gov_hlc_crown_urbarial" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_crown_urbarial_effect" scripted = yes position = { x=22 y=213 } font = "vic_18" text = "rip_gov_hlc_crown_urbarial_effect" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_crown_toleration" scripted = yes position = { x=22 y=232 } font = "vic_18" text = "rip_gov_hlc_crown_toleration" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_crown_toleration_effect" scripted = yes position = { x=22 y=249 } font = "vic_18" text = "rip_gov_hlc_crown_toleration_effect" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_crown_frontier" scripted = yes position = { x=22 y=268 } font = "vic_18" text = "rip_gov_hlc_crown_frontier" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_crown_frontier_effect" scripted = yes position = { x=22 y=285 } font = "vic_18" text = "rip_gov_hlc_crown_frontier_effect" maxWidth = 426 maxHeight = 22 format = left }
+}
+windowType = { name = "rip_gov_hlc_panel" scripted = yes position = { x=550 y=12 } size = { x=470 y=320 } moveable = 0
+ iconType = { name = "background" spriteType = "GFX_rip_government_status_bg" position = { x=0 y=0 } }
+ iconType = { name = "surface" spriteType = "GFX_rip_government_status_bg_surface" position = { x=13 y=13 } }
+ instantTextBoxType = { name = "rip_gov_hlc_title" scripted = yes position = { x=22 y=16 } font = "vic_18" text = "rip_gov_hlc_title" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_purpose" scripted = yes position = { x=22 y=38 } font = "vic_18" text = "rip_gov_hlc_purpose" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_council" scripted = yes position = { x=22 y=62 } font = "vic_18" text = "rip_gov_hlc_council" maxWidth = 426 maxHeight = 22 format = left }
+iconType = { name = "hlc_offices_seal" spriteType = "GFX_rip_boyar_office" position = { x=20 y=88 } scale = 0.35 }
+instantTextBoxType = { name = "rip_gov_hlc_offices_action" scripted = yes position = { x=64 y=86 } font = "vic_18" text = "rip_gov_hlc_offices_action" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_offices_benefit" scripted = yes position = { x=64 y=104 } font = "vic_18" text = "rip_gov_hlc_offices_benefit" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_offices_price" scripted = yes position = { x=64 y=122 } font = "vic_18" text = "rip_gov_hlc_offices_price" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_offices_state" scripted = yes position = { x=64 y=140 } font = "vic_18" text = "rip_gov_hlc_offices_state" maxWidth = 384 maxHeight = 22 format = left }
+iconType = { name = "hlc_claimant_seal" spriteType = "GFX_rip_boyar_claimant" position = { x=20 y=164 } scale = 0.35 }
+instantTextBoxType = { name = "rip_gov_hlc_claimant_action" scripted = yes position = { x=64 y=162 } font = "vic_18" text = "rip_gov_hlc_claimant_action" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_claimant_benefit" scripted = yes position = { x=64 y=180 } font = "vic_18" text = "rip_gov_hlc_claimant_benefit" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_claimant_price" scripted = yes position = { x=64 y=198 } font = "vic_18" text = "rip_gov_hlc_claimant_price" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_claimant_state" scripted = yes position = { x=64 y=216 } font = "vic_18" text = "rip_gov_hlc_claimant_state" maxWidth = 384 maxHeight = 22 format = left }
+iconType = { name = "hlc_example_seal" spriteType = "GFX_rip_boyar_example" position = { x=20 y=240 } scale = 0.35 }
+instantTextBoxType = { name = "rip_gov_hlc_example_action" scripted = yes position = { x=64 y=238 } font = "vic_18" text = "rip_gov_hlc_example_action" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_example_benefit" scripted = yes position = { x=64 y=256 } font = "vic_18" text = "rip_gov_hlc_example_benefit" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_example_price" scripted = yes position = { x=64 y=274 } font = "vic_18" text = "rip_gov_hlc_example_price" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_hlc_example_state" scripted = yes position = { x=64 y=292 } font = "vic_18" text = "rip_gov_hlc_example_state" maxWidth = 384 maxHeight = 22 format = left }
+}
+windowType = { name = "rip_gov_lit_panel" scripted = yes position = { x=550 y=12 } size = { x=470 y=320 } moveable = 0
+ iconType = { name = "background" spriteType = "GFX_rip_government_status_bg" position = { x=0 y=0 } }
+ iconType = { name = "surface" spriteType = "GFX_rip_government_status_bg_surface" position = { x=13 y=13 } }
+ instantTextBoxType = { name = "rip_gov_lit_title" scripted = yes position = { x=22 y=16 } font = "vic_18" text = "rip_gov_lit_title" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_lit_purpose" scripted = yes position = { x=22 y=38 } font = "vic_18" text = "rip_gov_lit_purpose" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_lit_consent" scripted = yes position = { x=22 y=62 } font = "vic_18" text = "rip_gov_lit_consent" maxWidth = 426 maxHeight = 22 format = left }
+iconType = { name = "lit_confirm_seal" spriteType = "GFX_rip_rada_confirm" position = { x=20 y=88 } scale = 0.35 }
+instantTextBoxType = { name = "rip_gov_lit_confirm_action" scripted = yes position = { x=64 y=86 } font = "vic_18" text = "rip_gov_lit_confirm_action" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_lit_confirm_benefit" scripted = yes position = { x=64 y=104 } font = "vic_18" text = "rip_gov_lit_confirm_benefit" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_lit_confirm_price" scripted = yes position = { x=64 y=122 } font = "vic_18" text = "rip_gov_lit_confirm_price" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_lit_confirm_state" scripted = yes position = { x=64 y=140 } font = "vic_18" text = "rip_gov_lit_confirm_state" maxWidth = 384 maxHeight = 22 format = left }
+iconType = { name = "lit_retinues_seal" spriteType = "GFX_rip_rada_retinues" position = { x=20 y=164 } scale = 0.35 }
+instantTextBoxType = { name = "rip_gov_lit_retinues_action" scripted = yes position = { x=64 y=162 } font = "vic_18" text = "rip_gov_lit_retinues_action" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_lit_retinues_benefit" scripted = yes position = { x=64 y=180 } font = "vic_18" text = "rip_gov_lit_retinues_benefit" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_lit_retinues_price" scripted = yes position = { x=64 y=198 } font = "vic_18" text = "rip_gov_lit_retinues_price" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_lit_retinues_state" scripted = yes position = { x=64 y=216 } font = "vic_18" text = "rip_gov_lit_retinues_state" maxWidth = 384 maxHeight = 22 format = left }
+iconType = { name = "lit_lord_seal" spriteType = "GFX_rip_rada_lord" position = { x=20 y=240 } scale = 0.35 }
+instantTextBoxType = { name = "rip_gov_lit_lord_action" scripted = yes position = { x=64 y=238 } font = "vic_18" text = "rip_gov_lit_lord_action" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_lit_lord_benefit" scripted = yes position = { x=64 y=256 } font = "vic_18" text = "rip_gov_lit_lord_benefit" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_lit_lord_price" scripted = yes position = { x=64 y=274 } font = "vic_18" text = "rip_gov_lit_lord_price" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_lit_lord_state" scripted = yes position = { x=64 y=292 } font = "vic_18" text = "rip_gov_lit_lord_state" maxWidth = 384 maxHeight = 22 format = left }
+}
+windowType = { name = "rip_gov_vln_panel" scripted = yes position = { x=550 y=12 } size = { x=470 y=320 } moveable = 0
+ iconType = { name = "background" spriteType = "GFX_rip_government_status_bg" position = { x=0 y=0 } }
+ iconType = { name = "surface" spriteType = "GFX_rip_government_status_bg_surface" position = { x=13 y=13 } }
+ instantTextBoxType = { name = "rip_gov_vln_title" scripted = yes position = { x=22 y=16 } font = "vic_18" text = "rip_gov_vln_title" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_vln_purpose" scripted = yes position = { x=22 y=38 } font = "vic_18" text = "rip_gov_vln_purpose" maxWidth = 426 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_vln_consent" scripted = yes position = { x=22 y=62 } font = "vic_18" text = "rip_gov_vln_consent" maxWidth = 426 maxHeight = 22 format = left }
+iconType = { name = "vln_summon_seal" spriteType = "GFX_rip_senate_summon" position = { x=20 y=88 } scale = 0.35 }
+instantTextBoxType = { name = "rip_gov_vln_summon_action" scripted = yes position = { x=64 y=86 } font = "vic_18" text = "rip_gov_vln_summon_action" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_vln_summon_benefit" scripted = yes position = { x=64 y=104 } font = "vic_18" text = "rip_gov_vln_summon_benefit" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_vln_summon_price" scripted = yes position = { x=64 y=122 } font = "vic_18" text = "rip_gov_vln_summon_price" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_vln_summon_state" scripted = yes position = { x=64 y=140 } font = "vic_18" text = "rip_gov_vln_summon_state" maxWidth = 384 maxHeight = 22 format = left }
+iconType = { name = "vln_banners_seal" spriteType = "GFX_rip_senate_banners" position = { x=20 y=164 } scale = 0.35 }
+instantTextBoxType = { name = "rip_gov_vln_banners_action" scripted = yes position = { x=64 y=162 } font = "vic_18" text = "rip_gov_vln_banners_action" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_vln_banners_benefit" scripted = yes position = { x=64 y=180 } font = "vic_18" text = "rip_gov_vln_banners_benefit" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_vln_banners_price" scripted = yes position = { x=64 y=198 } font = "vic_18" text = "rip_gov_vln_banners_price" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_vln_banners_state" scripted = yes position = { x=64 y=216 } font = "vic_18" text = "rip_gov_vln_banners_state" maxWidth = 384 maxHeight = 22 format = left }
+iconType = { name = "vln_house_seal" spriteType = "GFX_rip_senate_buyoff" position = { x=20 y=240 } scale = 0.35 }
+instantTextBoxType = { name = "rip_gov_vln_house_action" scripted = yes position = { x=64 y=238 } font = "vic_18" text = "rip_gov_vln_house_action" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_vln_house_benefit" scripted = yes position = { x=64 y=256 } font = "vic_18" text = "rip_gov_vln_house_benefit" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_vln_house_price" scripted = yes position = { x=64 y=274 } font = "vic_18" text = "rip_gov_vln_house_price" maxWidth = 384 maxHeight = 22 format = left }
+instantTextBoxType = { name = "rip_gov_vln_house_state" scripted = yes position = { x=64 y=292 } font = "vic_18" text = "rip_gov_vln_house_state" maxWidth = 384 maxHeight = 22 format = left }
+}
+windowType = { name = "rip_gov_rv_head_t" scripted = yes position = { x=550 y=12 } size = { x=470 y=70 } moveable = 0
+ iconType = { name = "background" spriteType = "GFX_rip_government_reviews_head_bg" position = { x=0 y=0 } }
+ iconType = { name = "surface" spriteType = "GFX_rip_government_reviews_head_bg_surface" position = { x=13 y=13 } }
+ instantTextBoxType = { name = "rip_gov_rev_title_t" scripted = yes position = { x=24 y=19 } font = "vic_18" text = "rip_gov_rev_title_t" maxWidth = 200 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rev_left_t" scripted = yes position = { x=224 y=19 } font = "vic_18" text = "rip_gov_rev_left_t" maxWidth = 222 maxHeight = 18 format = right }
+instantTextBoxType = { name = "rip_gov_rev_now_t" scripted = yes position = { x=24 y=38 } font = "vic_18" text = "rip_gov_rev_now_t" maxWidth = 422 maxHeight = 18 format = left }
+}
+windowType = { name = "rip_gov_rv_mun0_t" scripted = yes position = { x=550 y=86 } size = { x=470 y=218 } moveable = 0
+ iconType = { name = "background" spriteType = "GFX_rip_government_reviews_card_218_bg" position = { x=0 y=0 } }
+ iconType = { name = "surface" spriteType = "GFX_rip_government_reviews_card_218_bg_surface" position = { x=13 y=13 } }
+ instantTextBoxType = { name = "rip_gov_rv_group_Municipal_mun0_t" position = { x=24 y=22 } font = "vic_18" text = "rip_gov_rv_group_Municipal" maxWidth = 360 maxHeight = 18 format = left }
+guiButtonType = { name = "rip_gov_rv_next_mun0_t" scripted = yes position = { x=416 y=20 } quadTextureSprite = "GFX_arrow_right_big" }
+iconType = { name = "rip_gov_rv_icon_MunicipalCharters_mun0_t" spriteType = "GFX_rip_resolution_municipal_charters" position = { x=20 y=59 } scale = 0.55 }
+instantTextBoxType = { name = "rip_gov_rv_title_MunicipalCharters_mun0_t" position = { x=74 y=46 } font = "vic_18" text = "rip_gov_rv_name_MunicipalCharters" maxWidth = 372 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_effect_MunicipalCharters_mun0_t" position = { x=74 y=64 } font = "vic_18" text = "rip_gov_rv_fx_MunicipalCharters" maxWidth = 372 maxHeight = 36 format = left }
+instantTextBoxType = { name = "rip_gov_rv_price_MunicipalCharters_mun0_t" position = { x=74 y=100 } font = "vic_18" text = "rip_gov_rv_cost_MunicipalCharters" maxWidth = 180 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_state_MunicipalCharters_mun0_t" scripted = yes position = { x=256 y=100 } font = "vic_18" text = "rip_gov_rv_state_MunicipalCharters_mun0_t" maxWidth = 190 maxHeight = 18 format = right }
+iconType = { name = "rip_gov_rv_rule_mun0_t" spriteType = "GFX_native_building_divider" position = { x=74 y=123 } }
+iconType = { name = "rip_gov_rv_icon_MunicipalAccounts_mun0_t" spriteType = "GFX_rip_resolution_municipal_accounts" position = { x=20 y=143 } scale = 0.55 }
+instantTextBoxType = { name = "rip_gov_rv_title_MunicipalAccounts_mun0_t" position = { x=74 y=130 } font = "vic_18" text = "rip_gov_rv_name_MunicipalAccounts" maxWidth = 372 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_effect_MunicipalAccounts_mun0_t" position = { x=74 y=148 } font = "vic_18" text = "rip_gov_rv_fx_MunicipalAccounts" maxWidth = 372 maxHeight = 36 format = left }
+instantTextBoxType = { name = "rip_gov_rv_price_MunicipalAccounts_mun0_t" position = { x=74 y=184 } font = "vic_18" text = "rip_gov_rv_cost_MunicipalAccounts" maxWidth = 180 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_state_MunicipalAccounts_mun0_t" scripted = yes position = { x=256 y=184 } font = "vic_18" text = "rip_gov_rv_state_MunicipalAccounts_mun0_t" maxWidth = 190 maxHeight = 18 format = right }
+}
+windowType = { name = "rip_gov_rv_cha0_t" scripted = yes position = { x=550 y=86 } size = { x=470 y=218 } moveable = 0
+ iconType = { name = "background" spriteType = "GFX_rip_government_reviews_card_218_bg" position = { x=0 y=0 } }
+ iconType = { name = "surface" spriteType = "GFX_rip_government_reviews_card_218_bg_surface" position = { x=13 y=13 } }
+ instantTextBoxType = { name = "rip_gov_rv_group_Chancery_cha0_t" position = { x=24 y=22 } font = "vic_18" text = "rip_gov_rv_group_Chancery" maxWidth = 360 maxHeight = 18 format = left }
+guiButtonType = { name = "rip_gov_rv_next_cha0_t" scripted = yes position = { x=416 y=20 } quadTextureSprite = "GFX_arrow_right_big" }
+iconType = { name = "rip_gov_rv_icon_ChanceryService_cha0_t" spriteType = "GFX_rip_resolution_chancery_service" position = { x=20 y=59 } scale = 0.55 }
+instantTextBoxType = { name = "rip_gov_rv_title_ChanceryService_cha0_t" position = { x=74 y=46 } font = "vic_18" text = "rip_gov_rv_name_ChanceryService" maxWidth = 372 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_effect_ChanceryService_cha0_t" position = { x=74 y=64 } font = "vic_18" text = "rip_gov_rv_fx_ChanceryService" maxWidth = 372 maxHeight = 36 format = left }
+instantTextBoxType = { name = "rip_gov_rv_price_ChanceryService_cha0_t" position = { x=74 y=100 } font = "vic_18" text = "rip_gov_rv_cost_ChanceryService" maxWidth = 180 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_state_ChanceryService_cha0_t" scripted = yes position = { x=256 y=100 } font = "vic_18" text = "rip_gov_rv_state_ChanceryService_cha0_t" maxWidth = 190 maxHeight = 18 format = right }
+iconType = { name = "rip_gov_rv_rule_cha0_t" spriteType = "GFX_native_building_divider" position = { x=74 y=123 } }
+iconType = { name = "rip_gov_rv_icon_ChanceryRights_cha0_t" spriteType = "GFX_rip_resolution_chancery_rights" position = { x=20 y=143 } scale = 0.55 }
+instantTextBoxType = { name = "rip_gov_rv_title_ChanceryRights_cha0_t" position = { x=74 y=130 } font = "vic_18" text = "rip_gov_rv_name_ChanceryRights" maxWidth = 372 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_effect_ChanceryRights_cha0_t" position = { x=74 y=148 } font = "vic_18" text = "rip_gov_rv_fx_ChanceryRights" maxWidth = 372 maxHeight = 36 format = left }
+instantTextBoxType = { name = "rip_gov_rv_price_ChanceryRights_cha0_t" position = { x=74 y=184 } font = "vic_18" text = "rip_gov_rv_cost_ChanceryRights" maxWidth = 180 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_state_ChanceryRights_cha0_t" scripted = yes position = { x=256 y=184 } font = "vic_18" text = "rip_gov_rv_state_ChanceryRights_cha0_t" maxWidth = 190 maxHeight = 18 format = right }
+}
+windowType = { name = "rip_gov_rv_reg0_t" scripted = yes position = { x=550 y=86 } size = { x=470 y=182 } moveable = 0
+ iconType = { name = "background" spriteType = "GFX_rip_government_reviews_card_182_bg" position = { x=0 y=0 } }
+ iconType = { name = "surface" spriteType = "GFX_rip_government_reviews_card_182_bg_surface" position = { x=13 y=13 } }
+ instantTextBoxType = { name = "rip_gov_rv_group_Register_reg0_t" position = { x=24 y=22 } font = "vic_18" text = "rip_gov_rv_group_Register" maxWidth = 360 maxHeight = 18 format = left }
+guiButtonType = { name = "rip_gov_rv_next_reg0_t" scripted = yes position = { x=416 y=20 } quadTextureSprite = "GFX_arrow_right_big" }
+iconType = { name = "rip_gov_rv_icon_RegisterMuster_reg0_t" spriteType = "GFX_rip_resolution_register_muster" position = { x=20 y=50 } scale = 0.55 }
+instantTextBoxType = { name = "rip_gov_rv_title_RegisterMuster_reg0_t" position = { x=74 y=46 } font = "vic_18" text = "rip_gov_rv_name_RegisterMuster" maxWidth = 372 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_effect_RegisterMuster_reg0_t" position = { x=74 y=64 } font = "vic_18" text = "rip_gov_rv_fx_RegisterMuster" maxWidth = 372 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_price_RegisterMuster_reg0_t" position = { x=74 y=82 } font = "vic_18" text = "rip_gov_rv_cost_RegisterMuster" maxWidth = 180 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_state_RegisterMuster_reg0_t" scripted = yes position = { x=256 y=82 } font = "vic_18" text = "rip_gov_rv_state_RegisterMuster_reg0_t" maxWidth = 190 maxHeight = 18 format = right }
+iconType = { name = "rip_gov_rv_rule_reg0_t" spriteType = "GFX_native_building_divider" position = { x=74 y=105 } }
+iconType = { name = "rip_gov_rv_icon_RegisterSettlement_reg0_t" spriteType = "GFX_rip_resolution_register_settlement" position = { x=20 y=116 } scale = 0.55 }
+instantTextBoxType = { name = "rip_gov_rv_title_RegisterSettlement_reg0_t" position = { x=74 y=112 } font = "vic_18" text = "rip_gov_rv_name_RegisterSettlement" maxWidth = 372 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_effect_RegisterSettlement_reg0_t" position = { x=74 y=130 } font = "vic_18" text = "rip_gov_rv_fx_RegisterSettlement" maxWidth = 372 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_price_RegisterSettlement_reg0_t" position = { x=74 y=148 } font = "vic_18" text = "rip_gov_rv_cost_RegisterSettlement" maxWidth = 180 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_state_RegisterSettlement_reg0_t" scripted = yes position = { x=256 y=148 } font = "vic_18" text = "rip_gov_rv_state_RegisterSettlement_reg0_t" maxWidth = 190 maxHeight = 18 format = right }
+}
+windowType = { name = "rip_gov_rv_head_l" scripted = yes position = { x=550 y=336 } size = { x=470 y=70 } moveable = 0
+ iconType = { name = "background" spriteType = "GFX_rip_government_reviews_head_bg" position = { x=0 y=0 } }
+ iconType = { name = "surface" spriteType = "GFX_rip_government_reviews_head_bg_surface" position = { x=13 y=13 } }
+ instantTextBoxType = { name = "rip_gov_rev_title_l" scripted = yes position = { x=24 y=19 } font = "vic_18" text = "rip_gov_rev_title_l" maxWidth = 200 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rev_left_l" scripted = yes position = { x=224 y=19 } font = "vic_18" text = "rip_gov_rev_left_l" maxWidth = 222 maxHeight = 18 format = right }
+instantTextBoxType = { name = "rip_gov_rev_now_l" scripted = yes position = { x=24 y=38 } font = "vic_18" text = "rip_gov_rev_now_l" maxWidth = 422 maxHeight = 18 format = left }
+}
+windowType = { name = "rip_gov_rv_mun0_l" scripted = yes position = { x=550 y=410 } size = { x=470 y=218 } moveable = 0
+ iconType = { name = "background" spriteType = "GFX_rip_government_reviews_card_218_bg" position = { x=0 y=0 } }
+ iconType = { name = "surface" spriteType = "GFX_rip_government_reviews_card_218_bg_surface" position = { x=13 y=13 } }
+ instantTextBoxType = { name = "rip_gov_rv_group_Municipal_mun0_l" position = { x=24 y=22 } font = "vic_18" text = "rip_gov_rv_group_Municipal" maxWidth = 360 maxHeight = 18 format = left }
+guiButtonType = { name = "rip_gov_rv_next_mun0_l" scripted = yes position = { x=416 y=20 } quadTextureSprite = "GFX_arrow_right_big" }
+iconType = { name = "rip_gov_rv_icon_MunicipalCharters_mun0_l" spriteType = "GFX_rip_resolution_municipal_charters" position = { x=20 y=59 } scale = 0.55 }
+instantTextBoxType = { name = "rip_gov_rv_title_MunicipalCharters_mun0_l" position = { x=74 y=46 } font = "vic_18" text = "rip_gov_rv_name_MunicipalCharters" maxWidth = 372 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_effect_MunicipalCharters_mun0_l" position = { x=74 y=64 } font = "vic_18" text = "rip_gov_rv_fx_MunicipalCharters" maxWidth = 372 maxHeight = 36 format = left }
+instantTextBoxType = { name = "rip_gov_rv_price_MunicipalCharters_mun0_l" position = { x=74 y=100 } font = "vic_18" text = "rip_gov_rv_cost_MunicipalCharters" maxWidth = 180 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_state_MunicipalCharters_mun0_l" scripted = yes position = { x=256 y=100 } font = "vic_18" text = "rip_gov_rv_state_MunicipalCharters_mun0_l" maxWidth = 190 maxHeight = 18 format = right }
+iconType = { name = "rip_gov_rv_rule_mun0_l" spriteType = "GFX_native_building_divider" position = { x=74 y=123 } }
+iconType = { name = "rip_gov_rv_icon_MunicipalAccounts_mun0_l" spriteType = "GFX_rip_resolution_municipal_accounts" position = { x=20 y=143 } scale = 0.55 }
+instantTextBoxType = { name = "rip_gov_rv_title_MunicipalAccounts_mun0_l" position = { x=74 y=130 } font = "vic_18" text = "rip_gov_rv_name_MunicipalAccounts" maxWidth = 372 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_effect_MunicipalAccounts_mun0_l" position = { x=74 y=148 } font = "vic_18" text = "rip_gov_rv_fx_MunicipalAccounts" maxWidth = 372 maxHeight = 36 format = left }
+instantTextBoxType = { name = "rip_gov_rv_price_MunicipalAccounts_mun0_l" position = { x=74 y=184 } font = "vic_18" text = "rip_gov_rv_cost_MunicipalAccounts" maxWidth = 180 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_state_MunicipalAccounts_mun0_l" scripted = yes position = { x=256 y=184 } font = "vic_18" text = "rip_gov_rv_state_MunicipalAccounts_mun0_l" maxWidth = 190 maxHeight = 18 format = right }
+}
+windowType = { name = "rip_gov_rv_cha0_l" scripted = yes position = { x=550 y=410 } size = { x=470 y=218 } moveable = 0
+ iconType = { name = "background" spriteType = "GFX_rip_government_reviews_card_218_bg" position = { x=0 y=0 } }
+ iconType = { name = "surface" spriteType = "GFX_rip_government_reviews_card_218_bg_surface" position = { x=13 y=13 } }
+ instantTextBoxType = { name = "rip_gov_rv_group_Chancery_cha0_l" position = { x=24 y=22 } font = "vic_18" text = "rip_gov_rv_group_Chancery" maxWidth = 360 maxHeight = 18 format = left }
+guiButtonType = { name = "rip_gov_rv_next_cha0_l" scripted = yes position = { x=416 y=20 } quadTextureSprite = "GFX_arrow_right_big" }
+iconType = { name = "rip_gov_rv_icon_ChanceryService_cha0_l" spriteType = "GFX_rip_resolution_chancery_service" position = { x=20 y=59 } scale = 0.55 }
+instantTextBoxType = { name = "rip_gov_rv_title_ChanceryService_cha0_l" position = { x=74 y=46 } font = "vic_18" text = "rip_gov_rv_name_ChanceryService" maxWidth = 372 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_effect_ChanceryService_cha0_l" position = { x=74 y=64 } font = "vic_18" text = "rip_gov_rv_fx_ChanceryService" maxWidth = 372 maxHeight = 36 format = left }
+instantTextBoxType = { name = "rip_gov_rv_price_ChanceryService_cha0_l" position = { x=74 y=100 } font = "vic_18" text = "rip_gov_rv_cost_ChanceryService" maxWidth = 180 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_state_ChanceryService_cha0_l" scripted = yes position = { x=256 y=100 } font = "vic_18" text = "rip_gov_rv_state_ChanceryService_cha0_l" maxWidth = 190 maxHeight = 18 format = right }
+iconType = { name = "rip_gov_rv_rule_cha0_l" spriteType = "GFX_native_building_divider" position = { x=74 y=123 } }
+iconType = { name = "rip_gov_rv_icon_ChanceryRights_cha0_l" spriteType = "GFX_rip_resolution_chancery_rights" position = { x=20 y=143 } scale = 0.55 }
+instantTextBoxType = { name = "rip_gov_rv_title_ChanceryRights_cha0_l" position = { x=74 y=130 } font = "vic_18" text = "rip_gov_rv_name_ChanceryRights" maxWidth = 372 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_effect_ChanceryRights_cha0_l" position = { x=74 y=148 } font = "vic_18" text = "rip_gov_rv_fx_ChanceryRights" maxWidth = 372 maxHeight = 36 format = left }
+instantTextBoxType = { name = "rip_gov_rv_price_ChanceryRights_cha0_l" position = { x=74 y=184 } font = "vic_18" text = "rip_gov_rv_cost_ChanceryRights" maxWidth = 180 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_state_ChanceryRights_cha0_l" scripted = yes position = { x=256 y=184 } font = "vic_18" text = "rip_gov_rv_state_ChanceryRights_cha0_l" maxWidth = 190 maxHeight = 18 format = right }
+}
+windowType = { name = "rip_gov_rv_reg0_l" scripted = yes position = { x=550 y=410 } size = { x=470 y=182 } moveable = 0
+ iconType = { name = "background" spriteType = "GFX_rip_government_reviews_card_182_bg" position = { x=0 y=0 } }
+ iconType = { name = "surface" spriteType = "GFX_rip_government_reviews_card_182_bg_surface" position = { x=13 y=13 } }
+ instantTextBoxType = { name = "rip_gov_rv_group_Register_reg0_l" position = { x=24 y=22 } font = "vic_18" text = "rip_gov_rv_group_Register" maxWidth = 360 maxHeight = 18 format = left }
+guiButtonType = { name = "rip_gov_rv_next_reg0_l" scripted = yes position = { x=416 y=20 } quadTextureSprite = "GFX_arrow_right_big" }
+iconType = { name = "rip_gov_rv_icon_RegisterMuster_reg0_l" spriteType = "GFX_rip_resolution_register_muster" position = { x=20 y=50 } scale = 0.55 }
+instantTextBoxType = { name = "rip_gov_rv_title_RegisterMuster_reg0_l" position = { x=74 y=46 } font = "vic_18" text = "rip_gov_rv_name_RegisterMuster" maxWidth = 372 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_effect_RegisterMuster_reg0_l" position = { x=74 y=64 } font = "vic_18" text = "rip_gov_rv_fx_RegisterMuster" maxWidth = 372 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_price_RegisterMuster_reg0_l" position = { x=74 y=82 } font = "vic_18" text = "rip_gov_rv_cost_RegisterMuster" maxWidth = 180 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_state_RegisterMuster_reg0_l" scripted = yes position = { x=256 y=82 } font = "vic_18" text = "rip_gov_rv_state_RegisterMuster_reg0_l" maxWidth = 190 maxHeight = 18 format = right }
+iconType = { name = "rip_gov_rv_rule_reg0_l" spriteType = "GFX_native_building_divider" position = { x=74 y=105 } }
+iconType = { name = "rip_gov_rv_icon_RegisterSettlement_reg0_l" spriteType = "GFX_rip_resolution_register_settlement" position = { x=20 y=116 } scale = 0.55 }
+instantTextBoxType = { name = "rip_gov_rv_title_RegisterSettlement_reg0_l" position = { x=74 y=112 } font = "vic_18" text = "rip_gov_rv_name_RegisterSettlement" maxWidth = 372 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_effect_RegisterSettlement_reg0_l" position = { x=74 y=130 } font = "vic_18" text = "rip_gov_rv_fx_RegisterSettlement" maxWidth = 372 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_price_RegisterSettlement_reg0_l" position = { x=74 y=148 } font = "vic_18" text = "rip_gov_rv_cost_RegisterSettlement" maxWidth = 180 maxHeight = 18 format = left }
+instantTextBoxType = { name = "rip_gov_rv_state_RegisterSettlement_reg0_l" scripted = yes position = { x=256 y=148 } font = "vic_18" text = "rip_gov_rv_state_RegisterSettlement_reg0_l" maxWidth = 190 maxHeight = 18 format = right }
+}
+}
+
+	windowType = {
+		name = "government_view_states_general_mechanic"
+		position = { x=0 y=0 }
+		size = { x=280 y=50 }
+		moveable = 0
+		orientation = "UPPER_LEFT"
+
+		iconType = {
+			name ="current_progress_bg"
+			spriteType = "GFX_piety_bar_bg"
+			position = { x= 70 y = 14 }
+		}
+		iconType = {
+			name ="current_progress_frame"
+			spriteType = "GFX_statist_vs_orangist_frame"
+			position = { x= 37 y = 0 }
+		}
+		iconType = {
+			name ="statists"
+			spriteType = "GFX_statists"
+			position = { x= 43 y = 10 }
+			frame = 1
+		}
+		iconType = {
+			name ="monarchists"
+			spriteType = "GFX_monarchists"
+			position = { x= 254 y = 5 }
+			frame = 1
+		}
+		iconType = {
+			name ="current_value_icon"
+			spriteType = "GFX_war_overview_indicator"
+			position = { x= 133 y = 9 }
+		}
+		instantTextBoxType = {
+			name = "current_value"
+			position = { x= 148 y = 13 }
+			font = "vic_18"
+			borderSize = {x = 0 y = 0}
+			text = ""
+			maxWidth = 32
+			maxHeight = 24
+			orientation = "UPPER_LEFT"
+			format = centre
+		}
+	}
+
+	################################################################################################
+	## --- The special governments with interactions and powers. They will be added to "specific_governments_list" from code
+
+	windowType = {
+		name = "government_mechanic_interactions"
+		backGround = ""
+		position = { x = 0 y = 0 }
+		size = { x = 300 y = 100 }
+		moveable = 0
+		dontRender = ""
+		horizontalBorder = ""
+		Orientation = "UPPER_LEFT"
+
+		#list of interactions
+		smoothListboxType = {
+			name = "government_interaction_list"
+			position = { x = 0 y = 0 }
+			backGround = ""
+			size = { x = 300 y = 100 }
+			Orientation = "UPPER_LEFT"
+			horizontal = 1
+			spacing = 0
+			borderSize = { x = 0 y = 0 }
+		}
+	}
+
+	#button for government interactions
+	windowType = {
+		name = "government_interaction_type"
+		size = { x = 100 y = 100 }
+		backGround = ""
+		moveable = 0
+		dontRender = ""
+		horizontalBorder = ""
+		Orientation = "UPPER_LEFT"
+
+		### interaction button
+		guiButtonType = {
+			name = "government_interaction_button"
+			quadTextureSprite = "GFX_russian_ability_ADM" #placeholder so we don't get an assert - you have to set something - but this will be overridden by the interaction's icon
+			position = { x = 8 y = 4 }
+			tooltip = ""
+			tooltipText = ""
+			delayedTooltipText = ""
+			buttonFont = "vic_18"
+			Orientation = "UPPER_LEFT"
+			clicksound = back_click
+			text = ""
+		}
+		
+		#bar and frame for the power type associated with this interaction (if it's unique to the interaction - if not, these will be hidden)
+		iconType = { 
+			name = "government_power_bar"
+			spriteType = "GFX_government_power_bar"
+			position = { x = 20 y = 78 }
+			Orientation = "UPPER_LEFT"
+		}
+		
+		iconType = {
+			name = "government_power_bar_frame"
+			spriteType = "GFX_government_power_bar_frame"
+			position = { x = 6 y = 74 }
+			Orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+	}
+	
+	#button for government powers that aren't singly linked to interactions
+	windowType = {
+		name = "government_shared_power"
+		backGround = ""
+		position = { x = 0 y = 0 }
+		size = { x = 300 y = 20 }
+		moveable = 0
+		dontRender = ""
+		horizontalBorder = ""
+		Orientation = "UPPER_LEFT"
+
+		#bar and frame
+		iconType = {
+			name = "government_power_bar"
+			spriteType = "GFX_single_government_power_bar"
+			position = { x = 35 y = 3 }
+			Orientation = "UPPER_LEFT"
+		}
+		iconType = {
+			name = "government_power_bar_frame"
+			spriteType = "GFX_single_government_power_bar_frame"
+			position = { x = 24 y = 0 }
+			Orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+	}
+
+	################################################################################################
+	### --- Modifier view item
+	windowType = {
+		name = "gov_view_modifierviewitem"
+		backGround =""
+		position = { x=0 y=0 }
+		size = { x=520 y=32 }
+		moveable = 0
+		dontRender = ""
+		horizontalBorder = ""
+		Orientation = "UPPER_LEFT"
+
+		instantTextBoxType = {
+			name = "modifier_text"
+			position = { x = 0 y = 0 }
+			textureFile = ""
+			font = "vic_22"
+			borderSize = {x = 4 y = 4}
+			text = "7"
+			maxWidth = 390
+			maxHeight = 32
+			format = left
+			Orientation = "UPPER_LEFT"
+		}
+
+		iconType =
+		{
+			name ="modifier_icon"
+			spriteType = "GFX_idea_unknown"
+			position = { x = -30 y = -2 }
+			Orientation = "UPPER_LEFT"
+			frame = 1
+			scale = 0.5
+		}
+	}
+
+
+	################################################################################################
+	### --- Culture view item
+	windowType = {
+		name = "gov_view_cultureviewitem"
+		backGround =""
+		position = { x=0 y=0 }
+		size = { x=520 y=30 }
+		moveable = 0
+		dontRender = ""
+		horizontalBorder = ""
+		Orientation = "UPPER_LEFT"
+
+		iconType =
+		{
+			name ="culture_slot"
+			spriteType = "GFX_culture_slot"
+			position = { x = 0 y = 0 }
+		}
+
+		instantTextBoxType = {
+			name = "name"
+			position = { x = 2 y = 4 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y = 4}
+			text = "7"
+			maxWidth = 112
+			maxHeight = 32
+			format = left
+			Orientation = "UPPER_LEFT"
+		}
+
+		instantTextBoxType = {
+			name = "dev"
+			position = { x = 124 y = 4 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y = 4}
+			text = "7"
+			maxWidth = 41
+			maxHeight = 32
+			format = right
+			Orientation = "UPPER_LEFT"
+		}
+
+		iconType =
+		{
+			name ="acceptance_level_icon"
+			spriteType = "GFX_culture_star"
+			position = { x = 112 y = 7 }
+			Orientation = "UPPER_LEFT"
+		}
+
+		guiButtonType = {
+			name = "select_button"
+			position = { x=167 y =2}
+			quadTextureSprite ="GFX_select_button"
+			tooltip = ""
+			tooltipText =""
+			delayedTooltipText = ""
+			buttonFont = "vic_18"
+			Orientation = "UPPER_LEFT"
+			clicksound = back_click
+		}
+
+		guiButtonType = {
+			name = "promote_button"
+			position = { x=196 y =2 }
+			quadTextureSprite ="GFX_promote_button"
+			tooltip = ""
+			tooltipText =""
+			delayedTooltipText = ""
+			buttonText = ""
+			buttonFont = "vic_18"
+			Orientation = "UPPER_LEFT"
+			clicksound = back_click
+		}
+		guiButtonType = {
+			name = "demote_button"
+			position = { x=196 y =2}
+			quadTextureSprite ="GFX_demote_button"
+			tooltip = ""
+			tooltipText =""
+			delayedTooltipText = ""
+			buttonText = ""
+			buttonFont = "vic_18"
+			Orientation = "UPPER_LEFT"
+			clicksound = back_click
+		}
+	}
+
+	windowType = {
+		name = "gov_view_modifier_entry"
+		backGround =""
+		position = { x=0 y=0 }
+		size = { x=30 y=32 }
+		moveable = 0
+		dontRender = ""
+		horizontalBorder = "0"
+		verticalBorder = ""
+		fullScreen = no
+
+		iconType =
+		{
+			name ="modifier_bg"
+			spriteType = "GFX_country_modifier_frame"
+			position = { x = 0 y = 3 }
+			Orientation = "UPPER_LEFT"
+		}
+
+		iconType =
+		{
+			name ="icon"
+			spriteType = "GFX_idea_unknown"
+			position = { x = 0 y = 3 }
+			Orientation = "UPPER_LEFT"
+			frame = 1
+			scale = 0.5
+		}
+	}
+
+	windowType = {
+		name = "gov_view_trade_goods_modifier_entry"
+		backGround =""
+		position = { x=0 y=0 }
+		size = { x=30 y=32 }
+		moveable = 0
+		dontRender = ""
+		horizontalBorder = "0"
+		verticalBorder = ""
+		fullScreen = no
+
+		iconType =
+		{
+			name ="modifier_bg"
+			spriteType = "GFX_country_modifier_frame"
+			position = { x = 0 y = 3 }
+			Orientation = "UPPER_LEFT"
+		}
+
+		iconType =
+		{
+			name ="icon"
+			spriteType = "GFX_resource_icon_small"
+			position = { x = 2 y = 6 }
+			Orientation = "UPPER_LEFT"
+		}
+	}
+
+	################################################################################################
+	### --- Present Culture view item - For Mughals
+	windowType = {
+		name = "gov_view_presentcultureviewitem"
+		backGround =""
+		position = { x=0 y=0 }
+		size = { x=520 y=30 }
+		moveable = 0
+		dontRender = ""
+		horizontalBorder = ""
+		Orientation = "UPPER_LEFT"
+
+		iconType =
+		{
+			name ="culture_slot_mughals_assimilated"
+			spriteType = "GFX_culture_slot_mughals_assimilated"
+			position = { x = 0 y = 0 }
+		}
+
+		instantTextBoxType = {
+			name = "name"
+			position = { x = 2 y = 4 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y = 4}
+			text = "7"
+			maxWidth = 112
+			maxHeight = 32
+			format = left
+			Orientation = "UPPER_LEFT"
+		}
+
+		instantTextBoxType = {
+			name = "dev"
+			position = { x = 174 y = 4 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y = 4}
+			text = "7"
+			maxWidth = 41
+			maxHeight = 32
+			format = right
+			Orientation = "UPPER_LEFT"
+		}
+
+		iconType =
+		{
+			name ="acceptance_level_icon"
+			spriteType = "GFX_culture_star"
+			position = { x = 112 y = 7 }
+			Orientation = "UPPER_LEFT"
+		}
+	}
+
+	################################################################################################
+	### --- Present Culture Group view item - For Mughals
+	windowType = {
+		name = "gov_view_presentculturegroupviewitem"
+		backGround =""
+		position = { x=0 y=0 }
+		size = { x=520 y=30 }
+		moveable = 0
+		dontRender = ""
+		horizontalBorder = ""
+		Orientation = "UPPER_LEFT"
+
+		iconType =
+		{
+			name ="culture_slot"
+			spriteType = "GFX_culture_slot_mughals"
+			position = { x = 0 y = 0 }
+		}
+
+		instantTextBoxType = {
+			name = "name"
+			position = { x = 2 y = 4 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y = 4}
+			text = "7"
+			maxWidth = 112
+			maxHeight = 32
+			format = left
+			Orientation = "UPPER_LEFT"
+		}
+
+		instantTextBoxType = {
+			name = "dev"
+			position = { x = 83 y = 4 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y = 4}
+			text = "7"
+			maxWidth = 60
+			maxHeight = 32
+			format = right
+			Orientation = "UPPER_LEFT"
+		}
+
+		instantTextBoxType = {
+			name = "culture_modifier_background"
+			position = { x = 158 y = 4 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y = 4}
+			text = "             " # NOTE: the textbox is supposed to be empty
+			maxWidth = 60
+			maxHeight = 32
+			format = right
+			Orientation = "UPPER_LEFT"
+		}
+
+		instantTextBoxType = {
+			name = "culture_modifier_label"
+			position = { x = 156 y = 4 }
+			textureFile = ""
+			font = "vic_18"
+			borderSize = {x = 4 y = 4}
+			text = "7"
+			maxWidth = 64
+			maxHeight = 32
+			format = right
+			Orientation = "UPPER_LEFT"
+		}
+
+		iconType =
+		{
+			name ="culture_modifier_icon"
+			spriteType = "GFX_idea_empty"
+			position = { x = 145 y = 0 }
+			Orientation = "UPPER_LEFT"
+			scale = 0.5
+		}
+	}
+}

@@ -1,0 +1,86 @@
+# RIP - vln path state triggers.
+
+west_ukraine_vln_origin_country = {
+	custom_trigger_tooltip = {
+		tooltip = west_ukraine_vln_origin_country_tt
+		OR = {
+			tag = VLN
+			AND = {
+				OR = {
+					tag = VOL
+					tag = UKR
+				}
+				has_country_flag = rip_vol_origin_vln
+			}
+		}
+	}
+}
+
+west_ukraine_vln_alt_paths = {
+	OR = {
+		tag = VLN
+		AND = {
+			tag = VOL
+			has_country_flag = rip_vol_origin_vln
+		}
+	}
+}
+
+west_ukraine_vln_legacy_missions = {
+	OR = {
+		west_ukraine_vln_origin_country = yes
+		AND = {
+			tag = VOL
+			OR = {
+				mission_completed = VLN_declare_independence
+				mission_completed = VLN_unite_galicia
+				mission_completed = VLN_integrate_north
+				mission_completed = VLN_restore_ruthenia
+				mission_completed = VLN_galician_alliance
+				mission_completed = VLN_baltic_aspirations
+				mission_completed = VLN_constitutional_assembly
+				mission_completed = VLN_carpathian_bulwark
+				mission_completed = VLN_conquer_crimea
+			}
+		}
+	}
+}
+
+# Series potential for the Volhynian frontier supply and Crimean campaign
+# (Volhynia_Heritage_Missions.txt). Mirror of west_ukraine_hlc_heritage_missions:
+# a Halych-Volhynia of Galician origin gets the Volhynian half of the frontier.
+west_ukraine_vln_heritage_missions = {
+	OR = {
+		west_ukraine_vln_legacy_missions = yes
+		tag = VOL
+	}
+}
+
+# decisions/VLNRepublicPaths.txt - the Volhynian sejmik of magnates starts
+# electing the voivode instead of merely advising one.
+vln_has_sejmik_path = {
+	has_country_flag = rip_vln_path_sejmik
+}
+
+# A Volyn that formed VOL (or has no Halych, so uses the shared starter rows)
+# completes the VOL spelling of these missions, not the VLN one.
+vln_declare_independence_done = {
+	OR = {
+		mission_completed = VLN_declare_independence
+		mission_completed = VOL_declare_independence
+	}
+}
+
+vln_unite_galicia_done = {
+	OR = {
+		mission_completed = VLN_unite_galicia
+		mission_completed = VOL_unite_galicia
+	}
+}
+
+vln_integrate_north_done = {
+	OR = {
+		mission_completed = VLN_integrate_north
+		mission_completed = VOL_integrate_north
+	}
+}

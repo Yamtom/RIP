@@ -1,0 +1,301 @@
+# Court legitimacy and cultural integration are distinct but coupled.
+# Cultural development shares refresh monthly; see rip_cesarstvo_effects.txt.
+# Rates are design values, not campaign-validated balance.
+kyivan_throne_concord_mechanic = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 1
+	available = { has_reform = kyivan_cesarstvo_reform }
+	powers = {
+		kyivan_throne_concord = {
+			gui = rip_throne_concord_power
+			max = 100
+			min = 0
+			default = 50
+			reset_on_new_ruler = no
+			base_monthly_growth = 0.1
+			is_good = yes
+			range_modifier = {
+				trigger = { stability = 2 }
+				modifier = { monthly_kyivan_throne_concord = 0.1 }
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = { NOT = { stability = 0 } }
+				modifier = { monthly_kyivan_throne_concord = -0.2 }
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = { legitimacy = 80 }
+				modifier = { monthly_kyivan_throne_concord = 0.2 }
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = { NOT = { legitimacy = 40 } }
+				modifier = { monthly_kyivan_throne_concord = -0.25 }
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = { any_subject_country = { liberty_desire = 50 } }
+				modifier = { monthly_kyivan_throne_concord = -0.3 }
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = { has_government_power = { mechanic_type = kyivan_peoples_gathering_mechanic power_type = kyivan_peoples_gathering value = 60 } rip_cesar_integration_eligible = yes }
+				modifier = { monthly_kyivan_throne_concord = 0.15 }
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = { check_variable = { which = rip_cesar_excluded_share value = 0.3 } }
+				modifier = { monthly_kyivan_throne_concord = -0.3 }
+				start_value = 0
+				end_value = 100
+			}
+			reverse_scaled_modifier = { modifier = { legitimacy = -1 stability_cost_modifier = 0.5 advisor_cost = 0.25 core_creation = 0.5 governing_capacity_modifier = -0.15 } }
+			range_modifier = {
+				trigger = { always = yes }
+				modifier = { global_unrest = 2 max_absolutism = -5 }
+				start_value = 0
+				end_value = 33
+			}
+			range_modifier = {
+				trigger = { always = yes }
+				modifier = { global_unrest = 1 }
+				start_value = 33
+				end_value = 66
+			}
+			range_modifier = {
+				trigger = { always = yes }
+				modifier = { max_absolutism = 5 diplomatic_reputation = 1 }
+				start_value = 66
+				end_value = 100
+			}
+			on_min_reached = { add_country_modifier = { name = kyivan_throne_in_disarray duration = 1825 } }
+		}
+	}
+	interactions = {
+		kyiv_cesar_land_integration = {
+			icon = GFX_rip_kyiv_grants
+			cost_type = kyivan_throne_concord
+			cost = 25
+			cooldown_years = 10
+			trigger = {
+				has_reform = kyivan_cesarstvo_reform
+				treasury = 150
+				NOT = { has_country_modifier = KIE_cesar_land_integration_charter }
+			}
+			effect = {
+				add_years_of_income = -0.35
+				add_government_power = {
+					mechanic_type = kyivan_peoples_gathering_mechanic
+					power_type = kyivan_peoples_gathering
+					value = 15
+				}
+				add_country_modifier = {
+					name = KIE_cesar_land_integration_charter
+					duration = 3650
+				}
+				custom_tooltip = kyiv_cesar_land_integration_effect_tt
+				hidden_effect = {
+					set_variable = { which = rip_cesar_charter_steps value = 5 }
+					while = {
+						limit = {
+							check_variable = { which = rip_cesar_charter_steps value = 1 }
+							any_owned_province = {
+								is_city = yes
+								NOT = { has_province_flag = rip_cesar_charter_applied }
+								OR = {
+									local_autonomy = 15
+									nationalism = 1
+									has_owner_accepted_culture = no
+								}
+							}
+						}
+						subtract_variable = { which = rip_cesar_charter_steps value = 1 }
+						random_owned_province = {
+							limit = {
+								is_city = yes
+								NOT = { has_province_flag = rip_cesar_charter_applied }
+								OR = {
+									local_autonomy = 15
+									nationalism = 1
+									has_owner_accepted_culture = no
+								}
+							}
+							set_province_flag = rip_cesar_charter_applied
+							add_local_autonomy = -10
+							add_nationalism = -3
+						}
+					}
+					every_owned_province = {
+						limit = { has_province_flag = rip_cesar_charter_applied }
+						clr_province_flag = rip_cesar_charter_applied
+					}
+					set_variable = { which = rip_cesar_charter_steps value = 0 }
+				}
+			}
+			ai_chance = {
+				factor = 1
+				modifier = {
+					factor = 5
+					has_government_power = { mechanic_type = kyivan_throne_concord_mechanic power_type = kyivan_throne_concord value = 80 }
+				}
+				modifier = {
+					factor = 2
+					treasury = 1000
+				}
+			}
+		}
+		kyiv_cesar_estates_and_magistrates = {
+			icon = GFX_rip_kyiv_snem
+			cost_type = kyivan_throne_concord
+			cost = 25
+			cooldown_years = 10
+			trigger = {
+				has_reform = kyivan_cesarstvo_reform
+				treasury = 150
+				NOT = { has_country_modifier = KIE_cesar_magistrate_charter }
+				NOT = { has_country_modifier = KIE_cesar_estates_accord }
+				NOT = { has_country_modifier = KIE_cesar_imperial_tribunal }
+			}
+			effect = {
+				add_years_of_income = -0.35
+				if = {
+					limit = { ai = no }
+					country_event = { id = kyiv_cesarstvo.1 }
+				}
+				else = {
+					add_country_modifier = { name = KIE_cesar_estates_accord duration = 3650 }
+				}
+			}
+			ai_chance = {
+				factor = 1
+				modifier = {
+					factor = 5
+					has_government_power = { mechanic_type = kyivan_throne_concord_mechanic power_type = kyivan_throne_concord value = 80 }
+				}
+				modifier = {
+					factor = 2
+					treasury = 1000
+				}
+			}
+		}
+		kyiv_cesar_cossack_compact = {
+			icon = GFX_rip_kyiv_druzhyna
+			cost_type = kyivan_throne_concord
+			cost = 30
+			cooldown_years = 10
+			trigger = {
+				has_reform = kyivan_cesarstvo_reform
+				treasury = 150
+				NOT = { has_country_modifier = KIE_cesar_regimental_courts }
+				NOT = { has_country_modifier = KIE_cesar_mixed_jurisdiction }
+				NOT = { has_country_modifier = KIE_cesar_chancery_oversight }
+			}
+			effect = {
+				add_years_of_income = -0.40
+				if = {
+					limit = { ai = no }
+					country_event = { id = kyiv_cesarstvo.2 }
+				}
+				else = {
+					add_country_modifier = { name = KIE_cesar_mixed_jurisdiction duration = 3650 }
+				}
+			}
+			ai_chance = {
+				factor = 1
+				modifier = {
+					factor = 5
+					has_government_power = { mechanic_type = kyivan_throne_concord_mechanic power_type = kyivan_throne_concord value = 80 }
+				}
+				modifier = {
+					factor = 2
+					treasury = 1000
+				}
+			}
+		}
+	}
+}
+
+kyivan_peoples_gathering_mechanic = {
+	alert_icon_gfx = GFX_alerticons_government_mechanics
+	alert_icon_index = 1
+	available = { has_reform = kyivan_cesarstvo_reform }
+	powers = {
+		kyivan_peoples_gathering = {
+			gui = rip_peoples_gathering_power
+			max = 100
+			min = 0
+			reset_on_new_ruler = no
+			base_monthly_growth = 0
+			is_good = yes
+			range_modifier = {
+				trigger = { rip_cesar_integration_eligible = yes }
+				modifier = { monthly_kyivan_peoples_gathering = 0.3 }
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = { rip_cesar_integration_eligible = yes num_accepted_cultures = 3 }
+				modifier = { monthly_kyivan_peoples_gathering = 0.15 }
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = { rip_cesar_integration_eligible = yes check_variable = { which = rip_cesar_minority_share value = 0.3 } }
+				modifier = { monthly_kyivan_peoples_gathering = 0.15 }
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = { rip_cesar_integration_eligible = yes has_government_power = { mechanic_type = kyivan_throne_concord_mechanic power_type = kyivan_throne_concord value = 60 } }
+				modifier = { monthly_kyivan_peoples_gathering = 0.1 }
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = { check_variable = { which = rip_cesar_excluded_share value = 0.15 } }
+				modifier = { monthly_kyivan_peoples_gathering = -0.25 }
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = { check_variable = { which = rip_cesar_excluded_share value = 0.3 } }
+				modifier = { monthly_kyivan_peoples_gathering = -0.35 }
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = { NOT = { has_government_power = { mechanic_type = kyivan_throne_concord_mechanic power_type = kyivan_throne_concord value = 30 } } }
+				modifier = { monthly_kyivan_peoples_gathering = -0.2 }
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = { war_exhaustion = 5 }
+				modifier = { monthly_kyivan_peoples_gathering = -0.15 }
+				start_value = 0
+				end_value = 100
+			}
+			range_modifier = {
+				trigger = { NOT = { rip_cesar_integration_eligible = yes } }
+				modifier = { monthly_kyivan_peoples_gathering = -0.5 }
+				start_value = 0
+				end_value = 100
+			}
+			on_max_reached = {
+				# Replace legacy permanent reward and renew a ten-year compact.
+				remove_country_modifier = kyivan_peoples_gathered
+				add_country_modifier = { name = kyivan_peoples_gathered duration = 3650 }
+				add_prestige = 10
+				add_government_power = { mechanic_type = kyivan_throne_concord_mechanic power_type = kyivan_throne_concord value = 10 }
+				set_government_power = { mechanic_type = kyivan_peoples_gathering_mechanic power_type = kyivan_peoples_gathering value = 40 }
+			}
+		}
+	}
+}

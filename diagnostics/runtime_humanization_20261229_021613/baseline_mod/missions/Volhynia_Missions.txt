@@ -1,0 +1,955 @@
+# VOL | Halycia-Volhynia: restoration, development and constitutional paths.
+
+VOL_missions_U_4_north = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = { tag = VOL }
+	has_country_shield = yes
+
+	VOL_far_north = {
+		icon = mission_conquer_5_states
+		required_missions = { VOL_demolish_MOS }
+		position = 8
+		provinces_to_highlight = {
+			OR = {
+				area = pskov_area
+				area = novgorod_area
+				area = tver_area
+			}
+		}
+		trigger = {
+			# The restoration of Rus' used to be a second arrow from column 4 row 4.
+			# The Galician frontier series now fills rows 5-7 of that column, so the
+			# gate is read here instead of being drawn behind them.
+			mission_completed = VOL_restore_ruthenia
+			pskov_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			novgorod_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			tver_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+		effect = {
+			add_yearly_manpower = 3
+			add_war_exhaustion = -5
+		}
+	}
+}
+
+VOL_austrian_imperial_path_slot1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		tag = VOL
+		west_ukraine_austrian_path = yes
+	}
+	has_country_shield = yes
+
+	VOL_balance_estates = {
+		icon = balance_the_estates
+		position = 10
+		required_missions = { VOL_choose_development_path }
+		trigger = {
+			crown_land_share = 30
+			OR = {
+				NOT = { has_estate = estate_nobles }
+				estate_loyalty = {
+					estate = estate_nobles
+					loyalty = 60
+				}
+			}
+			OR = {
+				NOT = { has_estate = estate_church }
+				estate_loyalty = {
+					estate = estate_church
+					loyalty = 60
+				}
+			}
+			OR = {
+				NOT = { has_estate = estate_burghers }
+				estate_loyalty = {
+					estate = estate_burghers
+					loyalty = 60
+				}
+			}
+		}
+		effect = {
+			add_stability_or_adm_power = yes
+			add_country_modifier = {
+				name = vol_balanced_estates
+				duration = 7300
+			}
+			custom_tooltip = VOL_austrian_path_unlocked_tooltip
+			set_country_flag = vol_can_manage_minorities
+		}
+	}
+
+	VOL_manage_minorities = {
+		icon = the_hungarian_question
+		required_missions = { VOL_balance_estates }
+		position = 11
+		provinces_to_highlight = {
+			owned_by = ROOT
+			OR = {
+				culture = polish
+				culture = lithuanian
+				culture = hungarian
+				culture = romanian
+			}
+			NOT = { has_province_modifier = vol_minority_rights }
+		}
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = vol_manage_minorities_unlock_req_tt
+				vol_can_manage_minorities = yes
+			}
+			if = {
+				limit = {
+					any_owned_province = {
+						OR = {
+							culture = polish
+							culture = lithuanian
+							culture = hungarian
+							culture = romanian
+						}
+					}
+				}
+				NOT = {
+					any_owned_province = {
+						OR = { culture = polish culture = lithuanian culture = hungarian culture = romanian }
+						unrest = 1
+					}
+				}
+			}
+			else = {
+				num_of_owned_provinces_with = {
+					value = 10
+					NOT = { unrest = 1 }
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = { name = vol_multicultural_realm duration = -1 }
+			add_country_modifier = {
+				name = tolerant_policy
+				duration = 9125
+			}
+			every_owned_province = {
+				limit = {
+					OR = {
+						culture = polish
+						culture = lithuanian
+						culture = hungarian
+						culture = romanian
+					}
+				}
+				add_province_modifier = {
+					name = vol_minority_rights
+					duration = -1
+				}
+			}
+			add_adm_power = 50
+		}
+	}
+
+	VOL_welcome_all_cultures = {
+		icon = multicultural_empire
+		position = 12
+		required_missions = { VOL_manage_minorities }
+		trigger = {
+			has_country_modifier = vol_multicultural_realm
+			accepted_culture = polish
+			num_accepted_cultures = 2
+		}
+		effect = {
+			add_country_modifier = {
+				name = vol_cultural_tolerance
+				duration = -1
+			}
+			add_prestige = 25
+			if = {
+				limit = {
+					NOT = { accepted_culture = lithuanian }
+				}
+				add_accepted_culture = lithuanian
+			}
+		}
+	}
+}
+
+VOL_austrian_imperial_path_slot2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		tag = VOL
+		west_ukraine_austrian_path = yes
+	}
+	has_country_shield = yes
+
+	VOL_develop_capitals = {
+		icon = imperial_capitals
+		position = 11
+		required_missions = { VOL_balance_estates }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 279 # Volhynia
+				province_id = 261 # Halych
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { development = 20 }
+			}
+		}
+		trigger = {
+			279 = {
+				owned_by = ROOT
+				development = 20
+			}
+			261 = {
+				owned_by = ROOT
+				development = 20
+			}
+		}
+		effect = {
+			279 = {
+				add_province_modifier = {
+					name = vol_imperial_capital
+					duration = -1
+				}
+			}
+			261 = {
+				add_province_modifier = {
+					name = vol_imperial_capital
+					duration = -1
+				}
+			}
+			add_country_modifier = {
+				name = vol_twin_capitals
+				duration = 10950
+			}
+		}
+	}
+
+	VOL_balance_of_power = {
+		icon = mission_have_two_subjects
+		position = 12
+		required_missions = { VOL_develop_capitals }
+		trigger = {
+			OR = {
+				alliance_with = POL
+				alliance_with = LIT
+				alliance_with = HUN
+				alliance_with = MOS
+				alliance_with = HLC
+				custom_trigger_tooltip = {
+					tooltip = vol_balance_of_power_military_route_tt
+					AND = {
+						army_size = 50
+						army_tradition = 50
+						power_projection = 30
+					}
+				}
+			}
+			OR = {
+				num_of_subjects = 2
+				total_own_and_non_tributary_subject_development = 300
+			}
+			prestige = 40
+		}
+		effect = {
+			add_dip_power = 100
+			add_country_modifier = {
+				name = vol_diplomatic_ascendancy
+				duration = 9125
+			}
+			set_country_flag = vol_balance_master
+		}
+	}
+
+	VOL_dynastic_marriages = {
+		icon = mission_monarch_in_throne_room
+		position = 13
+		required_missions = { VOL_balance_of_power }
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = vol_balance_master_req_tt
+				vol_has_balance_master = yes
+			}
+			OR = {
+				AND = {
+					num_of_royal_marriages = 5
+					diplomatic_reputation = 2
+				}
+				custom_trigger_tooltip = {
+					tooltip = vol_dynastic_marriages_military_route_tt
+					AND = {
+						army_tradition = 60
+						legitimacy_equivalent = 90
+						prestige = 60
+					}
+				}
+			}
+		}
+		effect = {
+			add_prestige = 30
+			add_country_modifier = {
+				name = vol_dynastic_prestige
+				duration = 10950
+			}
+			custom_tooltip = VOL_dynasty_spread_tooltip
+		}
+	}
+}
+
+VOL_vistula_marches_slot3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		tag = VOL
+	}
+	has_country_shield = yes
+
+	VOL_vistula_marches = {
+		icon = mission_rule_ruthenia
+		position = 9
+		required_missions = { VOL_demolish_poland }
+		provinces_to_highlight = {
+			OR = {
+				area = podlasie_area
+				province_id = 260
+				province_id = 2959
+				province_id = 2960
+				province_id = 1952
+				province_id = 162
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+		trigger = {
+			podlasie_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			260 = { country_or_non_sovereign_subject_holds = ROOT }
+			2959 = { country_or_non_sovereign_subject_holds = ROOT }
+			2960 = { country_or_non_sovereign_subject_holds = ROOT }
+			OR = {
+				AND = {
+					1952 = { country_or_non_sovereign_subject_holds = ROOT }
+					162 = { country_or_non_sovereign_subject_holds = ROOT }
+				}
+				malopolska_area = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+			}
+		}
+		effect = {
+			add_power_projection = {
+				type = mission_rewards_power_projection
+				amount = 25
+			}
+			add_country_modifier = {
+				name = vol_vistula_carpathian_march
+				duration = 9125
+			}
+			lithuania_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_claim = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_claim = ROOT
+			}
+			samogitia_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_claim = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_claim = ROOT
+			}
+			275 = {
+				if = {
+					limit = {
+						NOT = { is_core = ROOT }
+						NOT = { is_claim = ROOT }
+						NOT = { is_permanent_claim = ROOT }
+					}
+					add_claim = ROOT
+				}
+			}
+		}
+	}
+}
+
+VOL_polish_constitutional_path_slot3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		tag = VOL
+		west_ukraine_constitutional_path = yes
+	}
+	has_country_shield = yes
+
+	VOL_manage_magnates = {
+		icon = polish_diplomacy
+		position = 10
+		required_missions = { VOL_choose_development_path }
+		trigger = {
+			if = {
+				limit = { has_estate = estate_nobles }
+				estate_influence = {
+					estate = estate_nobles
+					influence = 40
+				}
+				estate_loyalty = {
+					estate = estate_nobles
+					loyalty = 60
+				}
+			}
+			else = {
+				stability = 2
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = vol_magnate_support
+				duration = 7300
+			}
+			if = {
+				limit = { has_estate = estate_nobles }
+				add_estate_loyalty = {
+					estate = estate_nobles
+					loyalty = 10
+				}
+			}
+			set_country_flag = vol_magnate_alliance
+		}
+	}
+
+	VOL_establish_sejm = {
+		icon = reform_the_state
+		position = 11
+		required_missions = { VOL_manage_magnates }
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = vol_magnate_alliance_req_tt
+				vol_has_magnate_alliance = yes
+			}
+			adm_power = 100
+			if = {
+				limit = { has_estate = estate_nobles }
+				estate_loyalty = {
+					estate = estate_nobles
+					loyalty = 70
+				}
+			}
+			stability = 1
+		}
+		effect = {
+			add_adm_power = -100
+			# Rung 2 of the governance ladder - supersedes the magnate compact
+			remove_country_modifier = vol_magnate_support
+			remove_country_modifier = vol_constitutional_focus
+			add_country_modifier = {
+				name = vol_ruthenian_sejm
+				duration = -1
+			}
+			set_country_flag = vol_sejm_established
+			add_prestige = 15
+		}
+	}
+
+	VOL_constitutional_compact = {
+		icon = mission_noble_council
+		position = 12
+		required_missions = { VOL_establish_sejm }
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = vol_sejm_established_req_tt
+				vol_has_sejm_established = yes
+			}
+			adm_tech = 10
+			OR = {
+				full_idea_group = aristocracy_ideas
+				full_idea_group = plutocracy_ideas
+				full_idea_group = administrative_ideas
+			}
+		}
+		effect = {
+			# Rung 3 - the written compact supersedes the Sejm and any early reform
+			remove_country_modifier = vol_ruthenian_sejm
+			remove_country_modifier = vol_successful_reform
+			add_country_modifier = {
+				name = vol_constitutional_framework
+				duration = 10950
+			}
+			custom_tooltip = VOL_can_adopt_elective_tooltip
+			set_country_flag = vol_constitutional_ready
+		}
+	}
+
+	VOL_ruthenian_liberty = {
+		icon = mission_eastern_european_city
+		position = 13
+		required_missions = { VOL_constitutional_compact }
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = vol_constitutional_ready_req_tt
+				vol_has_constitutional_ready = yes
+			}
+			stability = 2
+			legitimacy_equivalent = 90
+			prestige = 50
+		}
+		effect = {
+			add_country_modifier = {
+				name = vol_golden_liberty
+				duration = -1
+			}
+			add_prestige = 20
+			add_legitimacy_equivalent = { amount = 10 republican_tradition = 5 }
+		}
+	}
+}
+
+VOL_ostroh_learning_slot4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		tag = VOL
+	}
+	has_country_shield = yes
+
+	VOL_church_relations = {
+		icon = promote_the_patriarchate
+		position = 10
+		required_missions = { VOL_choose_development_path }
+		trigger = {
+			if = {
+				limit = { has_estate = estate_church }
+				estate_loyalty = {
+					estate = estate_church
+					loyalty = 60
+				}
+			}
+			religious_unity = 0.80
+		}
+		effect = {
+			add_country_modifier = {
+				name = vol_church_support
+				duration = 7300
+			}
+			if = {
+				limit = { has_estate = estate_church }
+				add_estate_loyalty = {
+					estate = estate_church
+					loyalty = 10
+				}
+			}
+		}
+	}
+
+	VOL_university_expansion = {
+		icon = mission_early_modern_university
+		position = 11
+		required_missions = { VOL_church_relations }
+		provinces_to_highlight = {
+			province_id = 2962
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { development = 15 }
+				AND = {
+					NOT = { has_building = temple }
+					NOT = { has_building = cathedral }
+					NOT = { has_building = university }
+				}
+			}
+		}
+		trigger = {
+			# Constitutional realms still need the Sejm that funds the college;
+			# imperial realms found it by court patronage instead.
+			OR = {
+				west_ukraine_austrian_path = yes
+				custom_trigger_tooltip = {
+					tooltip = vol_sejm_established_req_tt
+					vol_has_sejm_established = yes
+				}
+			}
+			owns_core_province = 2962 # Rowne (Ostroh)
+			2962 = {
+				development = 15
+				OR = {
+					has_building = temple
+					has_building = cathedral
+					has_building = university
+				}
+			}
+			OR = {
+				is_year = 1576
+				has_institution = printing_press
+				2962 = { has_building = university }
+			}
+			OR = {
+				treasury = 100
+				hidden_trigger = { 2962 = { has_province_flag = rip_ostroh_academy_established } }
+			}
+			if = { limit = { has_dlc = "Rule Britannia" } innovativeness = 5 }
+		}
+		effect = {
+			set_country_flag = vol_ostroh_academy_founded
+			if = {
+				limit = { 2962 = { NOT = { has_province_flag = rip_ostroh_academy_established } } }
+				add_treasury = -100
+				2962 = {
+					set_province_flag = rip_ostroh_academy_established
+					if = {
+						limit = { NOT = { has_building = university } }
+						add_building = university
+					}
+					else = {
+						add_base_tax = 2
+					}
+					add_province_modifier = {
+						name = vol_center_of_learning
+						duration = -1
+					}
+				}
+				add_country_modifier = {
+					name = vol_educational_reform
+					duration = 9125
+				}
+				country_event = { id = vol_path_events.8 }
+			}
+		}
+	}
+
+	VOL_renaissance_court = {
+		icon = law_of_the_pious
+		position = 12
+		required_missions = { VOL_university_expansion }
+		provinces_to_highlight = {
+			province_id = 2962
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { development = 20 }
+				NOT = { has_building = university }
+			}
+		}
+		trigger = {
+			owns_core_province = 2962 # Rowne (Ostroh)
+			2962 = {
+				has_building = university
+				development = 20
+			}
+			has_institution = printing_press
+			OR = {
+				is_year = 1581
+				advisor = theologian
+				advisor = philosopher
+			}
+			religious_unity = 0.85
+			if = { limit = { has_dlc = "Rule Britannia" } innovativeness = 10 }
+		}
+		effect = {
+			set_country_flag = vol_ostroh_bible_printed
+			if = {
+				limit = { 2962 = { NOT = { has_province_modifier = vol_ostroh_printing_house } } }
+				2962 = {
+					add_base_tax = 2
+					add_base_production = 2
+					add_province_modifier = {
+						name = vol_ostroh_printing_house
+						duration = -1
+					}
+				}
+				add_country_modifier = {
+					name = vol_cultural_flowering
+					duration = 10950
+				}
+				add_country_modifier = {
+					name = vol_ostroh_bible_legacy
+					duration = -1
+				}
+				country_event = { id = vol_path_events.9 }
+			}
+		}
+	}
+
+	VOL_education_edict = {
+		icon = religious_resolution
+		position = 13
+		required_missions = { VOL_renaissance_court }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 280
+				province_id = 2961
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				AND = {
+					NOT = { has_building = university }
+					NOT = { development = 20 }
+				}
+			}
+		}
+		trigger = {
+			mission_completed = VOL_renaissance_court
+			num_of_owned_provinces_with = {
+				value = 5
+				development = 15
+			}
+			OR = {
+				280 = {
+					owned_by = ROOT
+					OR = {
+						has_building = university
+						development = 20
+					}
+				}
+				2961 = {
+					owned_by = ROOT
+					OR = {
+						has_building = university
+						development = 20
+					}
+				}
+				num_of_owned_provinces_with = {
+					value = 2
+					has_building = university
+				}
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = vol_enlightened_realm
+				duration = -1
+			}
+			add_adm_power = 100
+			add_prestige = 20
+		}
+	}
+}
+
+VOL_synergy_missions_slot5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		tag = VOL
+	}
+	has_country_shield = yes
+
+	VOL_choose_development_path = {
+		icon = mission_empire
+		position = 9
+		required_missions = { }
+		trigger = {
+			mission_completed = VOL_renaissance_mission
+			is_at_war = no
+			stability = 1
+			total_development = 120
+		}
+		effect = {
+			country_event = { id = vol_path_events.1 }
+			custom_tooltip = VOL_choose_path_tooltip
+		}
+	}
+
+	VOL_prosperity = {
+		icon = austria_prospers
+		position = 10
+		required_missions = { VOL_choose_development_path }
+		provinces_to_highlight = {
+			owned_by = ROOT
+			OR = {
+				area = volhynia_area
+				area = red_ruthenia_area
+				area = podolia_volhynia_area
+			}
+			OR = {
+				NOT = { development = 12 }
+				devastation = 1
+			}
+		}
+		trigger = {
+			# Eight of twelve at 12 development. Ten at 15 asked for most of the
+			# heartland to be built out before the path-choice finale, which
+			# read as a gate rather than a milestone.
+			num_of_owned_provinces_with = {
+				value = 8
+				OR = {
+					area = volhynia_area
+					area = red_ruthenia_area
+					area = podolia_volhynia_area
+				}
+				development = 12
+				NOT = { devastation = 1 }
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = vol_prosperous_realm
+				duration = 9125
+			}
+			if = {
+				limit = { west_ukraine_austrian_path = yes }
+				add_mercantilism = 3
+			}
+			else_if = {
+				limit = { west_ukraine_constitutional_path = yes }
+				add_years_of_income = 1.0
+			}
+		}
+	}
+
+	VOL_religious_settlement = {
+		icon = rip_gfx_mission_confessional_balance_icon
+		position = 11
+		required_missions = { VOL_prosperity }
+		trigger = {
+			religious_unity = 0.90
+			OR = {
+				mission_completed = VOL_manage_minorities
+				mission_completed = VOL_manage_magnates
+			}
+		}
+		effect = {
+			add_country_modifier = {
+				name = vol_religious_harmony
+				duration = 10950
+			}
+			if = {
+				limit = { west_ukraine_austrian_path = yes }
+				rip_faith_mission_resource_effect = { PA = 0.1 GC = 0.03 PI = 20 ADM = 25 }
+			}
+			else_if = {
+				limit = { west_ukraine_constitutional_path = yes }
+				if = {
+					limit = {
+						OR = {
+							religion = orthodox
+							religion = russian_orthodox
+							religion = greek_catholic
+						}
+					}
+					rip_grant_authority_effect = { PA = 0.1 GC = 0.03 }
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion = protestant
+							religion = anglican
+							religion = hussite
+							religion = jewish
+						}
+					}
+					add_church_power = 50
+				}
+				else = { rip_faith_mission_resource_effect = { PA = 0.1 GC = 0.03 PI = 25 ADM = 25 } }
+			}
+		}
+	}
+
+	VOL_ruthenian_hegemony = {
+		icon = a_roman_empire
+		position = 12
+		required_missions = { VOL_religious_settlement }
+		trigger = {
+			total_development = 400
+			army_size = 40
+			OR = {
+				government_rank = 3
+				AND = {
+					prestige = 75
+					legitimacy_equivalent = 90
+				}
+			}
+			OR = {
+				mission_completed = VOL_dynastic_marriages
+				has_country_modifier = vol_golden_liberty
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+			add_country_modifier = {
+				name = vol_ruthenian_empire
+				duration = -1
+			}
+			set_country_flag = vol_empire_proclaimed
+			add_prestige = 30
+		}
+	}
+
+	VOL_ruthenia_triumphant = {
+		icon = a.e.i.o.u.
+		position = 13
+		required_missions = { }
+		trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = vol_imperial_triumph_req_tt
+					west_ukraine_austrian_path = yes
+					vol_has_empire_proclaimed = yes
+					total_development = 600
+					is_great_power = yes
+					OR = { num_of_royal_marriages = 3 diplomatic_reputation = 3 }
+					num_of_subjects = 2
+				}
+				custom_trigger_tooltip = {
+					tooltip = vol_constitutional_triumph_req_tt
+					west_ukraine_constitutional_path = yes
+					mission_completed = VOL_religious_settlement
+					has_country_modifier = vol_golden_liberty
+					total_development = 600
+					is_great_power = yes
+					stability = 3
+					legitimacy_equivalent = 95
+				}
+			}
+		}
+		effect = {
+			add_prestige = 50
+			add_legitimacy_equivalent = { amount = 25 republican_tradition = 10 }
+			# Capstone - clears every lower rung of the governance ladder so the
+			# final bonus stands alone rather than stacking on its own ancestry
+			remove_country_modifier = vol_magnate_support
+			remove_country_modifier = vol_constitutional_focus
+			remove_country_modifier = vol_ruthenian_sejm
+			remove_country_modifier = vol_successful_reform
+			remove_country_modifier = vol_constitutional_framework
+			if = {
+				limit = { west_ukraine_austrian_path = yes }
+				add_country_modifier = {
+					name = vol_imperial_triumph
+					duration = -1
+				}
+			}
+			else_if = {
+				limit = { west_ukraine_constitutional_path = yes }
+				add_country_modifier = {
+					name = vol_constitutional_triumph
+					duration = -1
+				}
+			}
+			custom_tooltip = VOL_ruthenia_triumphant_tooltip
+		}
+	}
+}

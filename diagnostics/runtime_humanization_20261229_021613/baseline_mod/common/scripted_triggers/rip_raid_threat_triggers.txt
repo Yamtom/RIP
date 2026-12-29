@@ -1,0 +1,167 @@
+# Raid threat defences (common/scripted_effects/rip_raid_threat_effects.txt).
+
+# Province scope: works, watches or settlements that keep a raid from running
+# wild here. The union of the protections the raid events already honour.
+rip_raid_province_is_guarded = {
+	OR = {
+		has_province_modifier = steppe_border_defense
+		has_province_modifier = zasechnaya_cherta_province
+		has_province_modifier = rip_church_frontier_watch
+		has_province_modifier = rip_watchtower_line
+		has_province_modifier = rip_settled_watch
+		has_province_modifier = glinski_tatar_settlement
+		has_province_modifier = jagoldai_horde_settlement
+		has_province_modifier = lipka_tatar_settlement
+		owner = {
+			OR = {
+				has_country_modifier = tatar_border_defense
+				has_country_modifier = zasechnaya_cherta
+				has_country_modifier = rip_steppe_patrols
+			}
+		}
+	}
+}
+
+# Country scope: patrols, anti-raid works or an organised border defence.
+rip_raid_threat_has_patrols = {
+	OR = {
+		has_country_modifier = mobile_anti_raid_patrols
+		has_country_modifier = anti_raid_fortifications
+		has_country_modifier = zasechnaya_cherta
+		has_country_modifier = rip_steppe_patrols
+		has_country_modifier = tatar_border_defense
+	}
+}
+
+# Country scope, ROOT = this country: a fort that looks at a foreign city.
+rip_raid_threat_has_frontier_fort = {
+	any_owned_province = {
+		fort_level = 1
+		any_neighbor_province = {
+			is_city = yes
+			NOT = { owned_by = ROOT }
+		}
+	}
+}
+
+# Country scope, ROOT = raider: a neighbor with an exposed city across ROOT's border,
+# no alliance/subject bond, no truce, and no active steppe truce/tribute shield.
+rip_raid_valid_land_target_country = {
+	NOT = { alliance_with = ROOT }
+	NOT = { is_subject_of = ROOT }
+	NOT = { overlord_of = ROOT }
+	NOT = { truce_with = ROOT }
+	NOT = { has_country_modifier = protected_from_raids }
+	NOT = { has_country_modifier = south_steppe_compact }
+	any_owned_province = {
+		is_city = yes
+		any_neighbor_province = {
+			owned_by = ROOT
+		}
+	}
+}
+
+# Country scope, ROOT = raider: a valid raid neighbor holding at least one rich city.
+rip_raid_valid_deep_target_country = {
+	rip_raid_valid_land_target_country = yes
+	any_owned_province = {
+		is_city = yes
+		development = 10
+	}
+}
+
+# Country scope, ROOT = steppe raider: a valid yasyr captive-raid neighbor.
+rip_raid_valid_yasyr_target_country = {
+	rip_raid_valid_land_target_country = yes
+	OR = {
+		religion_group = christian
+		tag = PLC
+		tag = MOS
+		tag = RUS
+	}
+}
+
+# Country scope, ROOT = raider: target's frontier against ROOT is guarded by patrols,
+# a Border Watch line, an abatis/settlement, or a border fort.
+rip_raid_target_border_is_fortified_or_watched = {
+	OR = {
+		rip_raid_threat_has_patrols = yes
+		rip_raid_threat_has_frontier_fort = yes
+		any_owned_province = {
+			is_city = yes
+			any_neighbor_province = {
+				owned_by = ROOT
+			}
+			OR = {
+				fort_level = 1
+				rip_raid_province_is_guarded = yes
+			}
+		}
+	}
+}
+
+# Country scope, ROOT = victim seeking retaliation: a neighbor that raided ROOT.
+rip_raid_can_counter_raid_country = {
+	NOT = { alliance_with = ROOT }
+	NOT = { is_subject_of = ROOT }
+	NOT = { overlord_of = ROOT }
+	NOT = { truce_with = ROOT }
+	OR = {
+		reverse_has_opinion_modifier = {
+			who = ROOT
+			modifier = opinion_raided_by
+		}
+		reverse_has_opinion_modifier = {
+			who = ROOT
+			modifier = opinion_slave_raid
+		}
+		reverse_has_opinion_modifier = {
+			who = ROOT
+			modifier = insulted
+		}
+	}
+	any_owned_province = {
+		is_city = yes
+		any_neighbor_province = {
+			owned_by = ROOT
+		}
+	}
+}
+
+# Country scope: owners that can establish or maintain the Crimean yasyr market in Kaffa (285).
+# Safe to call both from country scope and from owner = { ... } in province scope.
+rip_kaffa_yasyr_market_owner_trigger = {
+	exists = yes
+	OR = {
+		tag = CRI
+		AND = {
+			was_tag = CRI
+			OR = {
+				has_reform = steppe_horde
+				has_reform = great_mongol_state_reform
+				NOT = { has_country_flag = rip_cri_kaffa_marts_curbed }
+			}
+		}
+		has_reform = steppe_horde
+		has_reform = great_mongol_state_reform
+		AND = {
+			tag = TUR
+			OR = {
+				NOT = { exists = CRI }
+				CRI = { is_subject_of = TUR }
+			}
+		}
+		AND = {
+			tag = GEN
+			exists = CRI
+		}
+	}
+	NOT = {
+		AND = {
+			OR = { tag = CRI was_tag = CRI }
+			has_country_flag = rip_cri_kaffa_marts_curbed
+			NOT = { has_reform = steppe_horde }
+			NOT = { has_reform = great_mongol_state_reform }
+		}
+	}
+}

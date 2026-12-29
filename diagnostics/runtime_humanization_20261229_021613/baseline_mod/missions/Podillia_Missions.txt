@@ -1,0 +1,1420 @@
+# PDL | Podillia, including its cooperation with Halych.
+
+PDL_missions_1_carpathian = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		tag = PDL
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	PDL_declare_independence = {
+		icon = mission_monarch_in_throne_room
+		required_missions = { }
+		position = 1
+
+		provinces_to_highlight = { }
+
+		trigger = {
+			is_subject = no
+			tag = PDL
+		}
+
+		effect = {
+			add_legitimacy = 20
+			podolia_volhynia_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+			red_ruthenia_area = {
+				limit = {
+					NOT = { is_core = ROOT }
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+
+		ai_weight = {
+			factor = 500
+		}
+	}
+
+	PDL_fortify_podillia = {
+		icon = rip_gfx_mission_frontier_fortress_icon
+		required_missions = { PDL_declare_independence }
+		position = 2
+		provinces_to_highlight = {
+			province_id = 281
+			NOT = { owned_by = ROOT }
+		}
+
+		trigger = {
+			281 = { owned_by = ROOT }
+		}
+
+		effect = {
+			add_prestige = 20
+			2405 = { # Bendery
+				if = {
+					limit = {
+						NOT = { is_permanent_claim = ROOT }
+						NOT = { is_core = ROOT }
+					}
+					add_permanent_claim = ROOT
+				}
+			}
+		}
+
+		ai_weight = {
+			factor = 500
+		}
+	}
+
+	PDL_khotyn_fortress = {
+		icon = mission_non-western_soldiers
+		required_missions = { PDL_fortify_podillia }
+		position = 3
+
+		provinces_to_highlight = {
+			province_id = 281
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { OR = { has_building = fort_15th has_building = fort_16th has_building = fort_17th has_building = fort_18th } }
+			}
+		}
+
+		# fort_17th only unlocks around 1648, which stalled the whole first
+		# column behind this row for two centuries; the Khotyn of 1621 was a
+		# sixteenth-century trace italienne anyway.
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = rip_pdl_khotyn_fort_tt
+				281 = { owned_by = ROOT }
+				281 = { OR = { has_building = fort_15th has_building = fort_16th has_building = fort_17th has_building = fort_18th } }
+			}
+		}
+
+		effect = {
+			add_army_tradition = 2
+			281 = {
+				add_base_manpower = 2
+				if = {
+					limit = {
+						NOT = { has_building = barracks }
+						NOT = { has_building = training_fields }
+					}
+					add_building = barracks
+				}
+				else = {
+					add_base_manpower = 2
+				}
+			}
+			if = {
+				limit = {
+					281 = {
+						NOT = { province_has_center_of_trade_of_level = 1 }
+					}
+				}
+				281 = {
+					center_of_trade = 1
+				}
+			}
+		}
+
+		ai_weight = {
+			factor = 500
+		}
+	}
+
+	PDL_kamianets_capital = {
+		icon = mission_eastern_european_city
+		required_missions = { PDL_khotyn_fortress }
+		position = 4
+
+		provinces_to_highlight = {
+			province_id = 281
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { development = 18 }
+				AND = {
+					NOT = { has_building = barracks }
+					NOT = { has_building = training_fields }
+				}
+				AND = {
+					NOT = { has_building = regimental_camp }
+					NOT = { has_building = conscription_center }
+					NOT = { has_building = courthouse }
+					NOT = { has_building = town_hall }
+				}
+			}
+		}
+
+		trigger = {
+			281 = {
+				owned_by = ROOT
+				development = 18
+				OR = {
+					has_building = barracks
+					has_building = training_fields
+				}
+				OR = {
+					has_building = regimental_camp
+					has_building = conscription_center
+					has_building = courthouse
+					has_building = town_hall
+				}
+			}
+		}
+
+		effect = {
+			add_army_tradition = 10
+			281 = {
+				add_base_manpower = 2
+				add_base_tax = 1
+				add_province_modifier = {
+					name = pdl_kamianets_citadel
+					duration = -1
+				}
+			}
+		}
+
+		ai_weight = {
+			factor = 500
+		}
+	}
+
+	PDL_withstand_ottoman_threat = {
+		icon = mission_non-western_soldiers
+		required_missions = { PDL_kamianets_capital }
+		position = 5
+
+		provinces_to_highlight = {
+			OR = {
+				area = podolia_volhynia_area
+				area = red_ruthenia_area
+				area = moldavia_area
+				area = yedisan_area
+			}
+			NOT = { owned_by = ROOT }
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				OR = {
+					area = podolia_volhynia_area
+					area = red_ruthenia_area
+					area = moldavia_area
+					area = yedisan_area
+				}
+				value = 6
+			}
+			if = {
+				limit = {
+					exists = TUR
+				}
+				custom_trigger_tooltip = {
+					tooltip = pdl_ottoman_strength
+					army_strength = {
+						who = TUR
+						value = 0.5
+					}
+				}
+			}
+			else = {
+				army_size = 80
+			}
+		}
+
+		effect = {
+			add_mil_power = 200
+			add_prestige = 25
+			add_country_modifier = {
+				name = pdl_ottoman_resistance
+				duration = 5475
+			}
+		}
+
+		ai_weight = {
+			factor = 75
+		}
+	}
+}
+
+PDL_missions_2_frontier = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		tag = PDL
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	PDL_recruit_cossacks = {
+		icon = mission_cossack_cavalry
+		required_missions = { }
+		position = 1
+
+		provinces_to_highlight = {
+			area = podolia_volhynia_area
+		}
+
+		trigger = {
+			num_of_cavalry = 10
+			prestige = 20
+			if = {
+				limit = { has_estate = estate_cossacks }
+				estate_loyalty = { estate = estate_cossacks loyalty = 40 }
+			}
+			else = {
+				# Local frontier service remains available without the estate or its DLC.
+				owns = 281
+				stability = 1
+				mil_power = 50
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { NOT = { has_estate = estate_cossacks } }
+				add_mil_power = -50
+			}
+			set_country_flag = pdl_cossack_recruited
+			add_country_modifier = {
+				name = pdl_cossack_integration
+				duration = 9125
+			}
+
+			every_owned_province = {
+				limit = {
+					area = podolia_volhynia_area
+				}
+				add_province_modifier = {
+					name = pdl_cossack_settlement
+					duration = -1
+				}
+			}
+		}
+
+		ai_weight = {
+			factor = 120
+		}
+	}
+
+	PDL_steppe_mastery = {
+		icon = mission_cossack_cavalry
+		required_missions = { PDL_recruit_cossacks }
+		position = 2
+
+		provinces_to_highlight = {
+			OR = {
+				area = podolia_volhynia_area
+				area = yedisan_area
+				area = zaporizhia_area
+			}
+		}
+
+		trigger = {
+			has_country_flag = pdl_cossack_recruited
+			cavalry_fraction = 0.40
+			owns = 281
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = pdl_steppe_masters
+				duration = -1
+			}
+			yedisan_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	PDL_host_assembly = {
+		icon = rip_gfx_mission_cossack_rada_icon
+		required_missions = { PDL_steppe_mastery }
+		position = 3
+
+		provinces_to_highlight = {
+			OR = {
+				area = yedisan_area
+				area = zaporizhia_area
+			}
+			NOT = { owned_by = ROOT }
+		}
+
+		trigger = {
+			has_country_flag = pdl_cossack_recruited
+			has_estate = estate_cossacks
+			estate_loyalty = {
+				estate = estate_cossacks
+				loyalty = 60
+			}
+			estate_influence = {
+				estate = estate_cossacks
+				influence = 30
+			}
+			army_tradition = 30
+			num_of_owned_provinces_with = {
+				OR = {
+					area = yedisan_area
+					area = zaporizhia_area
+				}
+				value = 2
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = pdl_cossack_host
+				duration = -1
+			}
+			change_estate_land_share = {
+				estate = estate_cossacks
+				share = 5
+			}
+			add_estate_loyalty = {
+				estate = estate_cossacks
+				loyalty = 10
+			}
+			add_years_of_income = 1
+		}
+
+		ai_weight = {
+			factor = 80
+		}
+	}
+
+	PDL_secure_crimea_raids = {
+		icon = mission_sca_lit_conquer_crimea
+		required_missions = { PDL_host_assembly }
+		position = 4
+
+		trigger = {
+			has_country_flag = pdl_cossack_recruited
+			num_of_cavalry = 15
+			prestige = 40
+		}
+
+		effect = {
+			crimea_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+
+			add_country_modifier = {
+				name = pdl_crimea_raids
+				duration = 5475
+			}
+		}
+
+		ai_weight = {
+			factor = 75
+		}
+	}
+}
+
+PDL_missions_3_magnate = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		tag = PDL
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	PDL_magnate_authority = {
+		icon = mission_noble_council
+		required_missions = { }
+		position = 1
+
+		provinces_to_highlight = { }
+
+		trigger = {
+			legitimacy = 40
+		}
+
+		effect = {
+			add_legitimacy = 15
+			add_prestige = 10
+		}
+
+		ai_weight = {
+			factor = 75
+		}
+	}
+
+	PDL_kamianets_development = {
+		icon = mission_eastern_european_city
+		required_missions = { PDL_magnate_authority }
+		position = 2
+
+		provinces_to_highlight = {
+			province_id = 281
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { development = 15 }
+				AND = {
+					NOT = { has_building = marketplace }
+					NOT = { has_building = trade_depot }
+					NOT = { has_building = stock_exchange }
+				}
+				AND = {
+					NOT = { has_building = workshop }
+					NOT = { has_building = counting_house }
+				}
+			}
+		}
+
+		trigger = {
+			281 = {
+				owned_by = ROOT
+				development = 15
+				OR = {
+					has_building = marketplace
+					has_building = trade_depot
+					has_building = stock_exchange
+				}
+				OR = {
+					has_building = workshop
+					has_building = counting_house
+				}
+			}
+		}
+
+		effect = {
+			281 = {
+				add_base_production = 2
+				add_base_tax = 1
+				if = {
+					limit = {
+						NOT = { province_has_center_of_trade_of_level = 2 }
+					}
+					center_of_trade = 2
+				}
+				else = {
+					add_base_production = 2
+				}
+			}
+			if = {
+				limit = { has_estate = estate_burghers }
+				add_estate_loyalty = {
+					estate = estate_burghers
+					loyalty = 10
+				}
+			}
+		}
+
+		ai_weight = {
+			factor = 75
+		}
+	}
+
+	PDL_podillian_granaries = {
+		icon = rip_gfx_mission_ruthenian_granaries_icon
+		required_missions = { PDL_kamianets_development }
+		position = 3
+
+		provinces_to_highlight = {
+			OR = {
+				area = podolia_volhynia_area
+				area = red_ruthenia_area
+				area = west_dniepr_area
+				area = east_dniepr_area
+				area = volhynia_area
+			}
+			OR = {
+				trade_goods = grain
+				trade_goods = livestock
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { development = 10 }
+			}
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				OR = {
+					area = podolia_volhynia_area
+					area = red_ruthenia_area
+					area = west_dniepr_area
+					area = east_dniepr_area
+					area = volhynia_area
+				}
+				OR = {
+					trade_goods = grain
+					trade_goods = livestock
+				}
+				development = 10
+				value = 4
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = pdl_breadbasket
+				duration = -1
+			}
+		}
+
+		ai_weight = {
+			factor = 75
+		}
+	}
+
+	PDL_merchant_networks = {
+		icon = mission_dominate_home_trade_node
+		required_missions = { PDL_podillian_granaries }
+		position = 4
+
+		provinces_to_highlight = {
+			province_id = 281
+		}
+
+		trigger = {
+			281 = { owned_by = ROOT }
+			281 = { is_strongest_trade_power = ROOT }
+		}
+
+		effect = {
+			add_mercantilism = 5
+			if = {
+				limit = {
+					281 = {
+						province_has_center_of_trade_of_level = 1
+						NOT = { province_has_center_of_trade_of_level = 3 }
+					}
+				}
+				281 = {
+					add_center_of_trade_level = 1
+				}
+			}
+			else = {
+				add_treasury = 150
+			}
+		}
+
+		ai_weight = {
+			factor = 75
+		}
+	}
+
+	PDL_magnate_sejm = {
+		icon = mission_noble_council
+		required_missions = { PDL_merchant_networks }
+		position = 5
+
+		provinces_to_highlight = {
+			OR = {
+				area = podolia_volhynia_area
+				area = red_ruthenia_area
+				area = west_dniepr_area
+				area = east_dniepr_area
+				area = volhynia_area
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { development = 15 }
+			}
+		}
+
+		trigger = {
+			num_of_owned_provinces_with = {
+				OR = {
+					area = podolia_volhynia_area
+					area = red_ruthenia_area
+					area = west_dniepr_area
+					area = east_dniepr_area
+					area = volhynia_area
+				}
+				development = 15
+				value = 4
+			}
+			if = {
+				limit = { has_estate = estate_nobles }
+				estate_loyalty = {
+					estate = estate_nobles
+					loyalty = 60
+				}
+				estate_influence = {
+					estate = estate_nobles
+					influence = 40
+				}
+			}
+			else = {
+				stability = 2
+				legitimacy_equivalent = 80
+			}
+			adm_power = 50
+		}
+
+		effect = {
+			add_adm_power = -50
+			add_prestige = 20
+			country_event = { id = podillia_events.13 }
+		}
+
+		ai_weight = {
+			factor = 110
+		}
+	}
+
+	PDL_dniester_granaries = {
+		icon = rip_gfx_mission_ruthenian_granaries_icon
+		required_missions = { PDL_magnate_sejm }
+		position = 6
+
+		provinces_to_highlight = {
+			country_or_non_sovereign_subject_holds = ROOT
+			OR = {
+				trade_goods = grain
+				trade_goods = livestock
+			}
+			NOT = { has_production_building_trigger = yes }
+		}
+
+		trigger = {
+			num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+				OR = {
+					trade_goods = grain
+					trade_goods = livestock
+				}
+				has_production_building_trigger = yes
+				value = 6
+			}
+			OR = {
+				trading_part = {
+					trade_goods = grain
+					value = 0.08
+				}
+				production_leader = {
+					trade_goods = grain
+					value = yes
+				}
+				281 = {
+					owned_by = ROOT
+					base_production = 10
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = pdl_dniester_granary_network
+				duration = 9125
+			}
+			add_dip_power = 50
+			add_years_of_income = 0.5
+		}
+
+		ai_weight = {
+			factor = 90
+		}
+	}
+}
+
+PDL_missions_4_expansion_column = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		tag = PDL
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	PDL_unite_podillia = {
+		icon = mission_unite_home_region
+		required_missions = { }
+		position = 1
+
+		provinces_to_highlight = {
+			area = podolia_volhynia_area
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			podolia_volhynia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_prestige = 20
+			add_adm_power = 50
+			add_dip_power = 50
+
+			podolia_volhynia_area = {
+				limit = {
+					owned_by = ROOT
+				}
+				add_local_autonomy = -10
+				add_nationalism = -5
+			}
+		}
+
+		ai_weight = {
+			factor = 200
+		}
+	}
+
+	PDL_conquer_red_ruthenia = {
+		icon = mission_conquer_50_development
+		required_missions = { PDL_unite_podillia }
+		position = 2
+
+		provinces_to_highlight = {
+			area = red_ruthenia_area
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			red_ruthenia_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_prestige = 15
+
+			west_dniepr_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+
+		ai_weight = {
+			factor = 180
+		}
+	}
+
+	PDL_expand_eastward = {
+		icon = mission_eastern_european_city
+		required_missions = { PDL_conquer_red_ruthenia }
+		position = 3
+
+		provinces_to_highlight = {
+			area = west_dniepr_area
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			west_dniepr_area = {
+				type = all
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+		}
+
+		effect = {
+			add_mil_power = 100
+
+			east_dniepr_area = {
+				limit = {
+					NOT = { is_permanent_claim = ROOT }
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+
+		ai_weight = {
+			factor = 160
+		}
+	}
+
+	PDL_grand_podillia = {
+		icon = mission_eastern_european_city
+		required_missions = { }
+		position = 4
+
+		trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = pdl_grand_carpathian_tt
+					has_country_flag = pdl_carpathian_path
+					mission_completed = PDL_withstand_ottoman_threat
+					281 = { owned_by = ROOT development = 25 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = pdl_grand_frontier_tt
+					has_country_flag = pdl_frontier_path
+					mission_completed = PDL_host_assembly
+					mission_completed = PDL_secure_crimea_raids
+				}
+				custom_trigger_tooltip = {
+					tooltip = pdl_grand_magnate_tt
+					has_country_flag = pdl_magnate_path
+					mission_completed = PDL_dniester_granaries
+					has_estate = estate_magnates
+					estate_loyalty = { estate = estate_magnates loyalty = 60 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = pdl_grand_expansion_tt
+					mission_completed = PDL_expand_eastward
+					east_dniepr_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+			}
+		}
+
+		effect = {
+			set_country_flag = pdl_grand_podillia
+			add_prestige = 30
+			add_stability = 1
+		}
+
+		ai_weight = {
+			factor = 150
+		}
+	}
+}
+
+PDL_missions_5_culture = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		tag = PDL
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	PDL_religious_tolerance = {
+		icon = rip_gfx_mission_confessional_balance_icon
+		required_missions = { }
+		position = 1
+
+		trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = pdl_positive_heretic_tolerance_tt
+					has_global_modifier_value = {
+						which = tolerance_heretic
+						value = 1
+					}
+				}
+				has_estate_privilege = estate_burghers_enforced_interfaith_dialogue
+				has_reform = pdl_religious_tolerance_reform
+				has_reform = pdl_kamianets_concordat_reform
+				has_country_modifier = pdl_religious_tolerance
+				has_idea_group = humanist_ideas
+			}
+			OR = {
+				any_owned_province = {
+					NOT = { religion = ROOT }
+				}
+				religious_unity = 0.85
+			}
+			stability = 1
+		}
+
+		effect = {
+			set_country_flag = pdl_tolerance_path
+			add_country_modifier = {
+				name = pdl_tolerance_edict
+				duration = 7300
+			}
+			if = {
+				limit = { has_estate = estate_burghers }
+				add_estate_loyalty = {
+					estate = estate_burghers
+					loyalty = 10
+				}
+			}
+			if = {
+				limit = { has_estate = estate_church }
+				add_estate_loyalty = {
+					estate = estate_church
+					loyalty = -5
+				}
+			}
+		}
+
+		ai_weight = {
+			factor = 100
+		}
+	}
+
+	PDL_jewish_communities = {
+		icon = mission_eastern_european_city
+		required_missions = { PDL_religious_tolerance }
+		position = 2
+
+		trigger = {
+			has_country_flag = pdl_tolerance_path
+			capital_scope = {
+				development = 18
+			}
+			treasury = 75
+			OR = {
+				has_country_modifier = pdl_jewish_protection
+				has_country_modifier = jewish_merchant_charters
+				has_country_flag = pdl_four_communities_chartered
+				has_estate_privilege = estate_jewish_tax_farmers
+				has_estate_privilege = estate_jewish_loan_banks
+				has_estate_privilege = estate_jewish_kahal_autonomy
+				has_estate_privilege = estate_burghers_enforced_interfaith_dialogue
+				AND = {
+					has_estate = estate_burghers
+					estate_loyalty = {
+						estate = estate_burghers
+						loyalty = 60
+					}
+					custom_trigger_tooltip = {
+						tooltip = pdl_non_negative_heathen_tolerance_tt
+						has_global_modifier_value = {
+							which = tolerance_heathen
+							value = 1
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_treasury = -75
+			set_country_flag = pdl_jewish_communities_established
+			add_country_modifier = {
+				name = pdl_kahal_town_charters
+				duration = -1
+			}
+			if = {
+				limit = { NOT = { has_country_modifier = jewish_merchant_charters } }
+				add_country_modifier = {
+					name = jewish_merchant_charters
+					duration = 7300
+				}
+			}
+		}
+
+		ai_weight = {
+			factor = 90
+		}
+	}
+
+	PDL_confessional_equilibrium = {
+		icon = rip_gfx_mission_confessional_balance_icon
+		required_missions = { PDL_jewish_communities }
+		position = 3
+
+		trigger = {
+			has_country_flag = pdl_tolerance_path
+			religious_unity = 0.80
+			custom_trigger_tooltip = {
+				tooltip = pdl_confessional_coexistence_tt
+				OR = {
+					AND = {
+						num_of_owned_provinces_with = {
+							NOT = { religion = ROOT }
+							NOT = { unrest = 1 }
+							value = 2
+						}
+						has_global_modifier_value = {
+							which = tolerance_heretic
+							value = 2
+						}
+					}
+					AND = {
+						has_global_modifier_value = {
+							which = tolerance_heretic
+							value = 2
+						}
+						has_global_modifier_value = {
+							which = tolerance_heathen
+							value = 1
+						}
+						OR = {
+							has_reform = pdl_religious_tolerance_reform
+							has_reform = pdl_kamianets_concordat_reform
+							has_country_modifier = pdl_religious_tolerance
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = pdl_confessional_equilibrium_modifier
+				duration = -1
+			}
+			add_prestige = 15
+		}
+
+		ai_weight = {
+			factor = 85
+		}
+	}
+
+	PDL_cultural_renaissance = {
+		icon = mission_early_modern_university
+		required_missions = { PDL_confessional_equilibrium }
+		position = 4
+
+		trigger = {
+			has_country_flag = pdl_tolerance_path
+			has_institution = renaissance
+			capital_scope = {
+				development = 25
+				NOT = { unrest = 1 }
+			}
+			OR = {
+				num_accepted_cultures = 2
+				has_country_modifier = pdl_confessional_equilibrium_modifier
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = pdl_pluralist_renaissance
+				duration = -1
+			}
+			add_adm_power = 75
+			add_prestige = 20
+		}
+
+		ai_weight = {
+			factor = 80
+		}
+	}
+
+	PDL_kamianets_magdeburg_charters = {
+		icon = mission_ukr_magdeburg_laws
+		required_missions = { PDL_cultural_renaissance }
+		position = 5
+
+		provinces_to_highlight = {
+			OR = {
+				province_id = 281
+				AND = {
+					owned_by = ROOT
+					OR = {
+						NOT = { has_trade_building_trigger = yes }
+						NOT = { development = 12 }
+					}
+				}
+			}
+		}
+
+		trigger = {
+			281 = {
+				owned_by = ROOT
+				development = 16
+				has_trade_building_trigger = yes
+			}
+			num_of_owned_provinces_with = {
+				has_trade_building_trigger = yes
+				development = 12
+				value = 4
+			}
+			if = {
+				limit = { has_estate = estate_burghers }
+				estate_loyalty = {
+					estate = estate_burghers
+					loyalty = 60
+				}
+			}
+			else = {
+				mercantilism = 15
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = pdl_magdeburg_charters
+				duration = 9125
+			}
+			add_mercantilism = 3
+			281 = {
+				add_base_production = 2
+			}
+		}
+
+		ai_weight = {
+			factor = 80
+		}
+	}
+}
+
+# Slot 6 and 7 are not drawn by the mission window (it shows columns 1-5),
+# so the Galician pair and Khotyn now sit under the columns that have room.
+PDL_missions_galician_synergy = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		tag = PDL
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	PDL_galician_compact = {
+		icon = mission_alliances
+		required_missions = { }
+		position = 5
+		provinces_to_highlight = {
+			OR = {
+				province_id = 261
+				province_id = 2961
+			}
+			NOT = { country_or_non_sovereign_subject_holds = ROOT }
+		}
+
+		trigger = {
+			OR = {
+				AND = {
+					exists = HLC
+					HLC = { is_subject = no }
+					alliance_with = HLC
+				}
+				AND = {
+					exists = VOL
+					VOL = { is_subject = no }
+					alliance_with = VOL
+				}
+				AND = {
+					2961 = { country_or_non_sovereign_subject_holds = ROOT }
+					261 = { country_or_non_sovereign_subject_holds = ROOT }
+				}
+			}
+		}
+
+		effect = {
+			set_country_flag = pdl_galician_compact
+			add_prestige = 10
+			if = {
+				limit = { alliance_with = HLC }
+				add_trust = { who = HLC value = 10 mutual = yes }
+			}
+			else_if = {
+				limit = { alliance_with = VOL }
+				add_trust = { who = VOL value = 10 mutual = yes }
+			}
+			else = {
+				add_legitimacy_equivalent = { amount = 10 republican_tradition = 5 }
+			}
+			add_country_modifier = {
+				name = pdl_galician_compact_mod
+				duration = 5475
+			}
+		}
+
+		ai_weight = {
+			factor = 120
+		}
+	}
+
+	PDL_trade_corridor = {
+		icon = mission_dominate_home_trade_node
+		required_missions = { PDL_galician_compact }
+		position = 6
+		provinces_to_highlight = {
+			OR = {
+				province_id = 281
+				province_id = 2961
+			}
+		}
+
+		trigger = {
+			has_country_flag = pdl_galician_compact
+			281 = { country_or_non_sovereign_subject_holds = ROOT }
+			OR = {
+				AND = {
+					exists = HLC
+					HLC = {
+						is_subject = no
+						alliance_with = ROOT
+						owns = 2961
+					}
+				}
+				AND = {
+					exists = VOL
+					VOL = {
+						is_subject = no
+						alliance_with = ROOT
+						owns = 2961
+					}
+				}
+				2961 = {
+					country_or_non_sovereign_subject_holds = ROOT
+					OR = {
+						has_building = marketplace
+						has_building = trade_depot
+						has_building = stock_exchange
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_dip_power = 50
+			add_prestige = 15
+			281 = { add_base_production = 1 }
+			add_country_modifier = {
+				name = pdl_kamianets_lviv_corridor
+				duration = 7300
+			}
+		}
+
+		ai_weight = {
+			factor = 100
+		}
+	}
+}
+
+PDL_historical_khotyn_battle = {
+	slot = 4
+	generic = no
+	ai = yes
+	potential = {
+		tag = PDL
+		NOT = { map_setup = map_setup_random }
+	}
+	has_country_shield = yes
+
+	PDL_khotyn_siege = {
+		icon = rip_gfx_mission_frontier_fortress_icon
+		required_missions = { }
+		position = 5
+
+		provinces_to_highlight = {
+			province_id = 281
+		}
+
+		trigger = {
+			281 = {
+				owned_by = ROOT
+				controlled_by = ROOT
+				OR = {
+					has_building = fort_16th
+					has_building = fort_17th
+					has_building = fort_18th
+				}
+			}
+			if = {
+				limit = { exists = TUR }
+				custom_trigger_tooltip = {
+					tooltip = pdl_khotyn_ottoman_campaign_tt
+					OR = {
+						has_country_flag = pdl_repelled_ottoman_assault
+						AND = {
+							war_with = TUR
+							war_score_against = {
+								who = TUR
+								value = 10
+							}
+							281 = { controlled_by = ROOT }
+						}
+					}
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = pdl_khotyn_fallback_campaign_tt
+					OR = {
+						has_country_flag = pdl_repelled_ottoman_assault
+						has_country_flag = pdl_repelled_southern_assault
+						AND = {
+							is_at_war = yes
+							war_score = 25
+							281 = { controlled_by = ROOT }
+						}
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = pdl_khotyn_cossack_muster_tt
+				OR = {
+					alliance_with = ZAZ
+					alliance_with = HET
+					ZAZ = { is_subject_of = ROOT }
+					HET = { is_subject_of = ROOT }
+					AND = {
+						has_estate = estate_cossacks
+						estate_loyalty = {
+							estate = estate_cossacks
+							loyalty = 50
+						}
+						num_of_cavalry = 8
+					}
+					num_of_cavalry = 15
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = pdl_khotyn_coalition_tt
+				OR = {
+					alliance_with = POL
+					alliance_with = PLC
+					alliance_with = LIT
+					alliance_with = HLC
+					alliance_with = VOL
+					alliance_with = VLN
+					alliance_with = KIE
+					alliance_with = KRU
+					num_of_allies = 2
+				}
+			}
+		}
+
+		effect = {
+			add_mil_power = 150
+			if = {
+				limit = { has_estate = estate_cossacks }
+				add_estate_loyalty = {
+					estate = estate_cossacks
+					loyalty = 10
+				}
+			}
+			every_ally = {
+				limit = {
+					OR = {
+						tag = POL
+						tag = PLC
+						tag = LIT
+						tag = ZAZ
+						tag = HET
+						tag = HLC
+						tag = VOL
+						tag = VLN
+						tag = KIE
+						tag = KRU
+					}
+				}
+				add_trust = {
+					who = ROOT
+					value = 10
+				}
+				ROOT = {
+					add_trust = {
+						who = PREV
+						value = 10
+					}
+				}
+			}
+			country_event = { id = podillia_events.11 }
+		}
+
+		ai_weight = {
+			factor = 140
+		}
+	}
+}

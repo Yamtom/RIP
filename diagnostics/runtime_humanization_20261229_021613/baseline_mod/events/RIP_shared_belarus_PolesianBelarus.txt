@@ -1,0 +1,470 @@
+namespace = polesian_belarus
+
+country_event = {
+	id = polesian_belarus.1
+	title = polesian_belarus.1.t
+	desc = polesian_belarus.1.d
+	picture = LAND_MILITARY_eventPicture
+	trigger = {
+		NOT = { has_country_flag = rip_polesian_event_1_resolved }
+		OR = {
+			tag = RPS
+			tag = TRV
+			primary_culture = ruthenian
+		}
+		any_owned_province = {
+			has_terrain = marsh
+		}
+		NOT = {
+			has_country_modifier = polesian_marsh_tactics
+		}
+	}
+	mean_time_to_happen = {
+		months = 120
+	}
+	immediate = { set_country_flag = rip_polesian_event_1_resolved }
+	option = {
+		name = polesian_belarus.1.a
+		add_country_modifier = {
+			name = polesian_marsh_tactics
+			duration = 7300
+		}
+		add_mil_power = -25
+	}
+	option = {
+		name = polesian_belarus.1.b
+		add_army_tradition = 5
+	}
+}
+
+country_event = {
+	id = polesian_belarus.2
+	title = polesian_belarus.2.t
+	desc = polesian_belarus.2.d
+	picture = UNIVERSITY_eventPicture
+	fire_only_once = yes
+	trigger = {
+		tag = PLT
+		owns = 275
+		# Polotsk
+		is_at_war = no
+		adm_power = 50
+		NOT = {
+			has_country_modifier = polotsk_renaissance
+		}
+		NOT = {
+			has_country_modifier = polotsk_magistracy_collegium
+		}
+	}
+	mean_time_to_happen = {
+		months = 180
+	}
+	option = {
+		name = polesian_belarus.2.a
+		ai_chance = {
+			factor = 50
+		}
+		add_adm_power = -50
+		add_country_modifier = {
+			name = polotsk_renaissance
+			duration = -1
+		}
+		rip_estate_mood_effect = {
+			ESTATE = estate_church
+			LOYALTY = 10
+		}
+		rip_estate_mood_effect = {
+			ESTATE = estate_burghers
+			LOYALTY = -5
+		}
+		275 = {
+			add_base_tax = 2
+			add_institution_embracement = {
+				which = renaissance
+				value = 25
+			}
+		}
+	}
+	option = {
+		name = polesian_belarus.2.b
+		ai_chance = {
+			factor = 50
+		}
+		add_adm_power = -50
+		add_country_modifier = {
+			name = polotsk_magistracy_collegium
+			duration = -1
+		}
+		rip_estate_mood_effect = {
+			ESTATE = estate_burghers
+			LOYALTY = 10
+		}
+		rip_estate_mood_effect = {
+			ESTATE = estate_church
+			LOYALTY = -5
+		}
+		275 = {
+			add_base_tax = 1
+			add_base_production = 1
+			add_institution_embracement = {
+				which = renaissance
+				value = 25
+			}
+		}
+	}
+}
+
+country_event = {
+	id = polesian_belarus.3
+	title = polesian_belarus.3.t
+	desc = polesian_belarus.3.d
+	picture = REFORM_eventPicture
+	trigger = {
+		NOT = { has_country_flag = rip_polesian_event_3_resolved }
+		OR = {
+			tag = PLT
+			tag = MSK
+			tag = TRV
+			tag = VTB
+			tag = MSL
+		}
+		OR = {
+			primary_culture = byelorussian
+			primary_culture = byelorussian_new
+			primary_culture = byelorussian_west_ruthenian
+			primary_culture = byelorussian_west_slavic
+			primary_culture = ruthenian
+		}
+		is_subject = no
+		NOT = {
+			exists = BLR
+		}
+		num_of_owned_provinces_with = {
+			value = 5
+			OR = {
+				culture = byelorussian
+				culture = byelorussian_new
+				culture = byelorussian_west_ruthenian
+				culture = byelorussian_west_slavic
+				culture = ruthenian
+			}
+		}
+	}
+	mean_time_to_happen = {
+		months = 240
+		modifier = {
+			factor = 0.8
+			is_year = 1550
+		}
+		modifier = {
+			factor = 0.7
+			is_year = 1600
+		}
+	}
+	immediate = { set_country_flag = rip_polesian_event_3_resolved }
+	option = {
+		name = polesian_belarus.3.a
+		add_country_modifier = {
+			name = belarusian_unity_movement
+			duration = 7300
+		}
+		every_province = {
+			limit = {
+				OR = {
+					culture = byelorussian
+					culture = byelorussian_new
+					culture = byelorussian_west_ruthenian
+					culture = byelorussian_west_slavic
+				}
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+				NOT = { is_claim = ROOT }
+				any_neighbor_province = { owned_by = ROOT }
+			}
+			add_claim = ROOT
+		}
+	}
+	option = {
+		name = polesian_belarus.3.b
+		add_stability_or_adm_power = yes
+	}
+}
+
+country_event = {
+	id = polesian_belarus.4
+	title = polesian_belarus.4.t
+	desc = polesian_belarus.4.d
+	picture = TRADEGOODS_eventPicture
+	trigger = {
+		NOT = { has_country_flag = rip_polesian_event_4_resolved }
+		tag = MSK
+		owns = 276
+		# Minsk
+		is_at_war = no
+		treasury = 100
+		NOT = {
+			has_country_modifier = minsk_trade_fair
+		}
+	}
+	mean_time_to_happen = {
+		months = 150
+	}
+	immediate = { set_country_flag = rip_polesian_event_4_resolved }
+	option = {
+		name = polesian_belarus.4.a
+		add_treasury = -100
+		add_country_modifier = {
+			name = minsk_trade_fair
+			duration = 7300
+		}
+		276 = {
+			add_base_production = 2
+		}
+	}
+	option = {
+		name = polesian_belarus.4.b
+		add_treasury = -50
+		add_mercantilism = 1
+	}
+}
+
+country_event = {
+	id = polesian_belarus.5
+	title = polesian_belarus.5.t
+	desc = polesian_belarus.5.d
+	picture = ORTHODOX_eventPicture
+	trigger = {
+		NOT = { has_country_flag = rip_polesian_event_5_resolved }
+		tag = TRV
+		owns = 1941
+		# Turov
+		religion = orthodox
+		NOT = {
+			has_country_modifier = turov_episcopal_prestige
+		}
+	}
+	mean_time_to_happen = {
+		months = 200
+	}
+	immediate = { set_country_flag = rip_polesian_event_5_resolved }
+	option = {
+		name = polesian_belarus.5.a
+		add_country_modifier = {
+			name = turov_episcopal_prestige
+			duration = -1
+		}
+		add_papal_influence = 10
+		add_patriarch_authority = 0.1
+		1941 = {
+			add_base_tax = 1
+		}
+	}
+	option = {
+		name = polesian_belarus.5.b
+		add_adm_power = 25
+	}
+}
+
+country_event = {
+	id = polesian_belarus.6
+	title = polesian_belarus.6.t
+	desc = polesian_belarus.6.d
+	picture = SHIP_SAILING_eventPicture
+	trigger = {
+		NOT = { has_country_flag = rip_polesian_event_6_resolved }
+		tag = VTB
+		owns = 771
+		# Vitebsk
+		is_at_war = no
+		NOT = {
+			has_country_modifier = vitebsk_dvina_prosperity
+		}
+	}
+	mean_time_to_happen = {
+		months = 160
+	}
+	immediate = { set_country_flag = rip_polesian_event_6_resolved }
+	option = {
+		name = polesian_belarus.6.a
+		add_country_modifier = {
+			name = vitebsk_dvina_prosperity
+			duration = 7300
+		}
+		771 = {
+			add_base_production = 2
+			add_province_modifier = {
+				name = dvina_trade_hub
+				duration = -1
+			}
+		}
+	}
+	option = {
+		name = polesian_belarus.6.b
+		add_years_of_income = 0.5
+	}
+}
+
+country_event = {
+	id = polesian_belarus.7
+	title = polesian_belarus.7.t
+	desc = polesian_belarus.7.d
+	picture = BORDER_TENSION_eventPicture
+	trigger = {
+		NOT = { has_country_flag = rip_polesian_event_7_resolved }
+		tag = MSL
+		owns = 4246
+		# Mstislav
+		any_neighbor_country = {
+			OR = {
+				primary_culture = russian
+				tag = MOS
+				tag = RUS
+			}
+		}
+		NOT = {
+			has_country_modifier = mstislavl_border_guard
+		}
+	}
+	mean_time_to_happen = {
+		months = 120
+	}
+	immediate = { set_country_flag = rip_polesian_event_7_resolved }
+	option = {
+		name = polesian_belarus.7.a
+		add_country_modifier = {
+			name = mstislavl_border_guard
+			duration = 7300
+		}
+		add_mil_power = -25
+		4246 = {
+			add_province_modifier = {
+				name = fortified_border
+				duration = -1
+			}
+		}
+	}
+	option = {
+		name = polesian_belarus.7.b
+		add_dip_power = 25
+	}
+}
+
+country_event = {
+	id = polesian_belarus.8
+	title = polesian_belarus.8.t
+	desc = polesian_belarus.8.d
+	picture = CULTURE_eventPicture
+	trigger = {
+		NOT = { has_country_flag = rip_polesian_event_8_resolved }
+		OR = {
+			tag = BLR
+			tag = PLT
+			tag = MSK
+		}
+		OR = {
+			has_idea_group = influence_ideas
+			has_idea_group = humanist_ideas
+		}
+		NOT = {
+			has_country_modifier = gdl_cultural_legacy
+		}
+	}
+	mean_time_to_happen = {
+		months = 200
+	}
+	immediate = { set_country_flag = rip_polesian_event_8_resolved }
+	option = {
+		name = polesian_belarus.8.a
+		add_country_modifier = {
+			name = gdl_cultural_legacy
+			duration = -1
+		}
+		add_accepted_culture_or_dip_power = {
+			culture = lithuanian
+		}
+	}
+	option = {
+		name = polesian_belarus.8.b
+		add_prestige = 15
+	}
+}
+
+country_event = {
+	id = polesian_belarus.9
+	title = polesian_belarus.9.t
+	desc = polesian_belarus.9.d
+	picture = TRADEGOODS_eventPicture
+	trigger = {
+		NOT = { has_country_flag = rip_polesian_event_9_resolved }
+		OR = {
+			tag = RPS
+			tag = TRV
+		}
+		any_owned_province = {
+			OR = {
+				has_terrain = forest
+				has_terrain = marsh
+			}
+		}
+		NOT = {
+			has_country_modifier = polesian_timber_trade
+		}
+	}
+	mean_time_to_happen = {
+		months = 140
+	}
+	immediate = { set_country_flag = rip_polesian_event_9_resolved }
+	option = {
+		name = polesian_belarus.9.a
+		add_country_modifier = {
+			name = polesian_timber_trade
+			duration = 7300
+		}
+		add_years_of_income = 0.75
+	}
+	option = {
+		name = polesian_belarus.9.b
+		add_adm_power = 25
+	}
+}
+
+country_event = {
+	id = polesian_belarus.10
+	title = polesian_belarus.10.t
+	desc = polesian_belarus.10.d
+	picture = REFORM_eventPicture
+	trigger = {
+		NOT = { has_country_flag = rip_polesian_event_10_resolved }
+		OR = {
+			tag = MSK
+			tag = VTB
+			tag = MSL
+			tag = BLR
+		}
+		adm_tech = 15
+		is_at_war = no
+		NOT = {
+			has_country_modifier = magdeburg_law_expansion
+		}
+	}
+	mean_time_to_happen = {
+		months = 180
+	}
+	immediate = { set_country_flag = rip_polesian_event_10_resolved }
+	option = {
+		name = polesian_belarus.10.a
+		add_country_modifier = {
+			name = magdeburg_law_expansion
+			duration = -1
+		}
+		add_adm_power = -50
+		capital_scope = {
+			add_base_tax = 1
+			add_base_production = 1
+		}
+	}
+	option = {
+		name = polesian_belarus.10.b
+		add_absolutism = 5
+	}
+}

@@ -1,0 +1,121 @@
+# =========================================================================
+# SCRIPTED EFFECTS: Chernihiv Path Progression & Reform Capacity
+# Country Scope: CHR (Chernihiv / Siversk)
+# =========================================================================
+
+# Each historical option in events/RIP_CHR_ChernihivHistorical.txt advances
+# one or more country counters. The three first-stage decisions read their
+# own counter directly, so historical choices can open several roads at once.
+# Taking a road sets chr_path_chosen and closes the three entry decisions.
+# Stages two and three require the previous reform and their own readiness
+# flag, which is set at 40 progress.
+#
+# The gain effects take the number of progress points as their AMOUNT parameter.
+
+# --- Road A, the towns
+
+chr_gain_desna_staple_effect = {
+	change_variable = { which = chr_desna_staple_progress value = $AMOUNT$ }
+}
+
+chr_check_town_union_ready_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = chr_ready_town_union }
+			check_variable = { which = chr_town_union_progress value = 40 }
+		}
+		set_country_flag = chr_ready_town_union
+	}
+}
+
+chr_gain_town_union_effect = {
+	change_variable = { which = chr_town_union_progress value = $AMOUNT$ }
+	chr_check_town_union_ready_effect = yes
+}
+
+chr_check_rada_of_lands_ready_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = chr_ready_rada_of_lands }
+			check_variable = { which = chr_rada_of_lands_progress value = 40 }
+		}
+		set_country_flag = chr_ready_rada_of_lands
+	}
+}
+
+chr_gain_rada_of_lands_effect = {
+	change_variable = { which = chr_rada_of_lands_progress value = $AMOUNT$ }
+	chr_check_rada_of_lands_ready_effect = yes
+}
+
+# --- Road B, the houses
+
+chr_gain_magistrat_rule_effect = {
+	change_variable = { which = chr_magistrat_rule_progress value = $AMOUNT$ }
+}
+
+chr_check_siversk_principality_ready_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = chr_ready_siversk_principality }
+			check_variable = { which = chr_siversk_principality_progress value = 40 }
+		}
+		set_country_flag = chr_ready_siversk_principality
+	}
+}
+
+chr_gain_siversk_principality_effect = {
+	change_variable = { which = chr_siversk_principality_progress value = $AMOUNT$ }
+	chr_check_siversk_principality_ready_effect = yes
+}
+
+chr_check_prykaz_tsardom_ready_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = chr_ready_prykaz_tsardom }
+			check_variable = { which = chr_prykaz_tsardom_progress value = 40 }
+		}
+		set_country_flag = chr_ready_prykaz_tsardom
+	}
+}
+
+chr_gain_prykaz_tsardom_effect = {
+	change_variable = { which = chr_prykaz_tsardom_progress value = $AMOUNT$ }
+	chr_check_prykaz_tsardom_ready_effect = yes
+}
+
+# --- Road C, the chancery
+
+chr_gain_kanceliaryst_republic_effect = {
+	change_variable = { which = chr_kanceliaryst_republic_progress value = $AMOUNT$ }
+}
+
+chr_check_dzhura_corps_ready_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = chr_ready_dzhura_corps }
+			check_variable = { which = chr_dzhura_corps_progress value = 40 }
+		}
+		set_country_flag = chr_ready_dzhura_corps
+	}
+}
+
+chr_gain_dzhura_corps_effect = {
+	change_variable = { which = chr_dzhura_corps_progress value = $AMOUNT$ }
+	chr_check_dzhura_corps_ready_effect = yes
+}
+
+chr_check_many_nations_union_ready_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = chr_ready_many_nations_union }
+			check_variable = { which = chr_many_nations_union_progress value = 40 }
+		}
+		set_country_flag = chr_ready_many_nations_union
+	}
+}
+
+chr_gain_many_nations_union_effect = {
+	change_variable = { which = chr_many_nations_union_progress value = $AMOUNT$ }
+	chr_check_many_nations_union_ready_effect = yes
+}

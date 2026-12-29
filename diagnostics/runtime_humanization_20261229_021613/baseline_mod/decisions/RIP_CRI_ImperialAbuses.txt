@@ -1,0 +1,44 @@
+country_decisions = {
+
+	rip_cri_kaffa_captive_markets = {
+		potential = {
+			OR = {
+				tag = CRI
+				AND = {
+					was_tag = CRI
+					OR = {
+						tag = GLH
+						tag = MGE
+					}
+				}
+			}
+			NOT = { has_country_flag = rip_cri_kaffa_captive_markets_heard }
+			OR = {
+				owns = 284
+				owns = 285
+				owns = 282
+			}
+		}
+		allow = {
+			is_year = 1475
+			is_at_war = no
+			OR = {
+				owns_core_province = 285
+				AND = {
+					owns_core_province = 284
+					is_year = 1500
+				}
+			}
+			OR = {
+				has_reform = steppe_horde
+				has_estate = estate_nomadic_tribes
+				adm_tech = 7
+			}
+		}
+		effect = {
+			set_country_flag = rip_cri_kaffa_captive_markets_heard
+			country_event = { id = rip_cri_reckoning.1 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
