@@ -42,7 +42,7 @@ COPY = {
  'rip_ro_history.3.b': 'Restore the patriarchal succession',
  'rip_ro_history_synod_tt': 'Institutional reform only: leaves state faith and Eastern communion intact.',
  'rip_ro_shared_communion': 'Orthodox Communion Preserved',
- 'desc_rip_ro_shared_communion': 'This Orthodox parish shares communion with our hierarchy. Local heretic tolerance +5; its religious-unity weight is removed. Although state edicts classify separate jurisdictions alongside heterodox faiths, these safeguards protect Orthodox parishes alone. Repression reduces them; a deliberate schism removes them.',
+ 'desc_rip_ro_shared_communion': 'This Orthodox parish shares communion with our hierarchy. Local heretic tolerance +5, and its religious-unity weight is removed. Although state edicts classify separate jurisdictions alongside heterodox faiths, these safeguards protect Orthodox parishes alone. Repression reduces them, and a deliberate schism removes them.',
  'rip_ro_restricted_communion': 'Orthodox Communion under Restrictions',
  'desc_rip_ro_restricted_communion': 'The state restricts religious practice without renouncing Eastern communion. Orthodox parishes retain +3 local heretic tolerance and half their religious-unity weight is removed. Protection returns when the coercive policy expires, or disappears upon a deliberate schism.',
  'rip_ro_ritual_compromise': 'Two Ritual Traditions',

@@ -162,18 +162,27 @@ def generate():
     action('uzh_salt','uzh','Exercise the Salt Regalia',{'dip':50},'trade_goods = salt',pm('rip_rg_uzh_salt',1825),ai='factor = 1 modifier = { factor = 3 is_at_war = no }')
     action('uzh_guides','uzh','Contract the Highland Guides',{'mil':50,'ducats':30},'OR = { has_terrain = mountain has_terrain = hills has_terrain = highlands }','add_local_autonomy = 10\n'+pm('rip_rg_uzh_guides',1825),cm('rip_rg_uzh_supply',1825)+'\n'+mood('nobles',-5),ai='factor = 1 modifier = { factor = 5 is_at_war = yes }')
     action('uzh_pass','uzh','Fortify the Carpathian Pass',{'adm':50,'ducats':50},'rip_rg_fort = yes',pm('rip_rg_uzh_pass',1825),ai='factor = 1 modifier = { factor = 5 is_at_war = yes }')
-    for f in ['pdl','prl']:
-        for v,condition,mil,gold,devastation,mod in [
-          ('base','NOT = { has_country_flag = pdl_frontier_path } NOT = { has_country_flag = pdl_carpathian_path }' if f=='pdl' else '',35,40,10,'border_patrol'),
-          ('frontier','has_country_flag = pdl_frontier_path',25,30,15,'border_patrol'),
-          ('carpathian','has_country_flag = pdl_carpathian_path',35,60,10,'border_fort')]:
-            if f=='prl' and v!='base': continue
+    watch_paths = {
+        'pdl': {
+            'base': 'NOT = { has_country_flag = pdl_frontier_path }\nNOT = { has_country_flag = pdl_carpathian_path }',
+            'frontier': 'has_country_flag = pdl_frontier_path',
+            'carpathian': 'has_country_flag = pdl_carpathian_path',
+        },
+        'prl': {'base': ''},
+    }
+    patrol_terms = {
+        'base': (35,40,10,'border_patrol'),
+        'frontier': (25,30,15,'border_patrol'),
+        'carpathian': (35,60,10,'border_fort'),
+    }
+    for f, paths in watch_paths.items():
+        for v, condition in paths.items():
+            mil,gold,devastation,mod = patrol_terms[v]
             action(f'{f}_patrol_{v}',f,'Send the Watch Patrols',{'mil':mil,'ducats':gold},'rip_rg_fort = yes' if v=='carpathian' else '',f'add_devastation = -{devastation}\n'+pm('rip_rg_'+mod,1825),'add_army_tradition = 3',condition,'factor = 1 modifier = { factor = 4 any_owned_province = { devastation = 10 } }')
         for v in (['base','magnate'] if f=='pdl' else ['base']):
             m=v=='magnate'
             action(f'{f}_charter_{v}',f,'Grant the Kamianets Town Statute' if f=='pdl' else 'Charter the Frontier Towns',{'adm':35 if m else 50,'ducats':30},'',f'add_local_autonomy = {15 if m else 10}\n'+pm('rip_rg_border_magnate' if m else 'rip_rg_border_charter',1825),mood('burghers',5)+ ('\n'+mood('nobles',5) if m else ''),('has_country_flag = pdl_magnate_path' if m else 'NOT = { has_country_flag = pdl_magnate_path }') if f=='pdl' else '',ai='factor = 2 modifier = { factor = 3 is_at_war = no }')
-        for v in (['base','frontier','carpathian'] if f=='pdl' else ['base']):
-            condition={'base':'NOT = { has_country_flag = pdl_frontier_path } NOT = { has_country_flag = pdl_carpathian_path }','frontier':'has_country_flag = pdl_frontier_path','carpathian':'has_country_flag = pdl_carpathian_path'}[v] if f=='pdl' else ''
+        for v, condition in paths.items():
             estate=('if = { limit = { has_reform = prl_regimental_republic_reform has_estate = estate_cossacks } '+mood('cossacks',5)+' } else = { '+mood('nobles',5)+' }') if f=='prl' else mood('nobles',5)
             action(f'{f}_mobile_{v}',f,'Muster the Mobile Defense',{'mil':35 if v=='frontier' else 50,'ducats':75 if v=='carpathian' else 50,**({'manpower':1} if v=='frontier' else {})},'', '',cm('rip_rg_border_mobile',1095)+'\n'+estate,condition,'factor = 1 modifier = { factor = 5 is_at_war = yes }')
     action('ods_freight','ods','Charter Mediterranean Freight',{'dip':50,'ducats':30},'rip_rg_port = yes','',cm('rip_rg_ods_export',1825)+'\nrip_rg_grain_refresh_effect = yes',extra='is_at_war = no\nnum_of_light_ship = 3',ai='factor = 3 modifier = { factor = 0 is_at_war = yes }')
@@ -253,18 +262,18 @@ def generate():
         )
     # Three physical buttons per frontier government, not one button per price.
     tooltips = {
-        'chr_bell': 'Choose an owned city; pay 50 ADM on confirmation.\\nTarget land gains -3 Separatism and Veche Municipal Judges (-2 Local Unrest) for 5 years.\\nCountry gains Veche Deliberations (-0.05 Yearly Corruption, +10% Stability Cost; halved under Magistrat Rule) for 5 years.\\nInstitution shared term: 10 years.',
-        'chr_staple': 'Choose an owned city; pay 50 DIP on confirmation.\\nTarget land gains +5 Local Autonomy and Desna Staple Right (+15% Province Trade Power) for 10 years.\\nInstitution shared term: 10 years.',
+        'chr_bell': 'Choose an owned city and pay 50 ADM on confirmation.\\nTarget land gains -3 Separatism and Veche Municipal Judges (-2 Local Unrest) for 5 years.\\nCountry gains Veche Deliberations (-0.05 Yearly Corruption, +10% Stability Cost, halved under Magistrat Rule) for 5 years.\\nInstitution shared term: 10 years.',
+        'chr_staple': 'Choose an owned city and pay 50 DIP on confirmation.\\nTarget land gains +5 Local Autonomy and Desna Staple Right (+15% Province Trade Power) for 10 years.\\nInstitution shared term: 10 years.',
         'chr_militia': 'Choose an owned fort city; pay 50 MIL on confirmation.\\nTarget land gains Guild Militia (+20% Local Defensiveness, -10% Local Production Efficiency) for 5 years.\\nCountry gains Municipal Muster Rolls (-10% Reinforce Cost) for 3 years.\\nInstitution shared term: 10 years.',
         'uzh_salt': 'Choose an owned salt land; pay 50 DIP on confirmation.\\nTarget land gains Maramorosh Salt Regalia (+15% Goods Produced, +10% Province Trade Power, +2 Local Unrest) for 5 years.\\nInstitution shared term: 5 years.',
         'uzh_guides': 'Choose an owned highland, hills or mountain land; pay 50 MIL and 30 ducats on confirmation.\\nTarget land gains +10 Local Autonomy and Highland Guides Compact (+1 Hostile Attrition) for 5 years.\\nCountry gains Highland Supply Guides (-10% Land Attrition) for 5 years and loses 5 Nobles loyalty.\\nInstitution shared term: 5 years.',
         'uzh_pass': 'Choose an owned fort land; pay 50 ADM and 50 ducats on confirmation.\\nTarget land gains Carpathian Pass Works (+20% Local Defensiveness, -15% Local Fort Maintenance, -10% Local Production Efficiency) for 5 years.\\nInstitution shared term: 5 years.',
-        'pdl_patrol': 'Choose an owned marchland; Base path costs 35 MIL and 40 ducats (-10 Devastation), Frontier path costs 25 MIL and 30 ducats (-15 Devastation), Carpathian path requires a fort and costs 35 MIL and 60 ducats.\\nTarget land gains Frontier Watch Patrols (+1 Hostile Attrition; or Carpathian Watch: +15% Local Defensiveness) for 5 years, plus +3 Army Tradition.\\nInstitution shared term: 5 years.',
-        'pdl_charter': 'Choose an owned marchland town; Base path costs 50 ADM and 30 ducats (+10 Local Autonomy, +5 Burghers loyalty), Magnate path costs 35 ADM and 30 ducats (+15 Local Autonomy, +5 Burghers and +5 Nobles loyalty).\\nTarget land gains Frontier Town Charter (+15% Local Production Efficiency; or Magnate Town Charter: +20%) for 5 years.\\nInstitution shared term: 5 years.',
-        'pdl_mobile': 'Choose an owned marchland; Base path costs 50 MIL and 50 ducats, Frontier path costs 35 MIL, 50 ducats and 1,000 manpower, Carpathian path costs 50 MIL and 75 ducats.\\nCountry gains Mobile Frontier Defense (+10% Cavalry Combat Ability, +5% Land Maintenance) for 3 years and +5 Nobles loyalty.\\nInstitution shared term: 5 years.',
-        'prl_patrol': 'Choose an owned frontier land; pay 35 MIL and 40 ducats on confirmation.\\nTarget land loses 10 Devastation and gains Frontier Watch Patrols (+1 Hostile Attrition) for 5 years; country gains +3 Army Tradition.\\nInstitution shared term: 5 years.',
-        'prl_charter': 'Choose an owned frontier town; pay 50 ADM and 30 ducats on confirmation.\\nTarget land gains +10 Local Autonomy and Frontier Town Charter (+15% Local Production Efficiency) for 5 years; Burghers gain +5 loyalty.\\nInstitution shared term: 5 years.',
-        'prl_mobile': 'Choose an owned frontier land; pay 50 MIL and 50 ducats on confirmation.\\nCountry gains Mobile Frontier Defense (+10% Cavalry Combat Ability, +5% Land Maintenance) for 3 years and +5 Cossacks or Nobles loyalty.\\nInstitution shared term: 5 years.',
+        'pdl_patrol': 'Choose an owned marchland. Base path costs 35 MIL and 40 ducats (-10 Devastation), Frontier path costs 25 MIL and 30 ducats (-15 Devastation), Carpathian path requires a fort and costs 35 MIL and 60 ducats.\\nTarget land gains Frontier Watch Patrols (+1 Hostile Attrition, or Carpathian Watch: +15% Local Defensiveness) for 5 years, plus +3 Army Tradition.\\nInstitution shared term: 5 years.',
+        'pdl_charter': 'Choose an owned marchland town. Base path costs 50 ADM and 30 ducats (+10 Local Autonomy, +5 Burghers loyalty), Magnate path costs 35 ADM and 30 ducats (+15 Local Autonomy, +5 Burghers and +5 Nobles loyalty).\\nTarget land gains Frontier Town Charter (+15% Local Production Efficiency, or Magnate Town Charter: +20%) for 5 years.\\nInstitution shared term: 5 years.',
+        'pdl_mobile': 'Choose an owned marchland. Base path costs 50 MIL and 50 ducats, Frontier path costs 35 MIL, 50 ducats and 1,000 manpower, Carpathian path costs 50 MIL and 75 ducats.\\nCountry gains Mobile Frontier Defense (+10% Cavalry Combat Ability, +5% Land Maintenance) for 3 years and +5 Nobles loyalty.\\nInstitution shared term: 5 years.',
+        'prl_patrol': 'Choose an owned frontier land and pay 35 MIL and 40 ducats on confirmation.\\nTarget land loses 10 Devastation and gains Frontier Watch Patrols (+1 Hostile Attrition) for 5 years. Country gains +3 Army Tradition.\\nInstitution shared term: 5 years.',
+        'prl_charter': 'Choose an owned frontier town and pay 50 ADM and 30 ducats on confirmation.\\nTarget land gains +10 Local Autonomy and Frontier Town Charter (+15% Local Production Efficiency) for 5 years. Burghers gain +5 loyalty.\\nInstitution shared term: 5 years.',
+        'prl_mobile': 'Choose an owned frontier land and pay 50 MIL and 50 ducats on confirmation.\\nCountry gains Mobile Frontier Defense (+10% Cavalry Combat Ability, +5% Land Maintenance) for 3 years and +5 Cossacks or Nobles loyalty.\\nInstitution shared term: 5 years.',
         'ods_freight': 'Requires peace, 3 light ships, an unblocked port and at least 10 development in controlled regional grain lands; pay 50 DIP and 30 ducats on confirmation.\\nCountry gains Black Sea Grain Freight Contract and up to +10% National Trade Efficiency from controlled grain lands for 5 years.\\nInstitution shared term: 5 years.',
         'ods_corsairs': 'Requires 3 light ships and an unblocked port; pay 50 MIL and 50 ducats on confirmation.\\nCountry gains Black Sea Corsair Charter (+15% Privateer Efficiency, -10% Trade Efficiency) for 5 years.\\nInstitution shared term: 5 years.',
     }

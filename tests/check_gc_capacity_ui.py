@@ -254,7 +254,7 @@ for language in ("english", "french", "german", "spanish"):
              "Pfarrbesuch: §Y2 HC + 100 Dukaten + 25 ADM§! · §Y10 Jahre§!",
              "+2,5 HC pro Jahr (etwa +0,208 pro Monat)", "Landesmodifikatoren beeinflussen den Zuwachs")
             if language == "german" else
-            ("Whole capacity points shown; province effects apply to owned Greek Catholic provinces",
+            ("Whole capacity points shown. Province effects apply to owned Greek Catholic provinces",
              "Icon: §Y7 HC§! · §Y5 years§!", "Synod: §Y7 HC + 75 / 100 ducats§! · §Y10 years§!",
              "Parish visit: §Y2 HC + 100 ducats + 25 ADM§! · §Y10 years§!",
              "+2.5 HC per year (about +0.208 per month)", "Country modifiers affect growth")

@@ -12,6 +12,32 @@ class GovernanceWorld(World):
             return scope['religion'] == self.countries[scope['owner']]['religion']
         return super().condition(key, value, scope, root, prev)
 
+restore = dict(parse(named_block(read("decisions/RIP_ChurchGovernance.txt"),
+                                 "rip_church_restore_compact")))["rip_church_restore_compact"]
+allow = dict(restore)["allow"]
+selection = dict(dict(dict(restore)["effect"])["random_owned_province"])["limit"]
+assert dict(allow)["any_owned_province"] == selection == [("rip_church_can_restore_parish", "yes")]
+w = GovernanceWorld()
+c = w.country("RUT", "greek_catholic")
+c.update(stability=1, adm_power=100, dip_power=50)
+p = w.province(280, c, "orthodox")
+p["flags"]["rip_church_compact_broken"] = 0
+for day, religion, control, missionary, eligible in (
+    (3649, "orthodox", "RUT", False, False),
+    (3650, "orthodox", "RUT", False, True),
+    (3650, "greek_catholic", "RUT", False, True),
+    (3650, "catholic", "RUT", False, False),
+    (3650, "orthodox", "POL", False, False),
+    (3650, "orthodox", "RUT", True, False),
+):
+    w.day = day
+    p.update(religion=religion, controlled_by=control, has_missionary=missionary)
+    assert w.gate(selection, p, c) == eligible
+    assert w.gate(allow, c) == eligible
+p.update(has_missionary=False)
+p["flags"].clear()
+assert not w.gate(allow, c)
+
 w = GovernanceWorld(); c = w.country('MOS', 'russian_orthodox')
 p = w.province(295, c, 'orthodox'); p['region'] = 'russia_region'
 c.update(stability=1, adm_power=200, dip_power=200, num_of_loans=0)

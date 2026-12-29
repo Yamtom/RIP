@@ -178,6 +178,21 @@ def run_scenarios():
 
 
 def source_contracts():
+    # A button and its host mechanic must be available under the same reform.
+    for family, (mechanic, _, choices) in FAMILIES.items():
+        available = dict(MECHANICS[mechanic])["available"]
+        expected = {
+            "municipal": {"vln_magdeburg_rights"},
+            "chancery": {"lit_ruthenian_chancery_reform"},
+            "register": {"het_regimental_system_reform", "rip_cossacks_reform",
+                         "rip_hetman_cossacks_reform", "vln_cossack_host_reform"},
+        }
+        for reform in set.union(*expected.values()) | {"unrelated_reform"}:
+            state = initial()
+            state["reforms"] = {reform}
+            assert gate(available, state) == (reform in expected[family]), (mechanic, reform)
+            for choice, _, _ in choices:
+                assert gate(button(family, choice)["trigger"], state) == gate(available, state), (choice, reform)
     for retired in ("decisions/RIP_InstitutionalReviews.txt", "events/RIP_InstitutionalReviews.txt"):
         assert not (ROOT / retired).exists(), f"{retired} is back: the resolutions are buttons now"
     mechanics = read("common/government_mechanics/rip_institutional_resolutions.txt")

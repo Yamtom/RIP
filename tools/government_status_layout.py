@@ -65,8 +65,8 @@ def build_panels(g):
                   'For 5 years: +15% noble influence, +10% reform progress growth, -10% stability cost.',
                   [('NOT = { years_of_income = 0.25 }', '§RNeeds 3 months of income§!')])
     vln += action('vln_banners', 162, 'rip_vln_magnate_senate.txt', 'vln_call_up_the_magnate_banners', 'Call up the Magnate Banners',
-                  'Replenish manpower; +3 army tradition now', 'Consumes Senate consent | Repeat: 10 years',
-                  'Adds manpower equal to 10% of maximum manpower; does not increase the maximum. For 5 years: +10% land force limit, +10% cavalry combat ability, +10% land maintenance.',
+                  'Replenish manpower, +3 army tradition now', 'Consumes Senate consent | Repeat: 10 years',
+                  'Adds manpower equal to 10% of maximum manpower without raising the maximum. For 5 years: +10% land force limit, +10% cavalry combat ability, +10% land maintenance.',
                   [('is_at_war = no', '§YOnly during war§!'), ('NOT = { has_country_modifier = vln_senate_convened }', '§RRequires Senate consent§!')])
     vln += action('vln_house', 238, 'rip_vln_magnate_senate.txt', 'vln_buy_off_a_magnate_house', 'Negotiate with a Magnate House',
                   'Choose a house and province in the event', 'Concession: 9 months of income + 30 ADM',

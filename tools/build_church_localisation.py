@@ -38,19 +38,19 @@ ECUMENISM_REQUIRES=('Requires twenty years of union, no forced integration in th
 ECUMENISM_BENEFITS=('In every province with guaranteed rights the extra unrest reduction rises from 0.5 to 1 and the tax and levy '
                     'penalties shrink by 5 points each (net unrest -3, tax -10%, levies -15%). '
                     'This is a limited diplomatic and local administrative settlement between Orthodox and Catholic communities, not a restoration of full ecclesial communion. '
-                    'Its +15 is diplomatic goodwill only: Orthodox and Catholic states gain +15 mutual opinion; Russian Orthodox states are excluded. '
+                    'Its +15 is diplomatic goodwill only: Orthodox and Catholic states gain +15 mutual opinion. Russian Orthodox states are excluded. '
                     'The settlement costs nothing and is not withdrawn once concluded.')
 ECUMENISM_TT='A limited diplomatic and local administrative settlement between Orthodox and Catholic communities.\\n'+ECUMENISM_REQUIRES+'\\n'+ECUMENISM_BENEFITS
 ECUMENISM_DESC=('Conclude a limited diplomatic and local administrative settlement between the Orthodox and Catholic communities once community rights are guaranteed in both '
-                'and the historical and diplomatic conditions are met. It deepens every guarantee. Its +15 is diplomatic goodwill only: Orthodox and Catholic states gain +15 mutual opinion; Russian Orthodox states are excluded. '
+                'and the historical and diplomatic conditions are met. It deepens every guarantee. Its +15 is diplomatic goodwill only: Orthodox and Catholic states gain +15 mutual opinion. Russian Orthodox states are excluded. '
                 'It is not a restoration of full ecclesial communion.')
 # Province panel: rip_church_recognize_rite_button tooltip (custom_button), then the help block under the buttons.
 RITE_BUTTON_TT=("Grant a provincial charter guaranteeing the rights of this province's Orthodox or Catholic community. "
                 +RITE_MODEL+' '+RITE_KEEPS+' '+RITE_TERMS)
 # On-panel text (Main_14, 440 x 150 px, at most ten lines even at 7 px per character): the essentials only.
-RITE_HELP=("Provincial charter: not exact canonical parish status or voluntary assent to the Union. The province keeps its faith; no conversion is implied. "
-           "Costs §Y1 ADM per development§!; lasts at least 10 years. "
-           "Unrest -2 (-0.5 from protected tradition); tax -15%, manpower -20%; no religious-unity penalty "
+RITE_HELP=("Provincial charter: not exact canonical parish status or voluntary assent to the Union. The province keeps its faith, and no conversion is implied. "
+           "Costs §Y1 ADM per development§! and lasts at least 10 years. "
+           "Unrest -2 (-0.5 from protected tradition), tax -15%, manpower -20%, with no religious-unity penalty "
            "(fiscal concessions to local autonomy, not a penalty on another faith). "
            "After ecumenical settlement: unrest -3, tax -10%, manpower -15%. Revoke: +3 unrest for 10 years.")
 # Hover text on that block: the details.
@@ -560,7 +560,7 @@ DATA.update({
 #   upkeep = 3 for every active policy; a policy costs 10 to start, a node 10 to found
 #   authority also sets the slots: 1 / 2 / 3 / 4
 RO_PAY='Costs §Y10 Fervor§! to start and §R3 Fervor§! a month to keep.'
-RO_REUSE=' Reactivation only after a year; closing it refunds nothing.'
+RO_REUSE=' Reactivation only after a year. Closing it refunds nothing.'
 for key,name,detail,(benefit,benefit_second) in (
  ('war','Frontier Intercession',
   'Steppe border: your settled provinces bordering another steppe power, gain §G+20% defensiveness§! and §G+1 attrition§! for invaders.\\nAt war with a steppe power: §G+5% discipline§! and §G+10% manpower recovery§!, applied within a month of the war.',
@@ -572,7 +572,7 @@ for key,name,detail,(benefit,benefit_second) in (
   'Parishes with a completed cathedral: §G-25% construction cost§! there, for every building and not only churches. A temple or cathedral is what a mission node needs.',
   ('§G-25%§!','§GAll building types§!')),
  ('mission','Muscovite Mission',
-  'Settled provinces of another faith, Orthodox ones excluded: §G+2% local missionary strength§!. It opens the funding of mission nodes, which pay Fervor; closing it closes every node. It needs §Y20 Fervor§! in the pool: 10 to start it and 10 to found the first node.',
+  'Settled provinces of another faith, Orthodox ones excluded: §G+2% local missionary strength§!. It opens the funding of mission nodes, which pay Fervor. Closing it closes every node. It needs §Y20 Fervor§! in the pool: 10 to start it and 10 to found the first node.',
   ('§G+2%§!',''))):
  DATA['rip_church_icon_'+key]=DATA['rip_church_icon_'+key+'_button']
  DATA['rip_church_icon_'+key+'_label']='[Root.GetChurchIcon'+key.title()+'Name]'
@@ -614,7 +614,7 @@ DATA.update({
  'rip_church_ro_policies_value': '[Root.GetChurchROPolicies] / [Root.GetChurchROCapacity]',
  'rip_church_ro_policies_sub': '[Root.GetChurchROUpkeep] Fervor / mo',
  # The three numbered steps of the mission network and the button of the second.
- 'rip_church_ro_steps_title_tt': 'Three steps start the Muscovite mission network.\\n§Y1.§! Switch on the Mission policy above.\\n§Y2.§! Fund a trade node here: §Y10 Fervor§! once, then §G+3 Fervor§! a month and trade power in your parishes there.\\n§Y3.§! In the Trade window of that node choose the Missionary Network policy; it converts neighbouring provinces gradually.\\nFunding alone converts nothing. The first node offsets Mission upkeep: +3 - 3 = 0; authority supplies the remaining income.',
+ 'rip_church_ro_steps_title_tt': 'Three steps start the Muscovite mission network.\\n§Y1.§! Switch on the Mission policy above.\\n§Y2.§! Fund a trade node here: §Y10 Fervor§! once, then §G+3 Fervor§! a month and trade power in your parishes there.\\n§Y3.§! In the Trade window of that node choose the Missionary Network policy, which converts neighbouring provinces gradually.\\nFunding alone converts nothing. The first node offsets Mission upkeep: +3 - 3 = 0, and authority supplies the remaining income.',
  'rip_church_ro_step1': '[Root.GetChurchROStep1]',
  'rip_church_ro_step1_tt': 'Mission is the fourth policy above. It must stay on: closing it closes every funded node.\\n[Root.GetChurchIconMissionAccess]',
  'rip_church_ro_step2': '[Root.GetChurchROStep2]',
@@ -632,7 +632,7 @@ DATA.update({
  'rip_church_policy_funded_tt': '§YThis trade node§! is funded: Religion -> Policies -> Choose trade node',
  # The menu of nodes: one window, a line for every node that can be funded or closed now.
  'rip_church_nodes.1.t': 'Fund mission nodes',
- 'rip_church_nodes.1.d': '§YFervor§! [Root.GetChurchROFervor] / 100, net [Root.GetChurchRONet] a month. Funded nodes: [Root.GetChurchRONodes] / [Root.GetChurchRONodeLimit].\\n\\nA funded node plants monastic trade courtyards in a trade node. It costs §Y10 Fervor§! once, then pays §G+3 Fervor§! a month; every parish of yours there that has a temple or cathedral gains §G+20% trade power§! and §G+1% missionary strength§!. Afterwards choose the Missionary Network trade policy in that node, in the Trade window, to convert neighbouring provinces gradually.\\n\\nOnly nodes that qualify are listed: a merchant, 50% trade power, a connected parish with a temple or cathedral, and a province to convert. A funded node can be closed here; its 10 Fervor are not refunded.',
+ 'rip_church_nodes.1.d': '§YFervor§! [Root.GetChurchROFervor] / 100, net [Root.GetChurchRONet] a month. Funded nodes: [Root.GetChurchRONodes] / [Root.GetChurchRONodeLimit].\\n\\nA funded node plants monastic trade courtyards in a trade node. It costs §Y10 Fervor§! once, then pays §G+3 Fervor§! a month, and every parish of yours there that has a temple or cathedral gains §G+20% trade power§! and §G+1% missionary strength§!. Afterwards choose the Missionary Network trade policy in that node, in the Trade window, to convert neighbouring provinces gradually.\\n\\nOnly nodes that qualify are listed: a merchant, 50% trade power, a connected parish with a temple or cathedral, and a province to convert. A funded node can be closed here, though its 10 Fervor are not refunded.',
 })
 RO_TILE_TT={
  'fervor':'§WFervor§!\\nThe currency of the church, at most §Y100§!. It is spent to start policies and to found nodes, §Y10§! each, and paid in by authority and by funded nodes.\\nThis month: authority [Root.GetChurchROBase], nodes [Root.GetChurchRONodeIncome], policies [Root.GetChurchROUpkeep], net [Root.GetChurchRONet].\\nIf the pool cannot pay the upkeep, the newest policy closes first.',
@@ -1397,16 +1397,16 @@ for value in range(100,-1,-1):
  correction.update(hc_modifier_values('rip_church_gc_middle_pa_local_'+str(band)))
  net={key:base*fraction+correction[key] for key,base in HC_NATIVE.items()}
  label=('§YHierarchical Capacity: '+str(value)+'%§!\\n'
-  'Capacity of the local Greek Catholic hierarchy; separate from Rome.\\n\\n'
+  'Capacity of the local Greek Catholic hierarchy, separate from Rome.\\n\\n'
   '§YRecurring gain from the state religion§!\\n'
   '§G+2.5 HC per year (about +0.208 per month)§!\\n'
-  'Country modifiers affect growth; events, decisions and missions can change HC.\\n\\n'
+  'Country modifiers affect growth. Events, decisions and missions can change HC.\\n\\n'
   '§YNet effects at this value§!\\n'
   'Country missionary strength: '+hc_display(net['global_missionary_strength'],percent=True)+'\\n'
   'Clergy influence: '+hc_display(net['church_influence_modifier'],percent=True)+'\\n'
   'Owned Greek Catholic province unrest: '+hc_display(net['local_unrest'],inverse=True)+'\\n'
   'Owned Greek Catholic province manpower: '+hc_display(net['local_manpower_modifier'],percent=True)+'\\n'
-  '§gWhole capacity points shown; province effects apply to owned Greek Catholic provinces.§!\\n\\n'
+  '§gWhole capacity points shown. Province effects apply to owned Greek Catholic provinces.§!\\n\\n'
   +HC_SPENDING)
  hc_tooltip_rows.append((f'patriarch_authority = {value/100:.2f}',label))
 # Every leaf is literal: nested variable/custom-text returns are reparsed by
@@ -1418,7 +1418,7 @@ for key,value in list(DATA.items()):
   DATA[key]=re.sub(r'\bPA\b','HC',value.replace('Patriarchal Authority','Hierarchical Capacity').replace('Patriarch Authority','Hierarchical Capacity'))
 DATA['rip_church_gc_resources']='Hierarchical Capacity: [Root.GetChurchAuthorityReadout]'
 DATA['rip_church_gui_synod_active']='Active: [Root.GetChurchLocalInstitution]'
-DATA['rip_church_gui_synod_active_tt']='Use the Synod button in this card to choose the local institution. Opening the menu is free; an enactment uses the single synod slot for ten years.\\nInfrastructure costs 7 HC and 75 ducats; Coexistence costs 7 HC and 100 ducats and requires a protected community. An active institution cannot be replaced.'
+DATA['rip_church_gui_synod_active_tt']='Use the Synod button in this card to choose the local institution. Opening the menu is free, and an enactment uses the single synod slot for ten years.\\nInfrastructure costs 7 HC and 75 ducats. Coexistence costs 7 HC and 100 ducats and requires a protected community. An active institution cannot be replaced.'
 DATA['rip_church_gc_native_privileges_button_tt']=DATA['rip_church_gui_synod_active_tt']
 DATA['rip_church_rite_badge_yes']='§GCommunity rights guaranteed§!'
 DATA['rip_church_rite_badge_no']='§YCommunity rights not guaranteed§!'
@@ -1446,12 +1446,12 @@ DATA['rip_church_gc_capacity_hover_tt']='[Root.GetChurchCapacityTooltip]'
 DATA['rip_church_authority_heading_tt']='[Root.GetChurchAuthorityTooltip]'
 DATA['rip_church_native_authority_tooltip']='$PATRIARCH_DESCRIPTION$'
 DATA['rip_church_ro_authority_communion_tt']=(
- '§YPatriarchal Authority§! remains the native 0–100 measure of this hierarchy; it is not a schism meter.\\n'
+ '§YPatriarchal Authority§! remains the native 0–100 measure of this hierarchy, not a schism meter.\\n'
  '§YWhile communion with the Eastern churches remains unbroken§!, each owned Orthodox parish receives §G+5 local tolerance of heretics§! and its local religious-unity weight is removed.\\n'
- 'During a listed coercive church policy, protection falls to §G+3 local tolerance§! and half the religious-unity weight is removed. An external schism withdraws these guarantees; reconciliation restores them. '
+ 'During a listed coercive church policy, protection falls to §G+3 local tolerance§! and half the religious-unity weight is removed. An external schism withdraws these guarantees, and reconciliation restores them. '
  'These are local safeguards only: provinces keep their faith and are never converted automatically.')
 DATA['rip_church_ro_authority_schism_tt']=(
- '§YPatriarchal Authority§! remains the native 0–100 measure of this hierarchy; it is not a schism meter.\\n'
+ '§YPatriarchal Authority§! remains the native 0–100 measure of this hierarchy, not a schism meter.\\n'
  'The state has deliberately broken communion with the Eastern churches, so Orthodox parishes no longer receive the communion-based tolerance or religious-unity protections. '
  'Reconciliation can restore those local guarantees. Province religions do not change automatically.')
 DATA['rip_church_orthodox_authority_jurisdiction_tt']=(
@@ -1537,7 +1537,7 @@ UX_COPY={
  'rip_church_gui_slot_state_tt': 'One synod institution at a time, lasting 10 years. Opening the menu is free.',
  'rip_church_gui_synod_active_tt': 'The institution now in force. It lasts 10 years and cannot be replaced early.',
  'rip_church_gc_native_privileges_button': 'Convene a synod',
- 'rip_church_gc_native_privileges_button_tt': 'Choose an institution for our hierarchy. Opening the menu is free; enacting one lasts 10 years.\\n§YEastern foundations§!: §Y7 HC§! and §Y75 ducats§!\\n§YCoexistence§!: §Y7 HC§! and §Y100 ducats§!; needs a province with guaranteed rights',
+ 'rip_church_gc_native_privileges_button_tt': 'Choose an institution for our hierarchy. Opening the menu is free, and enacting one lasts 10 years.\\n§YEastern foundations§!: §Y7 HC§! and §Y75 ducats§!\\n§YCoexistence§!: §Y7 HC§! and §Y100 ducats§!, needs a province with guaranteed rights',
  'rip_church_gui_policy_done': '§GConcluded§!',
  'rip_church_gui_ecumenism': 'Conclude settlement',
  'rip_church_readout_getchurchecumenismreason_0': '§GSettlement concluded§!',
@@ -1547,7 +1547,7 @@ UX_COPY={
  'rip_church_readout_getchurchecumenismreason_7': '§RGuarantee rights in a Catholic province§!',
  'rip_church_readout_getchurchecumenismreason_8': '§RAn Orthodox ally needs +100 opinion of us§!',
  'rip_church_readout_getchurchecumenismreason_9': '§GReady to conclude§!',
- 'rip_church_gui_ecumenism_tt': '§YEcumenical settlement§!\\nA limited diplomatic and local administrative settlement between Orthodox and Catholic communities, not a restoration of full ecclesial communion.\\n§YRequires§!\\n20 years in the Union, no forced integration for 10 years, stability +2 and peace.\\nGuaranteed rights in an Orthodox and in a Catholic province.\\nAn Orthodox ally with +100 opinion of us (Muscovite Orthodox does not count).\\n§YEffect§!\\n§Gunrest -3§!, §Rtax -10%§!, §Rlevies -15%§! in every guaranteed province.\\nOrthodox and Catholic states gain +15 mutual opinion; this is diplomatic goodwill only. Russian Orthodox states are excluded.\\nCosts nothing; never withdrawn.',
+ 'rip_church_gui_ecumenism_tt': '§YEcumenical settlement§!\\nA limited diplomatic and local administrative settlement between Orthodox and Catholic communities, not a restoration of full ecclesial communion.\\n§YRequires§!\\n20 years in the Union, no forced integration for 10 years, stability +2 and peace.\\nGuaranteed rights in an Orthodox and in a Catholic province.\\nAn Orthodox ally with +100 opinion of us (Muscovite Orthodox does not count).\\n§YEffect§!\\n§Gunrest -3§!, §Rtax -10%§!, §Rlevies -15%§! in every guaranteed province.\\nOrthodox and Catholic states gain +15 mutual opinion as diplomatic goodwill only. Russian Orthodox states are excluded.\\nCosts nothing and is never withdrawn.',
  'rip_church_gc_icons_title': 'DEVOTIONAL ICONS',
  'rip_church_gc_icons_note': '§Y7 HC§! each · lasts §Y5 years§! · one at a time',
  'rip_church_gc_icons_note_tt': 'An icon cannot be cancelled or replaced until it ends. Hover an icon for its effects.',

@@ -17,11 +17,14 @@ GAP = 4
 WIDTH = 470
 INSET = 24           # inner surface starts at x=13; text starts 24 px from the outer edge ...
 INSET_R = 24         # ... and right-aligned text ends 24 px from the right edge (inside x=457 surface)
-PAD = 16             # space above the first and below the last line
+PAD_HEAD_TOP = 19    # clears the 13 px gold frame of tiles_dialog.dds by 6 px
+HEAD_LINE_STEP = 19  # two vic_18 rows (y=19, y=38; each maxHeight=18 -> ends at 56)
+HEAD_H = 70          # 56 + 14 px bottom clearance (>= 12 px frame check, inside 57 px inner surface)
+PAD_TOP = 22         # card title clears the top gold border & corner filigree (9 px below y=13)
+PAD_BOTTOM = 16      # space below the last line of the card (>= 12 px frame check)
 LINE = 18            # vic_18
-HEAD_H = PAD + 2 * 20 + PAD
-CARD_TOP = PAD + 26         # the card title, then generous breathing room before the first row
-ROW_GAP = 14                # space between the two resolution rows (fits the divider without overlap)
+CARD_TOP = PAD_TOP + 24     # card title (y=22, h=18) + 6 px gap -> first row starts at y=46
+ROW_GAP = 12                # space between the two resolution rows (fits the divider without overlap)
 
 # group key, title, who holds it, the two resolutions (keys of RESOLUTIONS in build_government_status_ui.py)
 GROUPS = [
@@ -56,7 +59,7 @@ def row_height(key):
 
 
 def card_height(keys):
-    return CARD_TOP + sum(row_height(k) for k in keys) - ROW_GAP + PAD
+    return CARD_TOP + sum(row_height(k) for k in keys) - ROW_GAP + PAD_BOTTOM
 
 
 # every distinct card height needs its own background sprite
@@ -137,9 +140,9 @@ def build_ledger(g, status_any):
         # head: what stands, and the term (the title on the left, the term on the right)
         head = 'rip_gov_rv_head_' + tag
         rows = [
-            widget(f'rip_gov_rev_title_{tag}', '§YInstitutional Resolutions§!', INSET, PAD, 200, 20, True, tooltip=g['res_title_tip']),
-            widget(f'rip_gov_rev_left_{tag}', g['res_left'], INSET + 200, PAD, right - 200, 20, True, fmt='right', tooltip=g['res_now_tip']),
-            widget(f'rip_gov_rev_now_{tag}', 'In force: ' + g['res_name'], INSET, PAD + 20, right, 20, True, tooltip=g['res_now_tip']),
+            widget(f'rip_gov_rev_title_{tag}', '§YInstitutional Resolutions§!', INSET, PAD_HEAD_TOP, 200, LINE, True, tooltip=g['res_title_tip']),
+            widget(f'rip_gov_rev_left_{tag}', g['res_left'], INSET + 200, PAD_HEAD_TOP, right - 200, LINE, True, fmt='right', tooltip=g['res_now_tip']),
+            widget(f'rip_gov_rev_now_{tag}', 'In force: ' + g['res_name'], INSET, PAD_HEAD_TOP + HEAD_LINE_STEP, right, LINE, True, tooltip=g['res_now_tip']),
         ]
         review_gate = ('OR = { rip_gov_has_municipal_review = yes rip_gov_has_chancery_review = yes rip_gov_has_register_review = yes '
                        'rip_gov_resolution_in_force = yes NOT = { rip_gov_resolution_lock_over = yes } }')
@@ -155,14 +158,14 @@ def build_ledger(g, status_any):
             gate = f'{holder} {gate_status} OR = {{ {choices[index]} AND = {{ NOT = {{ OR = {{ {" ".join(choices)} }} }} {fallback} }} }}'
 
             suffix = f'{short}0_{tag}'
-            card = [widget(f'rip_gov_rv_group_{group}_{suffix}', 'rip_gov_rv_group_' + group, INSET, PAD, 360, 20, False)]
+            card = [widget(f'rip_gov_rv_group_{group}_{suffix}', 'rip_gov_rv_group_' + group, INSET, PAD_TOP, 360, LINE, False)]
             other = [(index + n) % len(held) for n in range(1, len(held))]
             available = 'OR = { ' + ' '.join(held[i] for i in other) + ' }'
             button = 'rip_gov_rv_next_' + suffix
             clear = ' '.join(f'clr_country_flag = rip_gov_page_{i}' for i in range(len(held)))
             select = ' '.join(('if' if n == 0 else 'else_if') + f' = {{ limit = {{ {held[i]} }} set_country_flag = rip_gov_page_{i} }}' for n, i in enumerate(other))
             g['CONTROLS'].append(f'custom_button = {{ name = {button} potential = {{ exists = yes {available} }} trigger = {{ exists = yes {holder} {available} }} effect = {{ {clear} {select} }} }}')
-            card.append(f'guiButtonType = {{ name = "{button}" scripted = yes position = {{ x=416 y=15 }} quadTextureSprite = "GFX_arrow_right_big" }}')
+            card.append(f'guiButtonType = {{ name = "{button}" scripted = yes position = {{ x=416 y={PAD_TOP - 2} }} quadTextureSprite = "GFX_arrow_right_big" }}')
             r = CARD_TOP
             for key in keys:
                 n = lines(key)

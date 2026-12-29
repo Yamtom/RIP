@@ -6,7 +6,7 @@ COPY = {
  'rip_church_opinion_broken_charter': 'Broke an Eastern Church Charter',
  'russian_orthodox.1.d': 'Elect a metropolitan and establish the Muscovite state confession. Provincial majorities keep their faith. Church affiliation, state control and a break of communion are separate choices.',
  'rip_church_crown_appointments': 'Crown Appointment of Bishops',
- 'desc_rip_church_crown_appointments': 'Tax +5%; clergy influence -10 and loyalty equilibrium -10 percentage points; yearly patriarchal authority -0.5 percentage points. The monarch controls appointments at the expense of ecclesiastical independence.',
+ 'desc_rip_church_crown_appointments': 'Tax +5%, clergy influence -10 and loyalty equilibrium -10 percentage points, yearly patriarchal authority -0.5 percentage points. The monarch controls appointments at the expense of ecclesiastical independence.',
  'rip_church_theological_censorship': 'Theological Censorship',
  'desc_rip_church_theological_censorship': 'Unrest -1, idea cost +5%, heretic tolerance -1 and yearly patriarchal authority -0.5 percentage points. Minority parishes suffer additional resistance.',
  'rip_church_lay_supervisor': 'Lay Supervisor of the Synod',

@@ -208,7 +208,7 @@ rip_expedition_clear_province_effect = yes"""
         'rip_frontier_ai_reserve_tt':'After paying, retain one year of gross income; no loans or negative monthly balance.',
         'rip_frontier_has_target_tt':'The region still has a frontier province we can claim.',
         'rip_frontier_batch_tt':'Up to five NEW normal claims in one connected frontier batch. The first target must border directly controlled land connected to the capital. Existing cores, claims and dependent-subject land are excluded. Shared ten-year term across all theatres. No payment without a target. Repeat purchases never renew initial benefits.',
-        'rip_host_active_basis_tt':'Regional musters require the founded Host and its controlled territorial base. Two active bases give the United Cossack Hosts name. Lost bases suspend musters; founding dates and payments remain recorded.',
+        'rip_host_active_basis_tt':'Regional musters require the founded Host and its controlled territorial base. Two active bases give the United Cossack Hosts name. Lost bases suspend musters, though founding dates and payments remain recorded.',
         'rip_frontier_crimea_purchase_title':'Commission an Eastern Frontier Expedition',
         'rip_frontier_ural_purchase_title':'Commission a Ural Frontier Expedition',
         'rip_frontier_manchuria_purchase_title':'Commission a Manchurian Frontier Expedition',
@@ -224,7 +224,7 @@ rip_expedition_clear_province_effect = yes"""
     }
     for key,opening in host_descriptions.items():
         rid='found_the_'+('danube_sich' if key=='danube' else key+'_host')
-        text[rid+'_desc']=opening+' Pay 50 MIL once; the foundation grants 10 army tradition. The national Host package is shared, not multiplied by the number of Hosts. Local musters require state cores of the corresponding region. Loss or occupation of the regional base suspends benefits at the next monthly review; recovery never repeats the founding reward. '+text['rip_host_active_basis_tt']
+        text[rid+'_desc']=opening+' Pay 50 MIL once to gain 10 army tradition. The national Host package is shared, not multiplied by the number of Hosts. Local musters require state cores of the corresponding region. Loss or occupation of the regional base suspends benefits at the next monthly review, and recovery never repeats the founding reward. '+text['rip_host_active_basis_tt']
     decision_ids={'crimea':'ruthenian_eastward_frontier_policy','ural':'ruthenian_open_ural_gate','manchuria':'ruthenian_manchurian_horizon'}
     for key,(_,cash,adm,dip,mil,*_) in THEATRES.items():
         price=', '.join([str(cash)+' ducats']+[str(n)+' '+p.upper() for p,n in [('adm',adm),('dip',dip),('mil',mil)] if n])
