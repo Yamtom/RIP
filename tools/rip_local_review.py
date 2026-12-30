@@ -189,6 +189,14 @@ def saved_review(cache, profile, digest: str, model: str, context: int,
         row = cache.execute("SELECT findings FROM chunks WHERE key = ?", (key,)).fetchone()
         if row is not None:
             return json.loads(row[0]), True
+    deadline = monotonic() + timeout
+
+    def call(reviewer, start, window):
+        remaining = deadline - monotonic()
+        if remaining <= 0:
+            raise TimeoutError("Вичерпано час для фрагмента")
+        return reviewer(model, context, remaining, path, start, window)
+
     if indexed and following and context >= 8192:
         second, more = following
         keys = [json.dumps((sig, digest, path, second, len(more))) for sig in profile]
@@ -196,7 +204,7 @@ def saved_review(cache, profile, digest: str, model: str, context: int,
             # Adjacent windows overlap. Send their union once, retain both independent restart points.
             joined = lines[:second-first] + more
             try:
-                batch = indexed_review(model, context, timeout, path, first, joined)
+                batch = call(indexed_review, first, joined)
             except (ValueError, KeyError, TypeError):
                 pass  # Fall back to the original windows if the batch did not fit.
             else:
@@ -209,14 +217,14 @@ def saved_review(cache, profile, digest: str, model: str, context: int,
                 return findings, False
     reviewer = indexed_review if indexed else review
     try:
-        findings = reviewer(model, context, timeout, path, first, lines)
+        findings = call(reviewer, first, lines)
     except (ValueError, KeyError, TypeError):
         if not indexed or len(lines) < 2:
             raise
         # Only retry an invalid result. Never checkpoint a partially answered request.
         middle = len(lines) // 2
-        findings = indexed_review(model, context, timeout, path, first, lines[:middle])
-        findings += indexed_review(model, context, timeout, path, first + middle, lines[middle:])
+        findings = call(indexed_review, first, lines[:middle])
+        findings += call(indexed_review, first + middle, lines[middle:])
     with cache:
         cache.execute("INSERT OR REPLACE INTO chunks VALUES (?, ?)",
                       (key, json.dumps(findings, ensure_ascii=False)))
@@ -364,8 +372,8 @@ def main() -> int:
     parser.add_argument("--max-minutes", type=int, help="Limit this batch to the available time in minutes")
     args = parser.parse_args()
     if args.finish:
-        if args.comment_patch or args.max_files or args.max_minutes or args.doctor:
-            parser.error("--finish resumes without batch limits or comment patches")
+        if args.comment_patch or args.doctor:
+            parser.error("--finish cannot be combined with --comment-patch or --doctor")
         args.resume = True
     if args.max_files is not None and args.max_files < 1:
         parser.error("--max-files must be positive")
