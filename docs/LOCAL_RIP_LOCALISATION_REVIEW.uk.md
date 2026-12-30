@@ -20,26 +20,54 @@ Invoke-RestMethod "$env:OLLAMA_HOST/api/version" -TimeoutSec 5 -ErrorAction Stop
 ```powershell
 & $ollama pull bge-m3:latest
 & $ollama list
-& $ripPython -B .\tools\audit_eu4_loc.py --model bge-m3:latest
+& $ripPython -B .\tools\audit_eu4_loc.py --model bge-m3:latest --batch-size 64
 ```
+
+Розмір пакета 64 є найбільшим, який приймає скрипт. Вектори зберігаються після кожного пакета в `diagnostics/local_review/localisation_embeddings.sqlite3`. Після переривання повторіть ту саму команду. Скрипт повторно використає вектори незмінених текстів для тієї самої версії моделі та режиму GPU або CPU.
 
 Для стильової чернетки додатково потрібна `bonsai-2:27b`. Огляд одного ключа пропускає обчислення ембеддінгів.
 
 ```powershell
 & $ollama pull bonsai-2:27b
-& $ripPython -B .\tools\audit_eu4_loc.py --style-key rip_tur_danube.3.d --language english
+& $ripPython -B .\tools\audit_eu4_loc.py --style-model bonsai-2:27b --style-key rip_tur_danube.3.d --language english
 ```
+
+Готові відповіді редактора зберігаються в `diagnostics/local_review/localisation_styles.sqlite3`. Повторний запуск використовує кеш, якщо вихідний текст, ванільний зразок, модель і шаблон запиту збігаються. Чернетки потрапляють у звіт для ручної перевірки.
 
 ## Пакет чернеток за ванільним стилем
 
 Перший виклик формує список стилістичних розбіжностей локально без Ollama. Другий бере до 20 англійських рядків із цього списку та пропонує редактуру. Рядки, якими керують генератори, пропускаються.
 
 ```powershell
-& $ripPython -B .\tools\train_vanilla_style.py
-& $ripPython -B .\tools\audit_eu4_loc.py --from-outliers .\diagnostics\style_model\rip_style_outliers.csv --language english --style-limit 20
+& $ripPython -B .\tools\train_vanilla_style.py --out-dir .\diagnostics\local_review\style_profile
+if ($LASTEXITCODE -eq 0) {
+    & $ripPython -B -u .\tools\audit_eu4_loc.py --from-outliers .\diagnostics\local_review\style_profile\rip_style_outliers.csv --language english --style-limit 20 --style-model bonsai-2:27b
+}
 ```
 
+Перший крок працює на CPU та використовує готовий профіль, якщо вхідні файли, параметри й усі три звіти збігаються за контрольними сумами. Зміни лише у RIP запускають переоцінку зі збереженими ванільним профілем і зразками. Другий крок використовує GPU і зберігає кожну готову відповідь у SQLite. Для відновлення повторіть обидва кроки.
+
 ## Як читати звіти
+
+Для повного проходу Bonsai, включно з рядками без стильових позначок,
+запустіть `python -B -u tools/review_all_rip_localisation.py`. Команда
+перевіряє всі непорожні рядки чотирьох мов, відмінні від ванілі, і зберігає
+відповіді після кожного пакета в `style_profile/full_review/checkpoints.sqlite3`.
+Для французької, німецької та іспанської Bonsai звіряє зміст із чинним
+англійським текстом RIP за тим самим ключем, якщо той однозначний. Ванільний
+зразок задає стиль. Попередні результати стилю лишаються в SQLite, а для
+вже опрацьованих перекладів виконується лише нова звірка змісту. Якщо
+зміниться англійський текст, повториться звірка відповідного перекладу.
+`--status` показує прогрес, `--report` виводить збережені пропозиції, а
+`--max-minutes 10` дозволяє працювати короткими сеансами. Правки з цього
+звіту потребують звірки з ігровим змістом.
+
+Для доперевірки всіх чотирьох мов запустіть `python -B -u tools/recheck_rip_localisation.py`.
+Команда оновить профіль і вибере позначені рядки від одного слова, включно з
+рядками генераторів. Чернетки залишаються у звіті. Для підтвердженої правки
+згенерованого рядка редагуйте джерело й повторіть відповідний генератор.
+Після переривання запустіть ту саму команду. Відповіді з відповідним текстом,
+зразком, профілем і моделлю відновлюються з SQLite.
 
 Аудит локалізації бере встановлену ваніль з `D:/Programs Files(x86)/Steam/steamapps/common/Europa Universalis IV/localisation`. `--vanilla` і `--mod` перевизначають шляхи. Порівняння йде за парою «мова + ключ», з пріоритетом `replace/`. Якщо однакова пріоритетність лишає різні тексти, CSV позначає неоднозначність. Нові ключі RIP окремо мають `rip_only`. Ідентичні тексти рахуються у зведенні JSON. Cosine використовується для сортування смислових відмінностей. Окремі поля фіксують змінні, іконки, колірні теги й переноси, які відрізняються від ванільного тексту. Ці відмінності можуть бути потрібні ігровому опису. [BAAI BGE-M3 в Ollama](https://ollama.com/library/bge-m3) · [Пакетний API ембеддінгів](https://docs.ollama.com/api/embed)
 

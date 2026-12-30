@@ -12,16 +12,20 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 import csv
+import gzip
+from hashlib import sha256
 import json
 import math
 from pathlib import Path
 import re
 import statistics
 import sys
+from tempfile import NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from audit_eu4_loc import VANILLA, Entry, catalogue, plain, preferred  # noqa: E402
+from rip_localisation_style_rules import GLOSSARY_PATH, classify_role, review_role  # noqa: E402
 
 
 WORD_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ']{3,}")
@@ -38,26 +42,8 @@ ENGLISH_ESSAY_PATTERNS = (
     ("serves_as_a", re.compile(r"\bserves\s+as\s+a\b", re.I)),
     ("marks_a_shift", re.compile(r"\bmarks\s+a\s+(?:pivotal|decisive|new|turning)\b", re.I)),
     ("delve_tapestry", re.compile(r"\b(?:delve|tapestry|multifaceted|nuanced|catalyst|spearhead|underscore[sd]?|cohesive|framework)\b", re.I)),
-    ("foster_bolster_align", re.compile(r"\b(?:foster(?:s|ing|ed)?|align(?:s|ing|ed)?\s+with|stewardship|resilient|pivotal)\b", re.I)),
     ("furthermore_moreover", re.compile(r"\b(?:furthermore|moreover|consequently|nevertheless)\b", re.I)),
 )
-
-
-def classify_role(key: str) -> str:
-    low = key.lower()
-    if low.endswith(".d") or low.endswith(".desc"):
-        return "event_desc"
-    if low.endswith("_desc"):
-        return "desc"
-    if low.startswith("desc_"):
-        return "modifier_desc"
-    if low.endswith(".t") or low.endswith("_title"):
-        return "title"
-    if low.endswith("_tt") or low.endswith("_tooltip"):
-        return "tooltip"
-    if re.search(r"\.[a-h]$", low):
-        return "option"
-    return "other"
 
 
 def generator_owned_loc_files() -> set[str]:
@@ -264,15 +250,20 @@ def score_rip(
         reasons: list[str] = []
         score = 0.0
         clean = plain(entry.text)
+        kind = review_role(entry.key, int(m["words"]))
 
-        if m["em_dashes"] > 0:
+        if entry.language == "english" and m["em_dashes"] > 0:
             score += 3.5 * m["em_dashes"]
             reasons.append(f"em_dash({int(m['em_dashes'])})")
 
-        if m["semicolons"] >= 2:
+        if role == "title" and (m["semicolons"] or r"\n" in entry.text):
+            score += 2.0
+            reasons.append("title_layout")
+
+        if kind == "description" and m["semicolons"] >= 2:
             score += 2.2 * m["semicolons"]
             reasons.append(f"semicolons({int(m['semicolons'])})")
-        elif m["semicolons"] == 1 and m["words"] < 35:
+        elif kind == "description" and m["semicolons"] == 1 and m["words"] < 35:
             score += 1.2
             reasons.append("semicolon_short")
 
@@ -280,7 +271,7 @@ def score_rip(
             score += 1.5 * m["parens"]
             reasons.append(f"parens_in_prose({int(m['parens'])})")
 
-        if entry.language == "english":
+        if entry.language == "english" and kind == "description":
             for pname, rx in ENGLISH_ESSAY_PATTERNS:
                 if pname == "em_dash":
                     continue
@@ -365,6 +356,65 @@ def score_rip(
     return outliers, summary
 
 
+def style_sources_fingerprint() -> str:
+    digest = sha256()
+    for source in (Path(__file__), ROOT / "tools/audit_eu4_loc.py",
+                   ROOT / "tools/localisation_replace_layout.py",
+                   ROOT / "tools/rip_localisation_style_rules.py", GLOSSARY_PATH):
+        digest.update(sha256(source.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def catalogue_fingerprint(root: Path) -> str:
+    if not root.is_dir():
+        raise ValueError(f"Каталог локалізації недоступний: {root}")
+    digest = sha256(json.dumps(str(root.resolve())).encode())
+    for path in sorted(root.rglob("*.yml")):
+        digest.update(json.dumps(path.relative_to(root).as_posix()).encode())
+        digest.update(sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def vanilla_calibration(path: Path, fingerprint: str, vanilla: dict):
+    if path.is_file():
+        try:
+            with gzip.open(path, "rt", encoding="utf-8") as handle:
+                saved = json.load(handle)
+            if saved["input"] == fingerprint:
+                exemplars = {(lang, role): [(key, text, set(tokens), words)
+                                            for key, text, tokens, words in items]
+                             for lang, role, items in saved["exemplars"]}
+                print("Ванільний профіль і зразки з кешу.", flush=True)
+                return saved["model"], saved["idf"], exemplars
+        except (OSError, EOFError, ValueError, TypeError, KeyError):
+            pass
+    print("Training empirical Vanilla EU4 1.37.5 style model...", flush=True)
+    model, idf, exemplars = train_vanilla_model(vanilla)
+    data = {"input": fingerprint, "model": model, "idf": idf,
+            "exemplars": [(lang, role, [(key, text, sorted(tokens), words)
+                                       for key, text, tokens, words in items])
+                          for (lang, role), items in exemplars.items()]}
+    with NamedTemporaryFile(dir=path.parent, delete=False) as handle:
+        temp = Path(handle.name)
+    try:
+        with gzip.open(temp, "wt", encoding="utf-8", compresslevel=1) as handle:
+            json.dump(data, handle, ensure_ascii=False)
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
+    return model, idf, exemplars
+
+
+def publish_stamp(path: Path, stamp: dict) -> None:
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as handle:
+        temp = Path(handle.name)
+        json.dump(stamp, handle)
+    try:
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
 def main() -> int:
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--vanilla", type=Path, default=VANILLA)
@@ -373,20 +423,36 @@ def main() -> int:
     cli.add_argument("--min-words", type=int, default=15)
     args = cli.parse_args()
 
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    model_path = args.out_dir / "vanilla_eu4_style_model.json"
+    summary_path = args.out_dir / "summary.json"
+    csv_path = args.out_dir / "rip_style_outliers.csv"
+    stamp_path = args.out_dir / ".style_inputs.json"
+    output_paths = (model_path, summary_path, csv_path)
+    vanilla_key = style_sources_fingerprint() + catalogue_fingerprint(args.vanilla)
+    registry = ROOT / "tools/data/generators_registry.json"
+    fingerprint = sha256(json.dumps([
+        vanilla_key, catalogue_fingerprint(args.mod), args.min_words,
+        sha256(registry.read_bytes() if registry.is_file() else b"").hexdigest(),
+    ]).encode()).hexdigest()
+    if stamp_path.is_file() and all(path.is_file() for path in output_paths):
+        try:
+            saved = json.loads(stamp_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            saved = None
+        hashes = [sha256(path.read_bytes()).hexdigest() for path in output_paths]
+        if saved == {"input": fingerprint, "outputs": hashes}:
+            print(f"Готовий профіль з кешу: {csv_path}", flush=True)
+            return 0
+
     print(f"Loading Vanilla EU4 localisation from {args.vanilla}...", flush=True)
     van, vw = catalogue(args.vanilla)
     print(f"Loading RIP localisation from {args.mod}...", flush=True)
     mod, mw = catalogue(args.mod)
 
-    print("Training empirical Vanilla EU4 1.37.5 style model...", flush=True)
-    model, idf, exemplars = train_vanilla_model(van)
+    model, idf, exemplars = vanilla_calibration(args.out_dir / ".vanilla_calibration.json.gz", vanilla_key, van)
     print("Scoring all RIP prose entries against Vanilla EU4 register...", flush=True)
     outliers, summary = score_rip(mod, van, model, idf, exemplars, min_words=args.min_words)
-
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    model_path = args.out_dir / "vanilla_eu4_style_model.json"
-    summary_path = args.out_dir / "summary.json"
-    csv_path = args.out_dir / "rip_style_outliers.csv"
 
     model_path.write_text(json.dumps(model, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -399,6 +465,8 @@ def main() -> int:
         writer = csv.DictWriter(f, fieldnames=fields, delimiter=";")
         writer.writeheader()
         writer.writerows(outliers)
+    publish_stamp(stamp_path, {"input": fingerprint,
+                              "outputs": [sha256(path.read_bytes()).hexdigest() for path in output_paths]})
 
     print(f"Trained model: {model_path}")
     print(f"Summary:       {summary_path}")
