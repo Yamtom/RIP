@@ -192,6 +192,12 @@ def main() -> int:
     assert "num_free_building_slots" not in citadel and "num_free_building_slots" not in market
     assert "has_building = barracks" in citadel and "name = pdl_kamianets_citadel" in citadel
     assert "has_building = marketplace" in market and "has_building = workshop" in market
+    charters = named_block(source, "PDL_kamianets_magdeburg_charters")
+    highlight = normalized(named_block(charters, "provinces_to_highlight"))
+    assert (
+        "AND = { province_id = 281 OR = { NOT = { owned_by = ROOT } "
+        "NOT = { has_trade_building_trigger = yes } NOT = { development = 16 } } }"
+    ) in highlight, "Kamianets should be highlighted only while its own requirements are unmet"
 
     # 6. Host assembly introduces real steppe territory, Cossack loyalty, and estate land-share bargain.
     host = normalized(named_block(source, "PDL_host_assembly"))

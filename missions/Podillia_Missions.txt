@@ -1104,7 +1104,14 @@ PDL_missions_5_culture = {
 
 		provinces_to_highlight = {
 			OR = {
-				province_id = 281
+				AND = {
+					province_id = 281
+					OR = {
+						NOT = { owned_by = ROOT }
+						NOT = { has_trade_building_trigger = yes }
+						NOT = { development = 16 }
+					}
+				}
 				AND = {
 					owned_by = ROOT
 					OR = {

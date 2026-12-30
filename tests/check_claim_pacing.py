@@ -101,11 +101,17 @@ def check_kyiv_missions(failures: list[str]) -> None:
     muscovy_effect = named_block(muscovy, "effect")
     require(failures, "russia_region = {" not in muscovy_effect,
             "UKR_muscovy: early reward still grants the whole Russia region")
+    claim_helper = "rip_add_temporary_claim_to_root_if_unclaimed_and_uncored"
+    claim_effect = named_block(read("common/scripted_effects/rip_claim_effects.txt"), claim_helper)
+    require(failures, normalized(claim_effect) == (
+        f"{claim_helper} = {{ if = {{ limit = {{ NOT = {{ is_claim = ROOT }} "
+        "NOT = { is_core = ROOT } } add_claim = ROOT } }"
+    ), "UKR_muscovy: temporary claim helper must skip existing claims and cores")
     for area in (
         "tver_area", "yaroslavl_area", "suzdal_area", "vladimir_area",
         "novgorod_area", "beloozero_area",
     ):
-        require(failures, has_normal_claim_scope(muscovy_effect, area),
+        require(failures, normalized(named_block(muscovy_effect, area)) == f"{area} = {{ {claim_helper} = yes }}",
                 f"UKR_muscovy: staged northern route is missing {area}")
 
     novgorod = named_block(text, "UKR_novgorod")

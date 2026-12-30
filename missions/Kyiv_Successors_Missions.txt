@@ -200,48 +200,12 @@ UKR_missions_1_north = {
 			}
 			# Open a contiguous route through northern Rus instead of granting the
 			# whole Russia region from a single early mission.
-			tver_area = {
-				limit = {
-					NOT = { is_claim = ROOT }
-					NOT = { is_core = ROOT }
-				}
-				add_claim = ROOT
-			}
-			yaroslavl_area = {
-				limit = {
-					NOT = { is_claim = ROOT }
-					NOT = { is_core = ROOT }
-				}
-				add_claim = ROOT
-			}
-			suzdal_area = {
-				limit = {
-					NOT = { is_claim = ROOT }
-					NOT = { is_core = ROOT }
-				}
-				add_claim = ROOT
-			}
-			vladimir_area = {
-				limit = {
-					NOT = { is_claim = ROOT }
-					NOT = { is_core = ROOT }
-				}
-				add_claim = ROOT
-			}
-			novgorod_area = {
-				limit = {
-					NOT = { is_claim = ROOT }
-					NOT = { is_core = ROOT }
-				}
-				add_claim = ROOT
-			}
-			beloozero_area = {
-				limit = {
-					NOT = { is_claim = ROOT }
-					NOT = { is_core = ROOT }
-				}
-				add_claim = ROOT
-			}
+			tver_area = { rip_add_temporary_claim_to_root_if_unclaimed_and_uncored = yes }
+			yaroslavl_area = { rip_add_temporary_claim_to_root_if_unclaimed_and_uncored = yes }
+			suzdal_area = { rip_add_temporary_claim_to_root_if_unclaimed_and_uncored = yes }
+			vladimir_area = { rip_add_temporary_claim_to_root_if_unclaimed_and_uncored = yes }
+			novgorod_area = { rip_add_temporary_claim_to_root_if_unclaimed_and_uncored = yes }
+			beloozero_area = { rip_add_temporary_claim_to_root_if_unclaimed_and_uncored = yes }
 		}
 	}
 
@@ -529,6 +493,7 @@ UKR_missions_2 = {
 					NOT = {
 						accepted_culture = polish
 					}
+					NOT = { primary_culture = polish }
 				}
 				add_accepted_culture = polish
 			}
