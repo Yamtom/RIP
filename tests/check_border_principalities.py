@@ -86,6 +86,7 @@ def check_qasim_events(failures: list[str]) -> None:
     text = read("events/RIP_QAS_QasimKhanate.txt")
     settlement = event_block(text, "qasim_khanate.5")
     require(failures, "lipka_tatar_settlement" in settlement, "Lipka settlement lost its province modifier")
+    event_block(text, "qasim_khanate.6")
 
     loyalty = event_block(text, "qasim_khanate.6")
     require(failures, "fire_only_once = yes" in loyalty
