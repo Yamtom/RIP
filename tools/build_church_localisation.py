@@ -922,12 +922,12 @@ for key in list(DATA):
 STATE_UNION_ALT=('When an Orthodox realm holds no Catholic overlord, the sovereign adopts the Union for the whole state '
  'rather than leaving bishops to conclude accords under foreign crowns.')
 # Shared mechanics cover several local church traditions, not one jurisdiction.
-REGIONAL_UNION_NOTE=('Communion with Rome embraces several distinct Ruthenian and Carpathian Eastern Catholic union traditions. '
- 'The bishops of Brest, Uzhhorod, Peremyshl, Lviv and Lutsk each answer for their own flocks and customs.')
+UNION_BISHOPS='The bishops of Brest, Uzhhorod, Peremyshl, Lviv and Lutsk each answer for their own flocks and customs.'
+REGIONAL_UNION_NOTE='Communion with Rome embraces several distinct Ruthenian and Carpathian Eastern Catholic union traditions. '+UNION_BISHOPS
 DATA.update({
  'convert_to_greek_catholic_decision_title':'Proclaim the Church Union',
  'rip_dec_union_parishes_tt':'Own at least three Orthodox provinces of Ruthenian, Belarusian or Rusyn culture, including their regional variants.',
- 'convert_to_greek_catholic_decision_desc':STATE_UNION_ALT+' Bring our local hierarchy into communion with Rome while retaining its Byzantine rite. '+REGIONAL_UNION_NOTE,
+ 'convert_to_greek_catholic_decision_desc':STATE_UNION_ALT+' Bring our local hierarchy into communion with Rome while retaining its Byzantine rite. '+UNION_BISHOPS,
  'rip_church_gui_paths_title':'Local routes to communion',
  'rip_church_gui_paths_title_tt':REGIONAL_UNION_NOTE,
 })

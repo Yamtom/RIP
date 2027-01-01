@@ -218,8 +218,8 @@ rip_expedition_clear_province_effect = yes"""
     }
     host_descriptions={
         'don':'Organize the Don Host on the controlled lower Don.',
-        'danube':'Organize a Danube Host on our controlled lower-Danube frontier. This is territorial organization, not the exile route of the Transdanubian Sich.',
-        'eastern':'Organize the Eastern Host on our controlled Circassian or Nogai frontier. The broad geographical condition does not claim an exact reconstruction of a Kuban institution.',
+        'danube':'Organize a Danube Host on our controlled lower-Danube frontier.',
+        'eastern':'Organize the Eastern Host on our controlled Circassian or Nogai frontier.',
         'sloboda':'Organize the Sloboda Host in the controlled Sloboda Ukraine area.',
     }
     for key,opening in host_descriptions.items():

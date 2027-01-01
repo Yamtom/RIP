@@ -8,14 +8,14 @@
 
 | Мова | Тексти | Перевірено | Шаблонних | Межа | Позначено | Випадково було б | Відмінність від ванілі |
 |---|---|---:|---:|---:|---:|---:|---:|
-| english | рядки від 50 слів | 482 з 482 | 1 | 0.898 | 8 з 481 (1.7%) | 2.1%–7.9% | 0.24 (випадково до ±0.04) |
-| english | короткі рядки фрагментами | 493 з 493 | 31 | 0.954 | 9 з 462 (1.9%) | 2.0%–8.0% | 0.27 (випадково до ±0.04) |
-| french | рядки від 50 слів | 625 з 625 | 0 | 0.884 | 6 з 625 (1.0%) | 2.3%–7.7% | 0.25 (випадково до ±0.04) |
-| french | короткі рядки фрагментами | 527 з 527 | 24 | 0.925 | 0 з 503 (0.0%) | 2.0%–8.0% | 0.25 (випадково до ±0.04) |
-| german | рядки від 50 слів | 483 з 483 | 0 | 0.865 | 3 з 483 (0.6%) | 2.1%–7.9% | 0.32 (випадково до ±0.04) |
-| german | короткі рядки фрагментами | 485 з 485 | 21 | 0.907 | 2 з 464 (0.4%) | 2.0%–8.0% | 0.26 (випадково до ±0.04) |
-| spanish | рядки від 50 слів | 737 з 737 | 0 | 0.901 | 30 з 737 (4.1%) | 2.3%–7.7% | 0.43 (випадково до ±0.04) |
-| spanish | короткі рядки фрагментами | 537 з 537 | 22 | 0.940 | 22 з 515 (4.3%) | 2.1%–7.9% | 0.44 (випадково до ±0.04) |
+| english | рядки від 50 слів | 450 з 450 | 1 | 0.898 | 7 з 449 (1.6%) | 2.1%–7.9% | 0.23 (випадково до ±0.04) |
+| english | короткі рядки фрагментами | 495 з 495 | 29 | 0.954 | 8 з 466 (1.7%) | 2.0%–8.0% | 0.28 (випадково до ±0.04) |
+| french | рядки від 50 слів | 587 з 587 | 0 | 0.884 | 6 з 587 (1.0%) | 2.2%–7.8% | 0.24 (випадково до ±0.04) |
+| french | короткі рядки фрагментами | 532 з 532 | 24 | 0.925 | 2 з 508 (0.4%) | 2.0%–8.0% | 0.25 (випадково до ±0.04) |
+| german | рядки від 50 слів | 451 з 451 | 0 | 0.865 | 2 з 451 (0.4%) | 2.1%–7.9% | 0.31 (випадково до ±0.04) |
+| german | короткі рядки фрагментами | 485 з 485 | 21 | 0.907 | 1 з 464 (0.2%) | 2.0%–8.0% | 0.27 (випадково до ±0.04) |
+| spanish | рядки від 50 слів | 698 з 698 | 0 | 0.901 | 27 з 698 (3.9%) | 2.3%–7.7% | 0.42 (випадково до ±0.04) |
+| spanish | короткі рядки фрагментами | 546 з 546 | 23 | 0.940 | 19 з 523 (3.6%) | 2.1%–7.9% | 0.45 (випадково до ±0.04) |
 
 - «Випадково було б» – 95-відсотковий діапазон частки для текстів, не відмінних від ванільних. Серед восьми рядків таблиці один може трохи вийти за нього випадково, тож висновок потребує виразного перевищення.
 - «Відмінність від ванілі» – імовірність, що випадковий текст мода передбачуваніший за випадковий ванільний. 0,50 означає, що різниці немає; більше – тексти мода передбачуваніші, ближчі до тексту моделі; менше – навпаки, незвичніші для моделі за ваніль (рідкісні назви, стисла мова).
@@ -42,10 +42,10 @@
 
 | Мова | Слів оцінено | Слів у тексті мода | Неперекладених рядків |
 |---|---:|---:|---:|
-| english | 132565 (68%) | 195081 | – |
-| french | 149021 (68%) | 220765 | 208 |
-| german | 130512 (68%) | 192900 | 207 |
-| spanish | 161018 (69%) | 234236 | 208 |
+| english | 130705 (68%) | 193084 | – |
+| french | 147140 (67%) | 218779 | 208 |
+| german | 128456 (67%) | 190879 | 207 |
+| spanish | 159030 (69%) | 232003 | 208 |
 
 Поза оцінкою лишаються рядки до 8 слів, повтори, що різняться лише числами, залишки фрагментів до 70 слів і тексти, що збігаються з ваніллю. «Неперекладені» рядки (від 8 слів) у файлі перекладу дослівно англійські, тому їх оцінено лише раз, англійською.
 
@@ -66,27 +66,25 @@
 | 0.854 | spanish | [replace/RIP_shared_steppe_content_l_spanish.yml:302](../localisation/replace/RIP_shared_steppe_content_l_spanish.yml#L302) `steppe_raid.10.d` | вручну | Durante generaciones, nuestras zonas fronterizas del sur han sufrido devastadoras incursiones de los tártaros … |
 | 0.857 | spanish | [replace/RIP_shared_commonwealth_content_l_spanish.yml:259](../localisation/replace/RIP_shared_commonwealth_content_l_spanish.yml#L259) `plc_patrons.2.d` | вручну | La viuda de un príncipe de Volinia, ortodoxa al igual que los antepasados de su marido, ha legado sus propieda… |
 | 0.860 | spanish | [replace/RIP_CHR_content_l_spanish.yml:661](../localisation/replace/RIP_CHR_content_l_spanish.yml#L661) `chr_proclaim_great_chernihiv_desc` | вручну | Chernihivo, Nóvgorod-Siverskyi, Starodub, Rylsk, Briansk y Kursk vuelven a depender de una misma cancillería, … |
-| 0.863 | german | [replace/RIP_shared_greek_catholic_content_l_german.yml:384](../localisation/replace/RIP_shared_greek_catholic_content_l_german.yml#L384) `uniate_crown.6.d` | вручну | Der Bulle ist gekommen und mit ihm das, was die Kanzlei eingangs genannt hat. Die westlichen Gerichte lesen es… |
 | 0.866 | english | [RIP_ZAZ_realm_l_english.yml:475](../localisation/RIP_ZAZ_realm_l_english.yml#L475) `zaz_21_desc` | вручну | We stormed the tabor, and our army slaughtered everyone related to the Cossacks, including their families. Onl… |
 | 0.867 | french | [replace/RIP_shared_belarus_content_l_french.yml:145](../localisation/replace/RIP_shared_belarus_content_l_french.yml#L145) `polesian_belarus.3.d` | вручну | Sur les terres de Polotsk, Minsk, Turov et Vitebsk, un sentiment commun se développe : nous sommes un seul peu… |
 | 0.870 | spanish | [replace/RIP_shared_west_ruthenian_content_l_spanish.yml:46](../localisation/replace/RIP_shared_west_ruthenian_content_l_spanish.yml#L46) `svydrigaylo.001.d` | вручну | El Consejo de Starshyna ha declarado oficialmente la independencia de la Confederación de Rutenia. Este anunci… |
 | 0.871 | german | [RIP_TUR_danube_campaigns_l_german.yml:3](../localisation/RIP_TUR_danube_campaigns_l_german.yml#L3) `rip_tur_danube.1.d` і ще 5 | вручну | Die ungarische Krone hält noch immer den Donauübergang. Die Pforte kann ihren Vorstoß ins Karpatenbecken erneu… |
+| 0.871 | spanish | [replace/RIP_MOS_RUS_content_l_spanish.yml:186](../localisation/replace/RIP_MOS_RUS_content_l_spanish.yml#L186) `troubles.1.d` | генератор | Un joven que se encuentra en la casa de un magnate en Sambir afirma ser el hijo del antiguo zar, y los miembro… |
 | 0.872 | french | [replace/RIP_ZAZ_content_l_french.yml:163](../localisation/replace/RIP_ZAZ_content_l_french.yml#L163) `desc_zaz_turkish_help` | вручну | Les cosaques zaporogues ont cruellement besoin de l’aide de l’Empire ottoman. Nos ennemis sont nombreux et pui… |
 | 0.873 | french | [replace/RIP_ZAZ_content_l_french.yml:353](../localisation/replace/RIP_ZAZ_content_l_french.yml#L353) `zaz_14_desc` | вручну | En acceptant l'offre de paix, nous avons mis fin au soulèvement. Les villes capturées nous furent cédées et le… |
 | 0.874 | spanish | [replace/RIP_HET_content_l_spanish.yml:756](../localisation/replace/RIP_HET_content_l_spanish.yml#L756) `HET_the_kish_the_sich_rada_and_military_court_desc` | вручну | El Kish, o Ejército de Zaporozhia, y la Rada de Sich no solo gobiernan el Hetmanato, sino que también constitu… |
 | 0.875 | french | [replace/RIP_KIE_content_l_french.yml:103](../localisation/replace/RIP_KIE_content_l_french.yml#L103) `KIE_dniestr_trade_route_desc` | вручну | Les céréales, le sel, la cire et les tissus parcourent la route qui relie Cracovie à Kyiv et aux ports de la m… |
-| 0.876 | english | [RIP_ZAZ_realm_l_english.yml:652](../localisation/RIP_ZAZ_realm_l_english.yml#L652) `zaz_flavor.2.d` | вручну | Below the Dnieper rapids, where no overlord's authority reaches, our Cossack brothers have established a forti… |
 | 0.877 | english | [RIP_ZAZ_realm_l_english.yml:432](../localisation/RIP_ZAZ_realm_l_english.yml#L432) `zaz_10_desc` | вручну | Severyn Nalyvaiko, a former member of our service, has sent a list of demands to the Szlachta regarding the up… |
 | 0.878 | spanish | [replace/RIP_shared_church_content_l_spanish.yml:96](../localisation/replace/RIP_shared_church_content_l_spanish.yml#L96) `rip_faith_disaster.6.d` | вручну | Los hombres que firmaron en Brest han fallecido, al igual que los que se negaron a hacerlo. Lo que queda es un… |
 | 0.880 | spanish | [replace/RIP_KIE_content_l_spanish.yml:294](../localisation/replace/RIP_KIE_content_l_spanish.yml#L294) `kyiv_succession_history.1.d` | вручну | Casimiro ha devuelto a Kyiv un príncipe de su propia estirpe, y nadie en la corte ha dejado por escrito si el … |
 | 0.882 | spanish | [replace/RIP_KRU_government_rada_l_spanish.yml:10](../localisation/replace/RIP_KRU_government_rada_l_spanish.yml#L10) `kru_rada_starshyna_desc` | генератор | Los oficiales cosacos tienen la palabra en la Rada. Su orden del día -los nombramientos en los regimientos, el… |
 | 0.883 | spanish | [replace/RIP_shared_steppe_content_l_spanish.yml:325](../localisation/replace/RIP_shared_steppe_content_l_spanish.yml#L325) `steppe_raid.7.d` | вручну | La catástrofe se ha abatido sobre nuestras zonas fronterizas, ya que los cosacos de se adentraron profundament… |
-| 0.884 | spanish | [replace/RIP_CHR_content_l_spanish.yml:775](../localisation/replace/RIP_CHR_content_l_spanish.yml#L775) `chr_union_of_many_nations_desc` | вручну | Que cada territorio incluido en el registro conserve su ley, su rito y su lengua, y que cada uno incluya su pr… |
 | 0.884 | french | [replace/RIP_HET_content_l_french.yml:397](../localisation/replace/RIP_HET_content_l_french.yml#L397) `het_flavor.7.d` | вручну | Hetman L'alliance de Mazepa avec la Suède contre la Russie s'est soldée par une défaite catastrophique à Polta… |
 | 0.884 | spanish | [replace/RIP_shared_frontier_border_watch_l_spanish.yml:9](../localisation/replace/RIP_shared_frontier_border_watch_l_spanish.yml#L9) `uzh_carpathian_captaincy_reform_desc` | генератор | Los capitanes de los castillos controlan los pasos fronterizos, los puestos aduaneros y la ruta de la sal de l… |
 | 0.884 | spanish | [replace/RIP_shared_steppe_content_l_spanish.yml:166](../localisation/replace/RIP_shared_steppe_content_l_spanish.yml#L166) `raid_mechanics.22.d` і ще 5 | вручну | Nuestra incursión tuvo un éxito moderado, ya que nos permitió traer de vuelta algo de botín y ganado. Aunque n… |
-| 0.885 | german | [replace/RIP_HET_content_l_german.yml:365](../localisation/replace/RIP_HET_content_l_german.yml#L365) `het_flavor.12.d` і ще 3 | вручну | Zar Peter I. hat über der Verwaltung des Hetmanats ein Kleinrussisches Kollegium kaiserlicher Offiziere einges… |
 | 0.885 | spanish | [replace/RIP_ZAZ_content_l_spanish.yml:379](../localisation/replace/RIP_ZAZ_content_l_spanish.yml#L379) `zaz_21_desc` | вручну | Asaltamos el campamento y nuestro ejército masacró a todos los vinculados a los cosacos, incluidas sus familia… |
+| 0.885 | spanish | [replace/RIP_shared_greek_catholic_content_l_spanish.yml:370](../localisation/replace/RIP_shared_greek_catholic_content_l_spanish.yml#L370) `uniate_crown.3.d` | вручну | Se entera por un empleado de la cancillería, una mañana cualquiera, a través de una copia elaborada para el ar… |
 | 0.887 | english | [RIP_QAS_realm_l_english.yml:24](../localisation/RIP_QAS_realm_l_english.yml#L24) `qasim_khanate.5.d` | вручну | A group of Tatars, fleeing conflicts in the eastern steppes, have petitioned for permission to settle in our e… |
 | 0.889 | spanish | [replace/RIP_CHR_content_l_spanish.yml:638](../localisation/replace/RIP_CHR_content_l_spanish.yml#L638) `chr_paths.7.d` | вручну | El examen de la cancillería se celebró en el refectorio, en latín, rutenio y polaco, y la lista de los aprobad… |
 | 0.890 | spanish | [replace/RIP_shared_cossack_content_l_spanish.yml:89](../localisation/replace/RIP_shared_cossack_content_l_spanish.yml#L89) `form_cossack_host_desc` | вручну | El Ejército debe ser capaz de mantener una línea a pie, protegerla con jinetes y, una vez que se disponga de a… |
@@ -96,29 +94,31 @@
 | 0.891 | spanish | [replace/RIP_shared_greek_catholic_content_l_spanish.yml:245](../localisation/replace/RIP_shared_greek_catholic_content_l_spanish.yml#L245) `rip_privilege_eastern_rite_eparchies_desc` | вручну | La Corona mantiene a los obispos de rito bizantino y a sus parroquias tal y como están, bajo la autoridad de R… |
 | 0.894 | english | [RIP_shared_belarus_affairs_l_english.yml:134](../localisation/RIP_shared_belarus_affairs_l_english.yml#L134) `polesian_belarus.6.d` і ще 8 | вручну | Vitebsk commands the strategic Western Dvina trade route connecting us to Riga and the Baltic Sea. By expandin… |
 | 0.894 | spanish | [replace/RIP_shared_commonwealth_content_l_spanish.yml:286](../localisation/replace/RIP_shared_commonwealth_content_l_spanish.yml#L286) `plc_zadnieprze.2.d` | вручну | Cinco años después, las ciudades del príncipe se alzan a orillas del Sula y del Psel, al igual que los atrasos… |
-| 0.894 | spanish | [replace/RIP_CHR_content_l_spanish.yml:644](../localisation/replace/RIP_CHR_content_l_spanish.yml#L644) `chr_paths.9.d` | вручну | La unión se ha sellado territorio por territorio, cada uno con su propio artículo: este conserva su rito, aque… |
 | 0.895 | spanish | [replace/RIP_KIE_kyiv_names_l_spanish.yml:47](../localisation/replace/RIP_KIE_kyiv_names_l_spanish.yml#L47) `rus_the_empire_of_russia_desc` і ще 5 | вручну | El de heredó cargos y obligaciones de la Rus de Kyiv. Para ser escuchados entre las grandes potencias de Europ… |
-| 0.897 | spanish | [replace/RIP_shared_church_content_l_spanish.yml:29](../localisation/replace/RIP_shared_church_content_l_spanish.yml#L29) `desc_rip_ro_icon_eleusa` | вручну | La Theotokos de Vladímir, traída de Kyiv y conservada en Moscú, a la que se le atribuye haber hecho retroceder… |
-| 0.897 | spanish | [replace/RIP_shared_greek_catholic_content_l_spanish.yml:370](../localisation/replace/RIP_shared_greek_catholic_content_l_spanish.yml#L370) `uniate_crown.3.d` | вручну | Se entera por un empleado de la cancillería, una mañana cualquiera, a través de una copia elaborada para el ar… |
 | 0.897 | spanish | [replace/RIP_UZH_content_l_spanish.yml:584](../localisation/replace/RIP_UZH_content_l_spanish.yml#L584) `UZH_palatial_reform_reward_tt` | вручну | Pone en marcha de inmediato la reforma del gobierno palatino de nivel 10 , acorde con nuestra línea política e… |
-| 0.898 | english | [RIP_shared_commonwealth_affairs_l_english.yml:214](../localisation/RIP_shared_commonwealth_affairs_l_english.yml#L214) `desc_rip_plc_pacification_settled` і ще 7 | вручну | The Orthodox hierarchy is written into law, and the borderlands are quieter for it. The Crown's chancery write… |
 | 0.898 | english | [RIP_shared_frontier_lordships_l_english.yml:30](../localisation/RIP_shared_frontier_lordships_l_english.yml#L30) `border_principalities.2.d` | вручну | The Glinski family claims descent from the mighty Mamai, the Mongol general who once dominated the steppes. Th… |
 | 0.898 | spanish | [replace/RIP_ZAZ_content_l_spanish.yml:1112](../localisation/replace/RIP_ZAZ_content_l_spanish.yml#L1112) `zaz_sacred_horde_reform_desc` | вручну | El Ejército se mantiene a la cabeza y se adentra en la estepa según las reglas de la estepa: un campamento que… |
 | 0.900 | spanish | [replace/RIP_HET_content_l_spanish.yml:353](../localisation/replace/RIP_HET_content_l_spanish.yml#L353) `het_flavor.1.d` | вручну | Hay que cubrir el cargo de hetman, el líder elegido del Hetmanato cosaco. Los starshyna (oficiales) y los coro… |
-| 0.900 | spanish | [replace/RIP_MOS_RUS_content_l_spanish.yml:186](../localisation/replace/RIP_MOS_RUS_content_l_spanish.yml#L186) `troubles.1.d` | генератор | Un joven que se encuentra en la casa de un magnate en Sambir afirma ser el hijo del antiguo zar, y los miembro… |
 | 0.901 | spanish | [replace/RIP_shared_greek_catholic_content_l_spanish.yml:125](../localisation/replace/RIP_shared_greek_catholic_content_l_spanish.yml#L125) `dniester_estuary.20.d` і ще 6 | вручну | El comercio del vino a lo largo del estuario del Dniéster está en pleno auge, ya que los comerciantes griegos … |
 | 0.904 | spanish | [RIP_shared_ruthenian_legacy_missions_l_spanish.yml:71](../localisation/RIP_shared_ruthenian_legacy_missions_l_spanish.yml#L71) `ukr_ruthenian_empire_desc` і ще 9 | генератор | Llevemos a buen término nuestras grandes empresas y establezcamos un Estado imperial estable y prestigioso. Fo… |
 | 0.906 | spanish | [replace/RIP_shared_steppe_content_l_spanish.yml:141](../localisation/replace/RIP_shared_steppe_content_l_spanish.yml#L141) `raid_mechanics.10.c` і ще 10 | вручну | Recorre las carreteras de la estepa en busca de yasyr y rebaños Despide a los jinetes y mándalos a casa Nuestr… |
+| 0.909 | french | [replace/RIP_ZAZ_content_l_french.yml:932](../localisation/replace/RIP_ZAZ_content_l_french.yml#L932) `ZAZ_only_zaz_desc` і ще 4 | вручну | Nul roi, tsar, sultan ni khan ne détient notre charte. Si la Rada choisit de faire cavalier seul, elle devra é… |
+| 0.910 | french | [replace/RIP_shared_commonwealth_content_l_french.yml:158](../localisation/replace/RIP_shared_commonwealth_content_l_french.yml#L158) `POL_not_triatomic_federation_tt` і ще 12 | вручну | L' Union des trois nations reste à établir avec un partenaire ruthène maintenu. N'a pas de sujet de type Princ… |
 | 0.913 | spanish | [replace/RIP_PDL_content_l_spanish.yml:13](../localisation/replace/RIP_PDL_content_l_spanish.yml#L13) `desc_pdl_cossack_integration` і ще 11 | вручну | Los guerreros cosacos se han integrado en nuestra estructura militar, aportando su experiencia en caballería y… |
 | 0.913 | spanish | [replace/RIP_shared_steppe_content_l_spanish.yml:83](../localisation/replace/RIP_shared_steppe_content_l_spanish.yml#L83) `desc_rip_raid_threat_medium` і ще 10 | вручну | Los jinetes conocen nuestras carreteras y los pueblos que las bordean. La siguiente incursión en una provincia… |
-| 0.914 | english | [RIP_ZAZ_realm_l_english.yml:106](../localisation/RIP_ZAZ_realm_l_english.yml#L106) `ZAZ_GOL_tribes_4_desc` і ще 7 | вручну | Tribute of the Mountains: With most of the Caucasus already sworn to the Host, the remaining mountain lords co… |
+| 0.916 | spanish | [replace/RIP_HET_content_l_spanish.yml:345](../localisation/replace/RIP_HET_content_l_spanish.yml#L345) `HET_exiles_and_freedom_seekers_desc` і ще 5 | вручну | Nuestra ubicación entre el Imperio, Moscovia y la Sublime Puerta atrae a exiliados de todas las fronteras. Pod… |
 | 0.919 | spanish | [replace/RIP_shared_orthodox_content_l_spanish.yml:82](../localisation/replace/RIP_shared_orthodox_content_l_spanish.yml#L82) `orthodox_crusade.20.d` і ще 8 | вручну | Nuestra cruzada ha unido a los cristianos ortodoxos de todo el mundo. Naciones que antes se miraban con recelo… |
+| 0.921 | english | [RIP_ZAZ_realm_l_english.yml:106](../localisation/RIP_ZAZ_realm_l_english.yml#L106) `ZAZ_GOL_tribes_4_desc` і ще 7 | вручну | Tribute of the Mountains: With most of the Caucasus already sworn to the Host, the remaining mountain lords co… |
+| 0.922 | spanish | [replace/RIP_HET_content_l_spanish.yml:110](../localisation/replace/RIP_HET_content_l_spanish.yml#L110) `desc_het_swedish_gambit` і ще 8 | вручну | Hemos unido nuestras fuerzas a las de Suecia contra Rusia, apostándolo todo a la posibilidad de que los ejérci… |
+| 0.924 | spanish | [replace/RIP_VOL_content_l_spanish.yml:436](../localisation/replace/RIP_VOL_content_l_spanish.yml#L436) `vol_path_events.1.d` і ще 5 | вручну | Los enviados nos instan a buscar aliados en el extranjero. Los estamentos, en cambio, quieren que resolvamos p… |
+| 0.925 | spanish | [replace/RIP_shared_ruthenian_content_l_spanish.yml:184](../localisation/replace/RIP_shared_ruthenian_content_l_spanish.yml#L184) `khmelnytsky_events.8.d` і ще 8 | вручну | Las cofradías han abierto sus salas a los vecinos del pueblo. Sus ancianos recogen limosnas y llevan peticione… |
+| 0.926 | spanish | [replace/RIP_QAS_content_l_spanish.yml:4](../localisation/replace/RIP_QAS_content_l_spanish.yml#L4) `conquered_khanate_desc` і ще 17 | вручну | La reciente conquista de este kanato ha provocado un gran malestar entre la población local. La conquista ha i… |
 
-Показано 60 з 80. Повний список разом із шаблонними рядками: `diagnostics/ai_style_audit/flagged_qwen25-3b-4bit.csv`.
+Показано 60 з 72. Повний список разом із шаблонними рядками: `diagnostics/ai_style_audit/flagged_qwen25-3b-4bit.csv`.
 
 ## Документи
 
-Перевірено фрагментів: 1700 з 1700, слів: 162275. Код, таблиці, заголовки й переліки без українського тексту не оцінюються. Людського зразка українською немає, тому немає й межі та висновку: нижче лише фрагменти з найнижчими оцінками.
+Перевірено фрагментів: 1701 з 1701, слів: 162363. Код, таблиці, заголовки й переліки без українського тексту не оцінюються. Людського зразка українською немає, тому немає й межі та висновку: нижче лише фрагменти з найнижчими оцінками.
 
 | Оцінка | Місце | Початок тексту |
 |---:|---|---|

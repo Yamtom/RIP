@@ -172,7 +172,7 @@ def validate(data: dict) -> list[str]:
                 if not isinstance(modifier.get('if_absent'), bool):
                     bad(f'{where}: modifier {modifier.get("name")} needs if_absent true or false')
         text = row.get('text', {})
-        for key in ('title', 'hist', 'here', 'caveat', 'option_a', 'option_b'):
+        for key in ('title', 'hist', 'here', 'option_a', 'option_b'):
             value = text.get(key)
             if not isinstance(value, str) or not value.strip():
                 bad(f'{where}: text.{key} missing')
@@ -550,7 +550,7 @@ def desc_text(data: dict, row: dict, late: bool) -> str:
     facts = {k: v for k, v in data['modifier_facts'].items() if not k.startswith('_')}
     t = row['text']
     first = t['hist'] + (' ' + LATE_TAIL if late else '')
-    second = ' '.join([t['here'], accept_sentence(row, facts), refusal_sentence(data), t['caveat']])
+    second = ' '.join([t['here'], accept_sentence(row, facts), refusal_sentence(data)])
     return first + '\\n\\n' + second
 
 
@@ -571,7 +571,7 @@ def loc_entries(data: dict) -> list[tuple[str, str]]:
 def render_loc(data: dict) -> str:
     out = ['l_english:'] + [f' {line}' for line in HEADER]
     out += [' # Texts: a sourced historical fact first, then what the game model does ("Here ..."),',
-            ' # then the outcomes and a dry caveat. Refusal options carry the alternative-history label.']
+            ' # then the outcomes. Refusal options carry the alternative-history label.']
     out += [f' {key}:0 "{value}"' for key, value in loc_entries(data)]
     return '\n'.join(out) + '\n'
 
