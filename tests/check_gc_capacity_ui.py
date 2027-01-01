@@ -93,7 +93,7 @@ spanish_help_text = (
     "Las decisiones específicas de cada país, los acontecimientos y las recompensas de las misiones",
     "«Liturgia» otorga +1 de prestigio anual",
     "un -5 % en el coste de desarrollo y un -5 % en el coste de tecnología",
-    "La «Limosna» otorga -1 de agitación global y un -10 % en el coste de estabilidad",
+    "La «Limosna» otorga -1 de agitación nacional y un -10 % en el coste de estabilidad",
     "7 HC más 75 ducados en infraestructura",
     "7 HC más 100 ducados para la «Coexistencia»",
     "Una visita parroquial cuesta 2 HC, 100 ducados y 25 ADM",
