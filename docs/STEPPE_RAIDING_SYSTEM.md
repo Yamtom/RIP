@@ -78,21 +78,6 @@ VOL, HLC, PDL, ZAZ, країни з козацьким станом і краї�
 Спорядник дістає дворічний відкат. Ціль зазнає обмеженої шкоди провінції, а
 козацька країна — невеликий тимчасовий відплатний модифікатор.
 
-### 3. Осідання ногайців і калмиків (`steppe_raid.8-.9`)
-
-Контракт провінцій прив'язано до карти EU4 1.37.5:
-
-- Єдисан (`282`), Буджак (`1756`) і Кубань (`287`) — можливі провінції
-  ногайського осідання;
-- Астрахань (`464`) і Яїк (`474`) потрібні для калмицької події.
-
-Старі значення `2410`, `2447`, `2416` і `1082` вказували відповідно на Теодоро,
-Мантрегу, Маджар і Казань, і ці події їх більше не вживають.
-
-`steppe_raid.8` — одноразова подія після 1500 року для CRI чи TUR, коли NOG зникає.
-`steppe_raid.9` — одноразова подія 1620-1649 років для MOS чи RUS; згода змінює
-дві названі провінції й дає постійний модифікатор `kalmyk_cavalry`.
-
 ### 4. Засічна риса (`steppe_raid.10`)
 
 MOS чи RUS з адміністративною технікою 10 можуть укласти кошти в засічну рису,
@@ -199,8 +184,6 @@ CRI є васалом TUR і TUR вийшов з відкату відповід
 | `cossack_raid_damage` | province | unrest and economic penalties | 3 років |
 | `zasechnaya_cherta` | country | attrition, fort upkeep, defense | постійний |
 | `zasechnaya_cherta_province` | province | defense, attrition, development | постійний |
-| `nogai_settlers` | country | cavalry and manpower recovery | 20 років |
-| `kalmyk_cavalry` | country | cavalry and horde unity | постійний |
 | `cossack_retaliatory_raid` | country | speed and flanking | 3 років |
 | `slave_trade_income` | country | trade bonus, diplomatic penalty | 2 років per feed |
 | `crimean_yasyr_market` | провінція | торгівля, виробництво, податок і заворушення в Кафі | доки не розладнано |

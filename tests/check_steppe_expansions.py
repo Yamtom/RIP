@@ -99,20 +99,6 @@ def check_core_cycle(failures: list[str]) -> None:
     require(failures, revenge.count("reverse_has_opinion_modifier") >= 2,
             "steppe_raid.6: trigger and target filter must use the same opinion direction")
 
-    nogai = event_block(text, "steppe_raid.8")
-    for province in ("owns = 282", "owns = 1756", "owns = 287"):
-        require(failures, province in nogai,
-                f"steppe_raid.8: correct migration target {province} is missing")
-    for wrong in ("2410", "2447", "2416"):
-        require(failures, wrong not in nogai,
-                f"steppe_raid.8: stale wrong province id {wrong} remains")
-
-    kalmyk = event_block(text, "steppe_raid.9")
-    require(failures, "owns = 464" in kalmyk and "owns = 474" in kalmyk,
-            "steppe_raid.9: Astrakhan/Yaik ownership contract is incomplete")
-    require(failures, "1082" not in kalmyk,
-            "steppe_raid.9: Kazan is still misidentified as Lower Yayik")
-
 
 def check_new_chains(failures: list[str]) -> None:
     text = read("events/RIP_shared_steppe_SteppeRaiding.txt")
@@ -554,8 +540,6 @@ def check_localisation_and_docs(failures: list[str]) -> None:
                 f"STEPPE_RAIDING_SYSTEM: completed feature remains FUTURE: {completed}")
     require(failures, "localisation/RIP_shared_steppe_raids_l_english.yml" in doc,
             "STEPPE_RAIDING_SYSTEM: localisation path is stale")
-    require(failures, "Єдисан (`282`)" in doc and "Яїк (`474`)" in doc,
-            "STEPPE_RAIDING_SYSTEM: corrected migration IDs are not documented")
 
 
 def check_sich_monument_modifiers(failures: list[str]) -> None:
