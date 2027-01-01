@@ -981,6 +981,8 @@ crusade_effect` і `start_jerusalem_crusade_effect` видалені: вони �
 
   ```powershell
   python -c "import io,os,re;pat=re.compile(r'[A-Za-z][A-Za-z_]*_[Ѐ-ӿ]|[Ѐ-ӿ]+_[A-Za-z]');[print(p,i,l) for p,i,l in ((os.path.join(r,f),i,l) for r,_,fs in os.walk('docs') for f in fs if f.endswith('.md') for i,l in enumerate(io.open(os.path.join(r,f),encoding='utf-8'),1)) if pat.search(l)]"
+  ```
+
 Показник «є кирилиця в рядку» — не те саме, що «рядок перекладено».
 Блок подій у BORDER_PRINCIPALITIES_SYSTEM.md рахувався перекладеним, бо
 мав слова «Вибір» і «місяців», а решта рядка лишалася англійською. Такі
