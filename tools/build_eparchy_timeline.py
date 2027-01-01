@@ -46,7 +46,7 @@ GENERATOR = 'tools/build_eparchy_timeline.py'
 KINDS = ('union_convert', 'union_modifier_only', 'development')
 ROLES = ('protection', 'diocese', 'metropolitan', 'resistance')
 IDENT = re.compile(r'^[a-z][a-z0-9_]*$')
-LATE_TAIL = 'Although that hour has passed without a settlement, the question of the eparchy remains unsettled before the crown.'
+LATE_TAIL = 'Our crown did not settle the matter at that time, and the eparchy still waits for a decision.'
 
 # ---------------------------------------------------------------------------
 # Data
