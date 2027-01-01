@@ -203,7 +203,7 @@ def export_report(items, results):
     path = DIRECTORY / f"proposals_{datetime.now():%Y%m%d_%H%M%S_%f}.csv"
     with path.open("x", encoding="utf-8-sig", newline="") as file:
         writer = csv.writer(file, delimiter=";")
-        writer.writerow(["language", "key", "file", "line", "original", "draft", "reason",
+        writer.writerow(["apply", "language", "key", "file", "line", "original", "draft", "reason",
                          "source", "english", "pass"])
         for key, entry, _, _, english, style_key in items:
             for result_key in dict.fromkeys((style_key, key)):
@@ -212,7 +212,7 @@ def export_report(items, results):
                 draft, reason, source = results[result_key]
                 if draft != entry.text:
                     review_pass = "english-reference" if result_key != style_key else "style"
-                    writer.writerow([entry.language, entry.key, entry.file, entry.line,
+                    writer.writerow(["", entry.language, entry.key, entry.file, entry.line,
                                      entry.text, draft, reason, source, english, review_pass])
     print(f"Чернетки для перевірки: {path}", flush=True)
 
